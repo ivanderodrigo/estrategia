@@ -332,7 +332,8 @@ class Fetcher:
             self.stats["cache_hits"] += 1
             return _document_from_cache(cached), True, int(cached.get("status") or 200), ""
 
-        remaining = self.deadline - time.monotonic()
+        effective_deadline = min(self.deadline, getattr(self, "entity_deadline", self.deadline))
+        remaining = effective_deadline - time.monotonic()
         if remaining <= 3:
             return None, False, 0, "deadline"
         timeout = max(2.0, min(float(self.profile.request_timeout_s), remaining - 1))
@@ -353,7 +354,7 @@ class Fetcher:
                 chunks: list[bytes] = []
                 total = 0
                 for chunk in response.iter_content(65_536):
-                    if time.monotonic() >= self.deadline - 1:
+                    if time.monotonic() >= effective_deadline - 1:
                         return None, False, status, "deadline"
                     if not chunk:
                         continue
@@ -1875,6 +1876,8 @@ def run(
         "primary_source_probes_before_search": 0,
         "search_discovery_skipped_after_primary": 0,
         "target_fields_resolved_early": 0,
+        "entities_timeboxed": 0,
+        "entity_time_budget_s": int((RESEARCH_POLICY.get("entity_time_budget_s") or {}).get(profile) or 0),
         "unsourced_value_queries": 0,
         "precise_claim_queries": 0,
         "reciprocal_vendor_queries": 0,
@@ -1952,6 +1955,10 @@ def run(
         if time.monotonic() >= deadline - 4:
             stats["stop_reason"] = "deadline"
             break
+        entity_started = time.monotonic()
+        entity_budget = stats["entity_time_budget_s"]
+        entity_deadline = min(deadline, entity_started + entity_budget) if entity_budget > 0 else deadline
+        fetcher.entity_deadline = entity_deadline
         row = index.get((target["section"], canonical(target["entity"])))
         if not row:
             continue
@@ -2017,7 +2024,7 @@ def run(
             )
         )
         if needs_official_discovery:
-            remaining = min(float(profile_config.request_timeout_s), deadline - time.monotonic() - 2)
+            remaining = min(float(profile_config.request_timeout_s), entity_deadline - time.monotonic() - 2)
             if remaining >= 3.0:
                 discovered = discover_official_site(fetcher.session, target["entity"], timeout_s=remaining)
                 if discovered:
@@ -2053,7 +2060,7 @@ def run(
             and query_limit > 0
             and bool(target.get("query_hints"))
             and stats["query_discovery_targets"] < int(query_budget.get("max_entities") or 0)
-            and time.monotonic() < deadline - max(5.0, float(profile_config.request_timeout_s))
+            and time.monotonic() < entity_deadline - max(5.0, float(profile_config.request_timeout_s))
         )
         if not seeds and not can_query_discover:
             for gap_id in target["gap_ids"]:
@@ -2083,14 +2090,14 @@ def run(
         scope = str(((row.get("fields") or {}).get("scope") or {}).get("value") or "GLOBAL")
 
         while ((queue or pending_discovery) and pages < profile_config.pages_per_entity
-               and attempted_urls < max_attempts and time.monotonic() < deadline - 3):
+               and attempted_urls < max_attempts and time.monotonic() < entity_deadline - 3):
             if pending_discovery and (not queue or attempted_urls >= probe_budget):
                 pending_discovery = False
                 if _primary_sources_resolved_target(target, accepted_by_field):
                     stats["search_discovery_skipped_after_primary"] += 1
                     stats["target_fields_resolved_early"] += 1
                     break
-                if time.monotonic() < deadline - max(5.0, float(profile_config.request_timeout_s)):
+                if time.monotonic() < entity_deadline - max(5.0, float(profile_config.request_timeout_s)):
                     stats["primary_source_probes_before_search"] += attempted_urls
                     fallback_family = next(iter(target.get("families") or []), "official")
                     discovered, query_stats = discover_search_sources(
@@ -2100,7 +2107,7 @@ def run(
                         providers=query_policy.get("providers") or ["bing_rss", "duckduckgo_html"],
                         timeout_s=min(float(profile_config.request_timeout_s), max(2.5, deadline - time.monotonic() - 3)),
                         max_queries=query_limit,
-                        deadline=deadline - 3,
+                        deadline=entity_deadline - 3,
                         results_per_query=int(query_budget.get("results_per_query") or 4),
                         query_cache=query_cache,
                         cache_ttl_s=43_200,
@@ -2372,6 +2379,8 @@ def run(
 
         if queue and attempted_urls >= max_attempts:
             stats["source_attempt_budget_skips"] += 1
+        if entity_budget > 0 and time.monotonic() >= entity_deadline - 3 and (queue or pending_discovery):
+            stats["entities_timeboxed"] += 1
 
         for gap_id in target["gap_ids"]:
             gap = gap_by_id.get(gap_id) or {}

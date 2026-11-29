@@ -34,6 +34,14 @@ class ResearchAttemptBudgets(unittest.TestCase):
         self.assertGreater(budgets["deep"]["queries_per_entity"],
                            budgets["daily"]["queries_per_entity"])
 
+    def test_entity_time_budget_prevents_single_company_consuming_campaign(self):
+        budgets = RESEARCH_POLICY["entity_time_budget_s"]
+        self.assertGreaterEqual(budgets["daily"], 7)
+        self.assertLessEqual(budgets["daily"], 15)
+        self.assertGreater(budgets["deep"], budgets["daily"])
+        self.assertLessEqual(budgets["deep"], 20)
+        self.assertGreater(budgets["exhaustive"], budgets["deep"])
+
     def test_direct_source_probe_precedes_unbounded_discovery(self):
         self.assertEqual(_primary_probe_budget("deep", 16, 40), 8)
         self.assertEqual(_primary_probe_budget("exhaustive", 32, 90), 12)

@@ -16,6 +16,8 @@ on:
   # This change explicitly exercises the fixed canonical preflight on main.
   # A vetted change to first-party research leads must be crawled promptly;
   # ordinary application/code commits never trigger the expensive crawler.
+  # 2026-11-29: run a controlled campaign to measure per-entity timeboxing
+  # and spread first-party evidence collection across more researched entities.
   push:
     branches: [main]
     paths:

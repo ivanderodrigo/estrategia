@@ -252,6 +252,8 @@ def build_public_research_transparency(
             "entities_planned": planned,
             "entities_processed": processed,
             "processing_coverage_pct": round(100 * processed / planned, 1) if planned else None,
+            "entities_timeboxed": int(ledger.get("entities_timeboxed") or 0),
+            "entity_time_budget_s": int(ledger.get("entity_time_budget_s") or 0),
             "search_queries_attempted": int(ledger.get("search_queries_attempted") or 0),
             "search_queries_succeeded": int(ledger.get("search_queries_succeeded") or 0),
             "search_provider_failures": int(ledger.get("search_provider_failures") or 0),
