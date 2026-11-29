@@ -17,7 +17,7 @@ class DebtAwareGrowthTests(unittest.TestCase):
         source = (ROOT / "engine/research/web_intelligence.py").read_text(encoding="utf-8")
         ast.parse(source)
         floors = policy["debt_aware_growth"]["minimum_growth_under_debt"]
-        self.assertGreater(floors["daily"], 0)
+        self.assertEqual(floors, {"daily": 0, "deep": 0, "exhaustive": 0})
         self.assertIn('stats["structured_growth_restricted_for_debt"] = True', source)
         self.assertIn('structured_growth_budget = min(structured_growth_budget, growth_floor)', source)
         self.assertIn('if structured_growth_budget else []', source)

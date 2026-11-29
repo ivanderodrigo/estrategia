@@ -66,6 +66,10 @@ class ResearchTransparencyObservatoryTests(unittest.TestCase):
             row["entity"] == "SITS Group" and "sits.com/en/partner" in row["url"]
             for row in report["configured_first_party_leads"]
         ))
+        ibm = next(row for row in report["configured_first_party_leads"]
+                   if row["entity"] == "IBM Consulting" and row["url"].endswith("/consulting/cloud"))
+        self.assertEqual(ibm["scope"], "ES")
+        self.assertIn("cloud transformation", ibm["reason"])
         self.assertEqual(report["source_attempt_log_total"], 0)
         self.assertEqual(len(report["priorities"]), 1)
         self.assertEqual(report["priorities"][0]["status"], "insufficient-support")

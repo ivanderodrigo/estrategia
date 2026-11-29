@@ -528,6 +528,19 @@ def _host_entity_owned(url: str, entity: str) -> bool:
         if word
     }
 
+    # Short uppercase brands remain distinctive even when a row includes
+    # a geography or division (SCC Spain, IBM Consulting, NTT Data Spain).
+    # Only exact hostname labels are accepted: SIA must not match asia.com.
+    raw_tokens = str(entity or "").split()
+    if raw_tokens and raw_tokens[0].isupper() and 3 <= len(raw_tokens[0]) <= 4:
+        initial = canonical(raw_tokens[0])
+        if initial in label_words:
+            return True
+        if len(raw_tokens) >= 2:
+            compound = initial + canonical(raw_tokens[1])
+            if len(compound) >= 5 and compound in labels:
+                return True
+
     anchors = _entity_anchor_tokens(entity)
     for anchor in anchors[:4]:
         if anchor in label_words:
@@ -2433,14 +2446,12 @@ def run(
                     queue = [*fresh, *queue]
                     stats["official_navigation_links"] += len(fresh)
 
-            # Sitemaps and real links drive discovery. Financial research additionally starts from
-            # the trusted official page and can follow an explicit Investor Relations/results link
-            # even when that official link moves to an investor subdomain or dedicated corporate host.
-            discovered_urls = sitemap_urls(document.text) if seed.url.casefold().endswith(("sitemap.xml", "sitemap_index.xml")) else []
-            for url in discovered_urls[:250]:
-                family = family_from_url(url)
-                if family in wanted_families and (url, family) not in seen:
-                    queue.append(SourceSeed(url, family, seed.official, seed.source_grade, seed.source_type, seed.source_name))
+            # Sitemap discovery is handled exclusively by _sitemap_source_leads:
+            # it enforces the exact first-party hostname and a small relevant
+            # URL budget. Do not queue arbitrary <loc> hosts as official here;
+            # third-party links inside a sitemap are never accreditation.
+            # Real page links drive subsequent discovery. Financial research
+            # can follow an explicit Investor Relations/results link.
             follow_links = (
                 profile != "daily"
                 or relevant

@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import unittest
+import ast
+import inspect
+
+from engine.research import web_intelligence
 
 from engine.research.documents import parse_document
 from engine.research.evidence_routing import prioritize_sources
@@ -43,6 +47,16 @@ class OfficialSitemapDiscoveryTests(unittest.TestCase):
         self.assertEqual(set(urls), {
             "https://claranet.com/es/servicios-gestionados", "https://claranet.com/partners",
         })
+
+    def test_research_loop_cannot_bypass_first_party_sitemap_filter(self):
+        """The live run must use the host-checked selector, not raw XML locs."""
+        run_ast = ast.parse(inspect.getsource(web_intelligence.run))
+        called_names = {
+            node.func.id for node in ast.walk(run_ast)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+        }
+        self.assertIn("_sitemap_source_leads", called_names)
+        self.assertNotIn("sitemap_urls", called_names)
 
     def test_index_beats_guessed_official_routes_but_not_exact_claim(self):
         sitemap = SourceSeed("https://claranet.com/sitemap.xml", "official", True, "A", "official-site-index", "Claranet")

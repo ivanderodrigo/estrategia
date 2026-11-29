@@ -110,11 +110,11 @@ class V600EvidenceDiscoveryTests(unittest.TestCase):
         }
         self.assertTrue(notice_is_relevant(notice))
 
-    def test_debt_policy_preserves_small_high_fit_growth_floor(self):
+    def test_debt_policy_prevents_new_schema_backlog_while_evidence_debt_is_critical(self):
         policy = json.loads((ROOT / "config/current/research_policy.json").read_text(encoding="utf-8"))
         floors = policy["debt_aware_growth"]["minimum_growth_under_debt"]
-        self.assertGreater(floors["daily"], 0)
-        self.assertGreater(floors["deep"], floors["daily"])
+        self.assertEqual(floors, {"daily": 0, "deep": 0, "exhaustive": 0})
+        self.assertGreater(policy["structured_growth_limits"]["daily"], 0)
         self.assertIn("portfolio_procurement_relevance_gate", policy["source_cascade"])
 
 

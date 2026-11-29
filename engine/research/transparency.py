@@ -73,8 +73,8 @@ def _public_first_party_leads() -> list[dict[str, str]]:
             seen.add(key)
             out.append({
                 "section": section[:45], "entity": entity[:140], "url": url,
-                "scope": str(entry.get("scope") or "sin especificar")[:25],
-                "reason": str(entry.get("reason") or "Fuente primaria para comprobar el campo.")[:260],
+                "scope": str(entry.get("scope") or entry.get("country") or "sin especificar")[:25],
+                "reason": str(entry.get("reason") or entry.get("source_kind") or "Fuente primaria para comprobar el campo.")[:260],
                 "registry": file.rsplit("/", 1)[-1].removesuffix(".json"),
             })
     return out
