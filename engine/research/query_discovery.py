@@ -17,6 +17,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 import requests
 
+from ..model import canonical
 from .security import UnsafeUrl, validate_public_url
 from .sources import SourceSeed, family_from_url
 
@@ -32,6 +33,14 @@ IGNORED_RESULT_HOSTS = {
     "linkedin.com", "www.linkedin.com", "x.com", "www.x.com", "twitter.com",
     "www.twitter.com", "youtube.com", "www.youtube.com",
 }
+DISCOVERY_FILTER_VERSION = "subject-bound-results-v2"
+SUBJECT_STOPWORDS = {
+    "de", "del", "do", "da", "dos", "das", "la", "el", "los", "las",
+    "and", "the", "for", "of", "sa", "sl", "sau", "ltd", "inc",
+    "spain", "espana", "portugal", "iberia", "servicios", "servicos",
+    "ministerio", "ministry",
+    "grupo", "group", "empresa", "company", "services", "solutions",
+}
 
 
 class _LinkParser(HTMLParser):
@@ -45,6 +54,79 @@ class _LinkParser(HTMLParser):
         href = next((value for key, value in attrs if key.casefold() == "href" and value), None)
         if href:
             self.hrefs.append(href)
+
+
+class _DuckResultParser(HTMLParser):
+    """Read only real search-result cards, never navigation/sidebar anchors."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.results: list[dict[str, str]] = []
+        self._result_anchor = False
+        self._snippet_tag = ""
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        classes = (values.get("class") or "").split()
+        if tag == "a" and ("result__a" in classes or "result-link" in classes):
+            self.results.append({"url": str(values.get("href") or ""), "title": "", "snippet": ""})
+            self._result_anchor = True
+        elif tag in {"a", "div", "span"} and "result__snippet" in classes and self.results:
+            self._snippet_tag = tag
+
+    def handle_data(self, data: str) -> None:
+        if not self.results:
+            return
+        if self._result_anchor:
+            self.results[-1]["title"] += data + " "
+        elif self._snippet_tag:
+            self.results[-1]["snippet"] += data + " "
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._result_anchor:
+            self._result_anchor = False
+        if tag == self._snippet_tag:
+            self._snippet_tag = ""
+
+
+def _query_subject(query: str) -> str:
+    """The first quoted term in our planned searches is the target entity."""
+    match = re.search(r'"([^"\n]{2,140})"', query)
+    return canonical(match.group(1)) if match else ""
+
+
+def _result_matches_subject(query: str, title: str, description: str, url: str) -> bool:
+    """Reject irrelevant search hits before they consume an entity's page budget.
+
+    Exact names and distinctive multi-token forms are accepted, or an exact
+    entity-owned hostname. Search result labels are routing clues only and
+    never graduate to factual evidence.
+    """
+    subject = _query_subject(query)
+    if not subject:
+        return True
+    text = f" {canonical(title + ' ' + description)} "
+    if f" {subject} " in text:
+        return True
+    tokens = [word for word in subject.split() if len(word) >= 4 and word not in SUBJECT_STOPWORDS]
+    if len(tokens) >= 2 and sum(f" {word} " in text for word in tokens[:5]) >= 2:
+        return True
+    if len(tokens) == 1 and len(tokens[0]) >= 5 and f" {tokens[0]} " in text:
+        return True
+    host = (urlparse(url).hostname or "").casefold().removeprefix("www.")
+    joined = "".join(subject.split())
+    if len(joined) >= 5 and joined in host.replace("-", ""):
+        return True
+    acronym_tokens = [word for word in subject.split() if word not in {
+        "de", "del", "do", "da", "dos", "das", "la", "el", "the", "of",
+        "sa", "sl", "epe", "ltd", "inc", "spain", "portugal",
+    }]
+    acronym = "".join(word[0] for word in acronym_tokens)
+    if 3 <= len(acronym) <= 8 and (
+        f" {acronym} " in text or host.split(".")[0] == acronym
+    ):
+        return True
+    return False
 
 
 def _unwrap_duckduckgo(raw: str) -> str:
@@ -72,7 +154,7 @@ def _safe_result_url(raw: str) -> str:
     return url
 
 
-def _parse_bing_rss(raw: str) -> list[str]:
+def _parse_bing_rss(raw: str, query: str = "") -> list[str]:
     try:
         root = ET.fromstring(raw)
     except ET.ParseError:
@@ -81,21 +163,29 @@ def _parse_bing_rss(raw: str) -> list[str]:
     for item in root.findall(".//item"):
         link = item.findtext("link") or ""
         safe = _safe_result_url(link)
-        if safe:
+        if safe and _result_matches_subject(
+            query, item.findtext("title") or "", item.findtext("description") or "", safe
+        ):
             output.append(safe)
     return output
 
 
-def _parse_duckduckgo_html(raw: str) -> list[str]:
-    parser = _LinkParser()
+def _parse_duckduckgo_html(raw: str, query: str = "") -> list[str]:
+    parser = _DuckResultParser() if query else _LinkParser()
     try:
         parser.feed(raw)
     except Exception:
         return []
     output: list[str] = []
-    for href in parser.hrefs:
+    results = (
+        parser.results if query else [{"url": url, "title": "", "snippet": ""} for url in parser.hrefs]
+    )
+    for result in results:
+        href = result["url"]
         safe = _safe_result_url(href)
-        if safe:
+        if safe and _result_matches_subject(
+            query, result["title"], result["snippet"], safe
+        ):
             output.append(safe)
     return output
 
@@ -130,7 +220,7 @@ def _search_provider(
             timeout=timeout,
         )
         response.raise_for_status()
-        return _unique(_parse_bing_rss(response.text), result_limit)
+        return _unique(_parse_bing_rss(response.text, query), result_limit)
     if provider == "duckduckgo_html":
         response = session.get(
             DUCKDUCKGO_HTML,
@@ -138,7 +228,7 @@ def _search_provider(
             timeout=timeout,
         )
         response.raise_for_status()
-        return _unique(_parse_duckduckgo_html(response.text), result_limit)
+        return _unique(_parse_duckduckgo_html(response.text, query), result_limit)
     return []
 
 
@@ -190,22 +280,32 @@ def discover(
     diagnostics["provider_attempts"] = {}
     diagnostics["provider_urls"] = {}
     diagnostics["provider_cache_hits"] = 0
+    diagnostics["query_records"] = []
 
     clean_queries = _unique((_disambiguate_technical_query(str(value).strip()) for value in queries), max(0, max_queries))
     for query in clean_queries:
         if not query:
             continue
         query_start = len(output)
+        attempted = 0
+        cache_hits = 0
+        providers_used: list[str] = []
         for provider in providers:
             remaining = timeout_s if deadline is None else min(timeout_s, deadline - time.monotonic())
             if remaining < 2:
+                diagnostics["query_records"].append({
+                    "query": query, "provider_attempts": attempted,
+                    "cache_hits": cache_hits, "providers": providers_used,
+                    "selected_urls": len(output) - query_start,
+                    "outcome": "deadline",
+                })
                 diagnostics["urls_discovered"] = len(output)
                 return output, diagnostics
             provider = str(provider or "").strip()
             if not provider:
                 continue
             cache_key = hashlib.sha256(
-                f"{provider}\x00{max(1, results_per_query)}\x00{query}".encode("utf-8")
+                f"{DISCOVERY_FILTER_VERSION}\x00{provider}\x00{max(1, results_per_query)}\x00{query}".encode("utf-8")
             ).hexdigest()
             cached = (query_cache or {}).get(cache_key) if query_cache is not None else None
             now = time.time()
@@ -229,8 +329,11 @@ def discover(
                 # its URL safety again on every consumption.
                 urls = [url for url in cached_urls if url]
                 diagnostics["provider_cache_hits"] += 1
+                cache_hits += 1
             else:
                 diagnostics["queries_attempted"] += 1
+                attempted += 1
+                providers_used.append(provider)
                 diagnostics["provider_attempts"][provider] = diagnostics["provider_attempts"].get(provider, 0) + 1
                 try:
                     urls = _search_provider(
@@ -287,6 +390,12 @@ def discover(
                 break
         if len(output) == query_start:
             diagnostics["empty_result_queries"] += 1
+        diagnostics["query_records"].append({
+            "query": query, "provider_attempts": attempted,
+            "cache_hits": cache_hits, "providers": providers_used,
+            "selected_urls": len(output) - query_start,
+            "outcome": "found" if len(output) > query_start else "no-subject-bound-results",
+        })
 
     diagnostics["urls_discovered"] = len(output)
     return output, diagnostics

@@ -208,3 +208,71 @@ def precise_claim_queries(
             if len(output) >= limit:
                 return output
     return output
+
+
+def reciprocal_vendor_queries(
+    target: dict,
+    manufacturer_rows: list[dict],
+    *,
+    rotation: int = 0,
+    limit: int = 3,
+) -> list[str]:
+    """Verify a channel claim from BOTH company and vendor perspectives.
+
+    A partner's own linecard is not always indexed. Search the manufacturer's
+    official directory as an independent route when its domain can be resolved
+    from a matching manufacturer record. These are search hints, never facts.
+    """
+    if target.get("section") not in {"integrators", "distributors"} or limit <= 0:
+        return []
+    owner = str(target.get("entity") or "").strip()
+    if not owner:
+        return []
+    wanted = (target.get("target_values_by_field") or target.get("target_values") or {}).get("vendor_relations") or []
+    if not wanted:
+        return []
+    by_name = {canonical(row.get("name")): row for row in manufacturer_rows if isinstance(row, dict)}
+    vendors = list(dict.fromkeys(str(x).strip() for x in wanted if 3 <= len(str(x).strip()) <= 70))
+    if not vendors:
+        return []
+    rotation %= len(vendors)
+    vendors = vendors[rotation:] + vendors[:rotation]
+    queries: list[str] = []
+    for vendor in vendors:
+        vendor_row = by_name.get(canonical(vendor))
+        if vendor_row is None:
+            # Unknown labels have a weaker prior; avoid spending partner-domain
+            # budget on navigation words masquerading as manufacturer names.
+            continue
+        compact_vendor = "".join(canonical(vendor).split())
+        official_hosts: list[str] = []
+        evidence = list(vendor_row.get("evidence") or [])
+        for field in (vendor_row.get("fields") or {}).values():
+            if isinstance(field, dict):
+                evidence.extend(field.get("evidence") or [])
+        for ev in evidence:
+            if not isinstance(ev, dict):
+                continue
+            url = str(ev.get("url") or "")
+            if not url.startswith("https://"):
+                continue
+            host = (urlsplit(url).hostname or "").casefold().removeprefix("www.")
+            first_label = host.split(".")[0].replace("-", "")
+            if len(compact_vendor) >= 5 and (
+                first_label == compact_vendor or first_label.startswith(compact_vendor)
+            ) and host not in official_hosts:
+                official_hosts.append(host)
+            if len(official_hosts) >= 2:
+                break
+        relation = (
+            '("authorized partner" OR "certified partner" OR reseller OR integrator)'
+            if target["section"] == "integrators"
+            else '(distributor OR mayorista OR "authorized distributor" OR distribuidor)'
+        )
+        if official_hosts:
+            queries.append(f'"{owner}" "{vendor}" {relation} site:{official_hosts[0]}')
+        else:
+            queries.append(f'"{owner}" "{vendor}" {relation}')
+        if len(queries) >= limit:
+            break
+    return queries

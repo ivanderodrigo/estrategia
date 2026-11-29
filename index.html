@@ -18,8 +18,10 @@
 <script defer src="assets/app/vendor-hygiene.js?v=20261127-v2"></script>
 <script defer src="assets/app/intelligence.js?v=20261127-gap-target-r3"></script>
 <link rel="stylesheet" href="assets/app/command-center.css?v=6.5.0">
+<link rel="stylesheet" href="assets/app/research-transparency.css?v=20261129-v1">
 <script defer src="assets/app/audit-intelligence.js?v=20261114-audit-integrity-r2"></script>
 <script defer src="assets/app/command-center.js?v=20261127-semantic-audit-r3"></script>
+<script defer src="assets/app/research-transparency.js?v=20261129-v1"></script>
 </head>
 <body>
 <header class="appbar">
@@ -60,7 +62,7 @@
     <div class="cc-kicker">WESTCON IBERIA / INTELIGENCIA ESTRATÉGICA</div>
     <h1 id="commandTitle">El ecosistema tecnológico, convertido en decisiones.</h1>
     <p>Fabricantes, competidores, integradores, clientes y tecnologías. Información trazable, relaciones relevantes y señales útiles para el negocio, sin confundir una ausencia de datos con un hecho no verificado.</p>
-    <div class="cc-actions"><button type="button" data-cc-go="integradores">Analizar el canal</button><button type="button" data-cc-go="clientes" class="cc-secondary">Explorar clientes</button></div>
+    <div class="cc-actions"><button type="button" data-cc-go="integradores">Analizar el canal</button><button type="button" data-cc-go="clientes" class="cc-secondary">Explorar clientes</button><button type="button" data-research-scroll class="cc-secondary">Cómo investigamos</button></div>
     <div id="ccFreshness" class="cc-freshness">Comprobando la fecha de los datos…</div>
   </div>
   <div class="cc-section-header"><h2>Universo de inteligencia</h2><span>España y Portugal · datos del observatorio</span></div>
@@ -78,6 +80,10 @@
     </section>
     <section class="cc-panel cc-integrity"><span class="cc-eyebrow">RIGOR Y TRAZABILIDAD</span><h2>Lo que sabemos y lo que falta</h2><p>La calidad no se mide sumando celdas vacías. Distinguimos afirmaciones que necesitan fuentes, cálculos que necesitan datos y atributos sin información.</p><div id="ccDebt" class="cc-debt">Cargando diagnóstico…</div><details><summary>Ver la auditoría por área</summary><div id="ccAudit" role="status" aria-live="polite"><p>Preparando auditoría por área, fuentes y fecha de publicación…</p></div></details></section>
   </div>
+  <section id="researchObservatory" class="cc-panel research-observatory" aria-labelledby="researchObservatoryTitle">
+    <h2 id="researchObservatoryTitle">Investigación y vigilancia tecnológica</h2>
+    <p>Cargando la actividad real del motor de investigación…</p>
+  </section>
   <div class="cc-method"><b>Regla editorial</b><span>Una relación o capacidad se presenta como acreditada solo cuando existe evidencia específica. Las señales, inferencias y datos desconocidos se mantienen diferenciados.</span></div>
 </section>
 <section id="fabricantes" class="view active">

@@ -1,0 +1,834 @@
+{
+  "version": 1,
+  "snapshot_generated_at": "2026-11-29T11:29:22.677089+00:00",
+  "research_started_at": "2026-11-28T10:40:34.718911+00:00",
+  "research_finished_at": "2026-11-28T11:00:45.055547+00:00",
+  "profile": "deep",
+  "stop_reason": "deadline",
+  "principle": "Las búsquedas producen candidatos; solo las páginas recuperadas y asociadas a un dato concreto pueden acreditarlo.",
+  "funnel": {
+    "entities_planned": 624,
+    "entities_processed": 35,
+    "processing_coverage_pct": 5.6,
+    "search_queries_attempted": 395,
+    "search_queries_succeeded": 316,
+    "search_provider_failures": 79,
+    "urls_discovered": 1256,
+    "url_fetch_attempts": 692,
+    "pages_relevant": 244,
+    "accepted_evidences": 329,
+    "values_added": 428
+  },
+  "section_source_yield": {
+    "clients_public": {
+      "urls_attempted": 53,
+      "pages_relevant": 0,
+      "accepted_evidences": 0,
+      "pages_unavailable": 23
+    },
+    "distributors": {
+      "urls_attempted": 83,
+      "pages_relevant": 60,
+      "accepted_evidences": 151,
+      "pages_unavailable": 3
+    },
+    "integrators": {
+      "urls_attempted": 45,
+      "pages_relevant": 22,
+      "accepted_evidences": 13,
+      "pages_unavailable": 5
+    },
+    "manufacturers": {
+      "urls_attempted": 60,
+      "pages_relevant": 17,
+      "accepted_evidences": 27,
+      "pages_unavailable": 28
+    },
+    "clients_private": {
+      "urls_attempted": 59,
+      "pages_relevant": 18,
+      "accepted_evidences": 20,
+      "pages_unavailable": 24
+    }
+  },
+  "section_yield_is_sample_only": true,
+  "processed_sections": {
+    "distributors": 12,
+    "integrators": 6,
+    "manufacturers": 6,
+    "clients_private": 6,
+    "clients_public": 5
+  },
+  "planned_sections": {
+    "clients_private": 26,
+    "clients_public": 412,
+    "distributors": 27,
+    "integrators": 129,
+    "manufacturers": 30
+  },
+  "source_hosts_attempted_unique": null,
+  "top_source_hosts": [],
+  "search_strategy": {
+    "providers": [
+      "bing_rss",
+      "duckduckgo_html"
+    ],
+    "profile_budgets": {
+      "daily": {
+        "max_entities": 72,
+        "queries_per_entity": 6,
+        "results_per_query": 8
+      },
+      "deep": {
+        "max_entities": 500,
+        "queries_per_entity": 8,
+        "results_per_query": 12
+      },
+      "exhaustive": {
+        "max_entities": 1200,
+        "queries_per_entity": 12,
+        "results_per_query": 15
+      }
+    },
+    "source_lanes": {
+      "spain_channel_press": [
+        "channelpartner.es",
+        "itreseller.es",
+        "computing.es"
+      ],
+      "portugal_channel_press": [
+        "itchannel.pt"
+      ],
+      "cybersecurity_media": [
+        "revistasic.es",
+        "redseguridad.com"
+      ],
+      "technology_research": [
+        "idc.com",
+        "omdia.tech.informa.com",
+        "deloitte.com",
+        "pwc.es"
+      ],
+      "public_procurement": [
+        "contrataciondelestado.es",
+        "base.gov.pt",
+        "ted.europa.eu"
+      ],
+      "cyber_security_public": [
+        "incibe.es",
+        "ccn-cert.cni.es",
+        "cncs.gov.pt"
+      ]
+    },
+    "verification_steps": [
+      "Priorizar el hueco por valor y posibilidad de verificación",
+      "Abrir fuentes oficiales y referencias históricas en su contexto",
+      "Buscar la entidad en directorios, licitaciones y publicaciones específicas",
+      "Descartar resultados fuera de tema y fuentes no atribuibles",
+      "Extraer afirmaciones literales y comprobar entidad, campo y valor",
+      "Conservar solo acreditaciones; mantener aparte los indicios y fallos"
+    ]
+  },
+  "executed_query_examples": [],
+  "executed_query_log_available": false,
+  "priorities": [
+    {
+      "section": "integrators",
+      "entity": "Econocom Spain",
+      "field": "vendor_relations",
+      "tier": "P0",
+      "status": "insufficient-support",
+      "attempts": 4,
+      "preferred_families": [
+        "partners",
+        "cases",
+        "careers",
+        "official"
+      ],
+      "source_types": [
+        "vendor partner locator",
+        "entity line card / alliances",
+        "official case study",
+        "careers"
+      ],
+      "query_example": "\"Econocom Spain\" partner locator vendors",
+      "historical_source_to_revalidate": "https://www.econocom.es/workplace"
+    },
+    {
+      "section": "integrators",
+      "entity": "Kudelski Security",
+      "field": "vendor_relations",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "partners",
+        "cases",
+        "careers",
+        "official"
+      ],
+      "source_types": [
+        "vendor partner locator",
+        "entity line card / alliances",
+        "official case study",
+        "careers"
+      ],
+      "query_example": "\"Kudelski Security\" partner locator vendors",
+      "historical_source_to_revalidate": "https://xmcyber.com/partner/"
+    },
+    {
+      "section": "integrators",
+      "entity": "SITS Group",
+      "field": "vendor_relations",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "partners",
+        "cases",
+        "careers",
+        "official"
+      ],
+      "source_types": [
+        "vendor partner locator",
+        "entity line card / alliances",
+        "official case study",
+        "careers"
+      ],
+      "query_example": "\"SITS Group\" partner locator vendors",
+      "historical_source_to_revalidate": "https://xmcyber.com/partner/"
+    },
+    {
+      "section": "integrators",
+      "entity": "Kudelski Security",
+      "field": "westcon_overlap",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "partners",
+        "cases",
+        "careers",
+        "official"
+      ],
+      "source_types": [
+        "vendor partner locator",
+        "entity line card / alliances",
+        "official case study",
+        "careers"
+      ],
+      "query_example": "\"Kudelski Security\" partner locator vendors",
+      "historical_source_to_revalidate": "https://xmcyber.com/partner/"
+    },
+    {
+      "section": "integrators",
+      "entity": "SITS Group",
+      "field": "westcon_overlap",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "partners",
+        "cases",
+        "careers",
+        "official"
+      ],
+      "source_types": [
+        "vendor partner locator",
+        "entity line card / alliances",
+        "official case study",
+        "careers"
+      ],
+      "query_example": "\"SITS Group\" partner locator vendors",
+      "historical_source_to_revalidate": "https://xmcyber.com/partner/"
+    },
+    {
+      "section": "distributors",
+      "entity": "EET Portugal",
+      "field": "westcon_overlap",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "partners",
+        "cases",
+        "careers",
+        "official"
+      ],
+      "source_types": [
+        "vendor partner locator",
+        "entity line card / alliances",
+        "official case study",
+        "careers"
+      ],
+      "query_example": "\"EET Portugal\" partner locator vendors",
+      "historical_source_to_revalidate": "https://www.eetgroup.com/pt-pt/eet/as-nossas-areas-de-negocio"
+    },
+    {
+      "section": "integrators",
+      "entity": "3Hold Technologies",
+      "field": "competitor_vendor_overlap",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "partners",
+        "cases",
+        "careers",
+        "official"
+      ],
+      "source_types": [
+        "vendor partner locator",
+        "entity line card / alliances",
+        "official case study",
+        "careers"
+      ],
+      "query_example": "\"3Hold Technologies\" partner locator vendors",
+      "historical_source_to_revalidate": "https://aws.amazon.com/es/partners/success/fund-grube/"
+    },
+    {
+      "section": "clients_public",
+      "entity": "IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos",
+      "field": "technology_signals",
+      "tier": "P0",
+      "status": "insufficient-support",
+      "attempts": 5,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" \"Data center\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "EET Portugal",
+      "field": "vendor_relations",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "partners",
+        "cases",
+        "careers",
+        "official"
+      ],
+      "source_types": [
+        "vendor partner locator",
+        "entity line card / alliances",
+        "official case study",
+        "careers"
+      ],
+      "query_example": "\"EET Portugal\" partner locator vendors",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Lidera Networks",
+      "field": "vendor_relations",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "partners",
+        "cases",
+        "careers",
+        "official"
+      ],
+      "source_types": [
+        "vendor partner locator",
+        "entity line card / alliances",
+        "official case study",
+        "careers"
+      ],
+      "query_example": "\"Lidera Networks\" partner locator vendors",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "Telefónica",
+      "field": "technology_signals",
+      "tier": "P0",
+      "status": "insufficient-support",
+      "attempts": 5,
+      "preferred_families": [
+        "technology",
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "product / technology page",
+        "architecture page",
+        "case study"
+      ],
+      "query_example": "\"Telefónica\" \"Cloud networking\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Lidera Networks",
+      "field": "westcon_overlap",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "partners",
+        "cases",
+        "careers",
+        "official"
+      ],
+      "source_types": [
+        "vendor partner locator",
+        "entity line card / alliances",
+        "official case study",
+        "careers"
+      ],
+      "query_example": "\"Lidera Networks\" partner locator vendors",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "field": "differential_capabilities",
+      "tier": "P1",
+      "status": "insufficient-support",
+      "attempts": 5,
+      "preferred_families": [
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "service catalogue",
+        "solution page",
+        "case study"
+      ],
+      "query_example": "\"Arrow ECS\" \"ArrowSphere / cloud marketplace\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Idiomund",
+      "field": "differential_capabilities",
+      "tier": "P1",
+      "status": "insufficient-support",
+      "attempts": 5,
+      "preferred_families": [
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "service catalogue",
+        "solution page",
+        "case study"
+      ],
+      "query_example": "\"Idiomund\" \"Distribución y soporte de canal\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "Akamai / Noname",
+      "field": "capabilities",
+      "tier": "P1",
+      "status": "historical-validation",
+      "attempts": 4,
+      "preferred_families": [
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "service catalogue",
+        "solution page",
+        "case study"
+      ],
+      "query_example": "\"Akamai / Noname\" \"WAAP\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "Cisco",
+      "field": "capabilities",
+      "tier": "P1",
+      "status": "historical-validation",
+      "attempts": 19,
+      "preferred_families": [
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "service catalogue",
+        "solution page",
+        "case study"
+      ],
+      "query_example": "\"Cisco\" \"Collaboration\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "Ivanti",
+      "field": "capabilities",
+      "tier": "P1",
+      "status": "historical-validation",
+      "attempts": 16,
+      "preferred_families": [
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "service catalogue",
+        "solution page",
+        "case study"
+      ],
+      "query_example": "\"Ivanti\" \"Patch\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "Microsoft Azure",
+      "field": "capabilities",
+      "tier": "P1",
+      "status": "historical-validation",
+      "attempts": 19,
+      "preferred_families": [
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "service catalogue",
+        "solution page",
+        "case study"
+      ],
+      "query_example": "\"Microsoft Azure\" \"IaaS/PaaS\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "UiPath",
+      "field": "capabilities",
+      "tier": "P1",
+      "status": "historical-validation",
+      "attempts": 16,
+      "preferred_families": [
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "service catalogue",
+        "solution page",
+        "case study"
+      ],
+      "query_example": "\"UiPath\" \"Agentic Automation\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "Vectra AI",
+      "field": "capabilities",
+      "tier": "P1",
+      "status": "historical-validation",
+      "attempts": 16,
+      "preferred_families": [
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "service catalogue",
+        "solution page",
+        "case study"
+      ],
+      "query_example": "\"Vectra AI\" \"Identity Threat Detection\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Junta de Gobierno del Ayuntamiento de Ciudad Real",
+      "field": "identified_vendors",
+      "tier": "P1",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" \"NOVEDADES\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.",
+      "field": "identified_vendors",
+      "tier": "P1",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" \"Redes\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "RADIO TELEVISIÓN MADRID, S.A.U.",
+      "field": "identified_vendors",
+      "tier": "P1",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"RADIO TELEVISIÓN MADRID, S.A.U.\" \"Redes\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Sociedad Andaluza para el Desarrollo de las Telecomunicaciones, S. A.",
+      "field": "identified_vendors",
+      "tier": "P1",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"Sociedad Andaluza para el Desarrollo de las Telecomunicaciones, S. A.\" \"Palo Alto Networks\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Ajuntament de Sant Joan Despí",
+      "field": "identified_vendors",
+      "tier": "P1",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"Ajuntament de Sant Joan Despí\" \"Samsung\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "Banco Sabadell",
+      "field": "identified_vendors",
+      "tier": "P1",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "technology",
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "product / technology page",
+        "architecture page",
+        "case study"
+      ],
+      "query_example": "\"Banco Sabadell\" \"Fortinet\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "Banco Santander",
+      "field": "identified_vendors",
+      "tier": "P1",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "technology",
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "product / technology page",
+        "architecture page",
+        "case study"
+      ],
+      "query_example": "\"Banco Santander\" \"ALE\"",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "Laboratorios Rovi",
+      "field": "identified_vendors",
+      "tier": "P1",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "technology",
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "product / technology page",
+        "architecture page",
+        "case study"
+      ],
+      "query_example": "\"Laboratorios Rovi\" \"Microsoft\"",
+      "historical_source_to_revalidate": ""
+    }
+  ],
+  "technology_radar": [
+    {
+      "technology": "SASE / SSE / Zero Trust",
+      "linked_public_sources": 25,
+      "fields_with_public_evidence": 10,
+      "status": "documented"
+    },
+    {
+      "technology": "Cloud Native Security / CNAPP",
+      "linked_public_sources": 15,
+      "fields_with_public_evidence": 8,
+      "status": "documented"
+    },
+    {
+      "technology": "OT / XIoT Security & Resilience",
+      "linked_public_sources": 12,
+      "fields_with_public_evidence": 8,
+      "status": "documented"
+    },
+    {
+      "technology": "Agentic Automation",
+      "linked_public_sources": 11,
+      "fields_with_public_evidence": 8,
+      "status": "documented"
+    },
+    {
+      "technology": "Identity-first Security / ITDR",
+      "linked_public_sources": 8,
+      "fields_with_public_evidence": 8,
+      "status": "documented"
+    },
+    {
+      "technology": "Data Security / DSPM / Crypto Agility",
+      "linked_public_sources": 15,
+      "fields_with_public_evidence": 7,
+      "status": "documented"
+    },
+    {
+      "technology": "Digital Sovereignty / Sovereign Cloud",
+      "linked_public_sources": 10,
+      "fields_with_public_evidence": 7,
+      "status": "documented"
+    },
+    {
+      "technology": "AI-Native Networking / AIOps",
+      "linked_public_sources": 8,
+      "fields_with_public_evidence": 7,
+      "status": "documented"
+    },
+    {
+      "technology": "Secure LAN / Campus-Security Convergence",
+      "linked_public_sources": 6,
+      "fields_with_public_evidence": 7,
+      "status": "documented"
+    },
+    {
+      "technology": "Observability / Digital Experience",
+      "linked_public_sources": 16,
+      "fields_with_public_evidence": 6,
+      "status": "documented"
+    },
+    {
+      "technology": "AI Security & Agent Governance",
+      "linked_public_sources": 13,
+      "fields_with_public_evidence": 6,
+      "status": "documented"
+    },
+    {
+      "technology": "SecOps / XDR / MDR / CTEM",
+      "linked_public_sources": 11,
+      "fields_with_public_evidence": 6,
+      "status": "documented"
+    },
+    {
+      "technology": "AI-ready Data Center / Fabric / Edge",
+      "linked_public_sources": 9,
+      "fields_with_public_evidence": 6,
+      "status": "documented"
+    },
+    {
+      "technology": "NaaS / Managed Networking",
+      "linked_public_sources": 5,
+      "fields_with_public_evidence": 6,
+      "status": "documented"
+    },
+    {
+      "technology": "Lifecycle, Support & Professional Services",
+      "linked_public_sources": 4,
+      "fields_with_public_evidence": 5,
+      "status": "documented"
+    }
+  ],
+  "backlog": {
+    "total": 17153,
+    "debt_breakdown": {
+      "empty_schema_fields": 7698,
+      "claims_awaiting_evidence": 5400,
+      "derived_support": 4055,
+      "other_open_debt": 0
+    },
+    "tiers": {
+      "P0": 84,
+      "P1": 489,
+      "P2": 5003,
+      "P3": 11577
+    }
+  },
+  "disclaimer": "Los resultados de búsqueda, rutas, prioridades y temas vigilados no son hechos acreditados ni previsiones de mercado."
+}

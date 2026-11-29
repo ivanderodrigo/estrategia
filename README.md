@@ -38,6 +38,14 @@ La v4 sustituye la evolución acumulativa anterior por una arquitectura canónic
 
 La investigación ya no depende únicamente de URLs conocidas, rutas convencionales, sitemaps y Wikidata. Los `query_hints` calculados por el planner se ejecutan mediante una capa de **descubrimiento web** que busca URLs candidatas y las entrega al mismo pipeline conservador de validación. El buscador no es evidencia.
 
+### Investigación observable y fuentes de doble extremo (noviembre de 2026)
+
+- Los resultados del buscador deben identificar al sujeto investigado en título, descripción o dominio inequívocamente propio; un enlace genérico de navegación o un resultado sobre otro tema no consume presupuesto de rastreo. La clave de caché de descubrimiento incluye la revisión de esta regla.
+- En relaciones fabricante–mayorista o fabricante–integrador, las afirmaciones pendientes también generan búsquedas de contraparte en el directorio oficial del fabricante cuando su dominio se identifica con seguridad. Una consulta orienta la investigación, **no acredita una relación**.
+- `data/current/research_ledger.json` registra, a partir de las próximas ejecuciones, consultas realmente utilizadas y rendimiento de fuentes por área, antes del truncado de las últimas filas diagnósticas.
+- `data/public/research_transparency.json` publica un resumen acotado y fiel a la última ejecución: entidades planificadas/procesadas, búsquedas, dominios, páginas pertinentes, ejemplos de consultas, agenda P0/P1 y radar documental de tendencias. Si procede de un ciclo anterior al nuevo registro, lo indica explícitamente.
+- La portada incorpora **Investigación y vigilancia tecnológica**, con estrategia, agenda de contrastación descargable, radar de cobertura por tecnología y alertas de capacidad del motor. Ninguna vista interpreta el número de fuentes como cuota de mercado, madurez tecnológica o probabilidad comercial.
+
 La interfaz sitúa como producto principal las seis dimensiones del observatorio: **Fabricantes, Mayoristas, Integradores, Clientes, Tendencias y Arquitecturas**. El estado de actualización, las fuentes y los criterios permanecen en utilidades, sin convertir la aplicación en un generador de acciones comerciales.
 
 Prueba read-only del descubrimiento:

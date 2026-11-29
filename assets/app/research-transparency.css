@@ -1,0 +1,68 @@
+/* First-class research observability on the Westcon command centre. */
+#commandCenter .research-observatory{margin-top:20px;padding:clamp(19px,3vw,30px);scroll-margin-top:90px}
+.rto-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#commandCenter .rto-header h2{font-size:clamp(24px,2.6vw,32px);margin:8px 0}
+.rto-header p{max-width:820px;margin:0 0 8px;line-height:1.6}
+.rto-header .cc-eyebrow{font-size:13px}
+.rto-date{background:#eef6f7;color:#205366;border-radius:9px;padding:9px 12px;font-size:14px;font-weight:650}
+.rto-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.rto-metrics>div{border:1px solid #d9e6e9;border-radius:10px;padding:14px 16px;background:#f7fafb}
+.rto-metrics b{display:block;font-size:25px;color:#153e50;font-variant-numeric:tabular-nums}
+.rto-metrics span{font-size:14px;color:#526c78;line-height:1.4}
+.rto-tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid #d9e4e8;padding-bottom:9px}
+.rto-tabs button{border:1px solid transparent;border-radius:8px;background:transparent;color:#305768;padding:11px 16px;font-size:15px;cursor:pointer;font-weight:700}
+.rto-tabs button[aria-pressed=true]{background:#0d525b;color:white}
+.rto-tabs button:hover:not([aria-pressed=true]),.rto-tabs button:focus-visible{border-color:#158d87;background:#eff8f7}
+.rto-content{padding:22px 0 4px;min-height:150px}
+.rto-content h3{margin:0 0 11px;color:#123f52;font-size:20px}
+.rto-content p{font-size:15px;line-height:1.6}
+.rto-two{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.rto-two>section{background:#f7fafb;border:1px solid #e2eaed;padding:18px;border-radius:12px}
+.rto-steps{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.rto-steps li{display:flex;align-items:baseline;gap:12px;font-size:15px;color:#335563}
+.rto-steps li span{min-width:26px;height:26px;background:#dff3ef;color:#075c54;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:14px}
+.rto-note{font-size:14px!important;color:#647884!important}
+.rto-details{margin-top:15px;border:1px solid #dce7ea;border-radius:10px;padding:13px 16px;background:#fff}
+.rto-details summary{cursor:pointer;color:#135969;font-weight:800;font-size:16px}
+.rto-details[open] summary{margin-bottom:14px}
+.rto-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.rto-lane{display:flex;flex-direction:column;gap:9px;background:#f3f8f9;padding:12px;border-radius:8px}
+.rto-lane b{font-size:14px;text-transform:capitalize;color:#194657}
+.rto-lane span{display:flex;gap:6px;flex-wrap:wrap}
+.rto-lane code{font-size:13px;color:#365967;background:white;border:1px solid #dfebed;padding:5px;border-radius:5px}
+.rto-table-wrap{overflow-x:auto;max-width:100%}
+#commandCenter .rto-table{width:100%;min-width:550px;border-collapse:collapse;font-size:14px}
+#commandCenter .rto-table th,#commandCenter .rto-table td{position:static!important;background:transparent!important;color:#254a58!important;text-shadow:none!important;padding:11px 8px;text-align:left;border-bottom:1px solid #e1e8ec;white-space:normal;font-size:14px}
+#commandCenter .rto-table thead th{font-weight:800;background:#eaf3f5!important}
+.rto-examples{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rto-examples li{padding:10px;background:#f7fafa;border-radius:7px;display:grid;gap:5px;font-size:14px}
+.rto-examples code{white-space:normal;overflow-wrap:anywhere;color:#14516a}
+.rto-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.rto-controls label{display:grid;gap:6px;flex:1;min-width:180px;color:#365968;font-size:14px;font-weight:750}
+.rto-controls input,.rto-controls select{border:1px solid #a9c1ca;border-radius:7px;background:#fff;color:#123a4a;min-height:42px;padding:9px;font-size:15px}
+.rto-controls button,.rto-content>button{border:1px solid #155e67;background:#e7f6f3;color:#0c5059;border-radius:8px;padding:10px 15px;font-size:15px;cursor:pointer;font-weight:750}
+.rto-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rto-list article{border:1px solid #dce7ea;border-radius:11px;padding:16px;background:#fbfdfd}
+.rto-list h4,.rto-radar h4{font-size:18px;color:#143f50;margin:10px 0}
+.rto-list p{margin:7px 0;font-size:14px;overflow-wrap:anywhere}
+.rto-top,.rto-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;font-size:14px;color:#55707d}
+.rto-tier{background:#fce9e0;color:#994222;border-radius:5px;padding:3px 7px;font-weight:800}
+.rto-actions{margin-top:12px}
+.rto-actions a{display:inline-block;border:1px solid #abd0cd;background:#effaf7;color:#086c65;border-radius:7px;padding:8px 10px;text-decoration:none;font-weight:700}
+.rto-actions a:hover,.rto-actions a:focus-visible{text-decoration:underline}
+.rto-radar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:15px 0}
+.rto-radar article{border:1px solid #dce7ea;background:#f8fbfb;border-radius:11px;padding:15px}
+.rto-radar article>div{display:flex;align-items:baseline;gap:7px;margin-top:7px}
+.rto-radar b{font-size:21px;color:#0c5e67}
+.rto-radar span,.rto-radar small{font-size:14px;color:#5b7480}
+.rto-radar small{display:block;margin-top:12px}
+.rto-alerts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.rto-alerts article{border:1px solid #dce6ea;border-left:5px solid #6a96a8;background:#f6fafb;border-radius:9px;padding:15px}
+.rto-alerts article.high{border-left-color:#c65b35;background:#fff7f1}
+.rto-alerts article.medium{border-left-color:#c3933f;background:#fffbf0}
+.rto-alerts b{font-size:16px;color:#1d4757}
+.rto-alerts p{margin:8px 0 0}
+.rto-disclaimer{font-size:14px!important;margin:18px 0 0;color:#58717d;border-top:1px solid #e3ecee;padding-top:13px}
+@media(max-width:1000px){.rto-radar{grid-template-columns:repeat(3,minmax(0,1fr))}.rto-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.rto-two,.rto-list,.rto-alerts,.rto-lanes{grid-template-columns:1fr}.rto-radar{grid-template-columns:repeat(2,minmax(0,1fr))}.rto-tabs button{flex:1 1 42%}.rto-date{width:100%}}
+@media(max-width:440px){.rto-radar{grid-template-columns:1fr}.rto-metrics{grid-template-columns:1fr 1fr}.rto-metrics b{font-size:19px}}

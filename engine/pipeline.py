@@ -56,6 +56,7 @@ from .preservation import (
     snapshot as preservation_snapshot,
 )
 from .source_rationalization import rationalize_sources
+from .research.transparency import build_public_research_transparency
 from .settings import SECTIONS, VERSION
 from .storage import atomic_write_many, json_bytes, read_json
 from .intelligence_store import cleanup_stale_shards, intelligence_files
@@ -411,6 +412,9 @@ def run() -> dict[str, Any]:
 
     files = {
         "data/public/procurement_lifecycle.json": json_bytes({"generated_at": now, **lifecycle}),
+        "data/public/research_transparency.json": json_bytes(
+            build_public_research_transparency(gaps, ledger, data, snapshot_at=now)
+        ),
         "data/current/research_state.json": json_bytes(research_state),
         "data/current/relationship_graph.json": json_bytes(graph),
         "data/current/research_gaps.json": json_bytes(gaps),

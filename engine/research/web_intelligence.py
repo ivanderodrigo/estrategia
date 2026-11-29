@@ -12,7 +12,7 @@ import json
 import re
 import sys
 import time
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Any
@@ -42,7 +42,7 @@ from .extractors import (
 from .planner import plan
 from .query_discovery import discover as discover_search_sources
 from .intelligent_discovery import intelligent_discovery_queries
-from .evidence_routing import precise_claim_queries, precise_navigation, prioritize_sources
+from .evidence_routing import precise_claim_queries, precise_navigation, prioritize_sources, reciprocal_vendor_queries
 from .security import PublicResearchSession, UnsafeUrl, validate_public_url
 from .sources import PATH_FAMILY_HINTS, SourceSeed, family_from_url, relevant_families, seeds_for
 from .state import ResearchState, now_iso
@@ -1557,6 +1557,29 @@ def _checkpoint(
     ledger["accepted_result_rows_total"] = sum(
         int(row.get("accepted") or 0) for row in result_rows
     )
+    # Source-yield counters are calculated *before* the 300-row diagnostic
+    # window is truncated. They distinguish research breadth from HTTP traffic.
+    section_yield: dict[str, dict[str, int]] = {}
+    host_counts: Counter[str] = Counter()
+    for row in result_rows:
+        section = str(row.get("section") or "unknown")
+        bucket = section_yield.setdefault(section, {
+            "urls_attempted": 0, "pages_relevant": 0, "accepted_evidences": 0,
+            "pages_unavailable": 0,
+        })
+        bucket["urls_attempted"] += 1
+        bucket["pages_relevant"] += int(bool(row.get("relevant")))
+        bucket["accepted_evidences"] += max(0, int(row.get("accepted") or 0))
+        bucket["pages_unavailable"] += int(bool(row.get("error")))
+        host = (urlparse(str(row.get("url") or "")).hostname or "").casefold()
+        if host:
+            host_counts[host] += 1
+    ledger["section_source_yield"] = section_yield
+    ledger["source_hosts_attempted_unique"] = len(host_counts)
+    ledger["top_source_hosts"] = [
+        {"host": host, "attempts": count}
+        for host, count in host_counts.most_common(20)
+    ]
     ledger["results_truncated"] = len(result_rows) > 300
     ledger["results"] = result_rows[-300:]
     rejected_rows = [
@@ -1820,11 +1843,13 @@ def run(
         "search_provider_failures": 0,
         "search_urls_discovered": 0,
         "search_query_cache_hits": 0,
+        "query_audit": [],
         "primary_source_probes_before_search": 0,
         "search_discovery_skipped_after_primary": 0,
         "target_fields_resolved_early": 0,
         "unsourced_value_queries": 0,
         "precise_claim_queries": 0,
+        "reciprocal_vendor_queries": 0,
         "official_navigation_links": 0,
         "manufacturer_revenue_rows_before": _count_populated_rows(data, "manufacturers", "revenue"),
         "manufacturer_revenue_acceptances": 0,
@@ -1970,8 +1995,13 @@ def run(
             rotation=datetime.now(timezone.utc).date().toordinal(), limit=4,
         )
         stats["precise_claim_queries"] += len(precise_queries)
+        reciprocal_queries = reciprocal_vendor_queries(
+            target, data.get("manufacturers") or [],
+            rotation=datetime.now(timezone.utc).date().toordinal(), limit=3,
+        )
+        stats["reciprocal_vendor_queries"] += len(reciprocal_queries)
         target["query_hints"] = _prioritize_research_queries(
-            [*precise_queries, *exact_unsourced_queries],
+            [*reciprocal_queries, *precise_queries, *exact_unsourced_queries],
             contextual_intelligence + list(target.get("query_hints") or []),
             int(query_budget.get("queries_per_entity") or 0),
             section=target["section"],
@@ -2046,6 +2076,17 @@ def run(
                     stats["search_provider_failures"] += int(query_stats.get("provider_failures") or 0)
                     stats["search_urls_discovered"] += int(query_stats.get("urls_discovered") or 0)
                     stats["search_query_cache_hits"] += int(query_stats.get("provider_cache_hits") or 0)
+                    # Actual executed query telemetry is private until the
+                    # canonical publication creates a bounded, labelled view.
+                    for query_record in (query_stats.get("query_records") or []):
+                        if len(stats["query_audit"]) >= 1500:
+                            break
+                        stats["query_audit"].append({
+                            "section": target["section"],
+                            "entity": target["entity"],
+                            "fields": list(target["fields"][:4]),
+                            **query_record,
+                        })
                     # Search hits remain only leads; ownership is validated by
                     # host binding, and every resulting fact uses canonical gates.
                     discovered = [

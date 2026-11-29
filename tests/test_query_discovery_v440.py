@@ -5,6 +5,7 @@ from unittest.mock import Mock, patch
 from engine.research.query_discovery import (
     _parse_bing_rss,
     _parse_duckduckgo_html,
+    _result_matches_subject,
     _safe_result_url,
     discover,
 )
@@ -23,6 +24,35 @@ class QueryDiscoveryTests(unittest.TestCase):
     def test_duckduckgo_wrapper_is_unwrapped(self):
         html = '<a href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.org%2Fcase-study">x</a>'
         self.assertEqual(_parse_duckduckgo_html(html), ["https://example.org/case-study"])
+
+    @patch("engine.research.security._public_dns", new=lambda host: host in {"example.com", "example.org"})
+    def test_bing_results_require_the_researched_subject_not_an_unrelated_city(self):
+        xml = """<rss><channel>
+          <item><title>Atlanta travel guide</title>
+            <description>Hotels in Atlanta</description><link>https://example.com/atlanta</link></item>
+          <item><title>SPMS · Serviços Partilhados do Ministério da Saúde</title>
+            <description>Serviços e contratos de tecnologia</description><link>https://example.org/saude</link></item>
+        </channel></rss>"""
+        query = '"Serviços Partilhados do Ministério da Saúde" tecnologia'
+        self.assertEqual(_parse_bing_rss(xml, query), ["https://example.org/saude"])
+        self.assertTrue(_result_matches_subject('"Serviços Partilhados do Ministério da Saúde, EPE"',
+                        "SPMS · Contratação", "", "https://www.spms.min-saude.pt/contratos"))
+
+    @patch("engine.research.security._public_dns", new=lambda host: host in {"example.com", "example.org"})
+    def test_duckduckgo_ignores_navigation_and_off_topic_search_cards(self):
+        html = """<a href="https://example.com/atlanta">Popular searches</a>
+          <div class="result"><a class="result__a" href="https://example.com/atlanta">Things to do in Atlanta</a>
+          <div class="result__snippet">Travel Georgia</div></div>
+          <div class="result"><a class="result__a" href="https://example.org/partners">Econocom partner directory</a>
+          <div class="result__snippet">Econocom Spain technology alliances</div></div>"""
+        self.assertEqual(_parse_duckduckgo_html(html, '"Econocom Spain" partners'),
+                         ["https://example.org/partners"])
+
+    def test_source_name_is_not_inferred_from_unrelated_result(self):
+        self.assertFalse(_result_matches_subject('"Kudelski Security" XM Cyber',
+                         "New Cybersecurity Headlines", "Managed detection and response", "https://news.example.org/"))
+        self.assertTrue(_result_matches_subject('"Kudelski Security" XM Cyber',
+                        "Kudelski Security and its technology partners", "", "https://news.example.org/"))
 
     def test_non_public_or_social_results_are_not_candidates(self):
         self.assertEqual(_safe_result_url("https://linkedin.com/company/acme"), "")
