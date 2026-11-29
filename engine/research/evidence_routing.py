@@ -132,6 +132,8 @@ def prioritize_sources(seeds: list[SourceSeed], target: dict, *, source_state=No
             priority = 2
         elif source_type == "official-explicit-navigation":
             priority = 2
+        elif source_type == "official-site-index":
+            priority = 3
         elif source_type == "official-domain":
             # The expanded routes are only guesses: an actual documented
             # homepage is more useful because its links reveal real paths.

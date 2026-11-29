@@ -43,6 +43,7 @@ from .planner import plan
 from .campaign import select_campaign_targets
 from .query_discovery import discover as discover_search_sources
 from .provider_health import public_summary as provider_health_summary
+from .provider_health import available as search_provider_available
 from .intelligent_discovery import intelligent_discovery_queries
 from .evidence_routing import precise_claim_queries, precise_navigation, prioritize_sources, reciprocal_vendor_queries
 from .security import PublicResearchSession, UnsafeUrl, validate_public_url
@@ -401,6 +402,73 @@ def _merge_source_seeds(*groups: list[SourceSeed]) -> list[SourceSeed]:
             seen.add(key)
             output.append(seed)
     return output
+
+
+def _official_sitemap_leads(seeds: list[SourceSeed], entity: str) -> list[SourceSeed]:
+    """Give one first-party sitemap a chance before guessed URL paths.
+
+    A sitemap is a discovery index, not evidence. Avoid adopting third-party
+    hosts from search hits or partner mentions as if they belonged to the entity.
+    """
+    for seed in seeds:
+        if not seed.official or not _host_entity_owned(seed.url, entity):
+            continue
+        parsed = urlparse(seed.url)
+        base = f"{parsed.scheme}://{parsed.netloc}"
+        return [SourceSeed(
+            base + "/sitemap.xml", "official", True, "A",
+            "official-site-index", seed.source_name,
+        )]
+    return []
+
+
+_SAME_PAGE_TECH_FIELDS = frozenset({
+    "services", "capabilities", "specializations", "technology_domains",
+})
+
+
+def _opportunistic_official_field(
+    section: str, target_fields: list[str], field_id: str, *, official: bool,
+    existing_field: dict[str, Any] | None,
+) -> bool:
+    """Use one explicit first-party service statement for related *empty* fields.
+
+    Daily plans one urgent field at a time, previously discarding other typed,
+    entity-bound facts from the same downloaded page. Keep this narrow: no
+    competitors, partner relations, financials or unsupported inferences.
+    """
+    return bool(
+        official and section in {"integrators", "distributors"}
+        and field_id in _SAME_PAGE_TECH_FIELDS
+        and _SAME_PAGE_TECH_FIELDS.intersection(target_fields)
+        and not _field_values(existing_field)
+    )
+
+
+def _sitemap_source_leads(
+    document: Document, seed: SourceSeed, wanted: set[str], *, limit: int = 18,
+) -> list[SourceSeed]:
+    """Choose relevant current URLs from an official XML index, not its first N links."""
+    host = (urlparse(document.url).hostname or "").casefold().removeprefix("www.")
+    candidates: list[tuple[int, str, str]] = []
+    for url in sitemap_urls(document.text):
+        parsed = urlparse(url)
+        if parsed.scheme not in {"http", "https"} or (parsed.hostname or "").casefold().removeprefix("www.") != host:
+            continue
+        path = parsed.path.casefold()
+        if not path or path == "/" or path.endswith((".jpg", ".png", ".pdf", ".zip", ".svg")):
+            continue
+        if path.endswith(".xml"):
+            # One nested sitemap can lead to the actual article/partner URLs.
+            if any(hint in path for hint in ("partner", "service", "product", "page", "post", "news")):
+                candidates.append((2, url, "official"))
+            continue
+        family = family_from_url(url)
+        if family in wanted and family != "official":
+            candidates.append((0, url, family))
+    candidates.sort(key=lambda item: (item[0], len(urlparse(item[1]).path), item[1]))
+    return [SourceSeed(url, family, True, "A", "official-sitemap-discovery", seed.source_name)
+            for _, url, family in candidates[:limit]]
 
 
 def _revalidation_source_seeds(target: dict[str, Any]) -> list[SourceSeed]:
@@ -1870,6 +1938,10 @@ def run(
         "search_queries_succeeded": 0,
         "search_provider_failures": 0,
         "search_provider_circuit_skips": 0,
+        "search_discovery_skipped_all_providers_unavailable": 0,
+        "official_sitemaps_queued": 0,
+        "official_sitemap_urls_selected": 0,
+        "opportunistic_official_fields_enriched": 0,
         "search_urls_discovered": 0,
         "search_query_cache_hits": 0,
         "query_audit": [],
@@ -2001,6 +2073,10 @@ def run(
             target["entity"],
             target["section"],
         )
+        sitemap_leads = _official_sitemap_leads(seeds, target["entity"])
+        if sitemap_leads:
+            seeds = _merge_source_seeds(seeds, sitemap_leads)
+            stats["official_sitemaps_queued"] += 1
         if (
             "revenue" in (target.get("fields") or [])
             and target["section"] in {"manufacturers", "distributors"}
@@ -2062,6 +2138,13 @@ def run(
             and stats["query_discovery_targets"] < int(query_budget.get("max_entities") or 0)
             and time.monotonic() < entity_deadline - max(5.0, float(profile_config.request_timeout_s))
         )
+        providers = query_policy.get("providers") or ["bing_rss", "duckduckgo_html"]
+        if can_query_discover and not any(
+            search_provider_available(research_state.raw["search_providers"], str(provider), now=time.time())
+            for provider in providers
+        ):
+            can_query_discover = False
+            stats["search_discovery_skipped_all_providers_unavailable"] += 1
         if not seeds and not can_query_discover:
             for gap_id in target["gap_ids"]:
                 research_state.record_gap(gap_id, accepted=0, error="no-seed-source")
@@ -2091,6 +2174,14 @@ def run(
 
         while ((queue or pending_discovery) and pages < profile_config.pages_per_entity
                and attempted_urls < max_attempts and time.monotonic() < entity_deadline - 3):
+            # After two unsuccessful exact leads, try the entity's official
+            # sitemap before the remaining historical URLs exhaust the small
+            # Daily budget. A productive exact lead keeps its priority.
+            if attempted_urls >= 2 and not any(accepted_by_field.values()):
+                index_at = next((i for i, lead in enumerate(queue)
+                                 if lead.source_type == "official-site-index"), -1)
+                if index_at > 0:
+                    queue.insert(0, queue.pop(index_at))
             if pending_discovery and (not queue or attempted_urls >= probe_budget):
                 pending_discovery = False
                 if _primary_sources_resolved_target(target, accepted_by_field):
@@ -2186,6 +2277,13 @@ def run(
                 })
                 continue
 
+            if seed.official and "sitemap" in urlparse(seed.url).path.casefold():
+                mapped = _sitemap_source_leads(document, seed, wanted_families)
+                fresh = [lead for lead in mapped if (lead.url, lead.family) not in seen]
+                if fresh:
+                    queue = _merge_source_seeds(fresh, queue)
+                    stats["official_sitemap_urls_selected"] += len(fresh)
+
             stats["fetch_successes"] += 1
             family_stats["fetch_successes"] += 1
             examined_families.add(seed.family)
@@ -2209,7 +2307,12 @@ def run(
             accepted_here = 0
 
             for field_id, candidate in candidates.items():
-                if profile == "daily" and field_id not in target["fields"]:
+                off_target = field_id not in target["fields"]
+                opportunistic = off_target and profile == "daily" and _opportunistic_official_field(
+                    target["section"], target["fields"], field_id,
+                    official=seed.official, existing_field=(row.get("fields") or {}).get(field_id),
+                )
+                if profile == "daily" and off_target and not opportunistic:
                     continue
                 stats["candidate_evidences"] += 1
                 family_stats["candidate_evidence"] += 1
@@ -2268,6 +2371,8 @@ def run(
                 evidence_added = len(_field_evidence_keys(new_field) - before_evidence)
                 if values_added or evidence_added:
                     accepted_here += 1
+                    if opportunistic:
+                        stats["opportunistic_official_fields_enriched"] += 1
                     accepted_by_field[field_id] += 1
                     stats["accepted_evidences"] += 1
                     if from_history:

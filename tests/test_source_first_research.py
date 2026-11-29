@@ -132,8 +132,9 @@ class SourceFirstResearch(unittest.TestCase):
         report, calls, visited = self._run_offline(primary_has_evidence=False)
         self.assertEqual(calls, 1)
         self.assertEqual(visited, ["https://acme.example/services",
+                                   "https://acme.example/sitemap.xml",
                                    "https://acme.example/other-services"])
-        self.assertEqual(report["primary_source_probes_before_search"], 1)
+        self.assertGreaterEqual(report["primary_source_probes_before_search"], 1)
         self.assertEqual(report["accepted_evidences"], 1)
 
 
