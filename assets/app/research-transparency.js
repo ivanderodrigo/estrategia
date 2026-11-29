@@ -14,12 +14,19 @@
   const issues = report => {
     const f = report?.funnel || {}, backlog = report?.backlog || {};
     const alerts = [];
+    const slo=report?.coverage_slo||{};
+    if(slo.status==='breach')
+      alerts.push({severity:'high',label:'Objetivo máximo 10 % incumplido',message:
+        `${fmt(slo.empty_pct)} % de campos vacíos. Faltan como mínimo ${fmt(slo.fields_to_research_target)} campos con valor para alcanzar el objetivo; las evidencias pendientes se cuentan aparte.`});
     if (f.processing_coverage_pct != null && f.processing_coverage_pct < 25)
       alerts.push({severity:'high',label:'Capacidad de investigación',message:
         `Solo se procesó el ${fmt(f.processing_coverage_pct)} % de las entidades planificadas. Hay que reducir búsquedas improductivas y ampliar cobertura por ciclo.`});
     if (Number(f.search_provider_failures || 0) > 0)
       alerts.push({severity:'medium',label:'Disponibilidad de buscadores',message:
         `${fmt(f.search_provider_failures)} fallos del proveedor de búsqueda. No se cuentan como fuentes contrastadas.`});
+    if (Number(f.search_provider_circuit_skips || 0) > 0)
+      alerts.push({severity:'info',label:'Protección contra búsquedas improductivas',message:
+        `${fmt(f.search_provider_circuit_skips)} llamadas evitadas temporalmente a proveedores en pausa tras fallos repetidos.`});
     if (Number(backlog.tiers?.P0 || 0) + Number(backlog.tiers?.P1 || 0) > 0)
       alerts.push({severity:'medium',label:'Pendientes de mayor impacto',message:
         `${fmt(Number(backlog.tiers?.P0 || 0) + Number(backlog.tiers?.P1 || 0))} huecos P0/P1 requieren verificación o investigación. Consulta la cola priorizada.`});
@@ -48,6 +55,22 @@
     return `<div class="rto-metrics">${cards.map(([name,value])=>
       `<div><b>${esc(value)}</b><span>${esc(name)}</span></div>`).join('')}</div>`;
   }
+  function coverageSlo() {
+    const s=report.coverage_slo||{};
+    if(!Number(s.expected_fields))return '';
+    const breached=s.status!=='met';
+    return `<section class="rto-slo ${breached?'breach':'met'}" aria-label="Objetivo de cobertura y deuda pendiente">
+      <div><span class="rto-slo-label">DOBLE OBJETIVO · MÁXIMO ${fmt(s.target_max_empty_pct)} % VACÍOS Y ${fmt(s.target_max_empty_pct)} TAREAS POR 100 CAMPOS</span>
+        <h3>${fmt(s.empty_pct)} % de campos vacíos ${breached?'· objetivo incumplido':'· objetivo alcanzado'}</h3>
+        <p>${fmt(s.populated_fields)} de ${fmt(s.expected_fields)} campos tienen valor; ${fmt(s.empty_fields)} están vacíos.
+        Se necesitan ${fmt(s.fields_to_research_target)} campos adicionales para llegar al umbral.</p>
+        <p>Intensidad de deuda: <b>${fmt(s.open_tasks_per_declared_field_pct)} tareas abiertas por 100 campos</b>;
+        para el umbral también deben resolverse ${fmt(s.tasks_to_research_target)} tareas.
+        Esta intensidad incluye varias tareas sobre un mismo campo: no es un porcentaje de casillas vacías.</p>
+        <p class="rto-note">Tener valor no equivale a estar acreditado: permanecen ${fmt(s.claims_awaiting_evidence)} tareas de verificación y ${fmt(s.derived_support_tasks)} derivaciones pendientes. No se eliminan del total de huecos.</p>
+      </div><div class="rto-slo-target"><b>${fmt(s.open_gap_tasks)}</b><span>tareas abiertas en el backlog íntegro</span></div>
+    </section>`;
+  }
   function sectionTable() {
     const planned = report.planned_sections || {}, processed = report.processed_sections || {}, yieldBySection = report.section_source_yield || {};
     const keys = [...new Set([...Object.keys(planned),...Object.keys(processed),...Object.keys(yieldBySection)])];
@@ -65,7 +88,7 @@
     const lanes=Object.entries(s.source_lanes||{}).map(([key,domains])=>
       `<div class="rto-lane"><b>${esc(key.replace(/_/g,' '))}</b><span>${(domains||[]).map(domain=>`<code>${esc(domain)}</code>`).join(' ')}</span></div>`).join('');
     const examples=(report.executed_query_examples||[]).map(row=>
-      `<li><b>${esc(sectionNames[row.section]||row.section)} · ${esc(row.entity)}</b><code>${esc(row.query)}</code><span>${esc(row.outcome)} · ${fmt(row.selected_urls)} enlaces candidatos</span></li>`).join('');
+      `<li><b>${esc(sectionNames[row.section]||row.section)} · ${esc(row.entity)}</b><code>${esc(row.query)}</code><span>${esc(row.outcome)} · ${fmt(row.selected_urls)} enlaces candidatos${row.providers_skipped?.length?' · índice en pausa: '+esc(row.providers_skipped.join(', ')):''}</span></li>`).join('');
     return `<div class="rto-two"><section><h3>Procedimiento de acreditación</h3><ol class="rto-steps">${steps}</ol>
       <p class="rto-note">El resultado de un buscador solo sirve para localizar páginas. No confirma ninguna relación comercial ni tecnología.</p></section>
       <section><h3>Rendimiento de la última ejecución</h3><p>Se descubrieron <b>${fmt(f.urls_discovered)}</b> direcciones candidatas, se intentaron <b>${fmt(f.url_fetch_attempts)}</b> descargas y se incorporaron <b>${fmt(f.values_added)}</b> valores.</p>
@@ -80,6 +103,7 @@
   }
   function campaignSources() {
     const c=report.research_campaign||{}, hosts=report.top_source_hosts||[];
+    const health=report.search_provider_health||{};
     const tracking=Number(c.eligible_entities||0)>0;
     const cards=tracking?[['Candidatas a investigar',c.eligible_entities],
       ['Seleccionadas',c.selected_entities],['Primeras visitas previstas',c.selected_first_visits],
@@ -88,6 +112,10 @@
       <td>${h.pages_relevant==null?'—':fmt(h.pages_relevant)}</td>
       <td>${h.accepted_evidences==null?'—':fmt(h.accepted_evidences)}</td>
       <td>${h.pages_unavailable==null?'—':fmt(h.pages_unavailable)}</td></tr>`).join('');
+    const providerRows=Object.entries(health).map(([name,h])=>`<tr><th>${esc(name)}</th>
+      <td>${fmt(h.attempts)}</td><td>${fmt(h.failures_total)}</td>
+      <td>${fmt(h.empty_total)}</td><td>${fmt(h.yield_total)}</td>
+      <td>${h.circuit_open?'En pausa temporal':'Disponible'}</td></tr>`).join('');
     return `<h3>Campaña de investigación y memoria de visitas</h3>
       ${tracking?`<div class="rto-metrics">${cards.map(([name,value])=>
         `<div><b>${fmt(value)}</b><span>${esc(name)}</span></div>`).join('')}</div>
@@ -99,7 +127,11 @@
         <th>Dominio</th><th>URLs intentadas</th><th>Páginas pertinentes</th><th>Evidencias aceptadas</th><th>Sin recuperar</th>
         </tr></thead><tbody>${rows}</tbody></table></div>`
         :'<p>Aún no se ha publicado un desglose de dominios con sus resultados.</p>'}
-      <p class="rto-note">Dominios con más intentos en el último ciclo; su frecuencia no mide fiabilidad, calidad editorial ni cuota de mercado. Las evidencias se acreditan individualmente.</p>`;
+      <p class="rto-note">Dominios con más intentos en el último ciclo; su frecuencia no mide fiabilidad, calidad editorial ni cuota de mercado. Las evidencias se acreditan individualmente.</p>
+      ${providerRows?`<h3>Salud de los buscadores</h3><div class="rto-table-wrap"><table class="rto-table"><thead><tr>
+        <th>Proveedor</th><th>Intentos</th><th>Fallos</th><th>Sin resultados</th><th>Con resultados</th><th>Estado</th>
+        </tr></thead><tbody>${providerRows}</tbody></table></div><p class="rto-note">Una respuesta con resultados solo descubre candidatos; la pausa temporal reduce tiempo perdido, no oculta una verificación.</p>`
+        :'<p class="rto-note">La memoria de disponibilidad de buscadores aparecerá tras una nueva ejecución.</p>'}`;
   }
   function priorityList() {
     const rows=(report.priorities||[]).filter(r=>
@@ -142,7 +174,7 @@
     host.innerHTML=`<div class="rto-header"><div><span class="cc-eyebrow">TRANSPARENCIA · VIGILANCIA CONTINUA</span><h2 id="researchObservatoryTitle">Investigación y vigilancia tecnológica</h2>
       <p>Rutas reales de búsqueda, rendimiento, agenda de huecos priorizados y radar de documentación. Sin confundir búsquedas con hechos.</p></div>
       <span class="rto-date">Último informe: ${esc(String(report.snapshot_generated_at||'sin fecha').slice(0,16).replace('T',' '))} UTC</span></div>
-      ${metrics()}<nav class="rto-tabs" aria-label="Herramientas de investigación">${tabs.map(([id,label])=>
+      ${metrics()}${coverageSlo()}<nav class="rto-tabs" aria-label="Herramientas de investigación">${tabs.map(([id,label])=>
         `<button type="button" data-rto-tab="${id}" aria-pressed="${tab===id}">${esc(label)}</button>`).join('')}</nav>
       <div class="rto-content" id="rtoContent">${({strategy,campaign:campaignSources,priorities:priorityList,radar,alerts})[tab]()}</div>
       <p class="rto-disclaimer">${esc(report.disclaimer||'El descubrimiento de fuentes no acredita una afirmación.')}</p>`;

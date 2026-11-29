@@ -8,6 +8,7 @@ class ResearchTransparencyObservatoryTests(unittest.TestCase):
     def setUp(self):
         self.gaps = {
             "total_gaps": 2,
+            "coverage": {"integrators": {"expected_fields": 20, "populated_fields": 8, "open_gaps": 2}},
             "debt_breakdown": {"empty_schema_fields": 1, "claims_awaiting_evidence": 1},
             "business_priority": {"tiers": {"P0": 1, "P3": 1}},
             "gaps": [{
@@ -58,6 +59,8 @@ class ResearchTransparencyObservatoryTests(unittest.TestCase):
         self.assertFalse(report["section_yield_is_sample_only"])
         self.assertEqual(report["research_campaign"]["selected_first_visits"], 13)
         self.assertEqual(report["top_source_hosts"][0]["accepted_evidences"], 1)
+        self.assertEqual(report["coverage_slo"]["status"], "breach")
+        self.assertEqual(report["coverage_slo"]["fields_to_research_target"], 10)
 
     def test_old_ledger_is_truthfully_labelled_uninstrumented_and_sampled(self):
         report = build_public_research_transparency(self.gaps, {"results": [{

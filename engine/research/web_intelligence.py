@@ -42,6 +42,7 @@ from .extractors import (
 from .planner import plan
 from .campaign import select_campaign_targets
 from .query_discovery import discover as discover_search_sources
+from .provider_health import public_summary as provider_health_summary
 from .intelligent_discovery import intelligent_discovery_queries
 from .evidence_routing import precise_claim_queries, precise_navigation, prioritize_sources, reciprocal_vendor_queries
 from .security import PublicResearchSession, UnsafeUrl, validate_public_url
@@ -1551,6 +1552,9 @@ def _checkpoint(
         for key, value in stats.items()
         if key not in {"results", "families", "candidate_rejections"}
     }
+    ledger["search_provider_health"] = provider_health_summary(
+        state.raw.get("search_providers") or {}, now=time.time(),
+    )
     # Keep full-run aggregates before retaining only bounded diagnostic windows.
     # Release gates must never infer the run total from the last diagnostic rows.
     result_rows = [row for row in stats["results"] if isinstance(row, dict)]
@@ -1864,6 +1868,7 @@ def run(
         "search_queries_attempted": 0,
         "search_queries_succeeded": 0,
         "search_provider_failures": 0,
+        "search_provider_circuit_skips": 0,
         "search_urls_discovered": 0,
         "search_query_cache_hits": 0,
         "query_audit": [],
@@ -2099,11 +2104,13 @@ def run(
                         results_per_query=int(query_budget.get("results_per_query") or 4),
                         query_cache=query_cache,
                         cache_ttl_s=43_200,
+                        provider_health=research_state.raw["search_providers"],
                     )
                     stats["query_discovery_targets"] += 1
                     stats["search_queries_attempted"] += int(query_stats.get("queries_attempted") or 0)
                     stats["search_queries_succeeded"] += int(query_stats.get("queries_succeeded") or 0)
                     stats["search_provider_failures"] += int(query_stats.get("provider_failures") or 0)
+                    stats["search_provider_circuit_skips"] += int(query_stats.get("provider_circuit_skips") or 0)
                     stats["search_urls_discovered"] += int(query_stats.get("urls_discovered") or 0)
                     stats["search_query_cache_hits"] += int(query_stats.get("provider_cache_hits") or 0)
                     # Actual executed query telemetry is private until the

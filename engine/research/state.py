@@ -21,6 +21,7 @@ class ResearchState:
         self.raw.setdefault("gaps", {})
         self.raw.setdefault("domains", {})
         self.raw.setdefault("entities", {})
+        self.raw.setdefault("search_providers", {})
 
     @staticmethod
     def _entity_key(section: str, entity: str) -> str:

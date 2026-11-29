@@ -53,6 +53,12 @@ La investigación ya no depende únicamente de URLs conocidas, rutas convenciona
 - Entre fuentes de la misma prioridad editorial, el motor emplea rendimiento histórico suavizado por dominio (pertinencia y evidencias aceptadas) para decidir qué URLs probar antes. Las pistas históricas y los catálogos oficiales conservan su precedencia, y ningún dominio se declara fiable por haber respondido HTTP 200.
 - El informe público añade el número real de entidades candidatas, seleccionadas y visitadas por primera vez, así como intentos, páginas pertinentes y evidencias por dominio. La pestaña **Campañas y fuentes** distingue expresamente planificación, ejecución y acreditación, y avisa cuando el registro corresponde a un ciclo anterior.
 
+### Objetivo máximo 10 % y salud de buscadores
+
+- `engine/research/coverage_slo.py` publica una **doble meta auditable**: máximo del 10 % de campos vacíos y, simultáneamente, no más de diez tareas abiertas por cada cien campos declarados. La segunda magnitud es intensidad de deuda y puede superar el 100 % si varios huecos de evidencia afectan al mismo campo. Muestra por separado los campos y tareas que faltan para llegar al umbral. Un campo con valor puede seguir sin fuente acreditada; el backlog completo de verificaciones y derivaciones permanece intacto y visible.
+- `engine/research/provider_health.py` aprende de fallos de transporte, búsquedas repetidamente vacías y rendimiento de candidatos por índice. Tras tres fallos consecutivos de un buscador, lo pone temporalmente en pausa y deja al motor probar el otro proveedor, reutilizando únicamente candidatos ya almacenados y nuevamente sometidos a sus controles de seguridad. Ocho respuestas sin resultados también activan una pausa corta. El orden de los buscadores se adapta con una media suavizada sin suprimir ningún proveedor configurado. El estado persiste entre campañas y se presenta en **Campañas y fuentes** junto con los intentos realmente evitados.
+- El objetivo del 10 % aparece en la propia interfaz como **incumplido** mientras lo esté. No se trata de una declaración de cumplimiento y no reduce, descarta ni reclasifica los huecos pendientes.
+
 La interfaz sitúa como producto principal las seis dimensiones del observatorio: **Fabricantes, Mayoristas, Integradores, Clientes, Tendencias y Arquitecturas**. El estado de actualización, las fuentes y los criterios permanecen en utilidades, sin convertir la aplicación en un generador de acciones comerciales.
 
 Prueba read-only del descubrimiento:

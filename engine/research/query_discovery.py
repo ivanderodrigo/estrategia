@@ -18,6 +18,9 @@ from urllib.parse import parse_qs, unquote, urlparse
 import requests
 
 from ..model import canonical
+from .provider_health import (
+    available as provider_available, observe as observe_provider, ranked_providers,
+)
 from .security import UnsafeUrl, validate_public_url
 from .sources import SourceSeed, family_from_url
 
@@ -258,7 +261,8 @@ def discover(
     deadline: float | None = None,
     query_cache: dict[str, Any] | None = None,
     cache_ttl_s: int = 43_200,
-) -> tuple[list[SourceSeed], dict[str, int | dict[str, int]]]:
+    provider_health: dict[str, Any] | None = None,
+) -> tuple[list[SourceSeed], dict[str, Any]]:
     """Return safe candidate URLs plus diagnostics.
 
     Results are deliberately grade C/discovery-only. The caller may upgrade a
@@ -280,9 +284,12 @@ def discover(
     diagnostics["provider_attempts"] = {}
     diagnostics["provider_urls"] = {}
     diagnostics["provider_cache_hits"] = 0
+    diagnostics["provider_circuit_skips"] = 0
     diagnostics["query_records"] = []
+    health = provider_health if provider_health is not None else {}
 
     clean_queries = _unique((_disambiguate_technical_query(str(value).strip()) for value in queries), max(0, max_queries))
+    configured_providers = [str(provider).strip() for provider in providers if str(provider).strip()]
     for query in clean_queries:
         if not query:
             continue
@@ -290,12 +297,14 @@ def discover(
         attempted = 0
         cache_hits = 0
         providers_used: list[str] = []
-        for provider in providers:
+        providers_skipped: list[str] = []
+        for provider in ranked_providers(configured_providers, health):
             remaining = timeout_s if deadline is None else min(timeout_s, deadline - time.monotonic())
             if remaining < 2:
                 diagnostics["query_records"].append({
                     "query": query, "provider_attempts": attempted,
                     "cache_hits": cache_hits, "providers": providers_used,
+                    "providers_skipped": providers_skipped,
                     "selected_urls": len(output) - query_start,
                     "outcome": "deadline",
                 })
@@ -331,6 +340,12 @@ def discover(
                 diagnostics["provider_cache_hits"] += 1
                 cache_hits += 1
             else:
+                # A provider in backoff still contributes safely cached leads,
+                # but no new HTTP request. Try the independent provider next.
+                if not provider_available(health, provider, now=now):
+                    diagnostics["provider_circuit_skips"] += 1
+                    providers_skipped.append(provider)
+                    continue
                 diagnostics["queries_attempted"] += 1
                 attempted += 1
                 providers_used.append(provider)
@@ -344,11 +359,13 @@ def discover(
                         result_limit=max(1, results_per_query),
                     )
                     diagnostics["queries_succeeded"] += 1
+                    observe_provider(health, provider, "yield" if urls else "empty", now=time.time())
                     diagnostics["provider_urls"][provider] = diagnostics["provider_urls"].get(provider, 0) + len(urls)
                     if query_cache is not None and urls:
                         query_cache[cache_key] = {"ts": now, "urls": urls}
                 except (requests.RequestException, ValueError, UnicodeError):
                     diagnostics["provider_failures"] += 1
+                    observe_provider(health, provider, "failure", now=time.time())
                     continue
             for url in urls:
                 inferred_family = family_from_url(url, fallback=fallback_family)
@@ -393,8 +410,13 @@ def discover(
         diagnostics["query_records"].append({
             "query": query, "provider_attempts": attempted,
             "cache_hits": cache_hits, "providers": providers_used,
+            "providers_skipped": providers_skipped,
             "selected_urls": len(output) - query_start,
-            "outcome": "found" if len(output) > query_start else "no-subject-bound-results",
+            "outcome": (
+                "found" if len(output) > query_start
+                else "provider-unavailable" if providers_skipped and attempted == 0 and cache_hits == 0
+                else "no-subject-bound-results"
+            ),
         })
 
     diagnostics["urls_discovered"] = len(output)

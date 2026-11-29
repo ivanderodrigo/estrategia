@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 from ..knowledge_provenance import accrediting_evidence
 from ..settings import RESEARCH_POLICY
+from .coverage_slo import build_coverage_slo
 
 SECTIONS = {
     "manufacturers": "Fabricantes",
@@ -151,6 +152,7 @@ def build_public_research_transparency(
             "section": key[0], "entity": key[1][:140],
             "query": str(row.get("query") or "")[:240],
             "providers": list(row.get("providers") or [])[:3],
+            "providers_skipped": list(row.get("providers_skipped") or [])[:3],
             "selected_urls": int(row.get("selected_urls") or 0),
             "outcome": str(row.get("outcome") or "unknown"),
         })
@@ -171,6 +173,7 @@ def build_public_research_transparency(
             "search_queries_attempted": int(ledger.get("search_queries_attempted") or 0),
             "search_queries_succeeded": int(ledger.get("search_queries_succeeded") or 0),
             "search_provider_failures": int(ledger.get("search_provider_failures") or 0),
+            "search_provider_circuit_skips": int(ledger.get("search_provider_circuit_skips") or 0),
             "urls_discovered": int(ledger.get("search_urls_discovered") or 0),
             "url_fetch_attempts": int(ledger.get("fetch_attempts") or 0),
             "pages_relevant": int(ledger.get("pages_relevant") or 0),
@@ -197,6 +200,8 @@ def build_public_research_transparency(
                 "Conservar solo acreditaciones; mantener aparte los indicios y fallos",
             ],
         },
+        "coverage_slo": build_coverage_slo(gaps),
+        "search_provider_health": dict(ledger.get("search_provider_health") or {}),
         "executed_query_examples": actual_queries,
         "executed_query_log_available": bool(query_rows),
         "priorities": _public_priorities(gaps),

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "snapshot_generated_at": "2026-11-29T12:46:14.047087+00:00",
+  "snapshot_generated_at": "2026-11-29T13:07:03.415798+00:00",
   "research_started_at": "2026-11-28T10:40:34.718911+00:00",
   "research_finished_at": "2026-11-28T11:00:45.055547+00:00",
   "profile": "deep",
@@ -13,6 +13,7 @@
     "search_queries_attempted": 395,
     "search_queries_succeeded": 316,
     "search_provider_failures": 79,
+    "search_provider_circuit_skips": 0,
     "urls_discovered": 1256,
     "url_fetch_attempts": 692,
     "pages_relevant": 244,
@@ -130,6 +131,91 @@
       "Conservar solo acreditaciones; mantener aparte los indicios y fallos"
     ]
   },
+  "coverage_slo": {
+    "target_max_empty_pct": 10.0,
+    "status": "breach",
+    "expected_fields": 19405,
+    "populated_fields": 9503,
+    "empty_fields": 9902,
+    "empty_pct": 51.03,
+    "allowed_empty_fields": 1940,
+    "fields_to_research_target": 7962,
+    "open_gap_tasks": 17153,
+    "allowed_open_tasks": 1940,
+    "tasks_to_research_target": 15213,
+    "open_tasks_per_declared_field_pct": 88.39,
+    "distinct_incomplete_entity_fields": 11882,
+    "additional_claim_level_tasks": 5271,
+    "claims_awaiting_evidence": 5400,
+    "derived_support_tasks": 4055,
+    "sections": {
+      "architectures": {
+        "expected_fields": 72,
+        "populated_fields": 72,
+        "empty_fields": 0,
+        "empty_pct": 0.0,
+        "fields_to_research_target": 0,
+        "open_gap_tasks": 260,
+        "open_tasks_per_declared_field_pct": 361.11
+      },
+      "clients_private": {
+        "expected_fields": 1071,
+        "populated_fields": 469,
+        "empty_fields": 602,
+        "empty_pct": 56.21,
+        "fields_to_research_target": 495,
+        "open_gap_tasks": 1641,
+        "open_tasks_per_declared_field_pct": 153.22
+      },
+      "clients_public": {
+        "expected_fields": 12375,
+        "populated_fields": 6203,
+        "empty_fields": 6172,
+        "empty_pct": 49.87,
+        "fields_to_research_target": 4935,
+        "open_gap_tasks": 7312,
+        "open_tasks_per_declared_field_pct": 59.09
+      },
+      "distributors": {
+        "expected_fields": 1508,
+        "populated_fields": 790,
+        "empty_fields": 718,
+        "empty_pct": 47.61,
+        "fields_to_research_target": 568,
+        "open_gap_tasks": 1626,
+        "open_tasks_per_declared_field_pct": 107.82
+      },
+      "integrators": {
+        "expected_fields": 2990,
+        "populated_fields": 1421,
+        "empty_fields": 1569,
+        "empty_pct": 52.47,
+        "fields_to_research_target": 1270,
+        "open_gap_tasks": 4725,
+        "open_tasks_per_declared_field_pct": 158.03
+      },
+      "manufacturers": {
+        "expected_fields": 1209,
+        "populated_fields": 368,
+        "empty_fields": 841,
+        "empty_pct": 69.56,
+        "fields_to_research_target": 721,
+        "open_gap_tasks": 993,
+        "open_tasks_per_declared_field_pct": 82.13
+      },
+      "trends": {
+        "expected_fields": 180,
+        "populated_fields": 180,
+        "empty_fields": 0,
+        "empty_pct": 0.0,
+        "fields_to_research_target": 0,
+        "open_gap_tasks": 596,
+        "open_tasks_per_declared_field_pct": 331.11
+      }
+    },
+    "definition": "La tasa usa campos declarados en el esquema canónico: vacío/previsto. El objetivo requiere simultáneamente un máximo del 10 % de campos vacíos y un máximo de 10 tareas abiertas por cada 100 campos declarados; esta segunda tasa es intensidad de deuda, no porcentaje de campos distintos. Los campos con valor pueden seguir sin acreditación; las tareas de verificación y derivación se conservan íntegramente y no se eliminan del backlog."
+  },
+  "search_provider_health": {},
   "executed_query_examples": [],
   "executed_query_log_available": false,
   "priorities": [
