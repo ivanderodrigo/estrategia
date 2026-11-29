@@ -78,6 +78,29 @@
         ?`<ul class="rto-examples">${examples}</ul><p class="rto-note">Muestra de entidades, no registro completo; las consultas son hipótesis, no afirmaciones.</p>`
         :'<p>El registro de consultas individuales empezará en el siguiente ciclo. No se reconstruyen consultas ficticias de ejecuciones antiguas.</p>'}</details>`;
   }
+  function campaignSources() {
+    const c=report.research_campaign||{}, hosts=report.top_source_hosts||[];
+    const tracking=Number(c.eligible_entities||0)>0;
+    const cards=tracking?[['Candidatas a investigar',c.eligible_entities],
+      ['Seleccionadas',c.selected_entities],['Primeras visitas previstas',c.selected_first_visits],
+      ['Primeras visitas iniciadas',c.started_first_visits]]:[];
+    const rows=hosts.map(h=>`<tr><th><code>${esc(h.host)}</code></th><td>${fmt(h.attempts)}</td>
+      <td>${h.pages_relevant==null?'—':fmt(h.pages_relevant)}</td>
+      <td>${h.accepted_evidences==null?'—':fmt(h.accepted_evidences)}</td>
+      <td>${h.pages_unavailable==null?'—':fmt(h.pages_unavailable)}</td></tr>`).join('');
+    return `<h3>Campaña de investigación y memoria de visitas</h3>
+      ${tracking?`<div class="rto-metrics">${cards.map(([name,value])=>
+        `<div><b>${fmt(value)}</b><span>${esc(name)}</span></div>`).join('')}</div>
+        <p>${esc(c.strategy||'Se equilibran la prioridad y las entidades menos visitadas.')}</p>
+        <p class="rto-note">Seleccionar no significa procesar. La memoria de visitas solo documenta trabajo; no acredita datos. ${fmt(c.cooldown_rescue_entities||0)} entidades entraron por rescate de cobertura.</p>`
+        :'<p>El último ciclo todavía no utilizaba la planificación con memoria de visitas. Sus indicadores aparecerán después de la próxima ejecución de investigación.</p>'}
+      <h3>Rendimiento observado de los dominios</h3>
+      ${rows?`<div class="rto-table-wrap"><table class="rto-table"><thead><tr>
+        <th>Dominio</th><th>URLs intentadas</th><th>Páginas pertinentes</th><th>Evidencias aceptadas</th><th>Sin recuperar</th>
+        </tr></thead><tbody>${rows}</tbody></table></div>`
+        :'<p>Aún no se ha publicado un desglose de dominios con sus resultados.</p>'}
+      <p class="rto-note">Dominios con más intentos en el último ciclo; su frecuencia no mide fiabilidad, calidad editorial ni cuota de mercado. Las evidencias se acreditan individualmente.</p>`;
+  }
   function priorityList() {
     const rows=(report.priorities||[]).filter(r=>
       (!section||r.section===section) &&
@@ -115,13 +138,13 @@
       <p class="rto-note">Estas alertas representan riesgos de investigación, no incidentes de ciberseguridad ni predicciones de mercado.</p>`;
   }
   function render() {
-    const tabs=[['strategy','Cómo buscamos'],['priorities','Qué investigar'],['radar','Radar tecnológico'],['alerts','Alertas de cobertura']];
+    const tabs=[['strategy','Cómo buscamos'],['campaign','Campañas y fuentes'],['priorities','Qué investigar'],['radar','Radar tecnológico'],['alerts','Alertas de cobertura']];
     host.innerHTML=`<div class="rto-header"><div><span class="cc-eyebrow">TRANSPARENCIA · VIGILANCIA CONTINUA</span><h2 id="researchObservatoryTitle">Investigación y vigilancia tecnológica</h2>
       <p>Rutas reales de búsqueda, rendimiento, agenda de huecos priorizados y radar de documentación. Sin confundir búsquedas con hechos.</p></div>
       <span class="rto-date">Último informe: ${esc(String(report.snapshot_generated_at||'sin fecha').slice(0,16).replace('T',' '))} UTC</span></div>
       ${metrics()}<nav class="rto-tabs" aria-label="Herramientas de investigación">${tabs.map(([id,label])=>
         `<button type="button" data-rto-tab="${id}" aria-pressed="${tab===id}">${esc(label)}</button>`).join('')}</nav>
-      <div class="rto-content" id="rtoContent">${({strategy,priorities:priorityList,radar,alerts})[tab]()}</div>
+      <div class="rto-content" id="rtoContent">${({strategy,campaign:campaignSources,priorities:priorityList,radar,alerts})[tab]()}</div>
       <p class="rto-disclaimer">${esc(report.disclaimer||'El descubrimiento de fuentes no acredita una afirmación.')}</p>`;
   }
   host.addEventListener('click', event => {

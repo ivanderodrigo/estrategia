@@ -40,6 +40,7 @@ from .extractors import (
     revenue_value_is_strict,
 )
 from .planner import plan
+from .campaign import select_campaign_targets
 from .query_discovery import discover as discover_search_sources
 from .intelligent_discovery import intelligent_discovery_queries
 from .evidence_routing import precise_claim_queries, precise_navigation, prioritize_sources, reciprocal_vendor_queries
@@ -1561,6 +1562,7 @@ def _checkpoint(
     # window is truncated. They distinguish research breadth from HTTP traffic.
     section_yield: dict[str, dict[str, int]] = {}
     host_counts: Counter[str] = Counter()
+    host_yield: dict[str, dict[str, int]] = {}
     for row in result_rows:
         section = str(row.get("section") or "unknown")
         bucket = section_yield.setdefault(section, {
@@ -1574,10 +1576,14 @@ def _checkpoint(
         host = (urlparse(str(row.get("url") or "")).hostname or "").casefold()
         if host:
             host_counts[host] += 1
+            observed = host_yield.setdefault(host, {"pages_relevant": 0, "accepted_evidences": 0, "pages_unavailable": 0})
+            observed["pages_relevant"] += int(bool(row.get("relevant")))
+            observed["accepted_evidences"] += max(0, int(row.get("accepted") or 0))
+            observed["pages_unavailable"] += int(bool(row.get("error")))
     ledger["section_source_yield"] = section_yield
     ledger["source_hosts_attempted_unique"] = len(host_counts)
     ledger["top_source_hosts"] = [
-        {"host": host, "attempts": count}
+        {"host": host, "attempts": count, **host_yield[host]}
         for host, count in host_counts.most_common(20)
     ]
     ledger["results_truncated"] = len(result_rows) > 300
@@ -1772,13 +1778,19 @@ def run(
     discovery = discovery_raw.get("candidates") if isinstance(discovery_raw, dict) else {}
     if not isinstance(discovery, dict):
         discovery = {}
-    targets = plan(
+    target_limit = int(max_tasks or profile_config.entity_limit)
+    candidate_pool = plan(
         gaps,
         learning,
         profile,
         state=research_state,
-        max_tasks=max_tasks,
+        # Admission has its own memory: a broad candidate pool prevents a
+        # deadline-truncated run from reselecting the same 30 companies forever.
+        max_tasks=min(3_000, target_limit * 3),
         include_gap_kinds=include_gap_kinds,
+    )
+    targets, campaign = select_campaign_targets(
+        candidate_pool, research_state, limit=target_limit, profile=profile,
     )
     # All gaps may be in exponential cooldown simultaneously. A zero-target
     # Daily must not silently report success while making no research attempts.
@@ -1799,6 +1811,16 @@ def run(
         targets, gaps, learning, profile,
         max_tasks=max_tasks, include_gap_kinds=include_gap_kinds,
     )
+    # A cooldown rescue may replace a selected subject. Publish the *actual*
+    # admission cohort, while retaining the original eligible-pool size.
+    campaign["selected_entities"] = len(targets)
+    campaign["selected_first_visits"] = sum(
+        research_state.entity_visits(
+            item["section"], str(item.get("task_entity_key") or item["entity"]),
+        ) == 0 for item in targets
+    )
+    campaign["selected_revisits"] = len(targets) - campaign["selected_first_visits"]
+    campaign["cooldown_rescue_entities"] = rescue_targets + sum(cooldown_lane_rescues.values())
     targets = _fair_target_order(targets)
     index = _row_index(data)
     vendor_names = _vendor_names(data)
@@ -1815,6 +1837,7 @@ def run(
             for section in sorted({str(item.get("section") or "") for item in targets})
         },
         "processed_sections": defaultdict(int),
+        "research_campaign": {**campaign, "started_first_visits": 0, "started_revisits": 0},
         "rescue_targets_after_cooldown": rescue_targets,
         "cooldown_lane_rescues": cooldown_lane_rescues,
         "fetch_attempts": 0,
@@ -1927,6 +1950,13 @@ def run(
         row = index.get((target["section"], canonical(target["entity"])))
         if not row:
             continue
+        previous_visits = research_state.entity_visits(
+            target["section"], str(target.get("task_entity_key") or target["entity"]),
+        )
+        stats["research_campaign"]["started_revisits" if previous_visits else "started_first_visits"] += 1
+        research_state.record_entity_visit(
+            target["section"], str(target.get("task_entity_key") or target["entity"]),
+        )
         stats["processed_sections"][target["section"]] += 1
         # Optional editorial news must not become thousands of schema gaps.
         # Rotate a bounded slice of entities daily; deep/monthly runs cover all
@@ -2025,7 +2055,7 @@ def run(
                 research_state.record_gap(gap_id, accepted=0, error="no-seed-source")
             continue
 
-        seeds = prioritize_sources(seeds, target)
+        seeds = prioritize_sources(seeds, target, source_state=research_state)
         archived_urls = {
             str(item.get("url") or "") for item in target.get("revalidation_seeds") or []
             if isinstance(item, dict) and item.get("historical_lead")
@@ -2100,7 +2130,7 @@ def run(
                         discovered, target["entity"], target["section"],
                     )
                     fresh = [
-                        seed for seed in prioritize_sources(discovered, target)
+                        seed for seed in prioritize_sources(discovered, target, source_state=research_state)
                         if (seed.url, seed.family) not in seen
                     ]
                     # Give new leads a genuine chance after a failed primary
@@ -2108,7 +2138,7 @@ def run(
                     if not any(accepted_by_field.values()):
                         queue = _merge_source_seeds(fresh, queue)
                     else:
-                        queue = prioritize_sources(_merge_source_seeds(queue, fresh), target)
+                        queue = prioritize_sources(_merge_source_seeds(queue, fresh), target, source_state=research_state)
             if not queue:
                 break
             seed = queue.pop(0)

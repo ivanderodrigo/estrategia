@@ -46,6 +46,13 @@ La investigación ya no depende únicamente de URLs conocidas, rutas convenciona
 - `data/public/research_transparency.json` publica un resumen acotado y fiel a la última ejecución: entidades planificadas/procesadas, búsquedas, dominios, páginas pertinentes, ejemplos de consultas, agenda P0/P1 y radar documental de tendencias. Si procede de un ciclo anterior al nuevo registro, lo indica explícitamente.
 - La portada incorpora **Investigación y vigilancia tecnológica**, con estrategia, agenda de contrastación descargable, radar de cobertura por tecnología y alertas de capacidad del motor. Ninguna vista interpreta el número de fuentes como cuota de mercado, madurez tecnológica o probabilidad comercial.
 
+### Campañas de investigación con memoria (salto estructural)
+
+- `engine/research/campaign.py` transforma el ciclo en una **campaña de cobertura acumulativa**: reserva un 30 % de sus plazas para las entidades de mayor prioridad, mantiene la cuota de investigación financiera de fabricantes y dedica el resto a primeras visitas o a entidades menos recientemente visitadas. La selección parte de un conjunto candidato más amplio que el presupuesto del ciclo. Además, intercala ambas vías **desde el primer trabajo** y rota también el orden de los críticos: aunque el supervisor se detenga antes del final de la lista, las primeras visitas no quedan perpetuamente detrás de cientos de prioridades repetidas.
+- `ResearchState.entities` conserva por separado las visitas efectivamente iniciadas, aunque una búsqueda no haya producido evidencia o no haya alcanzado una familia de fuentes. Ese historial **no altera** la verdad de los datos ni los estados de acreditación y permanece acotado.
+- Entre fuentes de la misma prioridad editorial, el motor emplea rendimiento histórico suavizado por dominio (pertinencia y evidencias aceptadas) para decidir qué URLs probar antes. Las pistas históricas y los catálogos oficiales conservan su precedencia, y ningún dominio se declara fiable por haber respondido HTTP 200.
+- El informe público añade el número real de entidades candidatas, seleccionadas y visitadas por primera vez, así como intentos, páginas pertinentes y evidencias por dominio. La pestaña **Campañas y fuentes** distingue expresamente planificación, ejecución y acreditación, y avisa cuando el registro corresponde a un ciclo anterior.
+
 La interfaz sitúa como producto principal las seis dimensiones del observatorio: **Fabricantes, Mayoristas, Integradores, Clientes, Tendencias y Arquitecturas**. El estado de actualización, las fuentes y los criterios permanecen en utilidades, sin convertir la aplicación en un generador de acciones comerciales.
 
 Prueba read-only del descubrimiento:

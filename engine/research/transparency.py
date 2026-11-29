@@ -183,6 +183,7 @@ def build_public_research_transparency(
         "planned_sections": dict(ledger.get("planned_sections") or {}),
         "source_hosts_attempted_unique": ledger.get("source_hosts_attempted_unique"),
         "top_source_hosts": list(ledger.get("top_source_hosts") or [])[:15],
+        "research_campaign": dict(ledger.get("research_campaign") or {}),
         "search_strategy": {
             "providers": list(query_policy.get("providers") or []),
             "profile_budgets": query_policy.get("budgets") or {},

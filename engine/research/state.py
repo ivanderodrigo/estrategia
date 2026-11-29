@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from datetime import datetime, timedelta, timezone
 from typing import Any
 from urllib.parse import urlparse
@@ -19,6 +20,45 @@ class ResearchState:
         self.raw["version"] = VERSION
         self.raw.setdefault("gaps", {})
         self.raw.setdefault("domains", {})
+        self.raw.setdefault("entities", {})
+
+    @staticmethod
+    def _entity_key(section: str, entity: str) -> str:
+        # Stable across restarts. Do not conflate equal names across sections.
+        identity = f"{section.strip().casefold()}|{' '.join(entity.split()).casefold()}"
+        return hashlib.sha256(identity.encode("utf-8")).hexdigest()[:24]
+
+    def entity_visits(self, section: str, entity: str) -> int:
+        item = self.raw["entities"].get(self._entity_key(section, entity)) or {}
+        return max(0, int(item.get("visits") or 0))
+
+    def entity_last_visit(self, section: str, entity: str) -> str:
+        item = self.raw["entities"].get(self._entity_key(section, entity)) or {}
+        return str(item.get("last_visit_at") or "")
+
+    def record_entity_visit(self, section: str, entity: str) -> None:
+        key = self._entity_key(section, entity)
+        item = self.raw["entities"].setdefault(key, {"visits": 0})
+        item["visits"] = max(0, int(item.get("visits") or 0)) + 1
+        item["last_visit_at"] = now_iso()
+
+    def domain_preference(self, url: str) -> float:
+        """Conservative ordering hint, NEVER an evidence/trust classifier.
+
+        Only mature empirical observations move a domain inside its *existing*
+        source-priority tier; unfamiliar sources retain their exploration chance.
+        """
+        host = urlparse(url).netloc.casefold()
+        item = self.raw["domains"].get(host) or {}
+        attempts = max(0, int(item.get("attempts") or 0))
+        if attempts < 4:
+            return 0.5
+        relevant = max(0, int(item.get("relevant_pages") or 0))
+        accepted = max(0, int(item.get("accepted") or 0))
+        successes = max(0, int(item.get("successes") or 0))
+        # Bounded pseudocounts avoid giving one successful request a monopoly.
+        return round(min(1.0, (2 + min(attempts, relevant) + 2 * min(attempts, accepted)
+                              + 0.25 * min(attempts, successes)) / (attempts * 3 + 4)), 4)
 
     def gap(self, gap_id: str) -> dict[str, Any]:
         return self.raw["gaps"].setdefault(
@@ -87,6 +127,12 @@ class ResearchState:
                     reverse=True,
                 )[:2_000]
                 self.raw["gaps"] = active | dict(historical)
+        entities = self.raw.get("entities") or {}
+        if len(entities) > 4_000:
+            self.raw["entities"] = dict(sorted(
+                entities.items(), key=lambda pair: str(pair[1].get("last_visit_at") or ""),
+                reverse=True,
+            )[:4_000])
         self.raw["version"] = VERSION
         self.raw["updated_at"] = now_iso()
         return self.raw

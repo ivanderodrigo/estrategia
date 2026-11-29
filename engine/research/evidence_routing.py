@@ -110,7 +110,7 @@ def precise_navigation(
     return [item[1] for item in sorted(candidates.values(), key=lambda row: (row[0], row[1].url))[:limit]]
 
 
-def prioritize_sources(seeds: list[SourceSeed], target: dict) -> list[SourceSeed]:
+def prioritize_sources(seeds: list[SourceSeed], target: dict, *, source_state=None) -> list[SourceSeed]:
     """Reserve scarce pages for exact citations and first-party directories.
 
     Do not spend all six Daily pages on guessed routes, site maps and generic
@@ -148,11 +148,18 @@ def prioritize_sources(seeds: list[SourceSeed], target: dict) -> list[SourceSeed
             priority = 9
         else:
             priority = 8
-        ranked.append((priority, order, seed))
+        # Use historical *evidence yield*, never merely HTTP success, to order
+        # equivalent sources. This cannot promote a search hit above an exact
+        # revalidation URL or a first-party linecard.
+        observed_yield = (
+            float(source_state.domain_preference(seed.url))
+            if source_state is not None else 0.5
+        )
+        ranked.append((priority, -observed_yield, order, seed))
     # Same URL with multiple guessed families is still one HTTP document. Keep
     # the most relevant family and avoid burning the per-entity page allowance.
     chosen = {}
-    for priority, order, seed in sorted(ranked):
+    for priority, _observed_yield, order, seed in sorted(ranked):
         key = seed.url.casefold().rstrip("/")
         if key not in chosen:
             chosen[key] = seed

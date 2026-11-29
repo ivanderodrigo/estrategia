@@ -39,6 +39,10 @@ class ResearchTransparencyObservatoryTests(unittest.TestCase):
                              "outcome": "no-subject-bound-results"}],
             "section_source_yield": {"integrators": {"urls_attempted": 8, "pages_relevant": 3,
                                                      "accepted_evidences": 1, "pages_unavailable": 2}},
+            "research_campaign": {"eligible_entities": 61, "selected_entities": 20,
+                                  "selected_first_visits": 13, "started_first_visits": 2},
+            "top_source_hosts": [{"host": "evidence.example", "attempts": 3,
+                                  "pages_relevant": 1, "accepted_evidences": 1}],
         }
 
     def test_report_shows_real_execution_without_conflating_planned_queries(self):
@@ -52,6 +56,8 @@ class ResearchTransparencyObservatoryTests(unittest.TestCase):
         self.assertEqual(len(report["priorities"]), 1)
         self.assertEqual(report["priorities"][0]["status"], "insufficient-support")
         self.assertFalse(report["section_yield_is_sample_only"])
+        self.assertEqual(report["research_campaign"]["selected_first_visits"], 13)
+        self.assertEqual(report["top_source_hosts"][0]["accepted_evidences"], 1)
 
     def test_old_ledger_is_truthfully_labelled_uninstrumented_and_sampled(self):
         report = build_public_research_transparency(self.gaps, {"results": [{
