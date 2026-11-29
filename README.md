@@ -65,6 +65,8 @@ La investigación ya no depende únicamente de URLs conocidas, rutas convenciona
 - **Consultas reales** ofrece el registro público acotado de búsquedas efectivamente lanzadas, con entidad, campo, texto exacto, proveedores, dominios hallados, desenlace y exportación CSV. Un ciclo anterior que no guardó consultas se identifica sin reconstruir un historial ficticio.
 - Los primeros ocho huecos de consulta se reparten entre búsqueda del valor exacto, dominios específicos, contexto y búsqueda general. Así las fuentes primarias no quedan excluidas por variantes repetidas de la misma afirmación. Se incorporan fuentes públicas ES/PT de contratación (BOE, Diário da República, dados.gov.pt) y registros financieros (CNMV, CMVM).
 - Las rutas oficiales de socios de **Kudelski Security, SITS, Econocom Spain y EET Portugal** se registran explícitamente como pistas documentales. Su contenido debe descargarse, asociarse al valor concreto y superar los controles de evidencia antes de cambiar un estado de verificación.
+- El cupo de tareas de una campaña corta mantiene la reserva de facturación de fabricantes sin monopolizarla y distribuye capacidad restante entre secciones, también después de agotar sus cuotas iniciales.
+- Si el servicio TED no puede resolverse o falla el control de URL pública, la fuente se marca como degradada y el motor continúa con otras fuentes, sin relajar las defensas contra direcciones privadas.
 
 La interfaz sitúa como producto principal las seis dimensiones del observatorio: **Fabricantes, Mayoristas, Integradores, Clientes, Tendencias y Arquitecturas**. El estado de actualización, las fuentes y los criterios permanecen en utilidades, sin convertir la aplicación en un generador de acciones comerciales.
 

@@ -4,7 +4,10 @@ import json
 import unittest
 from pathlib import Path
 
-from engine.research.planner import balanced_search_queries, systematic_discovery_queries
+from engine.research.planner import (
+    _balanced_limit, _with_manufacturer_revenue_reserve,
+    balanced_search_queries, systematic_discovery_queries,
+)
 from engine.research.ted import notice_is_relevant
 
 
@@ -71,6 +74,20 @@ class V600EvidenceDiscoveryTests(unittest.TestCase):
         self.assertGreaterEqual(sum('site:' in q for q in queries[:8]), 3)
         self.assertIn('"Example" solutions', queries[:8])
         self.assertEqual(len(queries), len(set(queries)))
+
+    def test_short_recovery_campaign_is_not_only_manufacturer_revenue(self):
+        items = ([{
+            "section": "manufacturers", "entity": f"Vendor {i}",
+            "fields": ["revenue"],
+        } for i in range(24)] + [{
+            "section": "integrators", "entity": f"Integrator {i}",
+            "fields": ["vendor_relations"],
+        } for i in range(24)])
+        selected = _with_manufacturer_revenue_reserve(items, 12, "deep")
+        self.assertEqual(len(selected), 12)
+        self.assertGreaterEqual(sum(x["section"] == "integrators" for x in selected), 4)
+        balanced = _balanced_limit(items, 12)
+        self.assertGreaterEqual(sum(x["section"] == "integrators" for x in balanced), 4)
 
     def test_generic_commodity_it_notice_is_rejected(self):
         notice = {

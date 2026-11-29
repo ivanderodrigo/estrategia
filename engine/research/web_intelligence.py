@@ -1936,7 +1936,7 @@ def run(
             stats["structured_entities_added"] = structured_added
             stats["structured_notices"] = len(notices)
             index = _row_index(data)
-        except requests.RequestException as exc:
+        except (requests.RequestException, UnsafeUrl) as exc:
             stats["structured_ted_status"] = f"degraded:{type(exc).__name__}"
 
     # Resolve the search budget before the first target is processed. The

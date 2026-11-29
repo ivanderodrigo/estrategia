@@ -182,7 +182,19 @@ def _balanced_limit(items: list[dict[str, Any]], limit: int) -> list[dict[str, A
         else:
             skipped.append(item)
     if len(selected) < limit:
-        selected.extend(skipped[: limit - len(selected)])
+        # Redistribute unused section quotas round-robin. Taking `skipped`
+        # in global priority order could refill every remaining slot with the
+        # first section, defeating coverage even when other work was eligible.
+        by_section: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for item in skipped:
+            by_section[str(item.get("section") or "")].append(item)
+        while len(selected) < limit and any(by_section.values()):
+            for section in sorted(by_section, key=lambda key: (counts[key], key)):
+                if len(selected) >= limit:
+                    break
+                if by_section[section]:
+                    selected.append(by_section[section].pop(0))
+                    counts[section] += 1
     return selected[:limit]
 
 
@@ -211,7 +223,14 @@ def _with_manufacturer_revenue_reserve(
     if limit <= 0:
         return []
     reserve_defaults = {"daily": 8, "deep": 24, "exhaustive": 37}
-    requested = min(limit, int(reserve_defaults.get(profile, 8)))
+    # A short recovery/pilot run must not be consumed entirely by the revenue
+    # reserve. Preserve full-sized-run reservations while limiting the reserve
+    # to 20% of deliberately bounded workloads.
+    # Daily deliberately protects a minimum of eight revenue subjects even in
+    # ten-target recovery runs (the existing HF4 contract). Deep/exhaustive
+    # diagnostic pilots can reserve only a fifth to avoid single-section runs.
+    requested = (min(limit, int(reserve_defaults.get(profile, 8))) if profile == "daily"
+                 else min(limit, int(reserve_defaults.get(profile, 8)), max(1, limit // 5)))
     revenue = [
         item for item in items
         if item.get("section") == "manufacturers" and "revenue" in (item.get("fields") or [])
