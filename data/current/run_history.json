@@ -1,6 +1,6 @@
 {
   "version": "4.3.0",
-  "updated_at": 1795977978.287052,
+  "updated_at": 1795995423.2749057,
   "runs": [
     {
       "version": "4.0.0",
@@ -3544,6 +3544,58 @@
       ],
       "elapsed_s": 808.53,
       "finished_at": 1795977978.2848523
+    },
+    {
+      "version": "4.3.0",
+      "profile": "daily",
+      "started_at": 1795994635.130625,
+      "requested_max_runtime_s": 720,
+      "effective_max_runtime_s": 720,
+      "budgets": {
+        "research_s": 630,
+        "fallback_s": 0,
+        "build_reserve_s": 90
+      },
+      "stages": [
+        {
+          "research": "ok",
+          "fetch_attempts": 387,
+          "fetch_successes": 347,
+          "cache_hits": 320,
+          "documents_processed": 667,
+          "search_queries_attempted": 2,
+          "search_queries_succeeded": 2,
+          "search_urls_discovered": 0,
+          "candidate_values_seen": 145,
+          "candidate_values_promoted": 78,
+          "candidate_values_rejected": 67,
+          "candidate_fields_rejected": 31,
+          "structured_growth_paused_for_debt": false,
+          "pages_relevant": 282,
+          "candidate_evidences": 75,
+          "accepted_evidences": 36,
+          "fields_enriched": 36,
+          "values_added": 22,
+          "entities_added": 1,
+          "stop_reason": "deadline",
+          "error": ""
+        },
+        {
+          "build": "ok",
+          "build_timeout_s": 240,
+          "gaps": 17138,
+          "debt_breakdown": {},
+          "gaps_closed_vs_release_baseline": -15740,
+          "gaps_previous_run": 17134,
+          "gaps_delta_vs_previous_run": 4,
+          "gaps_closed_vs_previous_run": -4,
+          "distributor_gaps": 1618,
+          "integrator_gaps": 4706,
+          "quality_score": 100
+        }
+      ],
+      "elapsed_s": 788.14,
+      "finished_at": 1795995423.27268
     }
   ]
 }
