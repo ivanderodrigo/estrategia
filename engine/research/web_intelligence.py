@@ -2289,6 +2289,17 @@ def run(
             examined_families.add(seed.family)
             pages += 1
             pages_since_checkpoint += 1
+            if seed.official and "sitemap" in urlparse(seed.url).path.casefold():
+                # XML indexes are navigation hints only. URLs mentioned inside
+                # them must never be extracted as facts or entity relationships.
+                fetcher.state.record_domain(document.url, ok=True, status=status)
+                stats["results"].append({
+                    "section": target["section"], "entity": target["entity"],
+                    "url": document.url, "family": seed.family,
+                    "cached": cached, "status": status,
+                    "discovery_only": True, "accepted": 0,
+                })
+                continue
             candidates = extract_candidates(
                 target["section"],
                 seed.family,
