@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "snapshot_generated_at": "2026-11-29T13:07:03.415798+00:00",
+  "snapshot_generated_at": "2026-11-29T17:25:09.079778+00:00",
   "research_started_at": "2026-11-28T10:40:34.718911+00:00",
   "research_finished_at": "2026-11-28T11:00:45.055547+00:00",
   "profile": "deep",
@@ -116,12 +116,126 @@
         "base.gov.pt",
         "ted.europa.eu"
       ],
+      "procurement_bulletins_and_open_data": [
+        "boe.es",
+        "diariodarepublica.pt",
+        "dados.gov.pt"
+      ],
+      "financial_filings": [
+        "cnmv.es",
+        "cmvm.pt"
+      ],
       "cyber_security_public": [
         "incibe.es",
         "ccn-cert.cni.es",
         "cncs.gov.pt"
       ]
     },
+    "field_search_terms": {
+      "capabilities": [
+        "cybersecurity networking cloud",
+        "ciberseguridad redes nube",
+        "cibersegurança rede nuvem"
+      ],
+      "competitor_vendor_overlap": [
+        "portfolio",
+        "vendor",
+        "fabricante"
+      ],
+      "competitors": [
+        "competing vendors alternatives",
+        "competidores fabricantes",
+        "concorrentes fornecedores"
+      ],
+      "hiring_signals": [
+        "cybersecurity networking cloud jobs",
+        "empleo tecnología",
+        "emprego tecnologia"
+      ],
+      "identified_vendors": [
+        "technology vendor",
+        "fabricante tecnología",
+        "fabricante tecnologia"
+      ],
+      "products_platforms": [
+        "platform products datasheet",
+        "plataformas ficha técnica",
+        "plataformas tecnologia"
+      ],
+      "public_cases": [
+        "customer story",
+        "caso de éxito",
+        "caso de sucesso"
+      ],
+      "recent_signals": [
+        "news press release launch",
+        "novedades anuncios",
+        "notícias lançamento"
+      ],
+      "request_or_need": [
+        "licitación tecnología",
+        "concurso tecnologia",
+        "tender technology"
+      ],
+      "revenue": [
+        "annual report revenue",
+        "resultados ingresos",
+        "relatório receita"
+      ],
+      "services": [
+        "managed services",
+        "servicios",
+        "serviços"
+      ],
+      "specializations": [
+        "certification",
+        "especialización",
+        "especialização"
+      ],
+      "technology_signals": [
+        "cybersecurity networking cloud",
+        "ciberseguridad redes nube",
+        "cibersegurança rede nuvem"
+      ],
+      "use_cases": [
+        "customer story deployment",
+        "caso de uso solución",
+        "caso de sucesso solução"
+      ],
+      "vendor_relations": [
+        "partner",
+        "alianza",
+        "parceiro"
+      ],
+      "westcon_overlap": [
+        "partner",
+        "portfolio",
+        "fabricante"
+      ]
+    },
+    "source_lane_purposes": {
+      "spain_channel_press": "Prensa de canal española: pistas de alianzas, cartera y servicios; confirmar en fuente primaria.",
+      "portugal_channel_press": "Prensa de canal portuguesa: pistas ES/PT con comprobación de entidad y fecha.",
+      "cybersecurity_media": "Noticias sectoriales sobre productos, proyectos y tecnologías de seguridad.",
+      "technology_research": "Informes y materiales públicos sobre tendencias y arquitectura; comprobar metodología y fecha.",
+      "public_procurement": "Pliegos, anuncios y adjudicaciones de contratación pública estructurada.",
+      "procurement_bulletins_and_open_data": "Boletines oficiales y datos abiertos de contratación ES/PT.",
+      "financial_filings": "Información financiera publicada por supervisores oficiales de mercados.",
+      "cyber_security_public": "Organismos públicos de ciberseguridad para tendencias, riesgos y normativa técnica."
+    },
+    "query_allocation": "Por entidad se intercalan búsquedas de valores exactos, consultas con site:dominio de canales especializados, contexto y búsquedas generales. Se limita el número real por perfil y plazo; generar una consulta no significa ejecutarla.",
+    "acceptance_criteria": [
+      "El documento es recuperable y su URL supera controles de seguridad.",
+      "La fuente se atribuye a la entidad correcta (sin confundir homónimos ni países).",
+      "El contenido sostiene explícitamente el valor y campo concretos de la afirmación.",
+      "La evidencia conserva URL y contexto; una mención aislada, noticia de empleo o resultado de buscador no confirma una alianza."
+    ],
+    "rejection_criteria": [
+      "Resultado de búsqueda sin página recuperada o sin contexto suficiente.",
+      "Página de entidad homónima, geografía equivocada o fuente ajena al dato.",
+      "Relación inferida únicamente por coincidencia de tecnologías o palabras clave.",
+      "Documento inaccesible, fecha o unidad económica no sustentada."
+    ],
     "verification_steps": [
       "Priorizar el hueco por valor y posibilidad de verificación",
       "Abrir fuentes oficiales y referencias históricas en su contexto",
@@ -216,13 +330,3851 @@
     "definition": "La tasa usa campos declarados en el esquema canónico: vacío/previsto. El objetivo requiere simultáneamente un máximo del 10 % de campos vacíos y un máximo de 10 tareas abiertas por cada 100 campos declarados; esta segunda tasa es intensidad de deuda, no porcentaje de campos distintos. Los campos con valor pueden seguir sin acreditación; las tareas de verificación y derivación se conservan íntegramente y no se eliminan del backlog."
   },
   "search_provider_health": {},
+  "configured_first_party_leads": [
+    {
+      "section": "integrators",
+      "entity": "Kudelski Security",
+      "url": "https://kudelskisecurity.com/partnerships/technology-partnerships",
+      "scope": "global",
+      "reason": "Directorio de fabricantes y alianzas tecnológicas en la web oficial de Kudelski Security; revisar alcance geográfico de cada relación",
+      "registry": "official_partner_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "SITS Group",
+      "url": "https://sits.com/en/partner/",
+      "scope": "global",
+      "reason": "Página oficial de socios de SITS (dominio sits.com, no sits-group.com); cada marca se contrasta individualmente",
+      "registry": "official_partner_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Minsait",
+      "url": "https://www.minsait.com/es/nosotros/ecosistema-de-partners",
+      "scope": "ES",
+      "reason": "Directorio explícito de alianzas tecnológicas y marcas de Minsait; separar principales de especializadas",
+      "registry": "official_partner_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "SCC Spain",
+      "url": "https://www.es.scc.com/socios/",
+      "scope": "ES",
+      "reason": "Página de socios y acreditaciones de la propia filial española de SCC, no del catálogo de SCC UK",
+      "registry": "official_partner_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Inetum Spain",
+      "url": "https://www.inetum.com/es/es/about-us/partners-alliances.html",
+      "scope": "ES",
+      "reason": "Página de partners y alianzas de Inetum para el mercado español; comprobar cada relación específica",
+      "registry": "official_partner_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Ayesa",
+      "url": "https://www.ayesa.com/nosotros/alianzas/sap/",
+      "scope": "ES",
+      "reason": "Página oficial de alianza con SAP de Ayesa; no extender la relación a fabricantes no mencionados",
+      "registry": "official_partner_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Econocom Spain",
+      "url": "https://www.econocom.com/blog/econocom-group-consolidates-spain-apple-authorised-enterprise-reseller/",
+      "scope": "ES",
+      "reason": "Documento oficial que describe el estatus de Apple Enterprise Reseller en España; no implica otras relaciones",
+      "registry": "official_partner_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Econocom Spain",
+      "url": "https://www.econocom.com/impact/lg-electronics-actions-better-planet-2/",
+      "scope": "ES",
+      "reason": "Publicación de Econocom que menciona expresamente su colaboración con LG en el área audiovisual en España",
+      "registry": "official_partner_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "EET Portugal",
+      "url": "https://www.eetgroup.com/pt-pt/brands",
+      "scope": "PT",
+      "reason": "Listado oficial de marcas de EET Portugal; contrastar cada fabricante e idoneidad del portfolio",
+      "registry": "official_partner_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Ajoomal",
+      "url": "https://www.ajoomal.com/",
+      "scope": "ES",
+      "reason": "El menú Fabricantes enumera las marcas distribuidas en su web oficial",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Ajoomal",
+      "url": "https://www.ajoomal.com/gfi/",
+      "scope": "ES",
+      "reason": "Página de fabricante/productos GFI Software en el dominio oficial; no presupone linecard completo ni contratos vigentes",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Ajoomal",
+      "url": "https://www.ajoomal.com/engenius/",
+      "scope": "ES",
+      "reason": "Página de fabricante/productos EnGenius en el dominio oficial; contrastar vigencia y no inferir otras relaciones",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Infinigate",
+      "url": "https://www.infinigate.com/es/vendors/",
+      "scope": "ES",
+      "reason": "Catálogo territorial de fabricantes Infinigate España",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/productos/",
+      "scope": "ES",
+      "reason": "Directorio oficial de fabricantes de Arrow ECS España; cada marca requiere evidencia de catálogo",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/productos/f5-networks/",
+      "scope": "ES",
+      "reason": "Página oficial Arrow ECS España específica de F5; texto de distribución del canal EMEA observado, requiere extracción atómica",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/fabricantes-y-socios/todos-los-fabricantes/",
+      "scope": "ES",
+      "reason": "Índice oficial de fabricantes Esprinet España",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Ingram Micro",
+      "url": "https://es-new.ingrammicro.com/site/vendor/index",
+      "scope": "ES",
+      "reason": "Directorio español de fabricantes con entradas por marca",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "ALSO",
+      "url": "https://www.also.com/ec/cms5/2610/es_es/fabricantes/index.jsp",
+      "scope": "ES",
+      "reason": "Directorio ALSO Spain Technology; el listado dinámico puede requerir validación adicional",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.v-valley.com/es/soluciones/ciberseguridad/",
+      "scope": "ES",
+      "reason": "Fuente española de fabricantes identificados para ciberseguridad",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.v-valley.com/es/soluciones/infraestructura-de-redes-y-conectividad/",
+      "scope": "ES",
+      "reason": "Fuente española de fabricantes identificados para redes y conectividad",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.v-valley.com/es/vendor/ruckus/",
+      "scope": "ES",
+      "reason": "Página oficial V-Valley España sobre productos Ruckus; extraer relación exacta sin suponer pertenencia a Westcon",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "MCR",
+      "url": "https://www.mcr.com.es/marcas/",
+      "scope": "ES",
+      "reason": "Directorio oficial de marcas MCR; distinguir marcas vigentes y territorio",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Depau",
+      "url": "https://www.depau.es/marcas-disponibles",
+      "scope": "ES",
+      "reason": "Listado oficial de marcas en catálogo español",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Megasur",
+      "url": "https://www.megasur.es/list-brand",
+      "scope": "ES",
+      "reason": "Listado oficial de marcas Megasur; la accesibilidad HTTP debe comprobarse",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Infortisa",
+      "url": "https://www.infortisa.com/productos/",
+      "scope": "ES",
+      "reason": "Página oficial con relación explícita de fabricantes y catálogo de productos",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Niposom",
+      "url": "https://www.niposom.pt/",
+      "scope": "PT",
+      "reason": "Web oficial Portugal con navegación Marcas y fabricantes visibles en catálogo",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Globomatik",
+      "url": "https://www.globomatik.com/marcas",
+      "scope": "ES",
+      "reason": "Directorio oficial de marcas Globomatik; verificar cada nombre en la página de marcas actual",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Valorista",
+      "url": "https://valorista.com/",
+      "scope": "ES",
+      "reason": "Página española oficial con líneas Apple, Dell, HP, Asus y Lenovo; no inferir linecard completo",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Visiotech Security",
+      "url": "https://www.visiotechsecurity.com/es",
+      "scope": "ES",
+      "reason": "Web oficial de mayorista de seguridad; requiere identificación por marca",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Wifidom",
+      "url": "https://www.wifidom.com/fabricantes/",
+      "scope": "ES/PT",
+      "reason": "Lista oficial de fabricantes de redes y comunicaciones con marcas enumeradas; comprobar cada relación",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Zaltor",
+      "url": "https://zaltor.com/portfolio-soluciones-zaltor/",
+      "scope": "ES",
+      "reason": "Portafolio oficial de soluciones y fabricantes, edición española",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Zaltor",
+      "url": "https://zaltor.com/pt-pt/portefolio-de-solucoes/",
+      "scope": "PT",
+      "reason": "Portafolio oficial de soluciones y fabricantes, edición portuguesa",
+      "registry": "linecard_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Claranet",
+      "url": "https://www.claranet.com/es/servicios/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Claranet",
+      "url": "https://www.claranet.com/es/cloud-infra/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Claranet",
+      "url": "https://www.claranet.com/es/cybersecurity/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Axians",
+      "url": "https://www.axians.es/mantenimiento-y-servicios-gestionados/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Logicalis",
+      "url": "https://www.es.logicalis.com/es/soluciones-servicios/tecnologia/seguridad",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Logicalis",
+      "url": "https://www.es.logicalis.com/es/soluciones-y-servicios/servicios/cloud",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Logicalis",
+      "url": "https://www.es.logicalis.com/es/soluciones-servicios/data-analytics",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Logicalis",
+      "url": "https://www.es.logicalis.com/es/soluciones-servicios/servicios-gestionados",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Integrity360",
+      "url": "https://www.integrity360.com/es/managed-cyber-services",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Orange Cyberdefense",
+      "url": "https://www.orangecyberdefense.com/es/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Evolutio",
+      "url": "https://www.evolutio.com/soluciones/ciberseguridad/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Evolutio",
+      "url": "https://www.evolutio.com/soluciones/cloud-ai-platforms/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "NTT Data Spain",
+      "url": "https://es.nttdata.com/services/cybersecurity",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "NTT Data Spain",
+      "url": "https://es.nttdata.com/landings/ntt-data-es-cert",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Kyndryl",
+      "url": "https://www.kyndryl.com/es/es/services/network/managed",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Kyndryl",
+      "url": "https://www.kyndryl.com/es/es/services/cloud/managed",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Kyndryl",
+      "url": "https://www.kyndryl.com/es/es/services/cyber-resilience/security-operations",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Kyndryl",
+      "url": "https://www.kyndryl.com/es/es/services/cyber-resilience/zero-trust",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Nunsys",
+      "url": "https://www.nunsys.com/cybersoc/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Nunsys",
+      "url": "https://www.nunsys.com/soluciones/sistemas/soluciones-cloud/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "SEIDOR",
+      "url": "https://www.seidor.com/es-es/cloud/servicios-cloud",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "SEIDOR",
+      "url": "https://www.seidor.com/es-es/ciberseguridad/servicios-de-ciberseguridad",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Devoteam Portugal",
+      "url": "https://www.devoteam.com/pt/servicos/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Devoteam Portugal",
+      "url": "https://www.devoteam.com/pt/servicos/cybersecurity/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Devoteam Portugal",
+      "url": "https://www.devoteam.com/pt/servicos/dados/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "T-Systems Spain",
+      "url": "https://www.t-systems.com/es/es/cloud-services/solutions/cloud-managed-services",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://telefonicatech.com/soluciones",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Orange Business Spain",
+      "url": "https://www.orange-business.com/es-es/soluciones/security",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Orange Business Spain",
+      "url": "https://www.orange-business.com/es-es/soluciones/cloud",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Orange Business Spain",
+      "url": "https://www.orange-business.com/es-es/soluciones/internet-networks",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "integrators",
+      "entity": "Orange Business Spain",
+      "url": "https://www.orange-business.com/es-es/experiencia/digital-infrastructure/redes-en-nube",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Globomatik",
+      "url": "https://www.globomatik.com/servicios-destacados",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Globomatik",
+      "url": "https://www.globomatik.com/para-fabricantes",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    },
+    {
+      "section": "distributors",
+      "entity": "Wifidom",
+      "url": "https://www.wifidom.com/empresa/",
+      "scope": "sin especificar",
+      "reason": "Fuente primaria para comprobar el campo.",
+      "registry": "official_service_source_leads"
+    }
+  ],
   "executed_query_examples": [],
+  "executed_query_log": [],
+  "executed_query_log_count": 0,
+  "executed_query_log_truncated": false,
   "executed_query_log_available": false,
+  "source_attempt_log": [
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://en.wikipedia.org/wiki/Atlanta",
+      "host": "en.wikipedia.org",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://travel.usnews.com/Atlanta_GA/Things_To_Do/",
+      "host": "travel.usnews.com",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='travel.usnews.com', port=443): Max retries exceeded with "
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://www.tripadvisor.com.mx/Attractions-g60898-Activities-Atlanta_Georgia.html",
+      "host": "www.tripadvisor.com.mx",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://www.tripadvisor.es/Attractions-g60898-Activities-Atlanta_Georgia.html",
+      "host": "www.tripadvisor.es",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://pt.wikipedia.org/wiki/Atlanta",
+      "host": "pt.wikipedia.org",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://www.imdb.com/title/tt4288182",
+      "host": "www.imdb.com",
+      "source_family": "official",
+      "status": 202,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://turismo.org/atlanta/",
+      "host": "turismo.org",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://stackoverflow.com/questions/37001004/facebook-login-message-url-blocked-this-redirect-failed-because-the-redirect",
+      "host": "stackoverflow.com",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://stackoverflow.com/questions/5023602/facebook-share-link-can-you-customize-the-message-body-text",
+      "host": "stackoverflow.com",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://www.paypal-community.com/t5/Security-and-Fraud/Scam-Facebook-Marketplace/td-p/3185305",
+      "host": "www.paypal-community.com",
+      "source_family": "analyst",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.paypal-community.com', port=443): Max retries exceeded"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://www.answers.microsoft.com/ja-jp/windows/forum/windows_7-security/ÃƒÂ£Ã†â€™ÃƒÂ¢Ã‚Â£ÃƒÂ£Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÂ£Ã¢â‚¬Å¡ÃƒÂ¢Ã‚Â¦ÃƒÂ£Ã†â€™ÃƒÂ¢Ã‚Â£ÃƒÂ£Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÂ£Ã¢â‚¬Å¡ÃƒÂ¢Ã‚Â¼ÃƒÂ£Ã†â€™ÃƒÂ¢Ã‚Â£ÃƒÂ£Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¥Ã‚Â¡ÃƒÂ£Ã¢â‚¬Å¡ÃƒÂ¢Ã‚Â¶ÃƒÂ£Ã†â€™ÃƒÂ¢Ã‚Â£ÃƒÂ£Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÂ£Ã¢â‚¬Å¡ÃƒÂ¢Ã‚Â¼ÃƒÂ£Ã†â€™ÃƒÂ¢Ã‚Â£ÃƒÂ£Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¥Ã‚Â¡ÃƒÂ£Ã¢â‚¬Å¡ÃƒÂ¢Ã‚Â¢/7ffe7a9b-d0cf-454c-b3db-731542747656",
+      "host": "www.answers.microsoft.com",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://www.answers.microsoft.com/ja-jp/windows/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â©ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€",
+      "host": "www.answers.microsoft.com",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://www.microsoft.com/en-us/about/office-locations",
+      "host": "www.microsoft.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://www.mapquest.com/us/washington/microsoft-corporation-12544878",
+      "host": "www.mapquest.com",
+      "source_family": "official",
+      "status": 202,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-redmond/",
+      "host": "www.microsoft.com",
+      "source_family": "analyst",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://www.google.com/maps/search/One%20Microsoft%20Way%2C%20Redmond%2C%20Washington%2C%2098052-7329%2C%20United%20States",
+      "host": "www.google.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://www.mapquest.com/us/washington/redmond/98052-6399/1-microsoft-way-47.63921,-122.12971",
+      "host": "www.mapquest.com",
+      "source_family": "official",
+      "status": 202,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://www.chamberofcommerce.com/business-directory/washington/redmond/miscellaneous/1336525518-microsoft-headquarters",
+      "host": "www.chamberofcommerce.com",
+      "source_family": "financial",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
+      "url": "https://news.microsoft.com/redmond-campus/",
+      "host": "news.microsoft.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQUWY0SkhBTlp4ZzVIVEp1eHJyWWVLNjBPTTJ1a0dOdFVVM0dYZlEzWEExVHp5Rngtd0g1X2g1MHE0TUlzM0t5dDlfdUkyb3dKc25LQl9kckdMM3lacEJBOTlMLTBpT0UySkM2bFpvM1ZPVTNTMkxoTG1HV2JoZThDLUhfNzh5MVNmN1BiZ1FFZUpVNHV1bTNqUm1uV1Q5SXFRakhPNFRKTmROY2N2WXJQNmg5aHpNa3g3bkpaNlRCQjAwZFFoSG5PSklmXy1RQ0lLSi16TmF0OTM4VjFtc1VtSkRDWG40aW9UakJaR0pCb2g?oc=5&hl=es-419&gl=US&ceid=US:es-419",
+      "host": "news.google.com",
+      "source_family": "news",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/es/services.html",
+      "host": "www.arrow.com",
+      "source_family": "services",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='www.arrow.com', port=443): Max retries exceeded with url:"
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/",
+      "host": "www.arrow.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 4,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/arrow-channel-advisor/arrow-amplia-su-acuerdo-de-distribucion-con-palo-alto-networks-a-espana-y-portugal/",
+      "host": "www.arrow.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/arrow-channel-advisor/arrow-gana-el-premio-distribuidor-del-a%C3%B1o-2025-de-checkpoint/",
+      "host": "www.arrow.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 3,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.also.com/ec/cms5/es_2610/2610/also-spain-technology/hazte-cliente-de-also/index.jsp",
+      "host": "www.also.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/soluciones/cloud/",
+      "host": "www.arrow.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.extremenetworks.com/resources/case-study/fgcu-campus-networking-with-extreme-fabric-cloud-and-trusted-support",
+      "host": "www.extremenetworks.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.also.com/ec/cms5/2610/es_es/cloud_y_plataformas/cloud_marketplace/cloud_marketplace/index.jsp",
+      "host": "www.also.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 4,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.also.com/ec/cms5/en_6000/6000/",
+      "host": "www.also.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://multimac.pt/servicos-e-solucoes/",
+      "host": "multimac.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/plataformas/arrowsphere-cloud/",
+      "host": "www.arrow.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 8,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/platforms/arrowsphere-cloud/assistant/",
+      "host": "www.arrow.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 6,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/plataformas/customer-portal/",
+      "host": "www.arrow.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 3,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/como-construimos-mercados/",
+      "host": "www.arrow.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 6,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/soluciones/artificial-intelligence/",
+      "host": "www.arrow.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 7,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/soluciones/data-intelligence/",
+      "host": "www.arrow.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 6,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/soluciones/modern-data-center/",
+      "host": "www.arrow.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 6,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/soluciones/seguridad/",
+      "host": "www.arrow.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 6,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/soluciones/distribuidores-de-valor-anadido/",
+      "host": "www.arrow.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 8,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Arrow ECS",
+      "url": "https://www.arrow.com/globalecs/es/soluciones/fabricantes/",
+      "host": "www.arrow.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 3,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://partners.amazonaws.com/partners/0010L00001kWNvDQAW/Marino%20Software",
+      "host": "partners.amazonaws.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://aws.amazon.com/es/blogs/apn/",
+      "host": "aws.amazon.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://www.itreseller.es/",
+      "host": "www.itreseller.es",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://www.audiocodes.com/partners/locators/channel-partner-locator/global",
+      "host": "www.audiocodes.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://www.checkpoint.com/es/partners/global-systems-integrators/",
+      "host": "www.checkpoint.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://www.firemon.com/partners/find-a-partner",
+      "host": "www.firemon.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://www.zscaler.com/partners",
+      "host": "www.zscaler.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://www.devoteam.com/es/expert-view/que-hace-devoteam-servicios-partners-capacidades-ia/",
+      "host": "www.devoteam.com",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://forums.starcitizenbase.com/topic/23067-a-list-of-the-uec-buy-price-of-most-in-game-ships/",
+      "host": "forums.starcitizenbase.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://forums.starcitizenbase.com/topic/22418-tm-tflight-hotas-x/",
+      "host": "forums.starcitizenbase.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://marketplace.microsoft.com/en-us/product/office/wa200011055?tab=overview",
+      "host": "marketplace.microsoft.com",
+      "source_family": "technology",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://marketplace.microsoft.com/en-us/product/offi"
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/download-office",
+      "host": "www.microsoft.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://www.microsoft.com/el-gr/microsoft-365/free-office-online-for-the-web",
+      "host": "www.microsoft.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://learn.microsoft.com/en-us/office/client-developer/word/word-home",
+      "host": "learn.microsoft.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://support.microsoft.com/fi-fi/word/training/create-a-document-in-word",
+      "host": "support.microsoft.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/5657150/just-installed-office-home-2024-but-i-dont-see-how",
+      "host": "learn.microsoft.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/save-new-files-automatically-to-the-cloud-in-word-for-windows/4445216",
+      "host": "techcommunity.microsoft.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://support.microsoft.com/en-us/office/lifecycle/officeinstall/install-office-2007",
+      "host": "support.microsoft.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://developer.microsoft.com/en-us/graph/developer.microsoft.com/pt-br/microsoft-365/dev-program",
+      "host": "developer.microsoft.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://apps.microsoft.com/detail/9nsgm705mqwc?hl=en-US&gl=US",
+      "host": "apps.microsoft.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://finance.yahoo.com/quote/IBM/?guccounter=1",
+      "host": "finance.yahoo.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://www.marketwatch.com/investing/stock/ibm",
+      "host": "www.marketwatch.com",
+      "source_family": "financial",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 401 Client Error: HTTP Forbidden for url: https://www.marketwatch.com/investing/stock/ibm"
+    },
+    {
+      "section": "integrators",
+      "entity": "Marino Software",
+      "url": "https://stockanalysis.com/stocks/ibm/",
+      "host": "stockanalysis.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.itreseller.es/distribucion/2020/02/ireo-se-convierte-en-mayorista-para-espana-y-portugal-de-ping-identity",
+      "host": "www.itreseller.es",
+      "source_family": "analyst",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.ireo.com/",
+      "host": "www.ireo.com",
+      "source_family": "analyst",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.atom.com/name/Ireo"
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://multimac.pt/servicos-e-solucoes/",
+      "host": "multimac.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://multimac.pt/solucoes-documentais/",
+      "host": "multimac.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://multimac.pt/solucoes-visuais/",
+      "host": "multimac.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.also.com/ec/cms5/2610/es_es/cloud_y_plataformas/cloud_marketplace/cloud_marketplace/index.jsp",
+      "host": "www.also.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 4,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.also.com/ec/cms5/en_6000/6000/",
+      "host": "www.also.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.tdsynnex.com/eu/es/es/partnerfirst.html",
+      "host": "www.tdsynnex.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.itreseller.es/cloud",
+      "host": "www.itreseller.es",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 3,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.itreseller.es/content-marketing",
+      "host": "www.itreseller.es",
+      "source_family": "analyst",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.itreseller.es/it-television/2026/11/corrientes-clave-en-torno-a-las-tecnologias-cloud-para-2027-a-debate?s=pitr",
+      "host": "www.itreseller.es",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 3,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.itreseller.es/distribucion/2019/12/ireo-completa-su-oferta-de-valor-de-soluciones-de-networking-con-tplink",
+      "host": "www.itreseller.es",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 5,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.itreseller.es/content-marketing/2026/10/dlink-nuclias-unity-una-plataforma-cloud-que-simplifica-la-gestion-de-redes-empresariales",
+      "host": "www.itreseller.es",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.itreseller.es/content-marketing/2026/09/claves-para-que-el-canal-lidere-la-transformacion-de-la-nube-en-espana",
+      "host": "www.itreseller.es",
+      "source_family": "analyst",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.itreseller.es/it-television/2026/03/presente-y-futuro-del-sector-de-las-redes-empresariales-a-debate",
+      "host": "www.itreseller.es",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://multimac.pt/solucoes-de-impressao/",
+      "host": "multimac.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://multimac.pt/marketing/",
+      "host": "multimac.pt",
+      "source_family": "analyst",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://multimac.pt/noticias/",
+      "host": "multimac.pt",
+      "source_family": "news",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.also.com/ec/cms5/es_2610/2610/also-spain-technology/hazte-cliente-de-also/index.jsp",
+      "host": "www.also.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.also.com/ec/cms5/2610/es_es/fabricantes/index.jsp",
+      "host": "www.also.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "IREO",
+      "url": "https://www.also.com/ec/cms5/2610/es_es/cloud_y_plataformas/cloud_y_plataformas/index.jsp",
+      "host": "www.also.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 4,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.exclusive-networks.com/cybersecurity/services/partner-enablement",
+      "host": "www.exclusive-networks.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.exclusive-networks.com/cybersecurity/services/partner-portal-and-self-service-tools",
+      "host": "www.exclusive-networks.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.integrity360.com/es/partners",
+      "host": "www.integrity360.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://xmcyber.com/case-studies/",
+      "host": "xmcyber.com",
+      "source_family": "cases",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='xmcyber.com', port=443): Max retries exceeded with url: /"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://xmcyber.com/wp-content/uploads/2026/08/Mobilization-Ebook.pdf",
+      "host": "xmcyber.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "unsupported-content-type:application/pdf"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://xmcyber.com/",
+      "host": "xmcyber.com",
+      "source_family": "financial",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://xmcyber.com/about-us/investors",
+      "host": "xmcyber.com",
+      "source_family": "financial",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='xmcyber.com', port=443): Max retries exceeded with url: /"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://xmcyber.com/about/investors",
+      "host": "xmcyber.com",
+      "source_family": "financial",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='xmcyber.com', port=443): Max retries exceeded with url: /"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.xm.com/es",
+      "host": "www.xm.com",
+      "source_family": "analyst",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.xm.com/es"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://my.xm.com/es/member/login",
+      "host": "my.xm.com",
+      "source_family": "analyst",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://my.xm.com/es/member/login"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://my.xmglobal.com/member/login",
+      "host": "my.xmglobal.com",
+      "source_family": "analyst",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://my.xmglobal.com/member/login"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.xm.com.co/node",
+      "host": "www.xm.com.co",
+      "source_family": "analyst",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://my.xm.com/es/en/member/login",
+      "host": "my.xm.com",
+      "source_family": "analyst",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://my.xm.com/es/en/member/login"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.xm.com/",
+      "host": "www.xm.com",
+      "source_family": "analyst",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.xm.com/"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://social.xm.com/",
+      "host": "social.xm.com",
+      "source_family": "analyst",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://my.xm.com/copy-trading"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://xmcyber.com/annual-report",
+      "host": "xmcyber.com",
+      "source_family": "financial",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='xmcyber.com', port=443): Max retries exceeded with url: /"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://xmcyber.com/partner/",
+      "host": "xmcyber.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://telefonicatech.com/actualidad/redes-privadas-5g-nokia",
+      "host": "telefonicatech.com",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.ruckusnetworks.com/resources/case-studies/mahou-san-miguel/",
+      "host": "www.ruckusnetworks.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.ruckusnetworks.com/resources/case-studies/andreu-world/",
+      "host": "www.ruckusnetworks.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://partner.stratus.com/directory/search?f0=Markets+Served&f0v0=Spain",
+      "host": "partner.stratus.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.exclusive-networks.com/alliances",
+      "host": "www.exclusive-networks.com",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.exclusive-networks.com/alliances"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.exclusive-networks.com/ecosystem/partners",
+      "host": "www.exclusive-networks.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.exclusive-networks.com/find-a-partner",
+      "host": "www.exclusive-networks.com",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.exclusive-networks.com/find-a-partner"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.exclusive-networks.com/partner",
+      "host": "www.exclusive-networks.com",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.exclusive-networks.com/partner"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.exclusive-networks.com/partner-locator",
+      "host": "www.exclusive-networks.com",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.exclusive-networks.com/partner-locator"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.exclusive-networks.com/ecosystem/partners",
+      "host": "www.exclusive-networks.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.ingecom.net/alliances",
+      "host": "www.ingecom.net",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.ingecom.net/alliances"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.ingecom.net/find-a-partner",
+      "host": "www.ingecom.net",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.ingecom.net/find-a-partner"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.ingecom.net/partner",
+      "host": "www.ingecom.net",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.ingecom.net/?page_id=4733"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.ingecom.net/partner-locator",
+      "host": "www.ingecom.net",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.ingecom.net/partner-locator"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.ingecom.net/partners",
+      "host": "www.ingecom.net",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.ingecom.net/partners"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.integrity360.com/alliances",
+      "host": "www.integrity360.com",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.integrity360.com/alliances"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.integrity360.com/find-a-partner",
+      "host": "www.integrity360.com",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.integrity360.com/find-a-partner"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.integrity360.com/partner",
+      "host": "www.integrity360.com",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.integrity360.com/partner"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.integrity360.com/partner-locator",
+      "host": "www.integrity360.com",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.integrity360.com/partner-locator"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://www.integrity360.com/partners",
+      "host": "www.integrity360.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://xmcyber.com/actualidad",
+      "host": "xmcyber.com",
+      "source_family": "news",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='xmcyber.com', port=443): Max retries exceeded with url: /"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://xmcyber.com/alianzas",
+      "host": "xmcyber.com",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='xmcyber.com', port=443): Max retries exceeded with url: /"
+    },
+    {
+      "section": "manufacturers",
+      "entity": "XM Cyber",
+      "url": "https://xmcyber.com/alliances",
+      "host": "xmcyber.com",
+      "source_family": "partners",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='xmcyber.com', port=443): Max retries exceeded with url: /"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/en/careers/inside-edp/diversity-and-inclusion",
+      "host": "edp.com",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/en/careers/inside-edp/diversity-and-inclusion/shementors",
+      "host": "edp.com",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/en/careers/job-opportunities/start-your-career/student-ambassadors",
+      "host": "edp.com",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/en/careers/inside-edp/meet-our-teams",
+      "host": "edp.com",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://jobs.edp.com/",
+      "host": "jobs.edp.com",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/en/media/news",
+      "host": "edp.com",
+      "source_family": "news",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/en/what-we-do/networks",
+      "host": "edp.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/es/user/login",
+      "host": "edp.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/es/user/login",
+      "host": "edp.com",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/en",
+      "host": "edp.com",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://login.edp.pt/",
+      "host": "login.edp.pt",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://www.edp.com.br/",
+      "host": "www.edp.com.br",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edpuniversity.edu/saberespoder/",
+      "host": "edpuniversity.edu",
+      "source_family": "careers",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://edpuniversity.edu/saberespoder/"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://empresas.edpenergia.es/?lang=es",
+      "host": "empresas.edpenergia.es",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://www.gq.com.mx/articulo/que-significa-edp-edc-y-edt-en-perfumes-cuales-son-las-diferencias",
+      "host": "www.gq.com.mx",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://studentlive.edpuniversity.edu/cmcportal/",
+      "host": "studentlive.edpuniversity.edu",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://es.wikipedia.org/wiki/EDP_(empresa)",
+      "host": "es.wikipedia.org",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edpuniversity.edu/",
+      "host": "edpuniversity.edu",
+      "source_family": "careers",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://edpuniversity.edu/"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://www.edpsoccer.com/page/home",
+      "host": "www.edpsoccer.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/en",
+      "host": "edp.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/actualidad",
+      "host": "edp.com",
+      "source_family": "news",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://edp.com/404?/actualidad"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/architecture",
+      "host": "edp.com",
+      "source_family": "technology",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://edp.com/404?/architecture"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/architectures",
+      "host": "edp.com",
+      "source_family": "technology",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://edp.com/404?/architectures"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/careers",
+      "host": "edp.com",
+      "source_family": "careers",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://edp.com/404?/careers"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/carreiras",
+      "host": "edp.com",
+      "source_family": "careers",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://edp.com/404?/carreiras"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/case-studies",
+      "host": "edp.com",
+      "source_family": "cases",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/casos",
+      "host": "edp.com",
+      "source_family": "cases",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/clientes",
+      "host": "edp.com",
+      "source_family": "cases",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/cloud",
+      "host": "edp.com",
+      "source_family": "services",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/customer-stories",
+      "host": "edp.com",
+      "source_family": "cases",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/customers",
+      "host": "edp.com",
+      "source_family": "cases",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/cybersecurity",
+      "host": "edp.com",
+      "source_family": "services",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/empleo",
+      "host": "edp.com",
+      "source_family": "careers",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/emprego",
+      "host": "edp.com",
+      "source_family": "careers",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/feed",
+      "host": "edp.com",
+      "source_family": "news",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/industrias",
+      "host": "edp.com",
+      "source_family": "cases",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/industries",
+      "host": "edp.com",
+      "source_family": "cases",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/insights",
+      "host": "edp.com",
+      "source_family": "news",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/jobs",
+      "host": "edp.com",
+      "source_family": "careers",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_private",
+      "entity": "EDP",
+      "url": "https://edp.com/managed-services",
+      "host": "edp.com",
+      "source_family": "services",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.reddit.com/r/xboxone/comments/a7h602/is_there_a_way_to_get_the_pornhub_app_on_xbox_one/",
+      "host": "www.reddit.com",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Blocked for url: https://www.reddit.com/r/xboxone/comments/a7h602/is_th"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.reddit.com/r/Louisiana/comments/102zcly/does_vpn_bypass_pornhub_age_verification/",
+      "host": "www.reddit.com",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://bettertomorrows.org/pine-ridge-gardens/",
+      "host": "bettertomorrows.org",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://bettertomorrows.org/pine-ridge-gardens/"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://social.microsoft.com/Forums/en-US/29c7f53b-8ad4-4a9f-ad2b-487d5525b3ea/comparing-cells-between-rows-and-summing-them",
+      "host": "social.microsoft.com",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://learn.microsoft.com/en-us/archive/msdn-techn"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://social.microsoft.com/Forums/en-US/62f7c7d8-3382-4a0d-b71e-9952574a9c68/yammer-api-to-fetch-all-messages-for-a-group",
+      "host": "social.microsoft.com",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.microsoft.com/en-us/about/office-locations",
+      "host": "www.microsoft.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.mapquest.com/us/washington/microsoft-corporation-12544878",
+      "host": "www.mapquest.com",
+      "source_family": "official",
+      "status": 202,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_campus",
+      "host": "en.wikipedia.org",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.chamberofcommerce.com/business-directory/washington/redmond/miscellaneous/1336525518-microsoft-headquarters",
+      "host": "www.chamberofcommerce.com",
+      "source_family": "financial",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.businessyab.com/",
+      "host": "www.businessyab.com",
+      "source_family": "financial",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://news.microsoft.com/redmond-campus/",
+      "host": "news.microsoft.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.mapquest.com/us/washington/redmond/98052-6399/1-microsoft-way-47.63921,-122.12971",
+      "host": "www.mapquest.com",
+      "source_family": "official",
+      "status": 202,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-redmond/",
+      "host": "www.microsoft.com",
+      "source_family": "analyst",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.google.com/maps/search/One%20Microsoft%20Way%2C%20Redmond%2C%20Washington%2C%2098052-7329%2C%20United%20States",
+      "host": "www.google.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://chatgpt.com/es-ES/",
+      "host": "chatgpt.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://openai.com/index/chatgpt/",
+      "host": "openai.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://openai.com/es-ES/index/chatgpt/",
+      "host": "openai.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://learn.chatgpt.com/docs/web",
+      "host": "learn.chatgpt.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://platform.openai.com/onboarding?app=chat",
+      "host": "platform.openai.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://en.wikipedia.org/wiki/ChatGPT",
+      "host": "en.wikipedia.org",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://chatgpt.com/auth/?locale=es-ES",
+      "host": "chatgpt.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://parkroyal.estate/business/ajm-healthcare-limited/",
+      "host": "parkroyal.estate",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://parkroyal.estate/business/ajm-healthcare-lim"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.lnwh.nhs.uk/wheelchair-service-in-brent-and-ealing/",
+      "host": "www.lnwh.nhs.uk",
+      "source_family": "services",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.ajmhealthcare.com/local-service-centres/camden-islington/contact/",
+      "host": "www.ajmhealthcare.com",
+      "source_family": "services",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "RetryError: HTTPSConnectionPool(host='www.ajmhealthcare.com', port=443): Max retries exceeded with u"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://mynextoffice.co.uk/property/abbey-road-park-royal-london-nw10/",
+      "host": "mynextoffice.co.uk",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.192.com/places/nw/nw10-7/nw10-7xf/",
+      "host": "www.192.com",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.192.com/places/nw/nw10-7/nw10-7xf/"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://london.cylex-uk.co.uk/company/ajm-healthcare-26691101.html",
+      "host": "london.cylex-uk.co.uk",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://london.cylex-uk.co.uk/company/ajm-healthcare"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://open.endole.co.uk/explorer/postcode/nw10-7xf",
+      "host": "open.endole.co.uk",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://open.endole.co.uk/explorer/postcode/nw10-7xf"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.streetlist.co.uk/nw/nw10/nw10-7/nw10-7xf",
+      "host": "www.streetlist.co.uk",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.streetlist.co.uk/nw/nw10/nw10-7/nw10-7xf"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.google.com/maps/@36.6802396,-78.3386966,11z",
+      "host": "www.google.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.answers.microsoft.com/ja-jp/windows/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¯ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â°ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¹Ã…â€œÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢/16dff18c-e58a-41ce-9bdd-627b4cf0c2cc",
+      "host": "www.answers.microsoft.com",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://bettertomorrows.org/",
+      "host": "bettertomorrows.org",
+      "source_family": "official",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://bettertomorrows.org/"
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://chatgpt.com/",
+      "host": "chatgpt.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Concejalía Delegada de Hacienda de Adeje",
+      "url": "https://www.abbeyroad.com/",
+      "host": "www.abbeyroad.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://academy.tdsynnex.com/es/category/amazon-web-services-aws/security/",
+      "host": "academy.tdsynnex.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://hub.tdsynnex.com/es/aws/dsor/",
+      "host": "hub.tdsynnex.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://www.itchannel.pt/news/distribuicao",
+      "host": "www.itchannel.pt",
+      "source_family": "news",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://academy.tdsynnex.com/",
+      "host": "academy.tdsynnex.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://hub.tdsynnex.com/es/advancedsolutions/security/",
+      "host": "hub.tdsynnex.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 5,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPUGxCcWc4TlhGMWRway1IdzFwVTJFVmZUTXEzTUJCbXhRM1FoWnFsVktuNVdUSjRXa3l4djV4dnMyYzVTZXd0SHVuVlZlMGhjaGlPZHF4VXR5Y1NXUUVqWl9WYkNfaU9ta0Fya1Fla2VrdTBGZTRyOWdCVVNmd0p4UkVOc19zR3hYaU9CMHJ3MXhsS2IwZFhEanVKN3BLRmF0YTViQUJHY3cwNDl3SkJ6dkRuWUZwaXdERi03ZGpxTFlZcEI0b0VaS1c1U2VsSm5nclE?oc=5&hl=es-419&gl=US&ceid=US:es-419",
+      "host": "news.google.com",
+      "source_family": "news",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOb2FkNzRGM2o2RFhRMlhxUDhaQkxnZFRDZG05RmVnUk92ZUp3azdIaTQwbElQS3kzTnE3RHJMZTBKYURRRElEN1E1Sk9KUXpVcmZwSGlpZkdhTWdVNjUyUHFVU3ZJYktXbm5wR0IzWWRqUWhmWWVTREZaYktQYlZGMDRSZ3hMbVJpLW1tTWVrakxKajN2MjVEQXNRMnp4RGtOT2UteFBwVWZvVlRfUWRENThTTTNQV2ZKM1BNRDVvWFRNOW85M0xKX1BXRlJVU1o0VTVZ?oc=5&hl=es-419&gl=US&ceid=US:es-419",
+      "host": "news.google.com",
+      "source_family": "news",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOTZKbEZjX1E5d285V1hrRG1YUjhWYzlhNUljczBUa1pUXzRFZHpMczdhejBlQkgzdnh6UmxvcVBxQXFEck9GR1hWeHhzazNoZTV3UFpYZ2I2ckUtdmpBZ2tLUXA5NjltUV80U3NpTy1FRU1vLW9oZXJiZzFZSjFoa2dQUnFGdWZXck1DU2lacmNCanhZSW1OQ2tvYjBKbnktUzdncDBfUWlTOTlFaXk2bzR6WDZKX2JxZGJBd3JBZW4wRWFoOEdpeWZmbUxZa0I5ZWtuSDhxdw?oc=5&hl=es-419&gl=US&ceid=US:es-419",
+      "host": "news.google.com",
+      "source_family": "news",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://academy.tdsynnex.com/es/category/amazon-web-services-aws/networking-and-content-delivery/",
+      "host": "academy.tdsynnex.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://academy.tdsynnex.com/es/category/palo-alto-networks/identity-security/",
+      "host": "academy.tdsynnex.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://academy.tdsynnex.com/es/category/palo-alto-networks/network-security/",
+      "host": "academy.tdsynnex.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://academy.tdsynnex.com/es/vendor/amazon-web-services-aws/training/",
+      "host": "academy.tdsynnex.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://academy.tdsynnex.com/es/vendor/palo-alto-networks/training/",
+      "host": "academy.tdsynnex.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://hub.tdsynnex.com/advancedsolutions/security/",
+      "host": "hub.tdsynnex.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 3,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://hub.tdsynnex.com/aws-blog/",
+      "host": "hub.tdsynnex.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://hub.tdsynnex.com/aws/cloud-labs/",
+      "host": "hub.tdsynnex.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://hub.tdsynnex.com/aws/dsor/",
+      "host": "hub.tdsynnex.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://hub.tdsynnex.com/aws/technical-practice-security/",
+      "host": "hub.tdsynnex.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 3,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://hub.tdsynnex.com/aws/trusted-partner/",
+      "host": "hub.tdsynnex.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://hub.tdsynnex.com/be/aws/trusted-partner/",
+      "host": "hub.tdsynnex.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "url": "https://hub.tdsynnex.com/es/aws/accelerate/",
+      "host": "hub.tdsynnex.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 4,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/partners/success/ekon-acens/",
+      "host": "aws.amazon.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://telefonicatech.com/actualidad/redes-privadas-5g-nokia",
+      "host": "telefonicatech.com",
+      "source_family": "careers",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://telefonicatech.com/actualidad/solucion-de-ciberseguridad-akamai-guardicore-segmentation",
+      "host": "telefonicatech.com",
+      "source_family": "services",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "domain-circuit-open"
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://www.f5.com/case-studies",
+      "host": "www.f5.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://jobs.telefonica.com/sitemap.xml",
+      "host": "jobs.telefonica.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://press.orange-business.com/en/",
+      "host": "press.orange-business.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://www.f5.com/es_es/company/blog/f5-distributed-cloud-services-sees-tremendous-momentum-stopping-20-billion-malicious-attacks",
+      "host": "www.f5.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://jobs.telefonica.com/errorpage/?errortype=404",
+      "host": "jobs.telefonica.com",
+      "source_family": "financial",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/products/?nc2=h_ql_prod",
+      "host": "aws.amazon.com",
+      "source_family": "technology",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/solutions/?nc2=h_ql_sol",
+      "host": "aws.amazon.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/partners/?nc2=h_ql_pn",
+      "host": "aws.amazon.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/customer-enablement/?nc2=h_ql_ce",
+      "host": "aws.amazon.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/products/?nc2=h_mo",
+      "host": "aws.amazon.com",
+      "source_family": "technology",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/solutions/?nc2=h_mo",
+      "host": "aws.amazon.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/solutions/case-studies/?nc2=h_mo",
+      "host": "aws.amazon.com",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/partners/?nc2=h_mo",
+      "host": "aws.amazon.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/partners/",
+      "host": "aws.amazon.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/partners/apn-journal/",
+      "host": "aws.amazon.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/partners/success/",
+      "host": "aws.amazon.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/what-is-cloud-computing/?nc1=f_cc",
+      "host": "aws.amazon.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/what-is/machine-learning/?nc1=f_cc",
+      "host": "aws.amazon.com",
+      "source_family": "financial",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "integrators",
+      "entity": "acens / Telefónica Tech",
+      "url": "https://aws.amazon.com/es/solutions/?nc1=f_cc",
+      "host": "aws.amazon.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/fabricantes-y-socios/todos-los-fabricantes/",
+      "host": "www.esprinet.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.v-valley.com/es/soluciones/ciberseguridad/",
+      "host": "www.v-valley.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.v-valley.com/es/soluciones/infraestructura-de-redes-y-conectividad/",
+      "host": "www.v-valley.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.v-valley.com/es/catalogo-de-soluciones-kit-digital/ciberseguridad/",
+      "host": "www.v-valley.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.v-valley.com/es/vendor/ruckus/",
+      "host": "www.v-valley.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxQUGMxZGFHS0dkQzdPRVIzdjV4aVc4YUJhdVpsOWpuNEs4d3VmUEV6dlJNZ3g2VG42Z3RNcUpzRXdrS3A2cndreTJFaHNpMmZqREZYZEdsaW1ULTdtQmk2VEZxTVlTc1docTgwLUxWVFFDMTlnaEdnQkotV2NzbW1obmZQZ3VaYXhtWnZkZExXQU1IYk4tSlFOVkJXX09fTXhtYzNpb0EzbE1pYnlaUFBZazYyOUtUb3plcHNtbjYxNzhDSlRrSVJxcWZTX2I4V3NIbEw4Y1ROOFlmYWFwaFgzNlZYSFlhN0JDNmFlTGxTQU1HV0x5b2NldUg5bVNlSVcwYmNVRFN4Ui1Odm0zczhEVXoyMNIBmAJBVV95cUxPMFljQmtYSXZZR3FHOGRuUUQ5aDFBYXdIX0wzNzFxdG1TYVNnNTZ5TWNITnIyMEZnaVBDN0QwRW1",
+      "host": "news.google.com",
+      "source_family": "news",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/",
+      "host": "www.esprinet.com",
+      "source_family": "analyst",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYnJnR0FENnhEamhyV2tHRkxZVnNnZDEwdzN2aThFVW1LNXlDd0lhOWRUWnJsbEZ1REdUZ1JnSHNvU3Q2bGdmR3FNVDdJMFFiTzh5YjdRMmJQdmlLQ01OclpZZExxYnFtd0doQWpScmZjRHU0S0djaFJNMEhxYlZDLUp3NmRyb3RGZkc4SVlkV0JSNHlpdXRmVUYtMDJDOHhrSVBhRFBPRQ?oc=5&hl=es-419&gl=US&ceid=US:es-419",
+      "host": "news.google.com",
+      "source_family": "news",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/pt/fabricantes/todos-os-fabricantes/",
+      "host": "www.esprinet.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/productos/?set=hom",
+      "host": "www.esprinet.com",
+      "source_family": "technology",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/productos/?set=off",
+      "host": "www.esprinet.com",
+      "source_family": "technology",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/productos/?set=sol",
+      "host": "www.esprinet.com",
+      "source_family": "technology",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/fabricantes-y-socios/",
+      "host": "www.esprinet.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/fabricantes-y-socios/?set=hom",
+      "host": "www.esprinet.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/fabricantes-y-socios/?set=off",
+      "host": "www.esprinet.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/fabricantes-y-socios/?set=sol",
+      "host": "www.esprinet.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/fabricantes-y-socios/a10/",
+      "host": "www.esprinet.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/fabricantes-y-socios/acer/",
+      "host": "www.esprinet.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 5,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/fabricantes-y-socios/alcatel/",
+      "host": "www.esprinet.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Esprinet / V-Valley",
+      "url": "https://www.esprinet.com/es/oferta/fabricantes-y-socios/apc/",
+      "host": "www.esprinet.com",
+      "source_family": "partners",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://developer.crowdstrike.com/api-reference/collections/cloud-security-assets/",
+      "host": "developer.crowdstrike.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://developer.crowdstrike.com/api-reference/collections/cloud-security-compliance/",
+      "host": "developer.crowdstrike.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://developer.crowdstrike.com/ngsiem/overview/",
+      "host": "developer.crowdstrike.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/de-de/platform/cloud-security/cdr/",
+      "host": "www.crowdstrike.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/de-de/platform/next-gen-identity-security/proactive-services/",
+      "host": "www.crowdstrike.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-au/compare/crowdstrike-vs-microsoft-defender/",
+      "host": "www.crowdstrike.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-au/compare/crowdstrike-vs-palo-alto-networks/",
+      "host": "www.crowdstrike.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-au/compare/crowdstrike-vs-sentinelone/",
+      "host": "www.crowdstrike.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-au/compare/crowdstrike-vs-splunk/",
+      "host": "www.crowdstrike.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-au/compare/crowdstrike-vs-wiz/",
+      "host": "www.crowdstrike.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-au/platform/cloud-security/",
+      "host": "www.crowdstrike.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-au/platform/cloud-security/proactive-services/",
+      "host": "www.crowdstrike.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-au/platform/next-gen-identity-security/proactive-services/",
+      "host": "www.crowdstrike.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-gb/compare/crowdstrike-vs-microsoft-defender/",
+      "host": "www.crowdstrike.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-gb/compare/crowdstrike-vs-sentinelone/",
+      "host": "www.crowdstrike.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/compare/crowdstrike-vs-microsoft-defender/",
+      "host": "www.crowdstrike.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/compare/crowdstrike-vs-palo-alto-networks/",
+      "host": "www.crowdstrike.com",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/compare/crowdstrike-vs-sentinelone/",
+      "host": "www.crowdstrike.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/compare/crowdstrike-vs-splunk/",
+      "host": "www.crowdstrike.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "manufacturers",
+      "entity": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/compare/crowdstrike-vs-wiz/",
+      "host": "www.crowdstrike.com",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://jobs.nos.pt/",
+      "host": "jobs.nos.pt",
+      "source_family": "careers",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "unsafe-url: Host does not resolve exclusively to public addresses"
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/",
+      "host": "www.nos.pt",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.mapfre.com/talento/que-esperamos-de-ti/",
+      "host": "www.mapfre.com",
+      "source_family": "careers",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/alarmes/alarme-apartamento",
+      "host": "www.nos.pt",
+      "source_family": "official",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/condicoes-de-servico",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/menu/alarmes/solucoes-de-alarmes",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/tv/servicos-de-streaming",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 1,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/actualidad",
+      "host": "www.nos.pt",
+      "source_family": "news",
+      "status": 0,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.nos.pt/actualidad"
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/condicoes-de-servico",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/tv/servicos-de-streaming",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/alarmes/alarme-apartamento",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/alarmes/sistemas-alarme-moradias",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/alarmes/alarme-res-chao",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/alarmes/solucoes-alarme-inteligente-sos",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/alarmes/sistema-alarme",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/movel/desconto-cliente-nos",
+      "host": "www.nos.pt",
+      "source_family": "cases",
+      "status": 200,
+      "relevant": false,
+      "accepted_evidences": 0,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/empresas/profissionais-pequenas/novas-empresas",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/empresas/menu-profissionais-pequenas/alarmes/solucoes-de-alarmes",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    },
+    {
+      "section": "clients_private",
+      "entity": "NOS",
+      "url": "https://www.nos.pt/empresas/profissionais-pequenas/alarmes/solucoes-alarme-inteligente",
+      "host": "www.nos.pt",
+      "source_family": "services",
+      "status": 200,
+      "relevant": true,
+      "accepted_evidences": 2,
+      "error": ""
+    }
+  ],
+  "source_attempt_log_total": 919,
+  "source_attempt_log_truncated": true,
   "priorities": [
     {
       "section": "integrators",
       "entity": "Econocom Spain",
       "field": "vendor_relations",
+      "country_context": "ES",
       "tier": "P0",
       "status": "insufficient-support",
       "attempts": 4,
@@ -239,12 +4191,20 @@
         "careers"
       ],
       "query_example": "\"Econocom Spain\" partner locator vendors",
+      "site_query_examples": [
+        "\"Econocom Spain\" partner site:channelpartner.es",
+        "\"Econocom Spain\" alianza site:itchannel.pt",
+        "\"Econocom Spain\" parceiro site:revistasic.es",
+        "\"Econocom Spain\" partner site:incibe.es"
+      ],
+      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
       "historical_source_to_revalidate": "https://www.econocom.es/workplace"
     },
     {
       "section": "integrators",
       "entity": "Kudelski Security",
       "field": "vendor_relations",
+      "country_context": "GLOBAL",
       "tier": "P0",
       "status": "not-researched",
       "attempts": 0,
@@ -261,12 +4221,20 @@
         "careers"
       ],
       "query_example": "\"Kudelski Security\" partner locator vendors",
+      "site_query_examples": [
+        "\"Kudelski Security\" partner site:channelpartner.es",
+        "\"Kudelski Security\" alianza site:itchannel.pt",
+        "\"Kudelski Security\" parceiro site:revistasic.es",
+        "\"Kudelski Security\" partner site:incibe.es"
+      ],
+      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
       "historical_source_to_revalidate": "https://xmcyber.com/partner/"
     },
     {
       "section": "integrators",
       "entity": "SITS Group",
       "field": "vendor_relations",
+      "country_context": "GLOBAL",
       "tier": "P0",
       "status": "not-researched",
       "attempts": 0,
@@ -283,12 +4251,20 @@
         "careers"
       ],
       "query_example": "\"SITS Group\" partner locator vendors",
+      "site_query_examples": [
+        "\"SITS Group\" partner site:channelpartner.es",
+        "\"SITS Group\" alianza site:itchannel.pt",
+        "\"SITS Group\" parceiro site:revistasic.es",
+        "\"SITS Group\" partner site:incibe.es"
+      ],
+      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
       "historical_source_to_revalidate": "https://xmcyber.com/partner/"
     },
     {
       "section": "integrators",
       "entity": "Kudelski Security",
       "field": "westcon_overlap",
+      "country_context": "GLOBAL",
       "tier": "P0",
       "status": "not-researched",
       "attempts": 0,
@@ -305,12 +4281,20 @@
         "careers"
       ],
       "query_example": "\"Kudelski Security\" partner locator vendors",
+      "site_query_examples": [
+        "\"Kudelski Security\" partner site:channelpartner.es",
+        "\"Kudelski Security\" portfolio site:itchannel.pt",
+        "\"Kudelski Security\" fabricante site:revistasic.es",
+        "\"Kudelski Security\" partner site:incibe.es"
+      ],
+      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
       "historical_source_to_revalidate": "https://xmcyber.com/partner/"
     },
     {
       "section": "integrators",
       "entity": "SITS Group",
       "field": "westcon_overlap",
+      "country_context": "GLOBAL",
       "tier": "P0",
       "status": "not-researched",
       "attempts": 0,
@@ -327,12 +4311,20 @@
         "careers"
       ],
       "query_example": "\"SITS Group\" partner locator vendors",
+      "site_query_examples": [
+        "\"SITS Group\" partner site:channelpartner.es",
+        "\"SITS Group\" portfolio site:itchannel.pt",
+        "\"SITS Group\" fabricante site:revistasic.es",
+        "\"SITS Group\" partner site:incibe.es"
+      ],
+      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
       "historical_source_to_revalidate": "https://xmcyber.com/partner/"
     },
     {
       "section": "distributors",
       "entity": "EET Portugal",
       "field": "westcon_overlap",
+      "country_context": "PT",
       "tier": "P0",
       "status": "not-researched",
       "attempts": 0,
@@ -349,12 +4341,20 @@
         "careers"
       ],
       "query_example": "\"EET Portugal\" partner locator vendors",
+      "site_query_examples": [
+        "\"EET Portugal\" partner site:channelpartner.es",
+        "\"EET Portugal\" portfolio site:itchannel.pt",
+        "\"EET Portugal\" fabricante site:revistasic.es",
+        "\"EET Portugal\" partner site:incibe.es"
+      ],
+      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
       "historical_source_to_revalidate": "https://www.eetgroup.com/pt-pt/eet/as-nossas-areas-de-negocio"
     },
     {
       "section": "integrators",
       "entity": "3Hold Technologies",
       "field": "competitor_vendor_overlap",
+      "country_context": "ES",
       "tier": "P0",
       "status": "not-researched",
       "attempts": 0,
@@ -371,12 +4371,20 @@
         "careers"
       ],
       "query_example": "\"3Hold Technologies\" partner locator vendors",
+      "site_query_examples": [
+        "\"3Hold Technologies\" portfolio site:channelpartner.es",
+        "\"3Hold Technologies\" vendor site:itchannel.pt",
+        "\"3Hold Technologies\" fabricante site:revistasic.es",
+        "\"3Hold Technologies\" portfolio site:incibe.es"
+      ],
+      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
       "historical_source_to_revalidate": "https://aws.amazon.com/es/partners/success/fund-grube/"
     },
     {
       "section": "clients_public",
       "entity": "IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos",
       "field": "technology_signals",
+      "country_context": "ES",
       "tier": "P0",
       "status": "insufficient-support",
       "attempts": 5,
@@ -392,12 +4400,20 @@
         "portal oficial del comprador"
       ],
       "query_example": "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" \"Data center\"",
+      "site_query_examples": [
+        "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" cybersecurity networking cloud site:contrataciondelestado.es",
+        "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" ciberseguridad redes nube site:boe.es",
+        "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" cibersegurança rede nuvem site:incibe.es",
+        "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" cybersecurity networking cloud site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "distributors",
       "entity": "EET Portugal",
       "field": "vendor_relations",
+      "country_context": "PT",
       "tier": "P0",
       "status": "not-researched",
       "attempts": 0,
@@ -414,12 +4430,20 @@
         "careers"
       ],
       "query_example": "\"EET Portugal\" partner locator vendors",
+      "site_query_examples": [
+        "\"EET Portugal\" partner site:channelpartner.es",
+        "\"EET Portugal\" alianza site:itchannel.pt",
+        "\"EET Portugal\" parceiro site:revistasic.es",
+        "\"EET Portugal\" partner site:incibe.es"
+      ],
+      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "distributors",
       "entity": "Lidera Networks",
       "field": "vendor_relations",
+      "country_context": "PT",
       "tier": "P0",
       "status": "not-researched",
       "attempts": 0,
@@ -436,12 +4460,20 @@
         "careers"
       ],
       "query_example": "\"Lidera Networks\" partner locator vendors",
+      "site_query_examples": [
+        "\"Lidera Networks\" partner site:channelpartner.es",
+        "\"Lidera Networks\" alianza site:itchannel.pt",
+        "\"Lidera Networks\" parceiro site:revistasic.es",
+        "\"Lidera Networks\" partner site:incibe.es"
+      ],
+      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "clients_private",
       "entity": "Telefónica",
       "field": "technology_signals",
+      "country_context": "ES",
       "tier": "P0",
       "status": "insufficient-support",
       "attempts": 5,
@@ -457,12 +4489,20 @@
         "case study"
       ],
       "query_example": "\"Telefónica\" \"Cloud networking\"",
+      "site_query_examples": [
+        "\"Telefónica\" cybersecurity networking cloud site:channelpartner.es",
+        "\"Telefónica\" ciberseguridad redes nube site:itchannel.pt",
+        "\"Telefónica\" cibersegurança rede nuvem site:idc.com",
+        "\"Telefónica\" cybersecurity networking cloud site:revistasic.es"
+      ],
+      "source_rationale": "Tecnologías y plataformas se validan mejor en páginas técnicas y casos de uso explícitos.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "distributors",
       "entity": "Lidera Networks",
       "field": "westcon_overlap",
+      "country_context": "PT",
       "tier": "P0",
       "status": "not-researched",
       "attempts": 0,
@@ -479,12 +4519,20 @@
         "careers"
       ],
       "query_example": "\"Lidera Networks\" partner locator vendors",
+      "site_query_examples": [
+        "\"Lidera Networks\" partner site:channelpartner.es",
+        "\"Lidera Networks\" portfolio site:itchannel.pt",
+        "\"Lidera Networks\" fabricante site:revistasic.es",
+        "\"Lidera Networks\" partner site:incibe.es"
+      ],
+      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "distributors",
       "entity": "Arrow ECS",
       "field": "differential_capabilities",
+      "country_context": "ES + PT",
       "tier": "P1",
       "status": "insufficient-support",
       "attempts": 5,
@@ -499,12 +4547,20 @@
         "case study"
       ],
       "query_example": "\"Arrow ECS\" \"ArrowSphere / cloud marketplace\"",
+      "site_query_examples": [
+        "\"Arrow ECS\" cybersecurity networking cloud site:channelpartner.es",
+        "\"Arrow ECS\" cybersecurity networking cloud site:itchannel.pt",
+        "\"Arrow ECS\" cybersecurity networking cloud site:revistasic.es",
+        "\"Arrow ECS\" cybersecurity networking cloud site:incibe.es"
+      ],
+      "source_rationale": "Capacidades y servicios deben provenir de catálogos o páginas de solución de la propia entidad.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "distributors",
       "entity": "Idiomund",
       "field": "differential_capabilities",
+      "country_context": "ES",
       "tier": "P1",
       "status": "insufficient-support",
       "attempts": 5,
@@ -519,12 +4575,20 @@
         "case study"
       ],
       "query_example": "\"Idiomund\" \"Distribución y soporte de canal\"",
+      "site_query_examples": [
+        "\"Idiomund\" cybersecurity networking cloud site:channelpartner.es",
+        "\"Idiomund\" cybersecurity networking cloud site:itchannel.pt",
+        "\"Idiomund\" cybersecurity networking cloud site:revistasic.es",
+        "\"Idiomund\" cybersecurity networking cloud site:incibe.es"
+      ],
+      "source_rationale": "Capacidades y servicios deben provenir de catálogos o páginas de solución de la propia entidad.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "manufacturers",
       "entity": "Akamai / Noname",
       "field": "capabilities",
+      "country_context": "ES + PT",
       "tier": "P1",
       "status": "historical-validation",
       "attempts": 4,
@@ -539,12 +4603,20 @@
         "case study"
       ],
       "query_example": "\"Akamai / Noname\" \"WAAP\"",
+      "site_query_examples": [
+        "\"Akamai / Noname\" cybersecurity networking cloud site:channelpartner.es",
+        "\"Akamai / Noname\" ciberseguridad redes nube site:itchannel.pt",
+        "\"Akamai / Noname\" cibersegurança rede nuvem site:revistasic.es",
+        "\"Akamai / Noname\" cybersecurity networking cloud site:incibe.es"
+      ],
+      "source_rationale": "Capacidades y servicios deben provenir de catálogos o páginas de solución de la propia entidad.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "manufacturers",
       "entity": "Cisco",
       "field": "capabilities",
+      "country_context": "ES + PT",
       "tier": "P1",
       "status": "historical-validation",
       "attempts": 19,
@@ -559,12 +4631,20 @@
         "case study"
       ],
       "query_example": "\"Cisco\" \"Collaboration\"",
+      "site_query_examples": [
+        "\"Cisco\" cybersecurity networking cloud site:channelpartner.es",
+        "\"Cisco\" ciberseguridad redes nube site:itchannel.pt",
+        "\"Cisco\" cibersegurança rede nuvem site:revistasic.es",
+        "\"Cisco\" cybersecurity networking cloud site:incibe.es"
+      ],
+      "source_rationale": "Capacidades y servicios deben provenir de catálogos o páginas de solución de la propia entidad.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "manufacturers",
       "entity": "Ivanti",
       "field": "capabilities",
+      "country_context": "ES + PT",
       "tier": "P1",
       "status": "historical-validation",
       "attempts": 16,
@@ -579,12 +4659,20 @@
         "case study"
       ],
       "query_example": "\"Ivanti\" \"Patch\"",
+      "site_query_examples": [
+        "\"Ivanti\" cybersecurity networking cloud site:channelpartner.es",
+        "\"Ivanti\" ciberseguridad redes nube site:itchannel.pt",
+        "\"Ivanti\" cibersegurança rede nuvem site:revistasic.es",
+        "\"Ivanti\" cybersecurity networking cloud site:incibe.es"
+      ],
+      "source_rationale": "Capacidades y servicios deben provenir de catálogos o páginas de solución de la propia entidad.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "manufacturers",
       "entity": "Microsoft Azure",
       "field": "capabilities",
+      "country_context": "ES + PT",
       "tier": "P1",
       "status": "historical-validation",
       "attempts": 19,
@@ -599,12 +4687,20 @@
         "case study"
       ],
       "query_example": "\"Microsoft Azure\" \"IaaS/PaaS\"",
+      "site_query_examples": [
+        "\"Microsoft Azure\" cybersecurity networking cloud site:channelpartner.es",
+        "\"Microsoft Azure\" ciberseguridad redes nube site:itchannel.pt",
+        "\"Microsoft Azure\" cibersegurança rede nuvem site:revistasic.es",
+        "\"Microsoft Azure\" cybersecurity networking cloud site:incibe.es"
+      ],
+      "source_rationale": "Capacidades y servicios deben provenir de catálogos o páginas de solución de la propia entidad.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "manufacturers",
       "entity": "UiPath",
       "field": "capabilities",
+      "country_context": "ES + PT",
       "tier": "P1",
       "status": "historical-validation",
       "attempts": 16,
@@ -619,12 +4715,20 @@
         "case study"
       ],
       "query_example": "\"UiPath\" \"Agentic Automation\"",
+      "site_query_examples": [
+        "\"UiPath\" cybersecurity networking cloud site:channelpartner.es",
+        "\"UiPath\" ciberseguridad redes nube site:itchannel.pt",
+        "\"UiPath\" cibersegurança rede nuvem site:revistasic.es",
+        "\"UiPath\" cybersecurity networking cloud site:incibe.es"
+      ],
+      "source_rationale": "Capacidades y servicios deben provenir de catálogos o páginas de solución de la propia entidad.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "manufacturers",
       "entity": "Vectra AI",
       "field": "capabilities",
+      "country_context": "ES + PT",
       "tier": "P1",
       "status": "historical-validation",
       "attempts": 16,
@@ -639,12 +4743,20 @@
         "case study"
       ],
       "query_example": "\"Vectra AI\" \"Identity Threat Detection\"",
+      "site_query_examples": [
+        "\"Vectra AI\" cybersecurity networking cloud site:channelpartner.es",
+        "\"Vectra AI\" ciberseguridad redes nube site:itchannel.pt",
+        "\"Vectra AI\" cibersegurança rede nuvem site:revistasic.es",
+        "\"Vectra AI\" cybersecurity networking cloud site:incibe.es"
+      ],
+      "source_rationale": "Capacidades y servicios deben provenir de catálogos o páginas de solución de la propia entidad.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "clients_public",
       "entity": "Junta de Gobierno del Ayuntamiento de Ciudad Real",
       "field": "identified_vendors",
+      "country_context": "ES",
       "tier": "P1",
       "status": "not-researched",
       "attempts": 0,
@@ -660,12 +4772,20 @@
         "portal oficial del comprador"
       ],
       "query_example": "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" \"NOVEDADES\"",
+      "site_query_examples": [
+        "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" technology vendor site:contrataciondelestado.es",
+        "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" fabricante tecnología site:boe.es",
+        "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" fabricante tecnologia site:incibe.es",
+        "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" technology vendor site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "clients_public",
       "entity": "Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.",
       "field": "identified_vendors",
+      "country_context": "ES",
       "tier": "P1",
       "status": "not-researched",
       "attempts": 0,
@@ -681,12 +4801,20 @@
         "portal oficial del comprador"
       ],
       "query_example": "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" \"Redes\"",
+      "site_query_examples": [
+        "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" technology vendor site:contrataciondelestado.es",
+        "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" fabricante tecnología site:boe.es",
+        "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" fabricante tecnologia site:incibe.es",
+        "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" technology vendor site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "clients_public",
       "entity": "RADIO TELEVISIÓN MADRID, S.A.U.",
       "field": "identified_vendors",
+      "country_context": "ES",
       "tier": "P1",
       "status": "not-researched",
       "attempts": 0,
@@ -702,12 +4830,20 @@
         "portal oficial del comprador"
       ],
       "query_example": "\"RADIO TELEVISIÓN MADRID, S.A.U.\" \"Redes\"",
+      "site_query_examples": [
+        "\"RADIO TELEVISIÓN MADRID, S.A.U.\" technology vendor site:contrataciondelestado.es",
+        "\"RADIO TELEVISIÓN MADRID, S.A.U.\" fabricante tecnología site:boe.es",
+        "\"RADIO TELEVISIÓN MADRID, S.A.U.\" fabricante tecnologia site:incibe.es",
+        "\"RADIO TELEVISIÓN MADRID, S.A.U.\" technology vendor site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "clients_public",
       "entity": "Sociedad Andaluza para el Desarrollo de las Telecomunicaciones, S. A.",
       "field": "identified_vendors",
+      "country_context": "ES",
       "tier": "P1",
       "status": "not-researched",
       "attempts": 0,
@@ -723,12 +4859,20 @@
         "portal oficial del comprador"
       ],
       "query_example": "\"Sociedad Andaluza para el Desarrollo de las Telecomunicaciones, S. A.\" \"Palo Alto Networks\"",
+      "site_query_examples": [
+        "\"Sociedad Andaluza para el Desarrollo de las Telecomunicaciones, S. A.\" technology vendor site:contrataciondelestado.es",
+        "\"Sociedad Andaluza para el Desarrollo de las Telecomunicaciones, S. A.\" fabricante tecnología site:boe.es",
+        "\"Sociedad Andaluza para el Desarrollo de las Telecomunicaciones, S. A.\" fabricante tecnologia site:incibe.es",
+        "\"Sociedad Andaluza para el Desarrollo de las Telecomunicaciones, S. A.\" technology vendor site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "clients_public",
       "entity": "Ajuntament de Sant Joan Despí",
       "field": "identified_vendors",
+      "country_context": "ES",
       "tier": "P1",
       "status": "not-researched",
       "attempts": 0,
@@ -744,12 +4888,20 @@
         "portal oficial del comprador"
       ],
       "query_example": "\"Ajuntament de Sant Joan Despí\" \"Samsung\"",
+      "site_query_examples": [
+        "\"Ajuntament de Sant Joan Despí\" technology vendor site:contrataciondelestado.es",
+        "\"Ajuntament de Sant Joan Despí\" fabricante tecnología site:boe.es",
+        "\"Ajuntament de Sant Joan Despí\" fabricante tecnologia site:incibe.es",
+        "\"Ajuntament de Sant Joan Despí\" technology vendor site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "clients_private",
       "entity": "Banco Sabadell",
       "field": "identified_vendors",
+      "country_context": "ES",
       "tier": "P1",
       "status": "not-researched",
       "attempts": 0,
@@ -765,12 +4917,20 @@
         "case study"
       ],
       "query_example": "\"Banco Sabadell\" \"Fortinet\"",
+      "site_query_examples": [
+        "\"Banco Sabadell\" technology vendor site:channelpartner.es",
+        "\"Banco Sabadell\" fabricante tecnología site:itchannel.pt",
+        "\"Banco Sabadell\" fabricante tecnologia site:idc.com",
+        "\"Banco Sabadell\" technology vendor site:revistasic.es"
+      ],
+      "source_rationale": "Tecnologías y plataformas se validan mejor en páginas técnicas y casos de uso explícitos.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "clients_private",
       "entity": "Banco Santander",
       "field": "identified_vendors",
+      "country_context": "ES",
       "tier": "P1",
       "status": "not-researched",
       "attempts": 0,
@@ -786,12 +4946,20 @@
         "case study"
       ],
       "query_example": "\"Banco Santander\" \"ALE\"",
+      "site_query_examples": [
+        "\"Banco Santander\" technology vendor site:channelpartner.es",
+        "\"Banco Santander\" fabricante tecnología site:itchannel.pt",
+        "\"Banco Santander\" fabricante tecnologia site:idc.com",
+        "\"Banco Santander\" technology vendor site:revistasic.es"
+      ],
+      "source_rationale": "Tecnologías y plataformas se validan mejor en páginas técnicas y casos de uso explícitos.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "clients_private",
       "entity": "Laboratorios Rovi",
       "field": "identified_vendors",
+      "country_context": "ES",
       "tier": "P1",
       "status": "not-researched",
       "attempts": 0,
@@ -807,6 +4975,13 @@
         "case study"
       ],
       "query_example": "\"Laboratorios Rovi\" \"Microsoft\"",
+      "site_query_examples": [
+        "\"Laboratorios Rovi\" technology vendor site:channelpartner.es",
+        "\"Laboratorios Rovi\" fabricante tecnología site:itchannel.pt",
+        "\"Laboratorios Rovi\" fabricante tecnologia site:idc.com",
+        "\"Laboratorios Rovi\" technology vendor site:revistasic.es"
+      ],
+      "source_rationale": "Tecnologías y plataformas se validan mejor en páginas técnicas y casos de uso explícitos.",
       "historical_source_to_revalidate": ""
     }
   ],

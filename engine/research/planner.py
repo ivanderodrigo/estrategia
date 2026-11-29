@@ -124,6 +124,18 @@ def _first_party_catalogue_boost(section: str, entity: str, field: str) -> float
         ):
             return 2.0
     if section in {"integrators", "distributors"} and field in {
+        "vendor_relations", "westcon_overlap", "competitor_vendor_overlap",
+    }:
+        registry = read_json("config/current/official_partner_source_leads.json", {})
+        if any(
+            str(item.get("section") or "") == section
+            and " ".join(str(item.get("name") or "").casefold().split()) == normalized
+            and item.get("url")
+            for item in (registry.get("entries") or [])
+            if isinstance(item, dict)
+        ):
+            return 1.9
+    if section in {"integrators", "distributors"} and field in {
         "services", "capabilities", "specializations", "technology_domains",
         "managed_services", "msp_mssp", "differential_capabilities",
         "logistics", "marketplace", "training", "financing",
@@ -264,6 +276,7 @@ def systematic_discovery_queries(
     fields: list[str],
     *,
     profile: str,
+    country_context: str = "",
 ) -> list[str]:
     """Build systematic source-lane searches that complement exact revalidation.
 
@@ -280,7 +293,14 @@ def systematic_discovery_queries(
         return []
 
     if section == "clients_public":
-        lane_names = ("public_procurement", "cyber_security_public", "cybersecurity_media")
+        lane_names = (
+            "public_procurement", "procurement_bulletins_and_open_data",
+            "cyber_security_public",
+        )
+    elif "revenue" in fields or "financials" in fields:
+        lane_names = (
+            "financial_filings", "spain_channel_press", "portugal_channel_press",
+        )
     elif section in {"manufacturers", "distributors", "integrators"}:
         lane_names = ("spain_channel_press", "portugal_channel_press", "cybersecurity_media", "cyber_security_public")
     elif section == "clients_private":
@@ -306,6 +326,20 @@ def systematic_discovery_queries(
         [str(domain).strip() for domain in (lanes.get(lane_name) or []) if str(domain).strip()]
         for lane_name in lane_names
     ]
+    # A Spanish buyer must not spend scarce first-window searches on Portuguese
+    # procurement portals and vice versa. Keep TED for both as an EU source.
+    # Mixed/unknown geography intentionally retains both countries.
+    if section == "clients_public" or "revenue" in fields or "financials" in fields:
+        context = str(country_context).strip().upper()
+        if context in {"ES", "PT"}:
+            lane_domains = [
+                [domain for domain in bucket if (
+                    domain.endswith(".europa.eu")
+                    or (context == "ES" and (domain.endswith(".es") or domain.endswith(".cni.es")))
+                    or (context == "PT" and domain.endswith(".pt"))
+                )]
+                for bucket in lane_domains
+            ]
     # Round-robin lanes: a daily 3-query budget still samples different
     # geographies/source classes instead of three publishers from one lane.
     domain_depth = 0
@@ -329,6 +363,50 @@ def systematic_discovery_queries(
         if depth >= max(1, len(terms)):
             break
     return output
+
+
+def balanced_search_queries(
+    exact: list[str], systematic: list[str], contextual: list[str], generic: list[str],
+    *, limit: int,
+) -> list[str]:
+    """Spend bounded query slots across claim, official lane and broad discovery.
+
+    Without this first-window interleaving, eight search slots could all be
+    spent on variants of one historical value while configured authoritative
+    domains remained unqueried. This changes discovery order, never evidence.
+    """
+    buckets = [exact, systematic, contextual, generic]
+    # Weighted first window: three exact checks, three independent site lanes,
+    # one contextual value and one broad field search when all exist.
+    order = [0, 1, 0, 1, 2, 1, 0, 3]
+    offsets = [0] * len(buckets)
+    selected: list[str] = []
+    seen: set[str] = set()
+
+    def take(index: int) -> bool:
+        bucket = buckets[index]
+        while offsets[index] < len(bucket):
+            value = str(bucket[offsets[index]]).strip()
+            offsets[index] += 1
+            if value and value not in seen:
+                seen.add(value)
+                selected.append(value)
+                return True
+        return False
+
+    for index in order:
+        if len(selected) >= limit:
+            return selected
+        take(index)
+    while len(selected) < limit:
+        progress = False
+        for index in range(len(buckets)):
+            if len(selected) >= limit:
+                break
+            progress = take(index) or progress
+        if not progress:
+            break
+    return selected
 
 
 def presentation_signal_queries(entity: str, targets: dict[str, list], limit: int = 8) -> list[str]:
@@ -445,6 +523,7 @@ def plan(
                 "section": section,
                 "entity": entity,
                 "entity_id": gap.get("entity_id"),
+                "country_context": str(gap.get("country_context") or ""),
                 "task_entity_key": entity_key,
                 "fields": [],
                 "families": set(),
@@ -467,6 +546,8 @@ def plan(
         if gap_id not in item["gap_ids"]:
             item["gap_ids"].append(gap_id)
         item["families"].add(family)
+        if not item.get("country_context") and gap.get("country_context"):
+            item["country_context"] = str(gap["country_context"])
 
         strategy = gap.get("source_strategy") or {}
         for candidate in strategy.get("preferred_families") or []:
@@ -535,12 +616,13 @@ def plan(
         ) if item["target_values_by_field"] or item["revalidation_seeds"] else []
         contextual = presentation_signal_queries(item["entity"], item["target_values_by_field"])
         systematic = systematic_discovery_queries(
-            item["section"], item["entity"], item["fields"], profile=profile
+            item["section"], item["entity"], item["fields"],
+            profile=profile, country_context=item.get("country_context") or "",
         )
         query_cap = {"daily": 48, "deep": 72, "exhaustive": 96}.get(profile, 48)
-        item["query_hints"] = list(dict.fromkeys(
-            exact + contextual + systematic + item["query_hints"]
-        ))[:query_cap]
+        item["query_hints"] = balanced_search_queries(
+            exact, systematic, contextual, item["query_hints"], limit=query_cap,
+        )
         item["priority"] = round(item["priority"], 4)
         output.append(item)
 

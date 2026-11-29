@@ -43,6 +43,7 @@
   let tab = 'strategy';
   let query = '';
   let section = '';
+  let logFilter = '';
 
   function metrics() {
     const f = report.funnel || {};
@@ -86,20 +87,80 @@
     const s=report.search_strategy||{}, f=report.funnel||{};
     const steps=(s.verification_steps||[]).map((value,i)=>`<li><span>${i+1}</span>${esc(value)}</li>`).join('');
     const lanes=Object.entries(s.source_lanes||{}).map(([key,domains])=>
-      `<div class="rto-lane"><b>${esc(key.replace(/_/g,' '))}</b><span>${(domains||[]).map(domain=>`<code>${esc(domain)}</code>`).join(' ')}</span></div>`).join('');
-    const examples=(report.executed_query_examples||[]).map(row=>
-      `<li><b>${esc(sectionNames[row.section]||row.section)} · ${esc(row.entity)}</b><code>${esc(row.query)}</code><span>${esc(row.outcome)} · ${fmt(row.selected_urls)} enlaces candidatos${row.providers_skipped?.length?' · índice en pausa: '+esc(row.providers_skipped.join(', ')):''}</span></li>`).join('');
-    return `<div class="rto-two"><section><h3>Procedimiento de acreditación</h3><ol class="rto-steps">${steps}</ol>
-      <p class="rto-note">El resultado de un buscador solo sirve para localizar páginas. No confirma ninguna relación comercial ni tecnología.</p></section>
-      <section><h3>Rendimiento de la última ejecución</h3><p>Se descubrieron <b>${fmt(f.urls_discovered)}</b> direcciones candidatas, se intentaron <b>${fmt(f.url_fetch_attempts)}</b> descargas y se incorporaron <b>${fmt(f.values_added)}</b> valores.</p>
-      <p>Buscadores configurados: <b>${esc((s.providers||[]).join(' y ')||'No disponibles')}</b>.</p>
-      <p>Fin del ciclo: <b>${esc(report.stop_reason==='deadline'?'Presupuesto temporal agotado (no equivale a fallo)':'Ciclo finalizado')}</b>.</p>
-      <p class="rto-note">Los conteos de URLs, evidencias y valores tienen unidades diferentes. Una URL abierta no acredita un hecho.</p></section></div>
-      <details class="rto-details"><summary>Dominios y canales de búsqueda configurados</summary><div class="rto-lanes">${lanes||'Sin configuración publicada'}</div></details>
-      <details class="rto-details" open><summary>Qué áreas se investigaron realmente</summary>${sectionTable()}</details>
-      <details class="rto-details"><summary>Ejemplos de consultas realmente ejecutadas</summary>${report.executed_query_log_available
-        ?`<ul class="rto-examples">${examples}</ul><p class="rto-note">Muestra de entidades, no registro completo; las consultas son hipótesis, no afirmaciones.</p>`
-        :'<p>El registro de consultas individuales empezará en el siguiente ciclo. No se reconstruyen consultas ficticias de ejecuciones antiguas.</p>'}</details>`;
+      `<tr><th>${esc(key.replace(/_/g,' '))}<small>${esc((s.source_lane_purposes||{})[key]||'Ruta de descubrimiento; no acredita hechos.')}</small></th>
+      <td>${(domains||[]).map(domain=>`<code>site:${esc(domain)}</code>`).join(' ')}</td></tr>`).join('');
+    const direct=(report.configured_first_party_leads||[]);
+    const directRows=direct.map(row=>`<tr><th>${esc(sectionNames[row.section]||row.section)} · ${esc(row.entity)}<small>${esc(row.reason)}</small></th>
+      <td><a href="${esc(row.url)}" target="_blank" rel="noopener noreferrer">${esc(row.url)}</a><small>${esc(row.scope)} · Ruta planificada, no acreditación</small></td></tr>`).join('');
+    const planned=(report.priorities||[]).slice(0,5).map(row=>{
+      const examples=(row.site_query_examples||[]).slice(0,2);
+      return `<article><b>${esc(sectionNames[row.section]||row.section)} · ${esc(row.entity)} · ${esc(row.field)}</b>
+        <p><strong>Ámbito buscado:</strong> ${esc(row.country_context||'no especificado')}</p>
+        <p>${esc(row.source_rationale||'Consultar la fuente primaria que explique la afirmación.')}</p>
+        ${examples.map(q=>`<div><code>${esc(q)}</code> <a href="${esc(searchUrl(q))}" target="_blank" rel="noopener noreferrer">Buscar</a></div>`).join('')||'<p>Sin consulta especializada planificada para este campo.</p>'}</article>`;
+    }).join('');
+    const acceptance=(s.acceptance_criteria||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+    const rejection=(s.rejection_criteria||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+    const fieldTerms=Object.entries(s.field_search_terms||{}).map(([field,terms])=>
+      `<tr><th>${esc(field.replace(/_/g,' '))}</th><td>${(terms||[]).map(term=>`<code>${esc(term)}</code>`).join(' ')}</td></tr>`).join('');
+    return `<div class="rto-strategy-intro"><b>¿Dónde, con qué palabras y por qué?</b>
+      <p>Abajo se enumeran los dominios y filtros <code>site:</code> realmente configurados. Las consultas por entidad son <strong>ejemplos de la cola prevista, no búsquedas ejecutadas</strong>. Las búsquedas realizadas se consultan separadamente en el registro.</p></div>
+      <h3>1. Enlaces oficiales directos por empresa (${fmt(direct.length)})</h3>
+      <p>Estas son URLs exactas incluidas en el enrutador para comenzar por la fuente original de cada empresa. Se intenta recuperar su contenido antes de atribuir ningún fabricante o servicio.</p>
+      ${directRows?`<details class="rto-details" open><summary>Mostrar las ${fmt(direct.length)} fuentes directas configuradas y por qué</summary><div class="rto-table-wrap"><table class="rto-table rto-sites"><thead><tr><th>Entidad y motivo</th><th>URL oficial / alcance</th></tr></thead><tbody>${directRows}</tbody></table></div></details>`
+        :'<p>Aún no se publica el registro de rutas oficiales directas.</p>'}
+      <h3>2. Buscadores, dominios y filtros de exploración</h3>
+      <p>Primero se prueban fuentes oficiales y enlaces documentales ya conocidos de cada entidad; después, estos dominios adicionales como descubrimiento. Cada sitio se muestra con el filtro exacto empleado en la búsqueda.</p>
+      <div class="rto-table-wrap"><table class="rto-table rto-sites"><thead><tr><th>Canal y finalidad</th><th>Dominios / filtros configurados</th></tr></thead><tbody>${lanes||'<tr><td colspan="2">Sin configuración publicada</td></tr>'}</tbody></table></div>
+      <h3>3. Términos y consultas concretas por campo pendiente</h3>
+      <p>${esc(s.query_allocation||'Se combinan consultas sobre la entidad y el campo pendiente.')}</p>
+      <div class="rto-planned">${planned||'<p>No hay ejemplos de la cola actual.</p>'}</div>
+      <details class="rto-details" open><summary>Diccionario real de términos por campo</summary>
+        <div class="rto-table-wrap"><table class="rto-table rto-sites"><thead><tr><th>Dato a investigar</th><th>Expresiones ES/PT/EN usadas en consultas</th></tr></thead><tbody>${fieldTerms||'<tr><td colspan="2">No publicado</td></tr>'}</tbody></table></div></details>
+      <p class="rto-note">Estas consultas se generan a partir de las rutas configuradas. Para saber cuáles llegaron a ejecutarse, utiliza el registro de consultas reales.</p>
+      <h3>4. Criterios explícitos para aceptar o rechazar una fuente</h3>
+      <div class="rto-two"><section><h4>Se acepta solo si…</h4><ul class="rto-criteria">${acceptance||steps}</ul></section>
+        <section><h4>Se mantiene como hueco si…</h4><ul class="rto-criteria">${rejection||'<li>No se confirma el dato exacto.</li>'}</ul></section></div>
+      <h3>5. Lo que ocurrió en el último ciclo</h3><p>Buscadores: <b>${esc((s.providers||[]).join(' y ')||'No disponibles')}</b>. Se descubrieron <b>${fmt(f.urls_discovered)}</b> URLs candidatas, se intentaron <b>${fmt(f.url_fetch_attempts)}</b> descargas y se incorporaron <b>${fmt(f.values_added)}</b> valores. Se procesaron <b>${fmt(f.entities_processed)}</b> entidades de ${fmt(f.entities_planned)} previstas.</p>
+      <p><b>${report.executed_query_log_available?'Hay un registro real de consultas.':'No hay registro individual del último ciclo publicado.'}</b> <button type="button" data-rto-tab="trace">Ver consultas realmente ejecutadas</button></p>
+      <details class="rto-details"><summary>Resultados por área</summary>${sectionTable()}</details>
+      <p class="rto-note">Ningún resultado de buscador ni simple coincidencia acredita una afirmación: debe pasar el contraste de entidad, campo y valor.</p>`;
+  }
+  function queryLogRows() {
+    const rows=(report.executed_query_log||[]).filter(r=>
+      !logFilter||[r.entity,r.section,r.query,...(r.fields||[]),...(r.selected_hosts||[])].join(' ').toLocaleLowerCase('es').includes(logFilter.toLocaleLowerCase('es'))
+    );
+    const selected=rows.slice(0,100);
+    return `<p class="rto-note">Coincidencias: ${fmt(rows.length)}; se muestran ${fmt(selected.length)}. El archivo CSV contiene todo el registro publicado.</p>
+      <div class="rto-query-log-list">${selected.map(r=>`<article>
+        <div class="rto-top"><b>${esc(sectionNames[r.section]||r.section)} · ${esc(r.entity)}</b><span>Campo: ${esc((r.fields||[]).join(', ')||'sin detallar')}</span></div>
+        <code>${esc(r.query)}</code>
+        <p><b>Motor:</b> ${esc((r.providers||[]).join(', ')||'sin llamada de red')} · <b>Resultado:</b> ${esc(r.outcome)} · ${fmt(r.selected_urls)} URLs seleccionadas</p>
+        <p><b>Sitios encontrados:</b> ${esc((r.selected_hosts||[]).join(', ')||'ninguno')} ${r.providers_skipped?.length?'· En pausa: '+esc(r.providers_skipped.join(', ')):''}</p>
+      </article>`).join('')||'<p>No hay consultas registradas que coincidan con el filtro.</p>'}</div>`;
+  }
+  function queryLog() {
+    const logged=report.executed_query_log||[];
+    const attempted=report.source_attempt_log||[];
+    const attempts=attempted.slice(0,90).map(row=>`<tr>
+      <td>${esc(sectionNames[row.section]||row.section)}<small>${esc(row.entity)}</small></td>
+      <td><a href="${esc(row.url)}" target="_blank" rel="noopener noreferrer">${esc(row.url)}</a></td>
+      <td>${esc(row.source_family)}</td><td>${row.status?fmt(row.status):'—'}</td>
+      <td>${row.relevant?'Sí':'No'}</td><td>${fmt(row.accepted_evidences)}</td>
+      <td>${esc(row.error||'—')}</td></tr>`).join('');
+    return `<h3>Registro verificable de búsquedas realmente ejecutadas</h3>
+      <p>El registro indica la entidad y el campo, las palabras exactas enviadas, el buscador, los dominios de los candidatos seleccionados y el resultado. <strong>Un dominio devuelto no es evidencia acreditada.</strong></p>
+      ${report.executed_query_log_available?`<div class="rto-controls"><label>Buscar en consultas, entidades, campos o sitios
+        <input id="rtoLogSearch" type="search" value="${esc(logFilter)}" placeholder="Por ejemplo: vendor_relations, TED o site:base.gov.pt"></label>
+        <button type="button" data-rto-log-export>Descargar registro CSV</button></div>
+        <p class="rto-note">${fmt(logged.length)} registros publicados de ${fmt(report.executed_query_log_count)} disponibles; ${report.executed_query_log_truncated?'muestra limitada por tamaño':'sin truncamiento'}.</p>
+        ${queryLogRows()}`
+        :'<p class="rto-log-empty">El ciclo publicado no conserva consultas individuales. Se muestran los sitios configurados y ejemplos planificados en «Cómo buscamos», sin presentarlos como ejecutados. La siguiente ejecución del motor publicará el registro real.</p>'}
+      <h3>Sitios y URLs realmente intentados</h3>
+      <p>Lista tomada de las descargas registradas, incluidas las fallidas, irrelevantes y rechazadas. <b>La evidencia aceptada se contabiliza por separado.</b></p>
+      ${attempts?`<p class="rto-note">${fmt(attempted.length)} URLs del registro publicado; ${fmt(report.source_attempt_log_total||attempted.length)} intentos en el ciclo. ${report.source_attempt_log_truncated?'Se muestra una ventana de diagnóstico, no el registro íntegro.':''}</p>
+      <div class="rto-table-wrap"><table class="rto-table rto-sites"><thead><tr><th>Entidad</th><th>URL visitada</th><th>Familia</th><th>HTTP</th><th>Pertinente</th><th>Evidencias</th><th>Error</th></tr></thead><tbody>${attempts}</tbody></table></div>`
+        :'<p>No hay URLs de descargas conservadas en este informe.</p>'}`;
   }
   function campaignSources() {
     const c=report.research_campaign||{}, hosts=report.top_source_hosts||[];
@@ -170,19 +231,28 @@
       <p class="rto-note">Estas alertas representan riesgos de investigación, no incidentes de ciberseguridad ni predicciones de mercado.</p>`;
   }
   function render() {
-    const tabs=[['strategy','Cómo buscamos'],['campaign','Campañas y fuentes'],['priorities','Qué investigar'],['radar','Radar tecnológico'],['alerts','Alertas de cobertura']];
+    const tabs=[['strategy','Cómo buscamos'],['trace','Consultas reales'],['campaign','Campañas y fuentes'],['priorities','Qué investigar'],['radar','Radar tecnológico'],['alerts','Alertas de cobertura']];
     host.innerHTML=`<div class="rto-header"><div><span class="cc-eyebrow">TRANSPARENCIA · VIGILANCIA CONTINUA</span><h2 id="researchObservatoryTitle">Investigación y vigilancia tecnológica</h2>
       <p>Rutas reales de búsqueda, rendimiento, agenda de huecos priorizados y radar de documentación. Sin confundir búsquedas con hechos.</p></div>
       <span class="rto-date">Último informe: ${esc(String(report.snapshot_generated_at||'sin fecha').slice(0,16).replace('T',' '))} UTC</span></div>
       ${metrics()}${coverageSlo()}<nav class="rto-tabs" aria-label="Herramientas de investigación">${tabs.map(([id,label])=>
         `<button type="button" data-rto-tab="${id}" aria-pressed="${tab===id}">${esc(label)}</button>`).join('')}</nav>
-      <div class="rto-content" id="rtoContent">${({strategy,campaign:campaignSources,priorities:priorityList,radar,alerts})[tab]()}</div>
+      <div class="rto-content" id="rtoContent">${({strategy,trace:queryLog,campaign:campaignSources,priorities:priorityList,radar,alerts})[tab]()}</div>
       <p class="rto-disclaimer">${esc(report.disclaimer||'El descubrimiento de fuentes no acredita una afirmación.')}</p>`;
   }
   host.addEventListener('click', event => {
     const button=event.target.closest('button');if(!button)return;
     if(button.dataset.rtoTab){tab=button.dataset.rtoTab;render();return;}
     if(button.dataset.rtoView){document.querySelector(`#tabs [data-view="${button.dataset.rtoView}"]`)?.click();return;}
+    if(button.hasAttribute('data-rto-log-export')){
+      const headers=['Área','Entidad','Campos','Consulta exacta','Buscadores','Sitios devueltos','URLs candidatas','Resultado','Caché'];
+      const items=(report.executed_query_log||[]).map(r=>[sectionNames[r.section]||r.section,r.entity,(r.fields||[]).join(' / '),r.query,(r.providers||[]).join(' / '),(r.selected_hosts||[]).join(' / '),r.selected_urls,r.outcome,r.cache_hits]);
+      const quote=v=>'"'+String(v??'').replace(/"/g,'""').replace(/[\r\n]+/g,' ')+'"';
+      const csv='\ufeff'+[headers,...items].map(row=>row.map(quote).join(';')).join('\r\n');
+      const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='Westcon_consultas_ejecutadas.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      return;
+    }
     if(button.hasAttribute('data-rto-export')){
       const headers=['Área','Entidad','Campo','Prioridad','Estado','Intentos','Ruta recomendada','Consulta sugerida'];
       const items=(report.priorities||[]).map(r=>[sectionNames[r.section]||r.section,r.entity,r.field,r.tier,r.status,r.attempts,(r.source_types||[]).join(' / '),r.query_example]);
@@ -193,6 +263,12 @@
     }
   });
   host.addEventListener('input',event=>{
+    if(event.target.id==='rtoLogSearch'){
+      logFilter=event.target.value;
+      const live=host.querySelector('.rto-query-log-list');
+      if(live){const temp=document.createElement('div');temp.innerHTML=queryLogRows();live.innerHTML=temp.querySelector('.rto-query-log-list')?.innerHTML||'';}
+      return;
+    }
     if(event.target.id==='rtoSearch'){
       query=event.target.value;
       // Preserve the caret while only replacing the live result list.

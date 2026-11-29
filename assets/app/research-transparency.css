@@ -25,7 +25,25 @@
 .rto-tabs button:hover:not([aria-pressed=true]),.rto-tabs button:focus-visible{border-color:#158d87;background:#eff8f7}
 .rto-content{padding:22px 0 4px;min-height:150px}
 .rto-content h3{margin:0 0 11px;color:#123f52;font-size:20px}
+.rto-content h3:not(:first-child){margin-top:24px}
 .rto-content p{font-size:15px;line-height:1.6}
+.rto-strategy-intro{border:1px solid #95c9c6;border-left:5px solid #13756d;background:#edf8f6;padding:17px;border-radius:10px;margin-bottom:24px}
+.rto-strategy-intro>b{display:block;font-size:19px;color:#104f57}
+.rto-strategy-intro p{margin:8px 0 0}
+.rto-sites code{display:inline-block;white-space:normal;overflow-wrap:anywhere;background:#edf5f7;border:1px solid #d4e5e9;border-radius:5px;color:#124f65;padding:5px 7px;margin:3px;font-size:14px}
+.rto-sites th small{display:block;font-weight:450;line-height:1.5;color:#55717d;font-size:14px;margin-top:3px}
+.rto-sites a{overflow-wrap:anywhere;color:#096b68}
+.rto-planned,.rto-query-log-list{display:grid;gap:12px}
+.rto-planned article,.rto-query-log-list article{border:1px solid #d8e5e8;background:#fbfdfd;border-radius:10px;padding:15px;min-width:0}
+.rto-planned article>b{font-size:16px;color:#16465a}
+.rto-planned article>div{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:9px 0}
+.rto-planned code,.rto-query-log-list code{display:block;overflow-wrap:anywhere;font-size:14px;color:#12566b;background:#f0f6f8;padding:8px;border-radius:5px}
+.rto-planned a{font-weight:750;color:#087269}
+.rto-criteria{margin:0;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.5}
+.rto-two h4{color:#15495a;font-size:17px;margin:0 0 12px}
+.rto-query-log-list .rto-top{margin-bottom:10px}
+.rto-query-log-list p{font-size:14px;margin:9px 0 0}
+.rto-log-empty{border-left:5px solid #c08a3b;padding:18px;background:#fff8ec;border-radius:8px}
 .rto-two{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
 .rto-two>section{background:#f7fafb;border:1px solid #e2eaed;padding:18px;border-radius:12px}
 .rto-steps{display:grid;gap:10px;padding:0;margin:0;list-style:none}

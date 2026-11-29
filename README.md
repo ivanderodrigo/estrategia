@@ -59,13 +59,20 @@ La investigación ya no depende únicamente de URLs conocidas, rutas convenciona
 - `engine/research/provider_health.py` aprende de fallos de transporte, búsquedas repetidamente vacías y rendimiento de candidatos por índice. Tras tres fallos consecutivos de un buscador, lo pone temporalmente en pausa y deja al motor probar el otro proveedor, reutilizando únicamente candidatos ya almacenados y nuevamente sometidos a sus controles de seguridad. Ocho respuestas sin resultados también activan una pausa corta. El orden de los buscadores se adapta con una media suavizada sin suprimir ningún proveedor configurado. El estado persiste entre campañas y se presenta en **Campañas y fuentes** junto con los intentos realmente evitados.
 - El objetivo del 10 % aparece en la propia interfaz como **incumplido** mientras lo esté. No se trata de una declaración de cumplimiento y no reduce, descarta ni reclasifica los huecos pendientes.
 
+### Transparencia verificable: fuentes, términos y resultados
+
+- **Cómo buscamos** revela los dominios exactos por ruta, filtros `site:`, motivos y enlaces oficiales directos configurados para cada entidad; muestra ejemplos de consultas por hueco, distinguiendo claramente las planificadas de las ejecutadas.
+- **Consultas reales** ofrece el registro público acotado de búsquedas efectivamente lanzadas, con entidad, campo, texto exacto, proveedores, dominios hallados, desenlace y exportación CSV. Un ciclo anterior que no guardó consultas se identifica sin reconstruir un historial ficticio.
+- Los primeros ocho huecos de consulta se reparten entre búsqueda del valor exacto, dominios específicos, contexto y búsqueda general. Así las fuentes primarias no quedan excluidas por variantes repetidas de la misma afirmación. Se incorporan fuentes públicas ES/PT de contratación (BOE, Diário da República, dados.gov.pt) y registros financieros (CNMV, CMVM).
+- Las rutas oficiales de socios de **Kudelski Security, SITS, Econocom Spain y EET Portugal** se registran explícitamente como pistas documentales. Su contenido debe descargarse, asociarse al valor concreto y superar los controles de evidencia antes de cambiar un estado de verificación.
+
 La interfaz sitúa como producto principal las seis dimensiones del observatorio: **Fabricantes, Mayoristas, Integradores, Clientes, Tendencias y Arquitecturas**. El estado de actualización, las fuentes y los criterios permanecen en utilidades, sin convertir la aplicación en un generador de acciones comerciales.
 
 Prueba read-only del descubrimiento:
 
 ```powershell
-python scripts/discovery_probe.py "NTT DATA" --family partners
-python scripts/discovery_probe.py "SASE" --family analyst --query "\"SASE\" Iberia market 2026"
+python -m scripts.discovery_probe "NTT DATA" --family partners
+python -m scripts.discovery_probe "SASE" --family analyst --query "\"SASE\" Iberia market 2026"
 ```
 
 ## Validación local

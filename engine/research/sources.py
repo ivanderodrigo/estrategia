@@ -152,6 +152,29 @@ def seeds_for(
         families.update(str(value) for value in (target.get("source_families") or []) if str(value))
     found: dict[tuple[str, str], SourceSeed] = {}
 
+    # First-party, entity-bound partner directories solve a key cold-start
+    # failure: high-priority integrator vendor relations were being sent to
+    # general-purpose search engines before their own published alliance lists.
+    # A lead stays a URL; no vendor relationship is asserted until extracted
+    # and independently passed through canonical evidence gates.
+    if section in {"integrators", "distributors"} and set(fields) & {
+        "vendor_relations", "westcon_overlap", "competitor_vendor_overlap",
+    }:
+        registry = read_json("config/current/official_partner_source_leads.json", {})
+        for entry in (registry.get("entries") or []):
+            if (str(entry.get("section") or "") != section
+                    or canonical(entry.get("name")) != canonical(row.get("name"))):
+                continue
+            url = str(entry.get("url") or "")
+            if not url.startswith("https://"):
+                continue
+            family = str(entry.get("family") or "partners")
+            found.setdefault((url, family), SourceSeed(
+                url=url, family=family, official=True, source_grade="A",
+                source_type="official-partner-discovery-lead",
+                source_name=str(row.get("name") or "Fuente oficial"),
+            ))
+
     # Entity-bound official linecard leads can bridge the cold-start problem:
     # an otherwise unverified distributor may have no official evidence at all
     # and would never be routed to its manufacturer list. These are only URLs

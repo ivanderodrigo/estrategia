@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from engine.research.planner import systematic_discovery_queries
+from engine.research.planner import balanced_search_queries, systematic_discovery_queries
 from engine.research.ted import notice_is_relevant
 
 
@@ -36,6 +36,41 @@ class V600EvidenceDiscoveryTests(unittest.TestCase):
         self.assertTrue(any("site:contrataciondelestado.es" in query for query in queries))
         self.assertTrue(any("site:base.gov.pt" in query for query in queries))
         self.assertTrue(any("site:ted.europa.eu" in query for query in queries))
+        self.assertTrue(any("site:boe.es" in query for query in queries))
+
+    def test_financial_gap_uses_primary_financial_registries(self):
+        queries = systematic_discovery_queries(
+            "manufacturers", "Ejemplo Ibérico", ["revenue"], profile="deep",
+        )
+        self.assertTrue(any("site:cnmv.es" in query for query in queries))
+        self.assertTrue(any("site:cmvm.pt" in query for query in queries))
+
+    def test_public_search_domains_follow_explicit_country_scope(self):
+        spanish = systematic_discovery_queries(
+            "clients_public", "Ayuntamiento de Prueba", ["technology_signals"],
+            profile="deep", country_context="ES",
+        )
+        portuguese = systematic_discovery_queries(
+            "clients_public", "Município de Exemplo", ["technology_signals"],
+            profile="deep", country_context="PT",
+        )
+        self.assertTrue(any("site:contrataciondelestado.es" in q for q in spanish))
+        self.assertFalse(any("site:base.gov.pt" in q for q in spanish))
+        self.assertTrue(any("site:base.gov.pt" in q for q in portuguese))
+        self.assertFalse(any("site:contrataciondelestado.es" in q for q in portuguese))
+        self.assertTrue(any("site:ted.europa.eu" in q for q in spanish))
+        self.assertTrue(any("site:ted.europa.eu" in q for q in portuguese))
+
+    def test_first_eight_slots_do_not_starve_authoritative_sites(self):
+        exact = [f'"Example" "historic claim {i}"' for i in range(25)]
+        official = [f'"Example" site:portal{i}.gov.pt' for i in range(5)]
+        queries = balanced_search_queries(
+            exact, official, ['"Example" partner'], ['"Example" solutions'], limit=72,
+        )
+        self.assertEqual(len(queries), 32)
+        self.assertGreaterEqual(sum('site:' in q for q in queries[:8]), 3)
+        self.assertIn('"Example" solutions', queries[:8])
+        self.assertEqual(len(queries), len(set(queries)))
 
     def test_generic_commodity_it_notice_is_rejected(self):
         notice = {

@@ -306,6 +306,10 @@ def discover(
                     "cache_hits": cache_hits, "providers": providers_used,
                     "providers_skipped": providers_skipped,
                     "selected_urls": len(output) - query_start,
+                    "selected_hosts": list(dict.fromkeys(
+                        (urlparse(seed.url).hostname or "").casefold()
+                        for seed in output[query_start:]
+                    ))[:5],
                     "outcome": "deadline",
                 })
                 diagnostics["urls_discovered"] = len(output)
@@ -412,6 +416,10 @@ def discover(
             "cache_hits": cache_hits, "providers": providers_used,
             "providers_skipped": providers_skipped,
             "selected_urls": len(output) - query_start,
+            "selected_hosts": list(dict.fromkeys(
+                (urlparse(seed.url).hostname or "").casefold()
+                for seed in output[query_start:]
+            ))[:5],
             "outcome": (
                 "found" if len(output) > query_start
                 else "provider-unavailable" if providers_skipped and attempted == 0 and cache_hits == 0

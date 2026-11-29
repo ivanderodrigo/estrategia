@@ -13,7 +13,9 @@ from urllib.parse import urlsplit
 
 from ..knowledge_provenance import accrediting_evidence
 from ..settings import RESEARCH_POLICY
+from ..storage import read_json
 from .coverage_slo import build_coverage_slo
+from .planner import SYSTEMATIC_FIELD_TERMS, systematic_discovery_queries
 
 SECTIONS = {
     "manufacturers": "Fabricantes",
@@ -23,6 +25,17 @@ SECTIONS = {
     "clients_private": "Clientes privados",
     "trends": "Tendencias",
     "architectures": "Arquitecturas",
+}
+
+LANE_PURPOSES = {
+    "spain_channel_press": "Prensa de canal española: pistas de alianzas, cartera y servicios; confirmar en fuente primaria.",
+    "portugal_channel_press": "Prensa de canal portuguesa: pistas ES/PT con comprobación de entidad y fecha.",
+    "cybersecurity_media": "Noticias sectoriales sobre productos, proyectos y tecnologías de seguridad.",
+    "technology_research": "Informes y materiales públicos sobre tendencias y arquitectura; comprobar metodología y fecha.",
+    "public_procurement": "Pliegos, anuncios y adjudicaciones de contratación pública estructurada.",
+    "procurement_bulletins_and_open_data": "Boletines oficiales y datos abiertos de contratación ES/PT.",
+    "financial_filings": "Información financiera publicada por supervisores oficiales de mercados.",
+    "cyber_security_public": "Organismos públicos de ciberseguridad para tendencias, riesgos y normativa técnica.",
 }
 
 
@@ -37,6 +50,34 @@ def _safe_source_url(value: Any) -> str:
     except ValueError:
         pass
     return ""
+
+
+def _public_first_party_leads() -> list[dict[str, str]]:
+    """Publish the exact first-party URLs the source router is configured for."""
+    out: list[dict[str, str]] = []
+    seen: set[tuple[str, str, str]] = set()
+    for file in (
+        "config/current/official_partner_source_leads.json",
+        "config/current/linecard_source_leads.json",
+        "config/current/official_service_source_leads.json",
+    ):
+        registry = read_json(file, {})
+        for entry in registry.get("entries") or []:
+            if not isinstance(entry, dict):
+                continue
+            section, entity = str(entry.get("section") or ""), str(entry.get("name") or "")
+            url = _safe_source_url(entry.get("url"))
+            key = (section, entity, url)
+            if not url or key in seen:
+                continue
+            seen.add(key)
+            out.append({
+                "section": section[:45], "entity": entity[:140], "url": url,
+                "scope": str(entry.get("scope") or "sin especificar")[:25],
+                "reason": str(entry.get("reason") or "Fuente primaria para comprobar el campo.")[:260],
+                "registry": file.rsplit("/", 1)[-1].removesuffix(".json"),
+            })
+    return out
 
 
 def _public_priorities(gaps: Mapping[str, Any], *, limit: int = 28) -> list[dict[str, Any]]:
@@ -71,12 +112,19 @@ def _public_priorities(gaps: Mapping[str, Any], *, limit: int = 28) -> list[dict
             "section": section,
             "entity": str(row.get("entity") or "")[:140],
             "field": str(row.get("field") or "")[:80],
+            "country_context": str(row.get("country_context") or "")[:40],
             "tier": row.get("priority_tier"),
             "status": str(row.get("public_status") or "not-researched")[:50],
             "attempts": max(0, int(row.get("attempts_completed") or 0)),
             "preferred_families": list(strategy.get("preferred_families") or [])[:4],
             "source_types": list(strategy.get("source_types") or [])[:4],
             "query_example": queries[0] if queries else "",
+            "site_query_examples": systematic_discovery_queries(
+                section, str(row.get("entity") or ""),
+                [str(row.get("field") or "")], profile="deep",
+                country_context=str(row.get("country_context") or ""),
+            )[:4],
+            "source_rationale": str(strategy.get("rationale") or "")[:350],
             "historical_source_to_revalidate": next((u for u in urls if u), ""),
         })
         if len(chosen) >= limit:
@@ -126,6 +174,22 @@ def build_public_research_transparency(
     """A truthfully labelled operational report, never a claim accreditation."""
     query_rows = [r for r in ledger.get("query_audit") or [] if isinstance(r, dict)]
     result_rows = [r for r in ledger.get("results") or [] if isinstance(r, dict)]
+    public_source_attempts = []
+    for row in result_rows[:300]:
+        url = _safe_source_url(row.get("url"))
+        if not url:
+            continue
+        public_source_attempts.append({
+            "section": str(row.get("section") or "")[:40],
+            "entity": str(row.get("entity") or "")[:140],
+            "url": url,
+            "host": (urlsplit(url).hostname or "").casefold()[:120],
+            "source_family": str(row.get("family") or "")[:40],
+            "status": int(row.get("status") or 0),
+            "relevant": bool(row.get("relevant")),
+            "accepted_evidences": max(0, int(row.get("accepted") or 0)),
+            "error": str(row.get("error") or "")[:100],
+        })
     source_yield = ledger.get("section_source_yield") or {}
     sample_only = not bool(source_yield)
     if sample_only:
@@ -141,6 +205,22 @@ def build_public_research_transparency(
     planned = int(ledger.get("planned_entities") or 0)
     processed = sum(int(x or 0) for x in (ledger.get("processed_sections") or {}).values())
     actual_queries = []
+    # Expose the genuine executed query records (bounded), not merely a vague
+    # list of possible websites. The private ledger remains the source of truth.
+    public_query_log = []
+    for row in query_rows[:900]:
+        public_query_log.append({
+            "section": str(row.get("section") or "")[:40],
+            "entity": str(row.get("entity") or "")[:140],
+            "fields": [str(v)[:80] for v in (row.get("fields") or [])[:4]],
+            "query": str(row.get("query") or "")[:240],
+            "providers": [str(v)[:40] for v in (row.get("providers") or [])[:3]],
+            "providers_skipped": [str(v)[:40] for v in (row.get("providers_skipped") or [])[:3]],
+            "selected_hosts": [str(v)[:100] for v in (row.get("selected_hosts") or [])[:5]],
+            "selected_urls": max(0, int(row.get("selected_urls") or 0)),
+            "outcome": str(row.get("outcome") or "unknown")[:60],
+            "cache_hits": max(0, int(row.get("cache_hits") or 0)),
+        })
     # Sample different entities/families; this is not an exhaustive public log.
     seen: set[tuple[str, str]] = set()
     for row in query_rows:
@@ -151,8 +231,10 @@ def build_public_research_transparency(
         actual_queries.append({
             "section": key[0], "entity": key[1][:140],
             "query": str(row.get("query") or "")[:240],
+            "fields": [str(v)[:80] for v in (row.get("fields") or [])[:4]],
             "providers": list(row.get("providers") or [])[:3],
             "providers_skipped": list(row.get("providers_skipped") or [])[:3],
+            "selected_hosts": list(row.get("selected_hosts") or [])[:5],
             "selected_urls": int(row.get("selected_urls") or 0),
             "outcome": str(row.get("outcome") or "unknown"),
         })
@@ -191,6 +273,27 @@ def build_public_research_transparency(
             "providers": list(query_policy.get("providers") or []),
             "profile_budgets": query_policy.get("budgets") or {},
             "source_lanes": systematic.get("lanes") or {},
+            "field_search_terms": {
+                field: list(terms) for field, terms in sorted(SYSTEMATIC_FIELD_TERMS.items())
+            },
+            "source_lane_purposes": LANE_PURPOSES,
+            "query_allocation": (
+                "Por entidad se intercalan búsquedas de valores exactos, consultas con site:dominio "
+                "de canales especializados, contexto y búsquedas generales. Se limita el número "
+                "real por perfil y plazo; generar una consulta no significa ejecutarla."
+            ),
+            "acceptance_criteria": [
+                "El documento es recuperable y su URL supera controles de seguridad.",
+                "La fuente se atribuye a la entidad correcta (sin confundir homónimos ni países).",
+                "El contenido sostiene explícitamente el valor y campo concretos de la afirmación.",
+                "La evidencia conserva URL y contexto; una mención aislada, noticia de empleo o resultado de buscador no confirma una alianza.",
+            ],
+            "rejection_criteria": [
+                "Resultado de búsqueda sin página recuperada o sin contexto suficiente.",
+                "Página de entidad homónima, geografía equivocada o fuente ajena al dato.",
+                "Relación inferida únicamente por coincidencia de tecnologías o palabras clave.",
+                "Documento inaccesible, fecha o unidad económica no sustentada.",
+            ],
             "verification_steps": [
                 "Priorizar el hueco por valor y posibilidad de verificación",
                 "Abrir fuentes oficiales y referencias históricas en su contexto",
@@ -202,8 +305,15 @@ def build_public_research_transparency(
         },
         "coverage_slo": build_coverage_slo(gaps),
         "search_provider_health": dict(ledger.get("search_provider_health") or {}),
+        "configured_first_party_leads": _public_first_party_leads(),
         "executed_query_examples": actual_queries,
+        "executed_query_log": public_query_log,
+        "executed_query_log_count": len(query_rows),
+        "executed_query_log_truncated": len(query_rows) > len(public_query_log),
         "executed_query_log_available": bool(query_rows),
+        "source_attempt_log": public_source_attempts,
+        "source_attempt_log_total": int(ledger.get("result_rows_total") or len(result_rows)),
+        "source_attempt_log_truncated": bool(ledger.get("results_truncated")) or int(ledger.get("result_rows_total") or len(result_rows)) > len(public_source_attempts),
         "priorities": _public_priorities(gaps),
         "technology_radar": _radar(data),
         "backlog": {

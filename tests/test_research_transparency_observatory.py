@@ -52,8 +52,21 @@ class ResearchTransparencyObservatoryTests(unittest.TestCase):
         self.assertEqual(report["funnel"]["entities_processed"], 2)
         self.assertEqual(report["funnel"]["processing_coverage_pct"], 10)
         self.assertTrue(report["executed_query_log_available"])
+        self.assertEqual(report["executed_query_log_count"], 1)
+        self.assertEqual(report["executed_query_log"][0]["query"],
+                         '"Ejemplo Iberia" partner site:fabricante.example')
         self.assertEqual(report["executed_query_examples"][0]["selected_urls"], 0)
         self.assertEqual(report["priorities"][0]["query_example"], '"Ejemplo Iberia" "Fabricante X" partner')
+        self.assertTrue(any("site:channelpartner.es" in q for q in
+                            report["priorities"][0]["site_query_examples"]))
+        self.assertIn("site:", report["search_strategy"]["query_allocation"])
+        self.assertIn("financial_filings", report["search_strategy"]["source_lanes"])
+        self.assertIn("parceiro", report["search_strategy"]["field_search_terms"]["vendor_relations"])
+        self.assertTrue(any(
+            row["entity"] == "SITS Group" and "sits.com/en/partner" in row["url"]
+            for row in report["configured_first_party_leads"]
+        ))
+        self.assertEqual(report["source_attempt_log_total"], 0)
         self.assertEqual(len(report["priorities"]), 1)
         self.assertEqual(report["priorities"][0]["status"], "insufficient-support")
         self.assertFalse(report["section_yield_is_sample_only"])
@@ -70,6 +83,8 @@ class ResearchTransparencyObservatoryTests(unittest.TestCase):
         self.assertFalse(report["executed_query_log_available"])
         self.assertTrue(report["section_yield_is_sample_only"])
         self.assertEqual(report["section_source_yield"]["integrators"]["urls_attempted"], 1)
+        self.assertEqual(report["source_attempt_log"][0]["url"], "https://example.org/foo")
+        self.assertEqual(report["source_attempt_log"][0]["accepted_evidences"], 0)
 
     def test_radar_uses_actual_supported_public_source_not_naked_technology_name(self):
         data = {"trends": [
