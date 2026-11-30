@@ -25,7 +25,7 @@ from engine.model import canonical
 from engine.research.ted import TED_SEARCH_URL, _cpv_codes, _first
 from engine.research.ted_title_signals import (
     recover_verified_title_signals, derive_verified_westcon_areas,
-    derive_verified_procurement_opportunity_areas, literal_claims,
+    derive_verified_lot_areas, derive_verified_procurement_opportunity_areas, literal_claims,
 )
 from engine.research.ted_cpv_taxonomy import derive_verified_cpv_demand_signals
 from engine.storage import atomic_write_json, read_json
@@ -44,10 +44,6 @@ def eligible_notices(data: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
         fields = row.get("fields") or {}
         notice = ((fields.get("notice_id") or {}).get("value"))
         numbers = notice if isinstance(notice, list) else [notice]
-        cpvs = (fields.get("cpv_codes") or {}).get("value")
-        cpvs = cpvs if isinstance(cpvs, list) else [cpvs]
-        if not any(_CPV.fullmatch(str(code).strip()) for code in cpvs):
-            continue
         for raw in numbers:
             num = str(raw or "").strip()
             if _NUMBER.fullmatch(num):
@@ -133,6 +129,8 @@ def reconcile_notice(
         str(code).strip() for code in values
         if str(code).strip() in actual
     ]
+    if not any(_CPV.fullmatch(str(code).strip()) for code in values):
+        matched = sorted(actual)
     if not matched:
         return 0
 
@@ -363,6 +361,20 @@ def reconcile_eu_programmes(row, notice, number, checked_date):
     return accepted
 
 
+def _lot_passages(raw):
+    """TED returns both lists of multilingual lots and language-indexed lists."""
+    if isinstance(raw, str):
+        yield raw.strip()
+    elif isinstance(raw, list):
+        for lot in raw:
+            yield from _lot_passages(lot)
+    elif isinstance(raw, dict):
+        for language in dict.fromkeys(("spa", "por", "eng", *raw)):
+            if raw.get(language):
+                yield from _lot_passages(raw[language])
+                break
+
+
 def reconcile_description_technologies(row, notice, number, checked_date):
     """Record explicit mentions in the ORIGINAL TED procedure/lot description.
 
@@ -380,9 +392,7 @@ def reconcile_description_technologies(row, notice, number, checked_date):
     accepted = 0
     for source_field in ("title-lot", "description-proc", "description-lot"):
         raw = notice.get(source_field) or []
-        passages = raw if isinstance(raw, list) else [raw]
-        for passage in passages[:12]:
-            exact_text = _first(passage)
+        for exact_text in dict.fromkeys(_lot_passages(raw)):
             if len(exact_text) < 20 or len(exact_text) > 20000:
                 continue
             for field_id, value, matched, rule in literal_claims(exact_text):
@@ -473,6 +483,7 @@ def revalidate(
                 title_signals = recover_verified_title_signals(row, checked_date=today)
                 title_signals.update(derive_verified_westcon_areas(row, checked_date=today))
                 title_signals.update(derive_verified_procurement_opportunity_areas(row, checked_date=today))
+                title_signals.update(derive_verified_lot_areas(row, checked_date=today))
                 stats["title_atomic_claims_accredited"] += sum(title_signals.values())
                 count = reconcile_notice(
                     row, notice, claimed_number=number, checked_date=today,

@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 
 from engine.research.ted_title_signals import (
     recover_verified_title_signals, derive_verified_westcon_areas,
-    derive_verified_procurement_opportunity_areas,
+    derive_verified_lot_areas, derive_verified_procurement_opportunity_areas,
 )
 from engine.research.ted_cpv_taxonomy import (
     CPV_VOCABULARY_URL, derive_verified_cpv_demand_signals,
@@ -29,6 +29,7 @@ def backfill(data: dict, *, checked_date: str) -> dict:
         accredited = recover_verified_title_signals(row, checked_date=checked_date)
         accredited.update(derive_verified_westcon_areas(row, checked_date=checked_date))
         accredited.update(derive_verified_procurement_opportunity_areas(row, checked_date=checked_date))
+        accredited.update(derive_verified_lot_areas(row, checked_date=checked_date))
         cpv_signals = derive_verified_cpv_demand_signals(row, checked_date=checked_date)
         totals["cpv_vocabulary_signals"] += cpv_signals.get("technology_signals", 0)
         accredited.update(cpv_signals)

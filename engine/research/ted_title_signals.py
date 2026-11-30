@@ -326,3 +326,53 @@ def derive_verified_procurement_opportunity_areas(
             })
             accepted["opportunity_area"] += 1
     return accepted
+
+
+def derive_verified_lot_areas(row: dict[str, Any], *, checked_date: str) -> Counter[str]:
+    """Project an independently bound lot-domain proof into functional area fields."""
+    fields = row.get("fields") or {}
+    numbers = (fields.get("notice_id") or {}).get("value")
+    numbers = numbers if isinstance(numbers, list) else [numbers]
+    counts: Counter[str] = Counter()
+    owner = canonical(row.get("name"))
+    targets = ["westcon_area"]
+    if not (fields.get("opportunity_area") or {}).get("value"):
+        targets.append("opportunity_area")
+    for item in (fields.get("technology_domains") or {}).get("items") or []:
+        area = item.get("value")
+        for proof in item.get("evidence") or []:
+            if not isinstance(proof, dict):
+                continue
+            url = _TED_URL.fullmatch(str(proof.get("url") or ""))
+            if not (url and url[1] in numbers and owner
+                    and canonical(proof.get("researched_entity")) == owner
+                    and proof.get("field") == "technology_domains" and proof.get("item_value") == area
+                    and proof.get("method") == "ted-literal-description-v1"
+                    and proof.get("source_field") in {"title-lot", "description-lot", "description-proc"}
+                    and proof.get("source_binding") == "claim-specific"
+                    and proof.get("source_type") == "official-procurement-api"
+                    and proof.get("official") is True and proof.get("atomic") is True
+                    and typed_evidence_sufficient(proof)):
+                continue
+            if not any(field == "technology_domains" and value == area
+                       for term in proof.get("matched_terms") or [] if isinstance(term, str)
+                       for field, value, _, _ in literal_claims(term)):
+                continue
+            for target in targets:
+                current = fields.get(target) or {}
+                if any(entry.get("value") == area and any(
+                    ev.get("url") == proof["url"] and ev.get("field") == target
+                    and ev.get("item_value") == area and ev.get("atomic") is True
+                    and typed_evidence_sufficient(ev) for ev in entry.get("evidence") or []
+                    if isinstance(ev, dict)) for entry in current.get("items") or []):
+                    continue
+                evidence = dict(proof, field=target, retrieved_at=checked_date,
+                                method="ted-lot-area-derivation-v1", derived_from_field="technology_domains",
+                                derived_from_value=area, derivation_rule="TED literal technical domain → functional area")
+                claim = {"confidence": 0.66, "claim_type": "interpretation", "assertion_status": "DERIVADO"}
+                fields[target] = merge_field(current, {
+                    **claim, "value": [area], "items": [{**claim, "value": area, "evidence": [evidence]}],
+                    "qualifier": "Área temática documentada en la descripción oficial del procedimiento o lote TED.",
+                })
+                counts[target] += 1
+    return counts

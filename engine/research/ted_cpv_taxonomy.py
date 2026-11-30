@@ -15,6 +15,7 @@ from typing import Any
 from engine.enrichment import merge_field
 from engine.knowledge_provenance import typed_evidence_sufficient
 from engine.model import canonical
+from engine.storage import read_json
 
 
 CPV_VOCABULARY_URL = "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/cpv.html"
@@ -22,44 +23,7 @@ CPV_VOCABULARY_URL = "https://docs.ted.europa.eu/eforms/latest/reference/code-li
 # Exact eight-digit codes and labels checked against TED's first-party code
 # list, not estimated from a prefix. Deliberately exclude non-IT and ambiguous
 # CPVs, and never translate broad IT services into cloud/cyber/AI deployment.
-IT_CPV_LABELS: dict[str, str] = {
-    "30200000": "Computer equipment and supplies",
-    "30210000": "Data-processing machines (hardware)",
-    "30213000": "Personal computers",
-    "30213100": "Portable computers",
-    "30213300": "Desktop computer",
-    "30230000": "Computer-related equipment",
-    "30231000": "Computer screens and consoles",
-    "32420000": "Network equipment",
-    "32500000": "Telecommunications equipment and supplies",
-    "48000000": "Software package and information systems",
-    "48200000": "Networking, Internet and intranet software package",
-    "48218000": "License management software package",
-    "48730000": "Security software package",
-    "48800000": "Information systems and servers",
-    "48900000": "Miscellaneous software package and computer systems",
-    "72000000": "IT services: consulting, software development, Internet and support",
-    "72200000": "Software programming and consultancy services",
-    "72220000": "Systems and technical consultancy services",
-    "72222300": "Information technology services",
-    "72224000": "Project management consultancy services",
-    "72246000": "Systems consultancy services",
-    "72253200": "Systems support services",
-    "72260000": "Software-related services",
-    "72263000": "Software implementation services",
-    "72267000": "Software maintenance and repair services",
-    "72267100": "Maintenance of information technology software",
-    "72268000": "Software supply services",
-    "72317000": "Data storage services",
-    "72400000": "Internet services",
-    "72416000": "Application service providers",
-    "72500000": "Computer-related services",
-    "72514000": "Computer facilities management services",
-    "72600000": "Computer support and consultancy services",
-    "72610000": "Computer support services",
-    "72611000": "Technical computer support services",
-    "72710000": "Local area network services",
-}
+IT_CPV_LABELS: dict[str, str] = read_json("config/current/ted_it_cpv.json")["labels"]
 
 _TED_URL = re.compile(r"^https://ted\.europa\.eu/en/notice/-/detail/([0-9]{1,8}-20[0-9]{2})$")
 

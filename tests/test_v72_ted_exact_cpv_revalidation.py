@@ -207,6 +207,27 @@ class TedExactCPVProvenance(unittest.TestCase):
             self.assertEqual(reconcile_description_technologies(row(), unsupported,
                 "123456-2026", "2026-11-27"), 0)
 
+    def test_missing_cpv_recovered_from_exact_notice(self):
+        buyer = row()
+        del buyer["fields"]["cpv_codes"]
+        self.assertIn("123456-2026", eligible_notices({"clients_public": [buyer]}))
+        self.assertEqual(reconcile_notice(buyer, notice(), claimed_number="123456-2026",
+                                          checked_date="2026-11-30"), 1)
+
+    def test_late_lot_reaches_area_projection_once(self):
+        from engine.research.ted_title_signals import derive_verified_lot_areas
+        buyer = row()
+        published = dict(notice(), **{"description-lot": {"spa": [
+            "Servicios ordinarios del municipio."
+        ] * 14 + ["Servicio de ciberseguridad municipal."]}})
+        reconcile_description_technologies(buyer, published, "123456-2026", "2026-11-30")
+        self.assertEqual(derive_verified_lot_areas(buyer, checked_date="2026-11-30"),
+                         {"westcon_area": 1, "opportunity_area": 1})
+        self.assertFalse(derive_verified_lot_areas(buyer, checked_date="2026-11-30"))
+        buyer["fields"]["notice_id"]["value"] = "654321-2026"
+        del buyer["fields"]["opportunity_area"]
+        self.assertFalse(derive_verified_lot_areas(buyer, checked_date="2026-11-30"))
+
     def test_unavailable_batch_keeps_all_claims_unconfirmed(self):
         session = Mock()
         session.post.side_effect = RuntimeError("service down")
