@@ -70,6 +70,8 @@ def _verified_cpv_items(row: dict[str, Any]):
     numbers = numbers if isinstance(numbers, list) else [numbers]
     valid_numbers = {str(number) for number in numbers if re.fullmatch(r"[0-9]{1,8}-20[0-9]{2}", str(number))}
     owner = str(row.get("name") or "")
+    if not owner.strip():
+        return
     for item in (fields.get("cpv_codes") or {}).get("items") or []:
         if not isinstance(item, dict):
             continue
@@ -129,6 +131,7 @@ def derive_verified_cpv_demand_signals(row: dict[str, Any], *, checked_date: str
             "researched_entity": row["name"],
             "field": "technology_signals",
             "item_value": value,
+            "item_key": canonical(value),
             "matched_terms": [code, label],
             "source_binding": "claim-specific",
             "atomic": True,

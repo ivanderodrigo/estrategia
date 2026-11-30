@@ -45,10 +45,10 @@ jobs:
           python -m unittest discover -s tests -p "test_v72_ted_exact_cpv_revalidation.py" -v
           python -m unittest discover -s tests -p "test_ted_verified_title_signals.py" -v
           python -m unittest discover -s tests -p "test_ted_verified_cpv_taxonomy.py" -v
-      - name: Recover only literal technology terms from already-accredited TED titles
+      - name: Backfill exact TED-title terms and buyer-bound official CPV labels
         run: python -m scripts.backfill_ted_title_signals
       - name: Recover historical CPV claims from live original TED announcements
-        run: python -m scripts.revalidate_ted_cpv --max-runtime 600 --max-notices 1000 --batch-size 18
+        run: python -m scripts.revalidate_ted_cpv --max-runtime 600 --max-notices 1000 --batch-size 18 --defer-rebuild
       - name: Reconcile the canonical gap and public projection even when source claims were already cached
         # An earlier run may have persisted atomic TED proofs while its public
         # debt snapshot remained stale. 'No newly added claims' is not proof

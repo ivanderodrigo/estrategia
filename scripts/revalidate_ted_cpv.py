@@ -497,6 +497,10 @@ def main() -> None:
     parser.add_argument("--max-runtime", type=int, default=630)
     parser.add_argument("--max-notices", type=int, default=1000)
     parser.add_argument("--batch-size", type=int, default=18)
+    parser.add_argument(
+        "--defer-rebuild", action="store_true",
+        help="Persist verified claims and defer the full projection to the workflow's final reconciliation",
+    )
     args = parser.parse_args()
 
     gaps_before = read_json("data/current/research_gaps.json", {})
@@ -523,9 +527,18 @@ def main() -> None:
     if changed:
         atomic_write_json("data/current/intelligence.json", data)
     from engine.pipeline import run as rebuild
-    if changed:
+    if changed and not args.defer_rebuild:
         rebuild()
-    after_gaps = read_json("data/current/research_gaps.json", {})
+    if args.defer_rebuild and changed:
+        # Calculate the true CPV gap delta without running the expensive
+        # publication pipeline twice. The scheduled workflow always runs the
+        # canonical pipeline in its immediately following step.
+        from engine.gaps import build_gaps
+        after_gaps = build_gaps(
+            data, research_state=read_json("data/current/research_state.json", {}),
+        )
+    else:
+        after_gaps = read_json("data/current/research_gaps.json", {})
     after = sum(1 for g in after_gaps.get("gaps") or []
                 if g.get("section") == "clients_public"
                 and g.get("field") == "cpv_codes")
@@ -535,6 +548,7 @@ def main() -> None:
         "cpv_gaps_before": before,
         "cpv_gaps_after": after,
         "cpv_gaps_closed_net": before - after,
+        "full_projection_deferred": bool(args.defer_rebuild),
         **stats,
     }
     atomic_write_json("data/current/ted_cpv_revalidation.json", report)

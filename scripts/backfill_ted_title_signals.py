@@ -1,4 +1,4 @@
-"""Backfill exact technology demand from already-verified TED procedure titles.
+"""Backfill TED procedure-title terms and official CPV procurement labels.
 
 No Internet request, AI inference or new buyer/vendor relationship is made.
 The process is idempotent and preserves all historical claims and empty fields.
@@ -14,22 +14,42 @@ from engine.research.ted_title_signals import (
     recover_verified_title_signals, derive_verified_westcon_areas,
     derive_verified_procurement_opportunity_areas,
 )
-from engine.research.ted_cpv_taxonomy import derive_verified_cpv_demand_signals
+from engine.research.ted_cpv_taxonomy import (
+    CPV_VOCABULARY_URL, derive_verified_cpv_demand_signals,
+)
 from engine.storage import atomic_write_json, read_json
 
 
 def backfill(data: dict, *, checked_date: str) -> dict:
     totals: Counter[str] = Counter()
+    cpv_cumulative_buyers = 0
     for row in data.get("clients_public") or []:
         if not isinstance(row, dict):
             continue
         accredited = recover_verified_title_signals(row, checked_date=checked_date)
         accredited.update(derive_verified_westcon_areas(row, checked_date=checked_date))
         accredited.update(derive_verified_procurement_opportunity_areas(row, checked_date=checked_date))
-        accredited.update(derive_verified_cpv_demand_signals(row, checked_date=checked_date))
+        cpv_signals = derive_verified_cpv_demand_signals(row, checked_date=checked_date)
+        totals["cpv_vocabulary_signals"] += cpv_signals.get("technology_signals", 0)
+        accredited.update(cpv_signals)
         if accredited:
             totals["buyers_with_new_atomic_claims"] += 1
             totals.update(accredited)
+        verified_cpv_items = [
+            item for item in ((row.get("fields") or {}).get("technology_signals") or {}).get("items") or []
+            if isinstance(item, dict) and any(
+                isinstance(ev, dict)
+                and ev.get("method") == "ted-verified-cpv-taxonomy-v1"
+                and ev.get("field") == "technology_signals"
+                and ev.get("item_value") == item.get("value")
+                and ev.get("atomic") is True
+                for ev in item.get("evidence") or []
+            )
+        ]
+        if verified_cpv_items:
+            cpv_cumulative_buyers += 1
+            totals["cpv_vocabulary_signals_total"] += len(verified_cpv_items)
+    totals["cpv_vocabulary_buyers_total"] = cpv_cumulative_buyers
     totals["new_atomic_claims"] = sum(
         totals.get(field_id, 0)
         for field_id in ("technology_signals", "technology_domains", "identified_vendors", "westcon_area", "opportunity_area")
@@ -51,7 +71,11 @@ def main() -> None:
     after = int(after_report.get("total_gaps") or len(after_report.get("gaps") or []))
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "method": "offline, literal, item-bound extraction from independently verified TED API titles",
+        "method": (
+            "offline buyer-bound TED title extraction plus exact CPV codes independently "
+            "verified against TED and classified using the official EU CPV vocabulary"
+        ),
+        "cpv_vocabulary_url": CPV_VOCABULARY_URL,
         "gaps_before": before,
         "gaps_after": after,
         "gaps_closed_net": before - after,

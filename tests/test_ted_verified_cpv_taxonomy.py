@@ -4,6 +4,8 @@ import unittest
 from engine.research.ted_cpv_taxonomy import (
     CPV_VOCABULARY_URL, derive_verified_cpv_demand_signals,
 )
+from engine.model import canonical
+from scripts.backfill_ted_title_signals import backfill
 
 
 def buyer_fixture():
@@ -42,6 +44,7 @@ class TedVerifiedCpvTaxonomyTest(unittest.TestCase):
         self.assertEqual(proof["vocabulary_url"], CPV_VOCABULARY_URL)
         self.assertEqual(proof["field"], "technology_signals")
         self.assertEqual(proof["item_value"], claim["value"])
+        self.assertEqual(proof["item_key"], canonical(claim["value"]))
         self.assertEqual(proof["derived_from_field"], "cpv_codes")
         self.assertIn("no un despliegue", proof["description"])
         self.assertNotIn("identified_vendors", row["fields"])
@@ -67,6 +70,25 @@ class TedVerifiedCpvTaxonomyTest(unittest.TestCase):
         row["fields"]["cpv_codes"]["items"][0]["value"] = "79340000"
         row["fields"]["cpv_codes"]["items"][0]["evidence"][0]["item_value"] = "79340000"
         self.assertEqual(derive_verified_cpv_demand_signals(row, checked_date="2026-11-30"), {})
+
+    def test_missing_buyer_identity_rejects_even_a_verified_code(self):
+        row = buyer_fixture()
+        row["name"] = ""
+        row["fields"]["cpv_codes"]["items"][0]["evidence"][0]["researched_entity"] = ""
+        self.assertEqual(derive_verified_cpv_demand_signals(row, checked_date="2026-11-30"), {})
+
+    def test_batch_report_separates_cpv_vocabulary_from_title_signals(self):
+        dataset = {"clients_public": [buyer_fixture()]}
+        report = backfill(dataset, checked_date="2026-11-30")
+        self.assertEqual(report["cpv_vocabulary_signals"], 1)
+        self.assertEqual(report["cpv_vocabulary_signals_total"], 1)
+        self.assertEqual(report["cpv_vocabulary_buyers_total"], 1)
+        self.assertEqual(report["technology_signals"], 1)
+        self.assertEqual(report["new_atomic_claims"], 1)
+        self.assertEqual(report["buyers_with_new_atomic_claims"], 1)
+        again = backfill(dataset, checked_date="2026-11-30")
+        self.assertEqual(again["new_atomic_claims"], 0)
+        self.assertEqual(again["cpv_vocabulary_signals_total"], 1)
 
 
 if __name__ == "__main__":
