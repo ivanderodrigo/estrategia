@@ -27,6 +27,7 @@ from engine.research.ted_title_signals import (
     recover_verified_title_signals, derive_verified_westcon_areas,
     derive_verified_procurement_opportunity_areas, literal_claims,
 )
+from engine.research.ted_cpv_taxonomy import derive_verified_cpv_demand_signals
 from engine.storage import atomic_write_json, read_json
 
 
@@ -478,6 +479,9 @@ def revalidate(
                 )
                 stats["cpv_values_accredited"] += count
                 stats["notices_with_matches"] += bool(count)
+                stats["cpv_demand_signals_accredited"] += sum(
+                    derive_verified_cpv_demand_signals(row, checked_date=today).values()
+                )
         stats["matched_notices"] += len(seen)
         stats["notices_absent_in_response"] += len(requested - seen)
         if offset and offset % (batch_size * 5) == 0:
@@ -514,7 +518,8 @@ def main() -> None:
                + stats.get("title_atomic_claims_accredited", 0)
                + stats.get("selected_winners_accredited", 0)
                + stats.get("eu_programmes_accredited", 0)
-               + stats.get("description_technologies_accredited", 0))
+               + stats.get("description_technologies_accredited", 0)
+               + stats.get("cpv_demand_signals_accredited", 0))
     if changed:
         atomic_write_json("data/current/intelligence.json", data)
     from engine.pipeline import run as rebuild

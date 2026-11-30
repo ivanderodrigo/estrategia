@@ -14,6 +14,7 @@ from engine.research.ted_title_signals import (
     recover_verified_title_signals, derive_verified_westcon_areas,
     derive_verified_procurement_opportunity_areas,
 )
+from engine.research.ted_cpv_taxonomy import derive_verified_cpv_demand_signals
 from engine.storage import atomic_write_json, read_json
 
 
@@ -25,6 +26,7 @@ def backfill(data: dict, *, checked_date: str) -> dict:
         accredited = recover_verified_title_signals(row, checked_date=checked_date)
         accredited.update(derive_verified_westcon_areas(row, checked_date=checked_date))
         accredited.update(derive_verified_procurement_opportunity_areas(row, checked_date=checked_date))
+        accredited.update(derive_verified_cpv_demand_signals(row, checked_date=checked_date))
         if accredited:
             totals["buyers_with_new_atomic_claims"] += 1
             totals.update(accredited)

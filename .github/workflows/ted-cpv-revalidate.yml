@@ -7,6 +7,7 @@ on:
       - 'scripts/revalidate_ted_cpv.py'
       - 'scripts/backfill_ted_title_signals.py'
       - 'engine/research/ted_title_signals.py'
+      - 'engine/research/ted_cpv_taxonomy.py'
   workflow_dispatch:
   # TED's HTML pages can return 202 with no usable notice text. Recheck
   # exact published CPV claims independently via the official TED Search API.
@@ -43,6 +44,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p "test_v72_ted_exact_cpv_revalidation.py" -v
           python -m unittest discover -s tests -p "test_ted_verified_title_signals.py" -v
+          python -m unittest discover -s tests -p "test_ted_verified_cpv_taxonomy.py" -v
       - name: Recover only literal technology terms from already-accredited TED titles
         run: python -m scripts.backfill_ted_title_signals
       - name: Recover historical CPV claims from live original TED announcements
