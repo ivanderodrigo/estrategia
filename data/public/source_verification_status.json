@@ -1,158 +1,134 @@
 {
-  "generated_at": "2026-11-30T14:48:05.083728+00:00",
-  "snapshot_generated_at": "2026-11-30T14:39:56.055875+00:00",
-  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46442174287",
+  "generated_at": "2026-11-30T16:44:49.680952+00:00",
+  "snapshot_generated_at": "2026-11-30T16:34:17.145831+00:00",
+  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46464603425",
   "status": "REVIEW_QUEUE_NOT_FACT_ACCREDITATION",
   "scope": "Independent claim/source binding audit and live source review",
   "live_unique_urls": null,
   "source_content_semantically_verified": false,
-  "total_live_review_candidates": 24329,
+  "total_live_review_candidates": 24762,
   "live_sample_reviewed": 200,
-  "live_sample_hosts": 183,
+  "live_sample_hosts": 177,
   "live_sampling_policy": "rotating-section-host-round-robin-v1",
   "live_content_accessible": 166,
   "live_collection_health": "PARTIAL_CONTENT",
   "live_review_statuses": {
-    "page_mentions_value_only": 30,
-    "page_does_not_mention_value": 97,
-    "http_403": 7,
+    "page_does_not_mention_value": 62,
+    "page_mentions_entity_and_value_needs_semantic_review": 59,
+    "http_403": 8,
+    "page_mentions_value_only": 45,
+    "fetch_error_ReadTimeout": 3,
+    "http_404": 3,
+    "fetch_error_UnsafeUrl": 1,
     "redirect_requires_review": 12,
-    "http_200_insufficient_content": 1,
-    "page_mentions_entity_and_value_needs_semantic_review": 39,
-    "fetch_error_UnsafeUrl": 6,
-    "document_format_requires_review": 4,
-    "fetch_error_ReadTimeout": 2,
     "http_202_insufficient_content": 1,
-    "fetch_error_SSLError": 1
+    "http_400": 1,
+    "document_format_requires_review": 3,
+    "fetch_error_SSLError": 1,
+    "http_429": 1
   },
   "live_claim_review": {
     "by_section": {
-      "trends": {
-        "reviewed": 27,
-        "content_readable": 22,
-        "value_absent": 5,
-        "value_only": 17,
-        "joint_mention_unverified": 0,
-        "unreadable_or_blocked": 5,
-        "broken_url_references": 0
-      },
-      "architectures": {
-        "reviewed": 16,
-        "content_readable": 13,
-        "value_absent": 4,
-        "value_only": 7,
-        "joint_mention_unverified": 2,
-        "unreadable_or_blocked": 3,
-        "broken_url_references": 0
-      },
-      "clients_private": {
-        "reviewed": 59,
-        "content_readable": 41,
-        "value_absent": 19,
-        "value_only": 1,
-        "joint_mention_unverified": 21,
-        "unreadable_or_blocked": 18,
-        "broken_url_references": 0
-      },
-      "clients_public": {
-        "reviewed": 77,
-        "content_readable": 72,
-        "value_absent": 60,
-        "value_only": 5,
-        "joint_mention_unverified": 7,
-        "unreadable_or_blocked": 5,
-        "broken_url_references": 0
-      },
       "distributors": {
-        "reviewed": 21,
-        "content_readable": 18,
-        "value_absent": 9,
-        "value_only": 0,
-        "joint_mention_unverified": 9,
+        "reviewed": 60,
+        "content_readable": 51,
+        "value_absent": 24,
+        "value_only": 5,
+        "joint_mention_unverified": 22,
+        "unreadable_or_blocked": 9,
+        "broken_url_references": 1
+      },
+      "integrators": {
+        "reviewed": 116,
+        "content_readable": 94,
+        "value_absent": 33,
+        "value_only": 36,
+        "joint_mention_unverified": 25,
+        "unreadable_or_blocked": 22,
+        "broken_url_references": 2
+      },
+      "manufacturers": {
+        "reviewed": 24,
+        "content_readable": 21,
+        "value_absent": 5,
+        "value_only": 4,
+        "joint_mention_unverified": 12,
         "unreadable_or_blocked": 3,
         "broken_url_references": 0
       }
     },
-    "broken_unique_urls": 0,
+    "broken_unique_urls": 3,
     "review_examples": [
       {
-        "section": "architectures",
-        "entity": "Zero Trust",
-        "field": "principles",
-        "value": "Autenticación y autorización previas al acceso; no se concede confianza implícita por pertenecer a una red",
-        "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+        "section": "distributors",
+        "entity": "Tenmega",
+        "field": "logistics",
+        "value": "Sí",
+        "url": "https://www.citrix.com/downloads/workspace-app/workspace-app-for-windows-long-term-service-release/workspace-app-for-windows-LTSR-Latest.html",
+        "review_status": "http_404"
+      },
+      {
+        "section": "integrators",
+        "entity": "ITCM Solutions",
+        "field": "scope",
+        "value": "ES",
+        "url": "https://itcm.es/soluciones/gestion-de-accesos/",
+        "review_status": "http_404"
+      },
+      {
+        "section": "integrators",
+        "entity": "Orcinus",
+        "field": "roles",
+        "value": "Business Partner / Integrador",
+        "url": "https://www.avaya.com/en/documents/cs-torrestir-smb15164en.pdf",
+        "review_status": "http_404"
+      },
+      {
+        "section": "distributors",
+        "entity": "Aseminfor",
+        "field": "training",
+        "value": "Sí",
+        "url": "https://scholars.weill.cornell.edu/",
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "architectures",
-        "entity": "SASE / SSE",
-        "field": "analyst_basis",
-        "value": "Cloudflare: referencia de arquitectura SASE",
-        "url": "https://developers.cloudflare.com/reference-architecture/architectures/sase/",
+        "section": "distributors",
+        "entity": "Ingram Micro",
+        "field": "services",
+        "value": "Implementación / integración",
+        "url": "https://services.ingrammicro.com/",
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "clients_private",
-        "entity": "Amadeus IT Group",
-        "field": "technology_signals",
-        "value": "AI / Data",
-        "url": "https://amadeus.com/en",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "clients_private",
-        "entity": "Merlin Properties",
-        "field": "technology_domains",
+        "section": "integrators",
+        "entity": "acens / Telefónica Tech",
+        "field": "capabilities",
         "value": "Data Center",
-        "url": "https://ir.merlinproperties.com/",
+        "url": "https://certesnetworks.com/partners/",
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "clients_public",
-        "entity": "Agencia para la Modernización Tecnológica de Galicia",
-        "field": "technology_signals",
-        "value": "Cloud",
-        "url": "https://amtega.xunta.gal/es/noticia/la-xunta-aprueba-la-estrategia-gallega-de-software-libre-para-impulsar-la-innovacion-la",
+        "section": "integrators",
+        "entity": "DXC Technology Spain",
+        "field": "scope",
+        "value": "ES / GLOBAL",
+        "url": "https://dxc.com/newsroom/09122024",
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "clients_public",
-        "entity": "Agencia para la Modernización Tecnológica de Galicia",
-        "field": "technology_signals",
-        "value": "Networking",
-        "url": "https://blogs.eltiempo.com/el-tiempo-del-cine/2019/09/13/100-peliculas-imperdibles-del-cine-colombiano/",
+        "section": "manufacturers",
+        "entity": "AWS",
+        "field": "capabilities",
+        "value": "Databases",
+        "url": "https://aws.amazon.com/es/blogs/apn/announcing-the-regional-2025-aws-partners-of-the-year-for-europe-middle-east-and-africa/",
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "distributors",
-        "entity": "ésistemas",
-        "field": "marketplace",
-        "value": "Sí",
-        "url": "https://1password.com/solutions/zero-standing-privileges",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "distributors",
-        "entity": "Wifidom",
-        "field": "marketplace",
-        "value": "Sí",
-        "url": "https://aws.amazon.com/es/what-is/cybersecurity/",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "trends",
-        "entity": "Digital Sovereignty / Sovereign Cloud",
-        "field": "market_players",
-        "value": "AWS",
-        "url": "https://www.bing.com/news",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "trends",
-        "entity": "Data Security / DSPM / Crypto Agility",
-        "field": "market_players",
-        "value": "History",
-        "url": "https://www.databreachtoday.asia/",
+        "section": "manufacturers",
+        "entity": "Cloudflare",
+        "field": "capabilities",
+        "value": "Zero Trust Network Access (ZTNA)",
+        "url": "https://developers.cloudflare.com/reference-architecture/architectures/sase/",
         "review_status": "page_does_not_mention_value"
       }
     ],
@@ -161,27 +137,27 @@
   },
   "by_section": {
     "manufacturers": {
-      "claims": 1123,
-      "references_field_mismatch": 92,
+      "claims": 1125,
       "references_bound_text_unconfirmed": 358,
+      "references_field_mismatch": 98,
       "bound_text_unconfirmed": 295,
       "references_metadata_text_support": 501,
       "metadata_text_support": 501,
       "without_source": 147,
-      "references_generic_not_atomic": 236,
-      "generic_not_atomic": 166,
-      "references_entity_mismatch": 39,
-      "mismatch_or_broken": 14
+      "references_generic_not_atomic": 237,
+      "generic_not_atomic": 167,
+      "references_entity_mismatch": 40,
+      "mismatch_or_broken": 15
     },
     "distributors": {
-      "claims": 2784,
+      "claims": 2801,
       "references_generic_not_atomic": 394,
       "generic_not_atomic": 296,
-      "without_source": 1043,
-      "references_metadata_text_support": 1087,
-      "metadata_text_support": 1087,
-      "references_bound_text_unconfirmed": 424,
-      "bound_text_unconfirmed": 348,
+      "without_source": 1040,
+      "references_metadata_text_support": 1105,
+      "metadata_text_support": 1105,
+      "references_bound_text_unconfirmed": 426,
+      "bound_text_unconfirmed": 350,
       "references_entity_mismatch": 23,
       "mismatch_or_broken": 10
     },
@@ -198,24 +174,24 @@
       "mismatch_or_broken": 7
     },
     "clients_public": {
-      "claims": 9677,
+      "claims": 9756,
       "references_generic_not_atomic": 3978,
       "generic_not_atomic": 3978,
-      "references_metadata_text_support": 2706,
-      "metadata_text_support": 2706,
-      "without_source": 1600,
-      "references_bound_text_unconfirmed": 1402,
-      "bound_text_unconfirmed": 1393
+      "references_metadata_text_support": 2927,
+      "metadata_text_support": 2927,
+      "without_source": 1436,
+      "references_bound_text_unconfirmed": 1424,
+      "bound_text_unconfirmed": 1415
     },
     "clients_private": {
-      "claims": 1435,
+      "claims": 1443,
       "references_generic_not_atomic": 288,
       "generic_not_atomic": 287,
-      "without_source": 1037,
+      "without_source": 1000,
+      "references_metadata_text_support": 114,
+      "metadata_text_support": 114,
       "references_bound_text_unconfirmed": 48,
-      "bound_text_unconfirmed": 42,
-      "references_metadata_text_support": 69,
-      "metadata_text_support": 69
+      "bound_text_unconfirmed": 42
     },
     "trends": {
       "claims": 840,
@@ -231,8 +207,8 @@
     },
     "architectures": {
       "claims": 370,
-      "references_generic_not_atomic": 77,
       "references_bound_text_unconfirmed": 25,
+      "references_generic_not_atomic": 77,
       "bound_text_unconfirmed": 23,
       "generic_not_atomic": 73,
       "without_source": 248,
