@@ -43,7 +43,9 @@ class EvidenceGraphTests(unittest.TestCase):
         self.assertEqual(proof["derived_from_field"], "technology_signals")
         self.assertEqual(proof["item_value"], "Networking")
         self.assertEqual(proof["derived_from_url"], evidence()["url"])
-        self.assertEqual(certify_client_area_derivations(data).get("certified_items", 0), 0)
+        repeat = certify_client_area_derivations(data)
+        self.assertEqual(repeat.get("certified_items", 0), 0)
+        self.assertEqual(repeat["total_items_certified_by_rule"], 1)
 
     def test_never_borrows_evidence_from_another_buyer(self):
         data = {"clients_public": [client(evidence(entity="Comprador B"))]}
@@ -80,6 +82,7 @@ class EvidenceGraphTests(unittest.TestCase):
         self.assertEqual(domain["value"], ["Networking"])
         self.assertEqual(domain["items"][0]["evidence"][0]["derived_from_value"], "Wi-Fi")
         self.assertEqual(derive_client_domains_from_evidence(data).get("new_domain_fields", 0), 0)
+        self.assertEqual(derive_client_domains_from_evidence(data)["existing_evidence_derived_domain_fields"], 1)
 
     def test_domain_is_not_derived_from_unsourced_claim(self):
         row = client(None)

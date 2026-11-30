@@ -93,6 +93,13 @@ def derive_client_domains_from_evidence(data: dict[str, Any], *, checked_date: s
         for row in data.get(section) or []:
             fields = row.get("fields") or {}
             if (fields.get("technology_domains") or {}).get("value"):
+                existing = fields.get("technology_domains") or {}
+                if any(
+                    source.get("method") == RULE_ID + ":domain"
+                    for item in existing.get("items") or [] if isinstance(item, Mapping)
+                    for source in item.get("evidence") or [] if isinstance(source, Mapping)
+                ):
+                    stats["existing_evidence_derived_domain_fields"] += 1
                 continue
             name = str(row.get("name") or "")
             derived: dict[str, dict[str, Any]] = {}
@@ -199,6 +206,9 @@ def certify_client_area_derivations(data: dict[str, Any], *, checked_date: str |
                     items.append(target)
                     indexed[key] = target
                 existing = [e for e in target.get("evidence") or [] if isinstance(e, Mapping)]
+                if any(e.get("method") == RULE_ID and accrediting_evidence(e) for e in existing):
+                    counts["previously_certified_items"] += 1
+                    continue
                 if any(accrediting_evidence(e) for e in existing):
                     continue
                 proof = None
@@ -248,4 +258,7 @@ def certify_client_area_derivations(data: dict[str, Any], *, checked_date: str |
                 ])
                 area_field["claim_type"] = "interpretation"
                 area_field["assertion_status"] = "DERIVADO"
+    counts["total_items_certified_by_rule"] = (
+        counts["certified_items"] + counts["previously_certified_items"]
+    )
     return dict(counts)
