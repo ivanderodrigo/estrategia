@@ -1,6 +1,6 @@
 {
   "version": "4.3.0",
-  "updated_at": 1796058433.771438,
+  "updated_at": 1796060702.9232285,
   "runs": [
     {
       "version": "4.0.0",
@@ -3810,6 +3810,61 @@
       ],
       "elapsed_s": 687.23,
       "finished_at": 1796058433.7692792
+    },
+    {
+      "version": "4.3.0",
+      "profile": "daily",
+      "started_at": 1796060227.1642992,
+      "requested_max_runtime_s": 720,
+      "effective_max_runtime_s": 720,
+      "budget_model": "independent-research-and-build-deadlines",
+      "effective_research_and_build_budget_s": 1350,
+      "budgets": {
+        "research_s": 630,
+        "fallback_s": 0,
+        "build_reserve_s": 90,
+        "build_hard_timeout_s": 720
+      },
+      "stages": [
+        {
+          "research": "ok",
+          "fetch_attempts": 217,
+          "fetch_successes": 201,
+          "cache_hits": 78,
+          "documents_processed": 279,
+          "search_queries_attempted": 14,
+          "search_queries_succeeded": 14,
+          "search_urls_discovered": 11,
+          "candidate_values_seen": 53,
+          "candidate_values_promoted": 11,
+          "candidate_values_rejected": 42,
+          "candidate_fields_rejected": 18,
+          "structured_growth_paused_for_debt": false,
+          "pages_relevant": 170,
+          "candidate_evidences": 29,
+          "accepted_evidences": 11,
+          "fields_enriched": 11,
+          "values_added": 4,
+          "entities_added": 0,
+          "stop_reason": "complete",
+          "error": ""
+        },
+        {
+          "build": "ok",
+          "build_timeout_s": 720,
+          "gaps": 16487,
+          "debt_breakdown": {},
+          "gaps_closed_vs_release_baseline": -15089,
+          "gaps_previous_run": 16494,
+          "gaps_delta_vs_previous_run": -7,
+          "gaps_closed_vs_previous_run": 7,
+          "distributor_gaps": 1596,
+          "integrator_gaps": 4471,
+          "quality_score": 100
+        }
+      ],
+      "elapsed_s": 475.76,
+      "finished_at": 1796060702.9214313
     }
   ]
 }
