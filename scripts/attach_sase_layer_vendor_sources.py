@@ -19,6 +19,23 @@ REGISTRY=ROOT/"config/current/sase_layer_vendor_sources.json"
 PUBLISHED=ROOT/"data/public/sections/architectures.json"
 
 
+def reconcile_architecture_quarantine(manifest, touched):
+    """Final public audit must reflect sources attached AFTER the pipeline."""
+    meta=manifest.setdefault("meta",{})
+    quarantine=meta.get("architecture_vendor_layer_evidence_quarantine")
+    if not isinstance(quarantine,dict):
+        return 0
+    examples=quarantine.get("examples") or []
+    resolved=[item for item in examples if isinstance(item,dict)
+              and item.get("architecture")=="SASE / SSE"
+              and (item.get("layer"),item.get("vendor")) in touched]
+    quarantine["examples"]=[item for item in examples if item not in resolved]
+    quarantine["downgraded_without_specific_proof"]=max(
+        0,int(quarantine.get("downgraded_without_specific_proof") or 0)-len(resolved))
+    quarantine["reaccredited_after_official_binding"]=len(resolved)
+    return len(resolved)
+
+
 def apply():
     spec=json.loads(REGISTRY.read_text(encoding="utf-8"))
     payload=json.loads(PUBLISHED.read_text(encoding="utf-8"))
@@ -139,6 +156,8 @@ def apply():
     # intermediate projection; otherwise green tabs and audit coverage differ.
     manifest_file=ROOT/"data/public/manifest.json"
     manifest=json.loads(manifest_file.read_text(encoding="utf-8"))
+    counts["quarantine_resolved_after_exact_sources"]=reconcile_architecture_quarantine(
+        manifest,touched)
     manifest.setdefault("meta",{}).setdefault("source_coverage",{})["architectures"]=(
         _source_coverage(payload["rows"],registry)
     )

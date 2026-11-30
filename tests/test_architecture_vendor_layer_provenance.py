@@ -7,6 +7,7 @@ import unittest
 from engine.publication import (
     _downgrade_unbound_architecture_layer_vendors, public_payloads,
 )
+from scripts.attach_sase_layer_vendor_sources import reconcile_architecture_quarantine
 
 
 def proof(*, vendor="Cisco", layer="WAN / SD-WAN", architecture="SASE / SSE"):
@@ -94,6 +95,22 @@ class ArchitectureVendorLayerProvenanceTest(unittest.TestCase):
         self.assertEqual(len(payload["rows"][0]["fields"]["layers"]["evidence_ids"]), 1)
         audit = manifest["meta"]["architecture_vendor_layer_evidence_quarantine"]
         self.assertEqual(audit["downgraded_without_specific_proof"], 1)
+
+    def test_official_sase_sources_reconcile_final_audit_counts(self):
+        manifest = {"meta": {"architecture_vendor_layer_evidence_quarantine": {
+            "downgraded_without_specific_proof": 3,
+            "examples": [
+                {"architecture": "SASE / SSE", "layer": "WAN", "vendor": "Cisco"},
+                {"architecture": "SASE / SSE", "layer": "SSE", "vendor": "Unproven"},
+                {"architecture": "Zero Trust", "layer": "Data Protection", "vendor": "Fortanix"},
+            ],
+        }}}
+        resolved = reconcile_architecture_quarantine(manifest, {("WAN", "Cisco")})
+        report = manifest["meta"]["architecture_vendor_layer_evidence_quarantine"]
+        self.assertEqual(resolved, 1)
+        self.assertEqual(report["downgraded_without_specific_proof"], 2)
+        self.assertEqual(report["reaccredited_after_official_binding"], 1)
+        self.assertEqual(len(report["examples"]), 2)
 
 
 if __name__ == "__main__":

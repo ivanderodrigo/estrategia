@@ -572,7 +572,9 @@ def public_payloads(
     }
     meta["architecture_vendor_layer_evidence_quarantine"] = {
         "downgraded_without_specific_proof": len(unbound_architecture_vendors),
-        "examples": unbound_architecture_vendors[:60],
+        # Small, bounded registry (currently 139 pairs). Retain sufficient
+        # identities to reconcile later official-source attachments exactly.
+        "examples": unbound_architecture_vendors[:200],
         "policy": (
             "Cada fabricante de una capa exige prueba pública atómica vinculada a "
             "arquitectura, capa y fabricante; un marco Gartner/Forrester no lo acredita."
