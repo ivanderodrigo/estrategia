@@ -14,8 +14,11 @@ assert(start>0&&end>start,'renderer extraction anchors must remain available');
 const body=js.slice(start,end);
 const sandbox={
   norm:x=>String(x||'').toLowerCase(),
-  atomicCurrentProof:ev=>Array.isArray(ev)&&ev.length>0,
-  itemFor:(f,v)=>f.items?.find(x=>x.value===v)||{value:v,evidence:[]},
+  atomicCurrentProof:ev=>Array.isArray(ev)&&ev.some(e=>e&&e.atomic===true&&e.source_binding==='claim-specific'),
+  itemFor:(f,v)=>{
+    const item=f.items?.find(x=>x.value===v)||{value:v,evidence:[]};
+    return {...item,evidence:item.evidence||((item.evidence_ids||[]).map(id=>data.evidence[id]).filter(Boolean))};
+  },
   tagHtml:(f,v)=>'<span class="tag confidence-tag high">'+v+'</span>',
   pendingTagHtml:(f,v)=>'<span class="tag confidence-tag unverified">'+v+'</span>',
   esc:x=>String(x||''),listLimit:()=>2,
@@ -44,7 +47,11 @@ assert(css.includes('grid-template-columns:repeat(auto-fit,minmax(min(100%,265px
 assert(html.includes('architecture-vendor-summary'),'Missing flat manufacturer summary');
 assert(html.includes('architecture-vendor-tabs'),'Missing accessible badges');
 assert(html.includes('layer-vendors'),'Missing layered manufacturer badges');
-assert(html.includes('Fabricantes asociados ('+allVendors.length+')'),'Wrong roster count');
+assert(html.includes('Fabricantes con encaje acreditado ('),'Verified roster must be explicit');
+assert(js.includes('Hipótesis sin acreditar ('),'Unproven vendor hypotheses need a separate bucket');
+const uniqueLayers=new Set(layers.map(x=>x.layer));
+assert.strictEqual((html.match(/<div class="layer">/g)||[]).length,uniqueLayers.size,
+  'Duplicate historical layers must not repeat in the rendered application');
 for(const vendor of allVendors) assert(html.includes('>'+vendor+'</span>'),'Manufacturer absent: '+vendor);
 assert(html.includes('>Cisco</span>'));
 assert(html.includes('>Zscaler</span>'));
