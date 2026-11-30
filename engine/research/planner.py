@@ -17,6 +17,7 @@ from urllib.parse import urlsplit
 from typing import Any
 
 from ..gap_intelligence import FAMILY_BY_FIELD as GAP_FAMILY_BY_FIELD
+from ..model import canonical
 from ..settings import RESEARCH_POLICY, RESEARCH_PROFILES
 from ..storage import read_json
 from .claim_queries import claim_search_query, service_template_parts
@@ -31,6 +32,20 @@ FAMILY_BY_FIELD.update({
 # Web research must never be used to manufacture facts that are derived from
 # already-supported inputs. This is a hard routing invariant inherited from v4.0.6.
 WEB_EXCLUDED_GAP_KINDS = {"derivation-support"}
+
+# These describe the buyer, not the individual contract notice. One official
+# buyer-site research pass should serve all its notices; tender-specific facts
+# (vendors, CPV, amount, project, date, award) must remain notice-scoped.
+BUYER_MASTER_FIELDS = frozenset({
+    "organization_size", "hiring_signals", "strategic_programs", "technology_partners",
+})
+
+
+def _research_subject_key(section: str, entity: str, field: str, gap: dict[str, Any]) -> str:
+    if section == "clients_public" and field in BUYER_MASTER_FIELDS:
+        country = str(gap.get("country_context") or "").strip().upper()
+        return "buyer:" + country + ":" + canonical(entity)
+    return str(gap.get("entity_id") or entity).strip()
 
 PUBLIC_PROCUREMENT_FIELDS = {
     "notice_id", "request_or_need", "technology_signals", "identified_vendors",
@@ -534,7 +549,7 @@ def plan(
             continue
 
         family = _family_for(section, field, gap)
-        entity_key = str(gap.get("entity_id") or entity).strip()
+        entity_key = _research_subject_key(section, entity, field, gap)
         key = (section, entity_key)
         item = grouped.setdefault(
             key,
@@ -544,6 +559,8 @@ def plan(
                 "entity_id": gap.get("entity_id"),
                 "country_context": str(gap.get("country_context") or ""),
                 "task_entity_key": entity_key,
+                "research_subject_type": "buyer" if entity_key.startswith("buyer:") else "record",
+                "related_record_ids": [],
                 "fields": [],
                 "families": set(),
                 "source_families": set(),
@@ -562,6 +579,8 @@ def plan(
         )
         if field not in item["fields"]:
             item["fields"].append(field)
+        if gap.get("entity_id") and gap["entity_id"] not in item["related_record_ids"]:
+            item["related_record_ids"].append(gap["entity_id"])
         if gap_id not in item["gap_ids"]:
             item["gap_ids"].append(gap_id)
         item["families"].add(family)

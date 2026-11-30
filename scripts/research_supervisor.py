@@ -216,27 +216,46 @@ def _allocate_budgets(max_runtime: int, requested_fallback: int) -> tuple[int, i
     return total, research, fallback, reserve
 
 
+def _build_timeout_seconds(reserve_s: int, requested_s: int = 0) -> int:
+    """Give the large canonical rebuild an independent hard deadline.
+
+    The 801-entity, 135 MB canonical snapshot took >345 s in a real local
+    build on 2026-11-30. The old Daily watchdog capped it at 240 s even after
+    a successful crawl, guaranteeing a failure before publication. The
+    explicit workflow budget is separate from the crawl's own hard cap.
+    """
+    if requested_s > 0:
+        return max(240, min(1_800, int(requested_s)))
+    return max(240, min(480, int(reserve_s) * 2))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile", choices=["daily", "deep", "exhaustive"], default="daily")
     parser.add_argument("--max-runtime", type=int, default=720)
     parser.add_argument("--fallback-runtime", type=int, default=0)
+    parser.add_argument("--build-runtime", type=int, default=0,
+                        help="Independent canonical rebuild hard deadline in seconds; 0=legacy budget")
     arguments = parser.parse_args()
 
     started = time.monotonic()
     effective_runtime, research_budget, fallback_budget, reserve = _allocate_budgets(
         arguments.max_runtime, arguments.fallback_runtime
     )
+    build_timeout_s = _build_timeout_seconds(reserve, arguments.build_runtime)
     status: dict[str, Any] = {
         "version": VERSION,
         "profile": arguments.profile,
         "started_at": time.time(),
         "requested_max_runtime_s": arguments.max_runtime,
         "effective_max_runtime_s": effective_runtime,
+        "budget_model": "independent-research-and-build-deadlines" if arguments.build_runtime > 0 else "legacy-shared-budget",
+        "effective_research_and_build_budget_s": research_budget + fallback_budget + build_timeout_s,
         "budgets": {
             "research_s": research_budget,
             "fallback_s": fallback_budget,
             "build_reserve_s": reserve,
+            "build_hard_timeout_s": build_timeout_s,
         },
         "stages": [],
     }
@@ -291,7 +310,6 @@ def main() -> int:
                     "error": fallback.get("error", ""),
                 })
 
-            build_timeout_s = max(240, min(480, reserve * 2))
             metrics = _run_bounded_build(build_timeout_s)
             after = metrics["after"]
             before = metrics["before"]

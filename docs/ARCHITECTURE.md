@@ -41,6 +41,42 @@ Discovery sirve para encontrar una fuente mejor. No puede cerrar un gap, increme
 
 Cada gap conserva intentos, evidencias aceptadas, fallos consecutivos y próxima fecha. El plan pondera sección, campo, criticidad, rendimiento observado y saturación. Los dominios conservan salud y abren circuito después de fallos repetidos; los éxitos relevantes aumentan su prioridad futura.
 
+## v8 — grafo de evidencia y jerarquía comprador–expediente
+
+La unidad que se investiga ya no es siempre una fila de la tabla. Un comprador
+puede haber publicado muchos anuncios TED; su tamaño, empleo, socios tecnológicos
+y programas estratégicos pertenecen al **organismo**. En cambio el CPV, el
+presupuesto, la adjudicación, el objeto y los fabricantes mencionados pertenecen
+al **expediente**. El planificador agrupa las investigaciones de los primeros
+campos por `buyer:<país>:<nombre_canónico>` y conserva los demás por `notice_id`.
+No se deduplican ni eliminan los huecos originales de la auditoría.
+
+La proyección `buyer_master` sólo traslada un dato a otros expedientes del mismo
+organismo y país si cuenta con evidencia específica acreditativa **del organismo**;
+excluye TED, documentos asociados a otros compradores y campos contradictorios.
+El dato se muestra como atributo de la organización, sin simular una prueba de
+que pertenezca a todos sus contratos.
+
+El `evidence_graph` usa evidencia ya acreditada para derivar dominios y áreas
+tecnológicas con una taxonomía exacta: en cada arista conserva `derived_from_field`,
+`derived_from_value`, `derived_from_url`, `matched_terms` y `derivation_rule`.
+Rechaza pistas históricas, enlaces genéricos y otras entidades; no inventa encajes
+fabricante-cliente, ni transforma clasificación en compra. Las afirmaciones sin
+prueba permanecen abiertas. El informe público
+`data/public/evidence_graph_status.json` expone conteos reales de derivaciones,
+además del backlog completo. Los cierres netos se miden regenerando el mismo
+inventario de gaps antes/después, nunca restando ejecuciones o URLs visitadas.
+
+### Supervisor con doble presupuesto
+
+La publicación programada tiene dos límites independientes: investigación web
+acotada por perfil y reconstrucción canónica (`--build-runtime`, 720 s por defecto
+en Actions). El Daily anterior agotaba 240 s en `engine.pipeline`, aunque una
+reconstrucción completa del dataset tardó ~345 s el 30-11-2026; una descarga
+exitosa acababa así en fallo artificial de publicación. El job Daily dispone
+ahora de 50 minutos para el rastreo, dos rebuilds, auditorías y publicación,
+mientras el watchdog conserva checkpoints y detección explícita de fallos.
+
 La cola de descubrimiento no promociona por sí sola un candidato externo. Una señal necesita evidencia suficiente y, cuando corresponde, corroboración independiente antes de incorporarse como hecho.
 
 ## Seguridad
