@@ -79,14 +79,17 @@ def _now_date() -> str:
     return datetime.now(timezone.utc).date().isoformat()
 
 
-def _row_index(data: dict[str, Any]) -> dict[tuple[str, str], dict[str, Any]]:
+def _row_index(data: dict[str, Any]) -> dict[tuple[str, str, str], dict[str, Any] | None]:
     output = {}
     for section in (
         "manufacturers", "distributors", "integrators", "clients_public",
         "clients_private", "trends", "architectures",
     ):
         for row in data.get(section) or []:
-            output[(section, canonical(row.get("name")))] = row
+            if row.get("id"):
+                output[(section, "id", str(row["id"]))] = row
+            key = (section, "name", canonical(row.get("name")))
+            output[key] = None if key in output else row
     return output
 
 
@@ -2044,7 +2047,10 @@ def run(
         entity_budget = stats["entity_time_budget_s"]
         entity_deadline = min(deadline, entity_started + entity_budget) if entity_budget > 0 else deadline
         fetcher.entity_deadline = entity_deadline
-        row = index.get((target["section"], canonical(target["entity"])))
+        if target.get("entity_id"):
+            row = index.get((target["section"], "id", str(target["entity_id"])))
+        else:
+            row = index.get((target["section"], "name", canonical(target["entity"])))
         if not row:
             continue
         previous_visits = research_state.entity_visits(
@@ -2182,6 +2188,7 @@ def run(
         pending_discovery = can_query_discover
         examined_families: set[str] = set()
         accepted_by_field: defaultdict[str, int] = defaultdict(int)
+        accepted_values_by_field: dict[str, set[str]] = defaultdict(set)
         wanted_families = relevant_families(target["fields"]) | set(target.get("source_families") or [])
         scope = str(((row.get("fields") or {}).get("scope") or {}).get("value") or "GLOBAL")
 
@@ -2393,11 +2400,16 @@ def run(
                 new_field = row["fields"][field_id]
                 values_added = len(_field_values(new_field) - before_values)
                 evidence_added = len(_field_evidence_keys(new_field) - before_evidence)
-                if values_added or evidence_added:
+                previous_items = {canonical(item.get("value")): _field_evidence_keys(item)
+                                  for item in (old_field or {}).get("items") or [] if isinstance(item, dict)}
+                newly_proven = {canonical(item.get("value")) for item in items
+                                if _field_evidence_keys(item) - previous_items.get(canonical(item.get("value")), set())}
+                if values_added or evidence_added or newly_proven:
                     accepted_here += 1
                     if opportunistic:
                         stats["opportunistic_official_fields_enriched"] += 1
                     accepted_by_field[field_id] += 1
+                    accepted_values_by_field[field_id].update(newly_proven)
                     stats["accepted_evidences"] += 1
                     if from_history:
                         stats["historical_lead_evidences_accepted"] += 1
@@ -2517,8 +2529,11 @@ def run(
             if gap.get("source_family"):
                 families.add(gap["source_family"])
             # A page budget or open circuit may leave part of an entity untouched.
-            if accepted_by_field[field_id] or examined_families.intersection(families):
-                research_state.record_gap(gap_id, accepted=accepted_by_field[field_id])
+            wanted = {canonical(value) for value in gap.get("target_values") or []}
+            accepted = (len(wanted & accepted_values_by_field[field_id])
+                        if wanted else accepted_by_field[field_id])
+            if accepted or examined_families.intersection(families):
+                research_state.record_gap(gap_id, accepted=accepted)
 
     families_output = {}
     for key, row_stats in stats["families"].items():

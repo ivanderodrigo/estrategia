@@ -16,7 +16,7 @@
 <script defer src="assets/app/commercial.js?v=20261026"></script>
 <script defer src="assets/app/business-intelligence.js?v=20261113-evidence-r2"></script>
 <script defer src="assets/app/vendor-hygiene.js?v=20261127-v2"></script>
-<script defer src="assets/app/intelligence.js?v=20261127-gap-target-r3"></script>
+<script defer src="assets/app/intelligence.js?v=20261130-tender-history"></script>
 <link rel="stylesheet" href="assets/app/command-center.css?v=6.5.0">
 <link rel="stylesheet" href="assets/app/research-transparency.css?v=20261129-v4">
 <script defer src="assets/app/audit-intelligence.js?v=20261114-audit-integrity-r2"></script>
@@ -152,6 +152,7 @@
         <div class="toolbar clients-toolbar">
           <input id="publicClientSearch" type="search" placeholder="Buscar entidad, necesidad, área, tecnología o estado…">
           <select id="publicClientScope"><option value="all">España + Portugal / Iberia</option><option value="ES">España</option><option value="PT">Portugal</option></select>
+          <select id="publicClientPeriod" aria-label="Estado de los expedientes"><option value="current">Vigentes o sin fecha de cierre</option><option value="closed">Histórico de expedientes cerrados o vencidos</option></select>
           <button id="procurementDownloadCsv" class="ghost dark" type="button">Descargar pliegos · Excel/CSV</button>
           <button id="procurementDownloadJson" class="ghost dark" type="button">Descargar datos · JSON</button>
         </div>

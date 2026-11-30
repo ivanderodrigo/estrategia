@@ -328,6 +328,7 @@
     $('#distributorIncludeUnconfirmed')?.addEventListener('change',renderDistributors);
     $('#publicClientSearch')?.addEventListener('input', renderClients);
     $('#publicClientScope')?.addEventListener('change', renderClients);
+    $('#publicClientPeriod')?.addEventListener('change', renderClients);
     for(const [section,selector] of [['manufacturers','#manufacturerNewsSearch'],['distributors','#distributorNewsSearch'],['integrators','#integratorNewsSearch'],['clients','#clientNewsSearch'],['trends','#trendNewsSearch'],['architectures','#architectureNewsSearch']]){
       $(selector)?.addEventListener('input',()=>renderEntityNews(section,state.newsRows?.[section]||[]));
     }
@@ -1013,19 +1014,20 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';cons
     const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     return iso>=today;
   }
-  function publicProcurementPortfolioFit(row){return publicTenderCurrent(row)&&Boolean(window.WestconBusiness?.classifyNotice(row).fit);}
 
   function renderClients(){
     const publicQ=norm($('#publicClientSearch')?.value), publicScope=$('#publicClientScope')?.value||'all';
     const privateQ=norm($('#privateClientSearch')?.value), privateScope=$('#privateClientScope')?.value||'all';
     const publicAll=state.data.clients_public||[];
     const privateAll=state.data.clients_private||[];
-    const publicPortfolioAll=publicAll.filter(publicProcurementPortfolioFit);
+    const archive=$('#publicClientPeriod')?.value==='closed';
+    const periodRows=publicAll.filter(r=>publicTenderCurrent(r)!==archive);
+    const publicPortfolioAll=periodRows.filter(r=>Boolean(window.WestconBusiness?.classifyNotice(r).fit));
     state.archivedProcurementCount=publicAll.filter(r=>!publicTenderCurrent(r)).length;
     const publicBase=publicPortfolioAll.filter(r=>(!publicQ||rowBlob(r).includes(publicQ))&&scopeMatch(r,publicScope));
     const privateBase=privateAll.filter(r=>(!privateQ||rowBlob(r).includes(privateQ))&&scopeMatch(r,privateScope));
     const publicRows=applyDynamicFilters('clients_public',publicBase,state.data.schemas.clients_public),privateRows=applyDynamicFilters('clients_private',privateBase,state.data.schemas.clients_private);
-    state.downloadableNotices=publicRows;state.headerCriteria.clients_public=[publicQ&&`Búsqueda: ${$('#publicClientSearch').value}`,publicScope!=='all'&&`País: ${publicScope}`].filter(Boolean).join(' · ')||'Sin filtros de cabecera';state.headerCriteria.clients_private=[privateQ&&`Búsqueda: ${$('#privateClientSearch').value}`,privateScope!=='all'&&`País: ${privateScope}`].filter(Boolean).join(' · ')||'Sin filtros de cabecera';
+    state.downloadableNotices=publicRows;state.headerCriteria.clients_public=[archive?'Histórico de expedientes':'Vigentes o sin fecha de cierre',publicQ&&`Búsqueda: ${$('#publicClientSearch').value}`,publicScope!=='all'&&`País: ${publicScope}`].filter(Boolean).join(' · ')||'Sin filtros de cabecera';state.headerCriteria.clients_private=[privateQ&&`Búsqueda: ${$('#privateClientSearch').value}`,privateScope!=='all'&&`País: ${privateScope}`].filter(Boolean).join(' · ')||'Sin filtros de cabecera';
     $('#publicClientTable').innerHTML=tableHtml(publicRows,state.data.schemas.clients_public,'No hay oportunidades públicas con esos filtros.','clients_public',publicBase);
     const publicMap=new Map(publicRows.map(row=>[String(row.id),row]));
     $('#publicClientTable').querySelectorAll('tr[data-section="clients_public"]').forEach(tr=>{
@@ -1038,8 +1040,8 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';cons
       cell.appendChild(box);
     });
     $('#privateClientTable').innerHTML=tableHtml(privateRows,state.data.schemas.clients_private,'No hay grandes cuentas privadas con esos filtros.','clients_private',privateBase);
-    const status=$('#procurementFilterStatus');if(status)status.textContent=(publicAll.length-publicPortfolioAll.length)+' registros excluidos por falta de encaje tecnológico acreditado. '+publicRows.length+' expedientes disponibles para descargar.';
-    setCount('#publicClientCount',publicRows.length,publicPortfolioAll.length,'oportunidades públicas con encaje de portfolio');
+    const status=$('#procurementFilterStatus');if(status)status.textContent=(periodRows.length-publicPortfolioAll.length)+' expedientes del período seleccionado sin encaje tecnológico acreditado. '+publicRows.length+' expedientes disponibles para descargar.';
+    setCount('#publicClientCount',publicRows.length,publicPortfolioAll.length,archive?'expedientes históricos con encaje de portfolio':'oportunidades públicas con encaje de portfolio');
     setCount('#privateClientCount',privateRows.length,privateAll.length,'grandes cuentas privadas');
     renderEntityNews("clients",[...publicAll,...privateAll]);
     setCount('#clientCount',publicRows.length+privateRows.length,publicPortfolioAll.length+privateAll.length,'clientes / oportunidades relevantes');

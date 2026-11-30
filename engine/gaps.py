@@ -28,6 +28,13 @@ def norm(value: Any) -> str:
     return re.sub(r"\s+", " ", str(value or "").strip().casefold())
 
 
+def _gap_owner(section, name, row_id):
+    # A buyer may issue many notices. Retry state belongs to the canonical record.
+    if section == "clients_public" and row_id:
+        return str(row_id)
+    return norm(name)
+
+
 def has_value(value: Any) -> bool:
     if value is None or value is False or value == [] or value == {}:
         return False
@@ -273,7 +280,7 @@ def _append_support_gaps(
                         else policy["gap_kind"]
                     )
                     gap_id = (
-                        f"{section}:{norm(row.get('name'))}:{field_id}:"
+                        f"{section}:{_gap_owner(section, row.get('name'), row.get('id'))}:{field_id}:"
                         f"{effective_gap_kind}:{signature}"
                     )
                     if gap_id in existing:
@@ -387,7 +394,7 @@ def _append_registry_validation_gaps(
         for value in gap.get("target_values") or []:
             existing_targets.add((
                 str(gap.get("section") or ""),
-                norm(gap.get("entity") or ""),
+                _gap_owner(str(gap.get("section")), gap.get("entity"), gap.get("entity_id")),
                 str(gap.get("field") or ""),
                 _semantic_gap_value(value),
             ))
@@ -402,13 +409,14 @@ def _append_registry_validation_gaps(
         if section not in SECTIONS or not field_id or value in (None, "", [], {}):
             continue
         wanted_entity = norm(record.get("entity") or record.get("entity_key") or "")
-        row = next((
-            candidate for candidate in public.get(section) or []
-            if isinstance(candidate, Mapping)
-            and wanted_entity in {
-                norm(candidate.get("name") or ""), norm(candidate.get("id") or "")
-            }
-        ), None)
+        candidates = [candidate for candidate in public.get(section) or []
+                      if isinstance(candidate, Mapping) and wanted_entity in {
+                          norm(candidate.get("name")), norm(candidate.get("id"))
+                      }]
+        if section == "clients_public" and len(candidates) > 1:
+            candidates = [candidate for candidate in candidates if record.get("entity_id")
+                          and candidate.get("id") == record["entity_id"]]
+        row = next(iter(candidates), None)
         if not isinstance(row, Mapping):
             continue
         field = ((row.get("fields") or {}).get(field_id) or {})
@@ -437,11 +445,12 @@ def _append_registry_validation_gaps(
             continue
 
         entity_name = str(row.get("name") or row.get("id") or record.get("entity") or "")
-        target_key = (section, norm(entity_name), field_id, _semantic_gap_value(actual))
+        owner_key = _gap_owner(section, entity_name, row.get("id"))
+        target_key = (section, owner_key, field_id, _semantic_gap_value(actual))
         if target_key in existing_targets:
             continue
         signature = hashlib.sha1(_semantic_gap_value(actual).encode("utf-8")).hexdigest()[:12]
-        gap_id = f"{section}:{norm(entity_name)}:{field_id}:public-validation-registry:{signature}"
+        gap_id = f"{section}:{owner_key}:{field_id}:public-validation-registry:{signature}"
         history = state_gaps.get(gap_id) or {}
         schema_column = next((
             column for column in ((public.get("schemas") or {}).get(section) or [])
@@ -554,7 +563,7 @@ def build_gaps(
 
                 reason = "valor pendiente" if not value_ok else "evidencia o trazabilidad insuficiente"
                 priority = 1 if column.get("decision_required") else 2
-                gap_id = f"{section}:{norm(row.get('name'))}:{field_id}"
+                gap_id = f"{section}:{_gap_owner(section, row.get('name'), row.get('id'))}:{field_id}"
                 history = state_gaps.get(gap_id) or {}
                 states["Por investigar"] += 1
                 missing[(section, field_id)] += 1

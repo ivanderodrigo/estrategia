@@ -23,6 +23,7 @@ from engine.storage import atomic_write_json, read_json
 def backfill(data: dict, *, checked_date: str) -> dict:
     totals: Counter[str] = Counter()
     cpv_cumulative_buyers = 0
+    affected_buyer_names = set()
     for row in data.get("clients_public") or []:
         if not isinstance(row, dict):
             continue
@@ -34,6 +35,7 @@ def backfill(data: dict, *, checked_date: str) -> dict:
         totals["cpv_vocabulary_signals"] += cpv_signals.get("technology_signals", 0)
         accredited.update(cpv_signals)
         if accredited:
+            affected_buyer_names.add(row.get("name"))
             totals["buyers_with_new_atomic_claims"] += 1
             totals.update(accredited)
         verified_cpv_items = [
@@ -55,6 +57,7 @@ def backfill(data: dict, *, checked_date: str) -> dict:
         totals.get(field_id, 0)
         for field_id in ("technology_signals", "technology_domains", "identified_vendors", "westcon_area", "opportunity_area")
     )
+    totals["distinct_buyer_names_enriched"] = len(affected_buyer_names)
     return dict(totals)
 
 
