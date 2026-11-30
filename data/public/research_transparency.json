@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "snapshot_generated_at": "2026-11-30T08:22:19.863108+00:00",
+  "snapshot_generated_at": "2026-11-30T08:34:49.314002+00:00",
   "research_started_at": "2026-11-30T03:38:47.616592+00:00",
   "research_finished_at": "2026-11-30T03:59:00.848493+00:00",
   "profile": "deep",
@@ -380,19 +380,19 @@
     "target_max_empty_pct": 10.0,
     "status": "breach",
     "expected_fields": 19430,
-    "populated_fields": 9784,
-    "empty_fields": 9646,
-    "empty_pct": 49.64,
+    "populated_fields": 10090,
+    "empty_fields": 9340,
+    "empty_pct": 48.07,
     "allowed_empty_fields": 1943,
-    "fields_to_research_target": 7703,
-    "open_gap_tasks": 16870,
+    "fields_to_research_target": 7397,
+    "open_gap_tasks": 16653,
     "allowed_open_tasks": 1943,
-    "tasks_to_research_target": 14927,
-    "open_tasks_per_declared_field_pct": 86.82,
-    "distinct_incomplete_entity_fields": 11640,
-    "additional_claim_level_tasks": 5230,
+    "tasks_to_research_target": 14710,
+    "open_tasks_per_declared_field_pct": 85.71,
+    "distinct_incomplete_entity_fields": 11379,
+    "additional_claim_level_tasks": 5274,
     "claims_awaiting_evidence": 5274,
-    "derived_support_tasks": 4054,
+    "derived_support_tasks": 4066,
     "sections": {
       "architectures": {
         "expected_fields": 72,
@@ -414,12 +414,12 @@
       },
       "clients_public": {
         "expected_fields": 12400,
-        "populated_fields": 6352,
-        "empty_fields": 6048,
-        "empty_pct": 48.77,
-        "fields_to_research_target": 4808,
-        "open_gap_tasks": 7287,
-        "open_tasks_per_declared_field_pct": 58.77
+        "populated_fields": 6658,
+        "empty_fields": 5742,
+        "empty_pct": 46.31,
+        "fields_to_research_target": 4502,
+        "open_gap_tasks": 7070,
+        "open_tasks_per_declared_field_pct": 57.02
       },
       "distributors": {
         "expected_fields": 1508,
@@ -5194,35 +5194,6 @@
     },
     {
       "section": "clients_public",
-      "entity": "Agencia para la Administración Digital de la CM",
-      "field": "technology_signals",
-      "country_context": "ES",
-      "tier": "P1",
-      "status": "insufficient-support",
-      "attempts": 8,
-      "preferred_families": [
-        "procurement",
-        "official",
-        "news"
-      ],
-      "source_types": [
-        "TED",
-        "PLACSP",
-        "BASE.gov.pt",
-        "portal oficial del comprador"
-      ],
-      "query_example": "\"Agencia para la Administración Digital de la CM\" contratación tecnología adjudicación",
-      "site_query_examples": [
-        "\"Agencia para la Administración Digital de la CM\" cybersecurity networking cloud site:contrataciondelestado.es",
-        "\"Agencia para la Administración Digital de la CM\" ciberseguridad redes nube site:boe.es",
-        "\"Agencia para la Administración Digital de la CM\" cibersegurança rede nuvem site:incibe.es",
-        "\"Agencia para la Administración Digital de la CM\" cybersecurity networking cloud site:ted.europa.eu"
-      ],
-      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-      "historical_source_to_revalidate": ""
-    },
-    {
-      "section": "clients_public",
       "entity": "Consejo de Administración de la Sociedad de Gestión de Activos procedentes de la Reestructuración Bancaria, S.A",
       "field": "identified_vendors",
       "country_context": "ES",
@@ -5337,12 +5308,12 @@
     },
     {
       "section": "clients_public",
-      "entity": "Consejero Delegado de Ingeniería de Sistemas para la Defensa de España S.A., S.M.E. y M.P.",
-      "field": "technology_signals",
+      "entity": "Junta de Gobierno del Ayuntamiento de Ciudad Real",
+      "field": "identified_vendors",
       "country_context": "ES",
       "tier": "P1",
-      "status": "insufficient-support",
-      "attempts": 10,
+      "status": "not-found",
+      "attempts": 1,
       "preferred_families": [
         "procurement",
         "official",
@@ -5354,24 +5325,24 @@
         "BASE.gov.pt",
         "portal oficial del comprador"
       ],
-      "query_example": "\"Consejero Delegado de Ingeniería de Sistemas para la Defensa de España S.A., S.M.E. y M.P.\" contratación tecnología adjudicación",
+      "query_example": "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" \"NOVEDADES\"",
       "site_query_examples": [
-        "\"Consejero Delegado de Ingeniería de Sistemas para la Defensa de España S.A., S.M.E. y M.P.\" cybersecurity networking cloud site:contrataciondelestado.es",
-        "\"Consejero Delegado de Ingeniería de Sistemas para la Defensa de España S.A., S.M.E. y M.P.\" ciberseguridad redes nube site:boe.es",
-        "\"Consejero Delegado de Ingeniería de Sistemas para la Defensa de España S.A., S.M.E. y M.P.\" cibersegurança rede nuvem site:incibe.es",
-        "\"Consejero Delegado de Ingeniería de Sistemas para la Defensa de España S.A., S.M.E. y M.P.\" cybersecurity networking cloud site:ted.europa.eu"
+        "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" technology vendor site:contrataciondelestado.es",
+        "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" fabricante tecnología site:boe.es",
+        "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" fabricante tecnologia site:incibe.es",
+        "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" technology vendor site:ted.europa.eu"
       ],
       "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
       "historical_source_to_revalidate": ""
     },
     {
       "section": "clients_public",
-      "entity": "Instituto Municipal Barcelona Innovación y Tecnología",
-      "field": "technology_signals",
+      "entity": "Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.",
+      "field": "identified_vendors",
       "country_context": "ES",
       "tier": "P1",
-      "status": "insufficient-support",
-      "attempts": 5,
+      "status": "not-found",
+      "attempts": 1,
       "preferred_families": [
         "procurement",
         "official",
@@ -5383,12 +5354,41 @@
         "BASE.gov.pt",
         "portal oficial del comprador"
       ],
-      "query_example": "\"Instituto Municipal Barcelona Innovación y Tecnología\" contratación tecnología adjudicación",
+      "query_example": "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" \"Redes\"",
       "site_query_examples": [
-        "\"Instituto Municipal Barcelona Innovación y Tecnología\" cybersecurity networking cloud site:contrataciondelestado.es",
-        "\"Instituto Municipal Barcelona Innovación y Tecnología\" ciberseguridad redes nube site:boe.es",
-        "\"Instituto Municipal Barcelona Innovación y Tecnología\" cibersegurança rede nuvem site:incibe.es",
-        "\"Instituto Municipal Barcelona Innovación y Tecnología\" cybersecurity networking cloud site:ted.europa.eu"
+        "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" technology vendor site:contrataciondelestado.es",
+        "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" fabricante tecnología site:boe.es",
+        "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" fabricante tecnologia site:incibe.es",
+        "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" technology vendor site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "RADIO TELEVISIÓN MADRID, S.A.U.",
+      "field": "identified_vendors",
+      "country_context": "ES",
+      "tier": "P1",
+      "status": "not-found",
+      "attempts": 1,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"RADIO TELEVISIÓN MADRID, S.A.U.\" \"Redes\"",
+      "site_query_examples": [
+        "\"RADIO TELEVISIÓN MADRID, S.A.U.\" technology vendor site:contrataciondelestado.es",
+        "\"RADIO TELEVISIÓN MADRID, S.A.U.\" fabricante tecnología site:boe.es",
+        "\"RADIO TELEVISIÓN MADRID, S.A.U.\" fabricante tecnologia site:incibe.es",
+        "\"RADIO TELEVISIÓN MADRID, S.A.U.\" technology vendor site:ted.europa.eu"
       ],
       "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
       "historical_source_to_revalidate": ""
@@ -5715,18 +5715,18 @@
     }
   ],
   "backlog": {
-    "total": 16870,
+    "total": 16653,
     "debt_breakdown": {
-      "empty_schema_fields": 7542,
+      "empty_schema_fields": 7313,
       "claims_awaiting_evidence": 5274,
-      "derived_support": 4054,
+      "derived_support": 4066,
       "other_open_debt": 0
     },
     "tiers": {
       "P0": 58,
-      "P1": 380,
-      "P2": 4823,
-      "P3": 11609
+      "P1": 371,
+      "P2": 5006,
+      "P3": 11218
     }
   },
   "disclaimer": "Los resultados de búsqueda, rutas, prioridades y temas vigilados no son hechos acreditados ni previsiones de mercado."
