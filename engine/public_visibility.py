@@ -188,10 +188,18 @@ def project_verified_public_rows(
             items = vendors.get("items") or []
             allowed = set(covered)
             for item in items:
-                if any(provenance_kind(ev) == "PUBLIC_ANALYST"
-                       and ev.get("topic_market_match") is True
-                       and ev.get("verification_method") == "same-market-explicit-vendor-list"
-                       for ev in item.get("evidence") or []):
+                if any(
+                    (provenance_kind(ev) == "PUBLIC_ANALYST"
+                     and ev.get("topic_market_match") is True
+                     and ev.get("verification_method") == "same-market-explicit-vendor-list")
+                    or (provenance_kind(ev) == "PUBLIC_PRIMARY"
+                        and ev.get("official") is True
+                        and _norm(ev.get("researched_entity")) == _norm(entity)
+                        and bool(ev.get("verification_method"))
+                        and _supports(ev, section=section, entity=entity,
+                                      field="vendors", value=item.get("value")))
+                    for ev in item.get("evidence") or []
+                ):
                     allowed.add(_norm(item.get("value")))
             vendors["value"] = [v for v in previous if _norm(v) in allowed]
             vendors["items"] = [item for item in items

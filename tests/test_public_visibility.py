@@ -85,10 +85,15 @@ class VerifiedPublicProjectionTest(unittest.TestCase):
                              source_type="analyst-market-comparison",
                              verification_method="same-market-explicit-vendor-list",
                              topic_market_match=True)
+        direct_architecture_proof = proof(
+            "Architecture Vendor", "vendors", entity="Campus market",
+            source_type="official-primary-publication",
+            verification_method="source-content-crosscheck")
         row = {"name": "Campus market", "fields": {
-            "vendors": {"value": ["Verified Vendor", "Official feature, not architecture", "Unproven Vendor"],
+            "vendors": {"value": ["Verified Vendor", "Architecture Vendor", "Official feature, not architecture", "Unproven Vendor"],
                         "items": [
                             {"value": "Verified Vendor", "evidence": [market_proof]},
+                            {"value": "Architecture Vendor", "evidence": [direct_architecture_proof]},
                             {"value": "Official feature, not architecture", "evidence": [proof(
                                 "Official feature, not architecture", "vendors", entity="Campus market")]},
                             {"value": "Unproven Vendor", "evidence": []},
@@ -97,9 +102,10 @@ class VerifiedPublicProjectionTest(unittest.TestCase):
                                   "vendor_items": [{"value": "Unproven Vendor", "evidence": []}]}]},
         }}
         projected, _ = project_verified_public_rows([row], "architectures")
-        self.assertEqual(projected[0]["fields"]["vendors"]["value"], ["Verified Vendor"])
+        self.assertEqual(projected[0]["fields"]["vendors"]["value"],
+                         ["Verified Vendor", "Architecture Vendor"])
         self.assertEqual(projected[0]["fields"]["layers"]["value"], [])
-        self.assertEqual(len(projected[0]["fields"]["vendors"]["evidence"]), 1)
+        self.assertEqual(len(projected[0]["fields"]["vendors"]["evidence"]), 2)
 
     def test_unproven_entity_is_not_published(self):
         rows, stats = project_verified_public_rows([{"name": "Invented company", "fields": {
