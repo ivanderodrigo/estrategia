@@ -78,6 +78,22 @@ class VerifiedPublicProjectionTest(unittest.TestCase):
         self.assertEqual(len(published["evidence_ids"]), 1)
         self.assertNotIn("Unproven SASE", json.dumps(payload))
 
+    def test_exact_market_vendor_proof_does_not_require_a_layer_proof(self):
+        row = {"name": "Campus market", "fields": {
+            "vendors": {"value": ["Verified Vendor", "Unproven Vendor"],
+                        "items": [
+                            {"value": "Verified Vendor", "evidence": [proof(
+                                "Verified Vendor", "vendors", entity="Campus market")]},
+                            {"value": "Unproven Vendor", "evidence": []},
+                        ]},
+            "layers": {"value": [{"layer": "Network access", "vendors": ["Unproven Vendor"],
+                                  "vendor_items": [{"value": "Unproven Vendor", "evidence": []}]}]},
+        }}
+        projected, _ = project_verified_public_rows([row], "architectures")
+        self.assertEqual(projected[0]["fields"]["vendors"]["value"], ["Verified Vendor"])
+        self.assertEqual(projected[0]["fields"]["layers"]["value"], [])
+        self.assertEqual(len(projected[0]["fields"]["vendors"]["evidence"]), 1)
+
     def test_unproven_entity_is_not_published(self):
         rows, stats = project_verified_public_rows([{"name": "Invented company", "fields": {
             "market_position": {"value": "Leader", "evidence": []},

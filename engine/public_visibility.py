@@ -175,18 +175,13 @@ def project_verified_public_rows(
             for name, field in (raw.get("fields") or {}).items()
             if isinstance(field, dict)
         }
-        if section == "architectures":
-            # An architecture-wide vendor badge must be anchored in a proven
-            # component. A generic marketing page is not sufficient.
-            layers = row["fields"].get("layers", {}).get("value") or []
-            covered = {_norm(v) for lay in layers for v in lay.get("vendors") or []}
-            if "vendors" in row["fields"]:
-                vendors = row["fields"]["vendors"]
-                previous = list(vendors.get("value") or [])
-                vendors["value"] = [v for v in previous if _norm(v) in covered]
-                vendors["items"] = [i for i in vendors.get("items") or []
-                                    if _norm(i.get("value")) in covered]
-                counts["hidden"] += len(previous) - len(vendors["value"])
+        # A vendor explicitly named in an accredited same-market analyst
+        # roster is an independently sourced *market* fact, not a proven
+        # vendor/layer capability. _retain_field has already checked its
+        # exact field and item evidence; requiring a verified layer as well
+        # discarded seven accredited Gartner pairs. Layers remain gated
+        # separately above, so vendor market membership cannot imply SASE
+        # functionality (or create an unproven Fortanix/SASE layer).
         # Never publish a card/row whose fields have no substantiated value.
         if not any((f.get("value") is True or f.get("value") is False
                     or f.get("value") not in (None, "", [], {}))
