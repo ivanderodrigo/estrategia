@@ -24,6 +24,8 @@ from .archive_provenance import (
     load_archive_registry,
 )
 from .client_intelligence import derive_client_intelligence
+from .evidence_graph import certify_client_area_derivations, derive_client_domains_from_evidence
+from .buyer_master import reuse_organization_facts
 from .business_schema import apply_business_schema
 from .confidence import apply_confidence_model
 from .knowledge_provenance import (
@@ -213,6 +215,14 @@ def run() -> dict[str, Any]:
     derive_secondary_views(data)
     normalize_fields(data)
     _sync_source_catalog(data)
+    # Buyer-master ledger: a durable organisation fact serves its TED notices,
+    # but tender-specific claims remain bound to their individual notice ID.
+    buyer_master = reuse_organization_facts(data)
+    # Source-bound evidence graph: reuse accredited notice-level technology
+    # facts only for reproducible, pre-existing internal area classifications.
+    # This is intentionally after the final normaliser/reconciliation.
+    derivation_domains = derive_client_domains_from_evidence(data)
+    derivation_graph = certify_client_area_derivations(data)
     confidence_stats = apply_confidence_model(data)
     source_rationalization = rationalize_sources(data)
     gaps = build_gaps(data, VERSION, research_state)
@@ -232,6 +242,9 @@ def run() -> dict[str, Any]:
         "business_weighted_coverage_pct": float((gaps.get("business_priority") or {}).get("business_weighted_coverage_pct") or 0),
         "priority_gaps_p0": int(((gaps.get("business_priority") or {}).get("tiers") or {}).get("P0") or 0),
         "priority_gaps_p1": int(((gaps.get("business_priority") or {}).get("tiers") or {}).get("P1") or 0),
+        "derivations_certified_by_evidence_graph": derivation_graph.get("certified_items", 0),
+        "technology_domains_derived_from_sources": derivation_domains.get("new_domain_fields", 0),
+        "buyer_master_reused_facts": buyer_master.get("filled_from_verified_buyer_master", 0),
     })
 
     baseline = read_json("config/current/release_baseline_metrics.json")
@@ -361,6 +374,12 @@ def run() -> dict[str, Any]:
         "knowledge_preservation": preservation,
         "gap_priority": gaps.get("business_priority") or {},
         "gap_status_summary": gaps.get("public_status_summary") or {},
+        "evidence_graph": {
+            "buyer_master": buyer_master,
+            "technology_domains": derivation_domains,
+            "source_bound_areas": derivation_graph,
+            "policy": "Sólo fuentes acreditadas y vinculadas al dato; derivación no equivale a relación comercial.",
+        },
         "intelligence_storage": {
             "format": internal_store.get("format"),
             "logical_bytes": internal_store.get("logical_bytes"),
@@ -411,6 +430,16 @@ def run() -> dict[str, Any]:
     }
 
     files = {
+        "data/public/evidence_graph_status.json": json_bytes({
+            "generated_at": now,
+            "rule": "client-area-evidence-graph-v1",
+            "buyer_master": buyer_master,
+            "technology_domains": derivation_domains,
+            "source_bound_areas": derivation_graph,
+            "total_open_gaps": gaps["total_gaps"],
+            "debt_breakdown": gaps.get("debt_breakdown") or {},
+            "scope": "Derivaciones internas respaldadas por sus fuentes de entrada; no relaciones comerciales.",
+        }),
         "data/public/procurement_lifecycle.json": json_bytes({"generated_at": now, **lifecycle}),
         "data/public/research_transparency.json": json_bytes(
             build_public_research_transparency(gaps, ledger, data, snapshot_at=now)

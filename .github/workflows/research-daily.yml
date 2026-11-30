@@ -27,6 +27,12 @@ on:
       - '.github/workflows/research-run.yml'
       - 'config/current/linecard_source_leads.json'
       - 'config/current/official_service_source_leads.json'
+      # v8 evidence-graph and buyer-master architecture must be exercised on
+      # real data immediately after the implementation is published.
+      - 'engine/evidence_graph.py'
+      - 'engine/buyer_master.py'
+      - 'engine/research/planner.py'
+      - 'engine/pipeline.py'
   schedule:
     - cron: "17 5 * * 1-5"
   workflow_dispatch:

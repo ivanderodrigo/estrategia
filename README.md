@@ -34,6 +34,20 @@ La v4 sustituye la evolución acumulativa anterior por una arquitectura canónic
 
 ## Qué cambia en v4.4
 
+### Arquitectura de adquisición v8 (noviembre de 2026)
+
+- **Dos niveles para contratación pública:** el mismo organismo se investiga una
+  sola vez por atributo corporativo reutilizable; cada anuncio sigue teniendo
+  sus propias pruebas y gaps, sin cruzar expedientes.
+- **Grafo de evidencia derivada:** clasificaciones funcionales y dominios
+  tecnológicos se acreditan sólo cuando una señal exacta y su fuente primaria
+  ya están vinculadas al comprador; se registra la regla y el antecedente.
+- **Auditoría intacta:** `data/public/debt_overview.json` continúa incluyendo
+  todos los campos vacíos, hechos no acreditados y derivaciones pendientes.
+  `data/public/evidence_graph_status.json` muestra los resultados de las
+  nuevas reglas; ningún hueco se elimina por una mera reinterpretación del KPI.
+
+
 > **Versionado:** v4.4.0 identifica la aplicación/motor de descubrimiento. El `VERSION` canónico del dataset permanece en 4.3.0 hasta una migración explícita del esquema de datos; así los workflows pueden validar el snapshot publicado antes de investigar.
 
 La investigación ya no depende únicamente de URLs conocidas, rutas convencionales, sitemaps y Wikidata. Los `query_hints` calculados por el planner se ejecutan mediante una capa de **descubrimiento web** que busca URLs candidatas y las entrega al mismo pipeline conservador de validación. El buscador no es evidencia.
