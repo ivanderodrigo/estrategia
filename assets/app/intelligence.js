@@ -44,6 +44,7 @@
     market_players:'analyst',analyst_basis:'analyst',recent_signals:'news',iberia_context:'news',layers:'technology',vendors:'technology'
   };
   const PUBLIC_PROCUREMENT_CRITERIA_FIELDS=new Set(['notice_id','request_or_need','technology_signals','identified_vendors','identified_integrators','known_architectures','technology_domains','estimated_amount','milestone_date','procurement_stage','source_portal','cpv_codes','evidenced_needs','opportunity_area']);
+  const SHOW_UNACCREDITED_RESEARCH=false;
   let vendorHygienePolicyPromise=null;
   function hydrateEvidence(obj, registry){
     if(Array.isArray(obj)) return obj.map(x=>hydrateEvidence(x,registry));
@@ -71,7 +72,7 @@
     state.loadedSections.add(section);
     // Public historical clues and deeper Git-history clues are separate,
     // explicitly NON-accrediting layers. Merge only their item-bound links.
-    try {
+    if(SHOW_UNACCREDITED_RESEARCH) try {
       const [leadRes,archiveRes]=await Promise.all([
         fetch('data/public/historical/current/'+section+'.json',{cache:'no-store'}),
         fetch('data/public/historical/current/git_'+section+'.json',{cache:'no-store'})
@@ -269,7 +270,7 @@
         esc(count(run.historical_trails.claim_review.reviewed))+' afirmaciones contrastadas contra el dataset acreditado actual; '+
         esc(count(run.historical_trails.claim_review.accredited_existing))+' ya tienen soporte actual en el campo exacto; '+
         esc(count(run.historical_trails.claim_review.pending_revalidation))+' requieren lectura de contenido. Este cotejo automático no equivale a validar de nuevo cada fuente externa.</p>':'')+
-      (run.historical_trails?.claim_review?.reviewed?'<p><a href="data/public/historical/current/claim_review.json" target="_blank" rel="noopener">Auditoría por dato, fuente y estado</a></p>':'')+
+      ''+
       '<p>Las comprobaciones de acceso a fuentes históricas se identifican dentro del mismo panel azul de trazabilidad, sin convertir automáticamente una URL accesible en un hecho acreditado.</p>'+
       (Object.keys(state.historicalChecks||{}).length?'<p>Fuentes históricas consultadas por el comprobador: '+esc(count(Object.keys(state.historicalChecks).length))+'.</p>':'')+
       '<p><a href="memoria-historica.html">Explorar memoria histórica y fuentes ↗</a></p></div>'+
@@ -472,7 +473,12 @@
     if(typeof value==='object') return JSON.stringify(value);
     return String(value ?? '');
   }
-  function rowBlob(row){ return norm([row.name, ...Object.values(row.fields||{}).map(f=>valueText(f.value))].join(' ')); }
+  function rowBlob(row){
+    return norm([row.name,...Object.values(row.fields||{}).flatMap(f=>{
+      if(Array.isArray(f.value))return supportedListValues(f).map(valueText);
+      return sourcedScalarForTable(f)?[valueText(f.value)]:[];
+    })].join(' '));
+  }
   function confidencePct(x){const n=Number(x??0);return Math.round((n<=1?n*100:n));}
   function bandLabel(b){return b==='high'?'VERDE · evidencia fuerte':b==='medium'?'AMARILLO · evidencia parcial':'ROJO · señal o indicio';}
   function sourceItem(ev, score, band){
@@ -545,8 +551,12 @@
       if(/HISTORICAL|ARCHIVE|REPORT_CORROBORATION|RESEARCH_SEED|LEGACY_UNRESOLVED/.test(origin))return false;
       if(origin==='WESTCON_DOCUMENT')return false;
       if(origin==='WESTCON_FIRST_PARTY_CURRENT'&&ev.statement_id)return ev.accrediting===true&&ev.atomic===true&&ev.source_binding==='claim-specific'&&ev.westcon_claim_scope==='portfolio-membership'&&['westcon_spain','westcon_portugal','scope','portfolio'].includes(ev.field);
-      if(/WESTCON_DOCUMENT_CURRENT|WESTCON_FIRST_PARTY_CURRENT/.test(origin))return Boolean(ev.document||ev.document_id||ev.url);
-      return /^https?:\/\//i.test(String(ev.url||'')) && ev.accrediting!==false;
+      if(ev.official===true&&ev.source_type==='official-procurement-api'&&String(ev.method||'').startsWith('ted-search-api-v3')&&String(ev.url||'').startsWith('https://ted.europa.eu/en/notice/-/detail/'))return true;
+      return ev.atomic===true&&['claim-specific','atomic-item','entity-owned-item'].includes(ev.source_binding)&&
+        Boolean(ev.field)&&Object.prototype.hasOwnProperty.call(ev,'item_value')&&
+        (/WESTCON_DOCUMENT_CURRENT|WESTCON_FIRST_PARTY_CURRENT/.test(origin)
+          ?Boolean(ev.document||ev.document_id||ev.statement_id||ev.url)
+          :/^https?:\/\//i.test(String(ev.url||'')));
     });
   }
   function sourcedScalarForTable(field){
@@ -567,9 +577,7 @@
     return traceable(field,`<span class="tag confidence-tag ${esc(band)} ${extra}"><span class="tag-label" title="${esc(raw)}">${esc(raw)}</span><small>${confidencePct(score)}%</small></span>`,item);
   }
   function pendingTagHtml(field,value,index){
-    const item=itemFor(field,value,index),raw=typeof value==='object'?JSON.stringify(value):String(value??'');
-    const unsupported={...item,evidence:[],confidence:0,confidence_band:'low',confidence_reason:'Indicio conservado; falta una fuente específica que respalde el valor exacto.'};
-    return traceable({...field,evidence:[]},'<span class="tag confidence-tag unverified" title="No acreditado: '+esc(raw)+'"><span class="tag-label">'+esc(raw)+'</span><small>?</small></span>',unsupported);
+    return '';
   }
   function compactScalar(value, max=150){
     const raw=String(value??'');
@@ -629,7 +637,10 @@
             }
           }
         }
-        const displayLayers=[...distinctLayers.values()];
+        const displayLayers=[...distinctLayers.values()].filter(layer=>
+          (layer.vendors||[]).some((vendor,i)=>atomicCurrentProof(
+            itemFor({value:layer.vendors,items:layer.vendor_items||[]},vendor,i).evidence)));
+        if(!displayLayers.length)return '';
         const vendorIndex=new Map();
         for(const layer of displayLayers){
           const vendors=Array.isArray(layer.vendors)?layer.vendors:[];
@@ -645,7 +656,6 @@
         }
         const roster=[...vendorIndex.values()];
         const provenRoster=roster.filter(v=>atomicCurrentProof(v.evidence));
-        const pendingRoster=roster.filter(v=>!atomicCurrentProof(v.evidence));
         const rosterField={value:roster.map(v=>v.value),items:roster,evidence:[],_historical:field._historical||[]};
         const rosterHtml=provenRoster.map(vendor=>{
           const i=roster.findIndex(x=>norm(x.value)===norm(vendor.value));
@@ -653,15 +663,9 @@
             tagHtml(rosterField,vendor.value,i)+
             '</span>';
         }).join('');
-        const pendingHtml=pendingRoster.map(vendor=>{
-          const i=roster.findIndex(x=>norm(x.value)===norm(vendor.value));
-          return '<span class="tag-entry">'+pendingTagHtml(rosterField,vendor.value,i)+'</span>';
-        }).join('');
         const summary='<div class="architecture-vendor-summary"><strong>Fabricantes con encaje acreditado ('+
           provenRoster.length+')</strong><div class="tag-list architecture-vendor-tabs">'+
-          (rosterHtml||'<span>Sin encajes acreditados aún</span>')+'</div>'+
-          (pendingRoster.length?'<details class="architecture-pending-vendors"><summary>Hipótesis sin acreditar ('+
-          pendingRoster.length+')</summary><div class="tag-list">'+pendingHtml+'</div></details>':'')+
+          rosterHtml+'</div>'+
           '<small>Un encaje funcional no acredita una plataforma SASE completa ni interoperabilidad entre fabricantes.</small></div>';
         return '<div class="architecture-layer-content">'+summary+'<div class="layer-list">'+displayLayers.map(x=>{
           const layerItem=(field.items||[]).find(it=>it?.value?.layer===x.layer);
@@ -670,7 +674,7 @@
           }]:[],evidence:[],confidence:layerItem?.confidence??0};
           const heading=layerItem&&atomicCurrentProof(layerItem.evidence)
             ?tagHtml(layerField,x.layer,0,'emphasis')
-            :pendingTagHtml(layerField,x.layer,0);
+            :'<b>'+esc(x.layer)+'</b>';
           const vendors=Array.isArray(x.vendors)?x.vendors:[];
           const vendorField={value:vendors,items:x.vendor_items||[],evidence:[],_historical:field._historical||[]};
           const verifiedTags=vendors.map((vendor,i)=>{
@@ -678,36 +682,29 @@
             const verified=atomicCurrentProof(item.evidence);
             return verified?'<span class="tag-entry">'+tagHtml(vendorField,vendor,i)+'</span>':'';
           }).join('');
-          const pendingTags=vendors.map((vendor,i)=>{
-            const item=itemFor(vendorField,vendor,i);
-            return !atomicCurrentProof(item.evidence)
-              ?'<span class="tag-entry">'+pendingTagHtml(vendorField,vendor,i)+'</span>':'';
-          }).join('');
           const count=vendors.filter((vendor,i)=>atomicCurrentProof(itemFor(vendorField,vendor,i).evidence)).length;
           return '<div class="layer"><div class="tag-list layer-heading"><span class="tag-entry">'+
             heading+'</span></div><div class="layer-vendor-caption">Encajes acreditados ('+count+')</div>'+
             '<div class="tag-list layer-vendors">'+
-            (verifiedTags||'<span class="tag confidence-tag not-researched">Sin fabricantes acreditados</span>')+
-            '</div>'+(pendingTags?'<details class="architecture-pending-vendors"><summary>Por verificar ('+
-              (vendors.length-count)+')</summary><div class="tag-list">'+pendingTags+'</div></details>':'')+
-            (x.note?'<small class="layer-note">'+esc(x.note)+'</small>':'')+'</div>';
+            verifiedTags+'</div></div>';
         }).join('')+'</div></div>';
       }
       // Uniform badges for verified and unverified elements: no mixed dropdowns.
       const elements=value.map((v,i)=>({value:v,index:i,verified:atomicCurrentProof(itemFor(field,v,i).evidence)}))
-        .sort((a,b)=>Number(b.verified)-Number(a.verified));
+        .filter(x=>x.verified);
+      if(!elements.length)return '';
       const lim=limit??listLimit(elements.map(x=>x.value),context);
       const tags=elements.map((x,i)=>'<span class="tag-entry '+(i>=lim?'tag-overflow':'')+'">'+
-        (x.verified?tagHtml(field,x.value,x.index):pendingTagHtml(field,x.value,x.index))+'</span>').join('');
+        tagHtml(field,x.value,x.index)+'</span>').join('');
       const more=elements.length>lim?'<button type="button" class="more-tags" data-more-tags data-label="… +'+(elements.length-lim)+'">… +'+(elements.length-lim)+'</button>':'';
       return '<div class="tag-list">'+tags+more+'</div>';
     }
     if(CATEGORICAL_FIELDS.has(columnId)||columnId==='revenue'){
       const verified=atomicCurrentProof(itemFor(field,value,0)?.evidence)||atomicCurrentProof(field?.evidence);
-      return '<div class="tag-list categorical-tags"><span class="tag-entry">'+
-        (verified?tagHtml(field,value,0):pendingTagHtml(field,value,0))+'</span></div>';
+      return verified?'<div class="tag-list categorical-tags"><span class="tag-entry">'+
+        tagHtml(field,value,0)+'</span></div>':'';
     }
-    if(!sourcedScalarForTable(field))return pendingTagHtml(field,value,0);
+    if(!sourcedScalarForTable(field))return '';
     const evidence=field?.evidence||[],score=Number(field?.confidence??.85);
     const tone=atomicCurrentProof(evidence)?(score>=.8?'high':score>=.6?'medium':'low'):'unverified';
     return traceable(field,'<span class="tag confidence-tag '+tone+'"><span class="tag-label">'+
@@ -912,11 +909,7 @@
     persistFilter(view);state.analysisOpen[view]=true;renderCurrent(view);
   }
   function missingMarkup(col,row=null){
-    const type=col?.id;
-    const historical=row?._historical?.[type]||[];
-    return historical.length?traceable({_historical:historical,value:'Por acreditar',evidence:[]},
-      '<span class="tag confidence-tag unverified"><span class="tag-label">Por acreditar</span><small>?</small></span>'):
-      '<span class="tag confidence-tag not-researched"><span class="tag-label">Por investigar</span><small>·</small></span>';
+    return '';
   }
   function sortedRows(rows,view){const s=state.sort[view];if(!s)return view==='manufacturers'?[...rows].sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'es',{numeric:true,sensitivity:'base'})):rows;const col=(state.data.schemas[view]||[]).find(c=>c.id===s.col)||{id:s.col};return [...rows].sort((a,b)=>valueText(filterAccessor(a,s.col,col)??a.name).localeCompare(valueText(filterAccessor(b,s.col,col)??b.name),'es',{numeric:true})*s.dir);}
   function toggleSort(view,col){if(!view)return;const cur=state.sort[view];state.sort[view]={col,dir:cur?.col===col?-cur.dir:1};renderCurrent(view);}
@@ -965,7 +958,7 @@ const linkedEvidence=(row.fields?.vendor_relations?.items||[]).filter(i=>atomicC
 const westconProof=(row.fields?.westcon_overlap?.items||[]).filter(i=>atomicCurrentProof(i.evidence)).flatMap(i=>i.evidence||[]);
 const identityEvidence=baseIdentityEvidence.length?baseIdentityEvidence:(westconProof.length?westconProof:linkedEvidence);
 const identity={value:row.name,evidence:identityEvidence.slice(0,6),confidence:.95,confidence_band:identityEvidence.length?'high':'low',qualifier:westconProof.length?'Relación documentada con al menos un fabricante Westcon. La confianza no se extiende a relaciones no verificadas.':'',_historical:row._historical?.__identity__||[]};
-const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';const direct=view==='manufacturers'&&row.direct_sales?`<span class="direct-sales-badge" title="Fabricante con señal de venta directa; no se clasifica como mayorista">Venta directa</span>`:'';return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-id="${esc(row.id||'')}"><td class="name-cell name-col">${traceable(identity,`<div class="entity-name-line"><span class="tag confidence-tag ${identityTone} entity-pill"><span class="tag-label">${esc(row.name)}</span><small>${identityEvidence.length?'✓':'?'}</small></span>${direct}</div>`)}</td>${cols.map(col=>{const f=fieldFor(row,col);return `<td data-field="${esc(col.id)}" class="col-${esc(col.id)}" style="width:${currentColumnWidth(view,col.id)}px;min-width:${currentColumnWidth(view,col.id)}px">${f&&hasValue(f.value)?renderValue(f,null,'table',col.id):missingMarkup(col,row)}</td>`}).join('')}</tr>`}).join('')}</tbody></table>`:`<div class="empty-state">${esc(emptyText)}</div>`;
+const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-id="${esc(row.id||'')}"><td class="name-cell name-col">${traceable(identity,`<div class="entity-name-line"><span class="tag confidence-tag ${identityTone} entity-pill"><span class="tag-label">${esc(row.name)}</span></span></div>`)}</td>${cols.map(col=>{const f=fieldFor(row,col);return `<td data-field="${esc(col.id)}" class="col-${esc(col.id)}" style="width:${currentColumnWidth(view,col.id)}px;min-width:${currentColumnWidth(view,col.id)}px">${f&&hasValue(f.value)?renderValue(f,null,'table',col.id):missingMarkup(col,row)}</td>`}).join('')}</tr>`}).join('')}</tbody></table>`:`<div class="empty-state">${esc(emptyText)}</div>`;
     return `<div class="table-shell">${columnChooser(schema,view,baseRows)}${coverageOverview(schema,baseRows,view)}<div class="table-scroll">${body}</div></div>${analysisPanel(view,schema,baseRows,rows)}`;
   }
   function scopeMatch(row, scope){
@@ -1140,7 +1133,7 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';cons
     await pptx.writeFile({fileName:`Westcon_Iberia_${model.view}_${model.entityCount}_resultados_v4.3.1.pptx`});closeModal('filteredReportModal');toast('PowerPoint generado con el subconjunto filtrado');
   }
 
-  function cardField(col,f,context='card'){if(!f||!hasValue(f.value))return '';const help=col.clarify?`<span class="help-wrap card-help"><span>${esc(col.label)}</span><button class="help-icon" type="button" aria-label="Aclaración de ${esc(col.label)}">?</button><span class="help-tip">${esc(col.help||'')}</span></span>`:esc(col.label);return `<div class="card-field${col.id==='layers'?' architecture-layers-field':''}"><label>${help}</label>${renderValue(f,null,context,col.id)}</div>`;}
+  function cardField(col,f,context='card'){if(!f||!hasValue(f.value))return '';const content=renderValue(f,null,context,col.id);if(!content)return '';const help=col.clarify?`<span class="help-wrap card-help"><span>${esc(col.label)}</span><button class="help-icon" type="button" aria-label="Aclaración de ${esc(col.label)}">?</button><span class="help-tip">${esc(col.help||'')}</span></span>`:esc(col.label);return `<div class="card-field${col.id==='layers'?' architecture-layers-field':''}"><label>${help}</label>${content}</div>`;}
   // Historical articles that describe a trend or an architecture belong in the
   // title's blue trace panel as contextual leads. They do not automatically
   // prove the exact taxonomy name or change its accreditation status.
@@ -1175,7 +1168,7 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';cons
     const chosen=forceAll?schema:activeColumns(schema,rows,'cards');
     const cols=chosen.filter(c=>!c.feed_only&&c.id!=='recent_signals');
     const cardClass=context==='trend'?'intel-card trend-card':'intel-card';
-    return rows.map(row=>`<article class="${cardClass}"><div class="eyebrow">INTELIGENCIA TRAZABLE</div><div class="card-title">${traceable(identityWithHistoricalContext(row,context),`<h3>${esc(row.name)}</h3>`)}</div>${cols.map(c=>{const field=fieldFor(row,c);const historical=Boolean(row._historical?.[c.id]?.length);const rendered=cardField(c,field,context);if((context==='trend'||row._section==='architectures')&&!rendered&&!historical)return '';return `<div class="card-evidence-group">${rendered||`<div class="card-field"><label>${esc(c.label)}</label>${missingMarkup(c,row)}</div>`}</div>`;}).join('')}</article>`).join('');
+    return rows.map(row=>`<article class="${cardClass}"><div class="eyebrow">INTELIGENCIA TRAZABLE</div><div class="card-title">${traceable(identityWithHistoricalContext(row,context),`<h3>${esc(row.name)}</h3>`)}</div>${cols.map(c=>{const rendered=cardField(c,fieldFor(row,c),context);return rendered?`<div class="card-evidence-group">${rendered}</div>`:'';}).join('')}</article>`).join('');
   }
   function renderSectionCoverage(section,selector){
     const el=$(selector);if(!el)return;
@@ -1220,6 +1213,7 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';cons
   function renderTrendAnalytics(rows){
     const life=$('#trendLifecycleChart'),map=$('#vendorTrendMap');if(!life||!map)return;
     const usable=rows.filter(r=>r.analytics&&Number.isFinite(Number(r.analytics.maturity)));
+    if(!usable.length){life.innerHTML='';map.innerHTML='';return;}
     const nodes=usable.map((r,i)=>{const a=r.analytics||{},p=trendLoopPoint(a),sz=26+Math.round((+a.buyer_urgency||50)/12),stage=stageKey(a.maturity);return `<button class="trend-loop-node stage-${stage}" data-trend-index="${i+1}" style="left:${p.x}px;top:${p.y}px;width:${sz}px;height:${sz}px" title="${esc(r.name)} · fase ${esc(stageLabel(a.maturity))} · madurez ${a.maturity}% · momentum ${a.momentum}% · urgencia ${a.buyer_urgency}%"><b>${i+1}</b></button>`}).join('');
     const legend=usable.map((r,i)=>{const a=r.analytics||{},stage=stageKey(a.maturity);return `<button class="trend-legend-item" data-trend-index="${i+1}"><span class="trend-index">${i+1}</span><span class="trend-legend-name">${esc(r.name)}</span><span class="trend-stage stage-${stage}">${esc(stageLabel(a.maturity))}</span><span class="trend-legend-metrics"><span title="Momentum: velocidad de avance observada"><b>M</b> ${Math.round(+a.momentum||0)}</span><span title="Urgencia: presión de compra/adopción observada"><b>U</b> ${Math.round(+a.buyer_urgency||0)}</span></span></button>`}).join('');
     const howTo=`<div class="chart-howto"><div><b>Posición</b><span>Indica la fase de madurez. Se avanza por el recorrido desde Emergente hasta Consolidación.</span></div><div><b>Momentum (M)</b><span>Velocidad con la que crecen señales, oferta, inversión y conversación de mercado.</span></div><div><b>Tamaño / Urgencia (U)</b><span>Cuanto mayor es el nodo, mayor presión de compra o adopción observada.</span></div></div>`;
@@ -1448,15 +1442,16 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';cons
     const publicRows=state.data.clients_public||[],privateRows=state.data.clients_private||[],trends=state.data.trends||[],manufacturers=activeManufacturers(),integrators=state.data.integrators||[],distributors=state.data.distributors||[];
     const publicRank=[...publicRows].map(r=>({...r,_amount:numericAmountMillions(r.fields?.estimated_amount?.value)})).sort((a,b)=>(b._amount-a._amount)||(rowSignalScore(b)-rowSignalScore(a)));
     const privateRank=[...privateRows].sort((a,b)=>rowSignalScore(b)-rowSignalScore(a));
-    const trendRank=[...trends].sort((a,b)=>(+(b.analytics?.buyer_urgency||0)+ +(b.analytics?.momentum||0))-(+(a.analytics?.buyer_urgency||0)+ +(a.analytics?.momentum||0)));
+    const trendRank=trends.filter(r=>r.analytics&&Number.isFinite(Number(r.analytics.buyer_urgency))&&Number.isFinite(Number(r.analytics.momentum)))
+      .sort((a,b)=>(+(b.analytics.buyer_urgency)+ +(b.analytics.momentum))-(+(a.analytics.buyer_urgency)+ +(a.analytics.momentum)));
     const vendorRank=[...manufacturers].map(r=>({row:r,breadth:fieldArray(r,'integrators').length+fieldArray(r,'competitors').length+fieldArray(r,'distributors').length})).sort((a,b)=>b.breadth-a.breadth);
-    const totalAmount=publicRank.reduce((s,r)=>s+r._amount,0),hotTrends=trends.filter(r=>+(r.analytics?.buyer_urgency||0)>=70).length;
+    const totalAmount=publicRank.reduce((s,r)=>s+r._amount,0),hotTrends=trendRank.filter(r=>+(r.analytics.buyer_urgency)>=70).length;
     return {publicRank,privateRank,trendRank,vendorRank,totalAmount,hotTrends,counts:{manufacturers:manufacturers.length,distributors:distributors.length,integrators:integrators.length,publicClients:publicRows.length,privateClients:privateRows.length,trends:trends.length,architectures:(state.data.architectures||[]).length}};
   }
   function executiveBulletPublic(row){const amount=valueText(row.fields?.estimated_amount?.value||'importe no publicado'),area=compactValue(row.fields?.opportunity_area?.value||'',3,80),date=valueText(row.fields?.milestone_date?.value||'fecha por investigar');return `<li><b>${esc(row.name)}</b> · ${esc(amount)} · ${esc(date)}<br><span>${esc(area)}</span></li>`;}
   function reportExecutivePage(){
     const x=executiveInsights(),amount=x.totalAmount?`${x.totalAmount.toLocaleString('es-ES',{maximumFractionDigits:1})} M€`: 'Por investigar',topPrivate=x.privateRank.slice(0,5),topTrends=x.trendRank.slice(0,5),topVendors=x.vendorRank.slice(0,5);
-    return `<section class="report-page r-section-page r-executive-page" style="--accent:#${exportTheme.cyan}"><div class="r-page-head"><div>${reportBrand()}<div class="r-eyebrow">LECTURA EJECUTIVA</div><h2>Qué destaca en la fotografía actual</h2><p>Síntesis calculada sobre la inteligencia seleccionada: oportunidades públicas, grandes cuentas, momentum tecnológico y amplitud de ecosistema. No es una clasificación comercial automática.</p></div><div class="r-page-count"><b>${esc(state.data.meta.source_count||0)}</b><span>fuentes/familias</span></div></div><div class="r-executive-grid"><div class="r-executive-kpi"><b>${x.counts.publicClients}</b><span>oportunidades públicas</span></div><div class="r-executive-kpi"><b>${esc(amount)}</b><span>monto observable agregado</span></div><div class="r-executive-kpi"><b>${x.counts.privateClients}</b><span>grandes cuentas privadas</span></div><div class="r-executive-kpi"><b>${x.hotTrends}</b><span>tendencias con urgencia ≥70</span></div></div><div class="r-executive-columns"><div class="r-exec-card"><h3>Oportunidades públicas con mayor señal económica</h3><ol>${x.publicRank.slice(0,5).map(executiveBulletPublic).join('')||'<li>Sin datos suficientes</li>'}</ol></div><div class="r-exec-card"><h3>Grandes cuentas con mayor densidad de señales</h3><ol>${topPrivate.map(r=>`<li><b>${esc(r.name)}</b> · ${esc(compactValue(r.fields?.technology_signals?.value||'',3,95))}<br><span>Encaje: ${esc(compactValue(r.fields?.westcon_fit?.value||'',3,95))}</span></li>`).join('')}</ol></div><div class="r-exec-card"><h3>Momentum tecnológico</h3><ol>${topTrends.map(r=>`<li><b>${esc(r.name)}</b> · ${esc(stageLabel(r.analytics?.maturity))}<br><span>Momentum ${Math.round(+r.analytics?.momentum||0)} · urgencia ${Math.round(+r.analytics?.buyer_urgency||0)}</span></li>`).join('')}</ol></div><div class="r-exec-card"><h3>Fabricantes con ecosistema más amplio en el dataset</h3><ol>${topVendors.map(v=>`<li><b>${esc(v.row.name)}</b> · ${v.breadth} relaciones/señales de ecosistema<br><span>${fieldArray(v.row,'integrators').length} partners · ${fieldArray(v.row,'competitors').length} peers · ${fieldArray(v.row,'distributors').length} mayoristas</span></li>`).join('')}</ol></div></div>${reportFooter('Lectura ejecutiva')}</section>`;
+    return `<section class="report-page r-section-page r-executive-page" style="--accent:#${exportTheme.cyan}"><div class="r-page-head"><div>${reportBrand()}<div class="r-eyebrow">LECTURA EJECUTIVA</div><h2>Qué destaca en la fotografía actual</h2><p>Síntesis calculada exclusivamente sobre datos respaldados por pruebas específicas.</p></div><div class="r-page-count"><b>${esc(state.data.meta.source_count||0)}</b><span>fuentes/familias</span></div></div><div class="r-executive-grid"><div class="r-executive-kpi"><b>${x.counts.publicClients}</b><span>oportunidades públicas</span></div><div class="r-executive-kpi"><b>${esc(amount)}</b><span>monto observable agregado</span></div><div class="r-executive-kpi"><b>${x.counts.privateClients}</b><span>grandes cuentas privadas</span></div>${topTrends.length?`<div class="r-executive-kpi"><b>${x.hotTrends}</b><span>tendencias con urgencia ≥70</span></div>`:''}</div><div class="r-executive-columns"><div class="r-exec-card"><h3>Oportunidades públicas con mayor señal económica</h3><ol>${x.publicRank.slice(0,5).map(executiveBulletPublic).join('')||'<li>Sin datos suficientes</li>'}</ol></div><div class="r-exec-card"><h3>Grandes cuentas con mayor densidad de señales</h3><ol>${topPrivate.map(r=>`<li><b>${esc(r.name)}</b> · ${esc(compactValue(r.fields?.technology_signals?.value||'',3,95))}</li>`).join('')}</ol></div>${topTrends.length?`<div class="r-exec-card"><h3>Momentum tecnológico</h3><ol>${topTrends.map(r=>`<li><b>${esc(r.name)}</b> · ${esc(stageLabel(r.analytics.maturity))}<br><span>Momentum ${Math.round(+r.analytics.momentum)} · urgencia ${Math.round(+r.analytics.buyer_urgency)}</span></li>`).join('')}</ol></div>`:''}<div class="r-exec-card"><h3>Fabricantes con ecosistema acreditado</h3><ol>${topVendors.map(v=>`<li><b>${esc(v.row.name)}</b> · ${v.breadth} relaciones documentadas</li>`).join('')}</ol></div></div>${reportFooter('Lectura ejecutiva')}</section>`;
   }
   function reportCover(title,modules){
     const stats=[

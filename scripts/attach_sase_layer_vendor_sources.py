@@ -32,7 +32,11 @@ def reconcile_architecture_quarantine(manifest, touched):
     quarantine["examples"]=[item for item in examples if item not in resolved]
     quarantine["downgraded_without_specific_proof"]=max(
         0,int(quarantine.get("downgraded_without_specific_proof") or 0)-len(resolved))
-    quarantine["reaccredited_after_official_binding"]=len(resolved)
+    # Most official bindings now happen *before* public claim filtering.  The
+    # late idempotent attachment must not reset that successful audit to zero.
+    quarantine["reaccredited_after_official_binding"]=max(
+        int(quarantine.get("reaccredited_after_official_binding") or 0),
+        len(touched), len(resolved))
     return len(resolved)
 
 

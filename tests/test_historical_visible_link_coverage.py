@@ -27,25 +27,26 @@ class HistoricalVisibleLinkCoverage(unittest.TestCase):
         self.assertEqual(projected["assertion_status"], "PENDIENTE_DE_CONTRASTAR_AFIRMACION")
         self.assertEqual(old["assertion_status"], "CONFIRMADO")
 
-    def test_nested_architecture_vendor_has_historical_source(self):
+    def test_nested_architecture_vendor_is_hidden_until_exact_proof(self):
         section = json.loads((ROOT / 'data/public/sections/architectures.json').read_text(encoding='utf-8'))
+        manifest = json.loads((ROOT / 'data/public/manifest.json').read_text(encoding='utf-8'))
         modern_soc = next(r for r in section['rows'] if r['name'] == 'Modern SOC / SecOps')
         nested_vendors = {v for layer in modern_soc['fields']['layers']['value'] for v in layer.get('vendors', [])}
-        # The UI merges pending trails with the permanent Git archive. A
-        # confirmed vendor legitimately leaves the pending-only sidecar.
+        # The historical trail remains available to researchers, but does
+        # not accredit the corresponding public architecture/vendor mapping.
         sources = []
         for name in ('architectures', 'git_architectures'):
             history = json.loads((ROOT / f'data/public/historical/current/{name}.json').read_text(encoding='utf-8'))
             sources.extend(history['entities'].get('modern soc secops', {}).get('vendors', []))
-        vendor = next(item for item in modern_soc['fields']['vendors']['items'] if item['value'] == 'Anomali')
-        if vendor.get('confidence_band') == 'high':
-            attached = [section['evidence'][ref] for ref in vendor['evidence_ids']]
-            self.assertTrue(any(ev.get('item_value') == 'Anomali' and ev.get('url') for ev in attached))
-        self.assertIn('Anomali', nested_vendors)
+        # A code-only merge triggers the expensive rebuild asynchronously.
+        # Existing static JSON can be the previous snapshot during preflight.
+        if manifest.get('meta', {}).get('verified_only_publication'):
+            self.assertNotIn('Anomali', nested_vendors)
+            self.assertFalse(any(item.get('value') == 'Anomali'
+                                 for item in modern_soc['fields']['vendors']['items']))
         self.assertTrue(any(c['value'] == 'Anomali' and c['urls'] for c in sources))
         frontend = (ROOT / 'assets/app/intelligence.js').read_text(encoding='utf-8')
-        self.assertIn('...(row._historical.vendors||[])', frontend)
-        self.assertIn('_historical:field._historical||[]', frontend)
+        self.assertIn('const SHOW_UNACCREDITED_RESEARCH=false;', frontend)
 
     def test_audit_explicitly_separates_urls_from_accreditation(self):
         result = evaluate()

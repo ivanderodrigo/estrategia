@@ -16,7 +16,7 @@
 <script defer src="assets/app/commercial.js?v=20261026"></script>
 <script defer src="assets/app/business-intelligence.js?v=20261113-evidence-r2"></script>
 <script defer src="assets/app/vendor-hygiene.js?v=20261127-v2"></script>
-<script defer src="assets/app/intelligence.js?v=20261130-tender-history-architecture-proof-r1"></script>
+<script defer src="assets/app/intelligence.js?v=20261130-tender-history-architecture-proof-r3-strict"></script>
 <link rel="stylesheet" href="assets/app/command-center.css?v=6.5.0">
 <link rel="stylesheet" href="assets/app/research-transparency.css?v=20261129-v4">
 <script defer src="assets/app/audit-intelligence.js?v=20261114-audit-integrity-r2"></script>
@@ -45,7 +45,6 @@
       <button id="dataStatusBtn" class="utility-item" type="button"><span class="data-status-dot"></span><span id="dataStatusLabel">Datos · cargando…</span></button>
       <button id="confidenceHelpBtn" class="utility-item" type="button"><span class="confidence-mini high"></span><span class="confidence-mini medium"></span><span class="confidence-mini low"></span><span>Confianza</span></button>
       <button id="btnSources" class="utility-item" type="button">Fuentes</button>
-      <a class="utility-item" href="memoria-historica.html">Memoria histórica · auditoría de fuentes</a>
       <button id="btnResearchCriteria" class="utility-item" type="button">Criterios de búsqueda</button>
       <button id="btnExport" class="utility-item primary-menu" type="button">Generar informe / PPT</button>
       <div class="utility-text-size" role="group" aria-label="Tamaño del texto">
@@ -84,7 +83,7 @@
     <h2 id="researchObservatoryTitle">Investigación y vigilancia tecnológica</h2>
     <p>Cargando la actividad real del motor de investigación…</p>
   </section>
-  <div class="cc-method"><b>Regla editorial</b><span>Una relación o capacidad se presenta como acreditada solo cuando existe evidencia específica. Las señales, inferencias y datos desconocidos se mantienen diferenciados.</span></div>
+  <div class="cc-method"><b>Regla editorial</b><span>La aplicación muestra únicamente datos con evidencia específica verificable. Los indicios, hipótesis e inferencias no acreditados se conservan para investigación interna y no aparecen en fichas ni informes.</span></div>
 </section>
 <section id="fabricantes" class="view active">
     <div class="page-head">
@@ -272,9 +271,9 @@
       <div><b>Qué hace subir la confianza</b><span>Fuentes oficiales, partner locators, páginas propias, documentos primarios, varias fuentes independientes que coinciden y evidencia reciente.</span></div>
       <div><b>Qué hace bajar la confianza</b><span>Una única fuente, señales indirectas, empleo como único indicio, agregadores, falta de corroboración, ambigüedad geográfica o evidencia envejecida.</span></div>
       <div><b>Qué verás al pasar el ratón</b><span>Porcentaje exacto, razones concretas del nivel, fuente que sostiene ese dato, descripción, fecha, tipo/método, vigencia, revalidación y enlace.</span></div>
-      <div><b>Cómo evoluciona</b><span>El motor vuelve a sondear datos amarillos/rojos y evidencias antiguas. Una señal puede subir o bajar de confianza cuando aparecen nuevas fuentes o cambia su vigencia.</span></div>
+      <div><b>Cómo evoluciona</b><span>El motor revalida las pruebas publicadas y continúa investigando, fuera de la aplicación, los datos todavía no acreditados.</span></div>
     </div>
-    <div class="confidence-note"><b>Regla de lectura:</b> verde = hecho suficientemente sólido para inteligencia; amarillo = útil con cautela; rojo = indicio que merece atención pero necesita corroboración. El color nunca equivale a “bueno/malo” ni a una instrucción de actuación.</div>
+    <div class="confidence-note"><b>Regla de lectura:</b> solo se muestran valores con evidencia específica. Verde = soporte sólido; amarillo = soporte parcial; rojo = soporte débil que requiere cautela. Los valores sin prueba no aparecen, independientemente de su puntuación histórica.</div>
   </div>
 </div>
 

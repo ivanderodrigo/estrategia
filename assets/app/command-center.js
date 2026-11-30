@@ -161,8 +161,7 @@ Promise.allSettled([getJson('data/public/manifest.json'),getJson('data/public/de
     fmt(historyAudit.historical_leads_not_accredited)+' indicios históricos sin acreditar · '+
     fmt(historyAudit.pending_individual_claim_source_links)+' enlaces pendientes de verificación individual.</p>'+
     (same?'':'<p class="cc-audit-warning">Aviso: esta revisión histórica no corresponde todavía a la última reconstrucción publicada.</p>')+
-    '<p>Detalle acreditado por área: '+(areas||'sin desglose')+'. Un enlace violeta no se convierte en verde solo por estar disponible. '+
-    '<a href="data/public/historical/current/pending_review_queue.json" target="_blank" rel="noopener noreferrer">Abrir cola completa de enlaces pendientes y motivos</a>.</p>'+
+    '<p>Detalle de acreditación por área: '+(areas||'sin desglose')+'. Las hipótesis pendientes se conservan fuera de la vista pública.</p>'+
     '</section>';
  }else{
   audit.innerHTML+='<p class="cc-audit-warning">No se ha publicado todavía el resumen verificable de acreditación histórica para este snapshot.</p>';

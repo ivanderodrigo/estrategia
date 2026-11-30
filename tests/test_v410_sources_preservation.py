@@ -45,7 +45,10 @@ class SimplifiedSourceContract(unittest.TestCase):
             "value": ["SASE"],
             "items": [{"value": "SASE", "evidence": [
                 historical_evidence(), westcon_evidence("Portfolio Westcon"),
-                westcon_evidence("Presentación Westcon"), public_evidence(),
+                westcon_evidence("Presentación Westcon"), public_evidence() | {
+                    "atomic": True, "source_binding": "claim-specific",
+                    "field": "capabilities", "item_value": "SASE", "researched_entity": "Vendor",
+                },
             ]}],
         }
         data = {

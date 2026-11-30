@@ -92,3 +92,26 @@ La cola de descubrimiento no promociona por sí sola un candidato externo. Una s
 `atomic_write_many` prepara todos los ficheros antes de sustituirlos y restaura los anteriores si una publicación falla. `ProcessLock` impide ciclos locales simultáneos y GitHub Actions añade un mutex global. El publisher aborta si `main` ha avanzado desde el checkout, evitando sobrescribir investigación más reciente.
 
 Antes de publicar, `engine.preservation` compara snapshots de entrada y salida. Cualquier pérdida no exceptuada de entidad, valor, evidencia, relación o capacidad Westcon documentada convierte el build en inválido.
+# Regla de publicación de evidencia (30-11-2026)
+
+La aplicación pública es una **proyección de lectura acreditada**, no un
+volcado del corpus de investigación. `engine/public_visibility.py` transforma
+una copia de los registros canónicos al publicar:
+
+- Sólo salen valores escalares y elementos de lista con prueba actual y
+  vinculada exactamente a entidad, campo y valor (o campos directos extraídos
+  de un anuncio oficial TED identificado por expediente).
+- Un fabricante en una capa arquitectónica exige, además, correspondencia
+  explícita con la arquitectura y la capa. Las capacidades SASE revisadas se
+  unen antes del filtro; un artículo general sobre SASE nunca las acredita.
+- Se omiten los registros sin ningún dato probado, los valores pendientes,
+  las métricas de madurez/momentum no acreditadas y las descripciones libres
+  sin soporte. La interfaz y las exportaciones utilizan esta misma proyección.
+- `data/current` y sus pistas históricas preservan íntegramente los candidatos
+  descartados de la vista. No se destruye conocimiento de investigación.
+
+El manifiesto publica `meta.verified_only_publication.by_section` con
+contadores de valores visibles, valores ocultos y fichas ocultas. La regla es
+**fail-closed**: no tener prueba significa no aparecer, no sólo verse en rojo.
+Esta separación es de *visualización*, no un control de confidencialidad del
+repositorio GitHub público.

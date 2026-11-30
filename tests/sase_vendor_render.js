@@ -48,11 +48,13 @@ assert(html.includes('architecture-vendor-summary'),'Missing flat manufacturer s
 assert(html.includes('architecture-vendor-tabs'),'Missing accessible badges');
 assert(html.includes('layer-vendors'),'Missing layered manufacturer badges');
 assert(html.includes('Fabricantes con encaje acreditado ('),'Verified roster must be explicit');
-assert(js.includes('Hipótesis sin acreditar ('),'Unproven vendor hypotheses need a separate bucket');
+assert(!html.includes('Hipótesis sin acreditar'),'No unproven vendor bucket may render');
 const uniqueLayers=new Set(layers.map(x=>x.layer));
 assert.strictEqual((html.match(/<div class="layer">/g)||[]).length,uniqueLayers.size,
   'Duplicate historical layers must not repeat in the rendered application');
-for(const vendor of allVendors) assert(html.includes('>'+vendor+'</span>'),'Manufacturer absent: '+vendor);
+const official=JSON.parse(fs.readFileSync('config/current/sase_layer_vendor_sources.json','utf8'));
+for(const vendor of new Set(official.sources.map(s=>s.vendor)))
+  assert(html.includes('>'+vendor+'</span>'),'Verified manufacturer absent: '+vendor);
 assert(html.includes('>Cisco</span>'));
 assert(html.includes('>Zscaler</span>'));
 assert(html.includes('>Palo Alto Networks</span>'));
@@ -68,9 +70,7 @@ const adversarial={value:[{layer:'WAN',vendors:['Fortanix','Cisco'],
 const guarded=sandbox.renderValue(adversarial,null,'card','layers');
 assert(guarded.includes('Fabricantes con encaje acreditado (1)'),
   'Generic SASE article must not accredit Fortanix');
-assert(guarded.includes('Hipótesis sin acreditar (1)'),
-  'Unsupported vendor must remain inspectable but separated');
-const official=JSON.parse(fs.readFileSync('config/current/sase_layer_vendor_sources.json','utf8'));
+assert(!guarded.includes('Fortanix'), 'Unsupported vendor must remain entirely hidden');
 assert(official.sources.length>=15,'Official manufacturer source registry incomplete');
 for(const source of official.sources){
   const matching=layers.filter(l=>l.layer===source.layer)

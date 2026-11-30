@@ -22,6 +22,8 @@ on:
   # exhausted their empty-result circuit budgets; measure accepted value yield.
   # 2026-11-30: controlled post-merge rebuild to publish strict architecture
   # vendor/layer proof bindings, reconciled telemetry and deduplicated UI.
+  # 2026-11-30: rebuild every section with the verified-only public projection;
+  # unsupported hypotheses now stay internal instead of rendering as red tabs.
   push:
     branches: [main]
     paths:

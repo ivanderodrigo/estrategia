@@ -86,15 +86,17 @@ class ArchitectureVendorLayerProvenanceTest(unittest.TestCase):
         self.assertEqual(len(exceptions), 2)
         self.assertEqual(rows[0]["fields"]["layers"]["value"][0]["vendor_items"][0]["evidence"], [])
 
-    def test_public_json_keeps_framework_but_never_accredits_wrong_vendor(self):
+    def test_public_json_hides_unproven_vendor_entirely(self):
         files, manifest = public_payloads({"architectures": [row()], "meta": {}, "schemas": {}})
         payload = json.loads(files["data/public/sections/architectures.json"])
         layer = payload["rows"][0]["fields"]["layers"]["value"][0]
-        cisco, fortanix = layer["vendor_items"]
+        self.assertEqual(layer["vendors"], ["Cisco"])
+        self.assertEqual([it["value"] for it in layer["vendor_items"]], ["Cisco"])
+        (cisco,) = layer["vendor_items"]
         self.assertEqual(len(cisco["evidence_ids"]), 1)
-        self.assertEqual(fortanix["evidence_ids"], [])
-        self.assertEqual(fortanix["evidence_color"], "red")
-        self.assertEqual(len(payload["rows"][0]["fields"]["layers"]["evidence_ids"]), 1)
+        self.assertNotIn("Fortanix", json.dumps(payload))
+        self.assertEqual(payload["rows"][0]["fields"]["layers"]["evidence_ids"], [])
+        self.assertEqual(manifest["meta"]["verified_only_publication"]["by_section"]["architectures"]["hidden"], 1)
         audit = manifest["meta"]["architecture_vendor_layer_evidence_quarantine"]
         self.assertEqual(audit["downgraded_without_specific_proof"], 1)
 

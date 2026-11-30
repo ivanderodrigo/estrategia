@@ -49,15 +49,12 @@ for (const label of ['Fabricantes','Mayoristas','Integradores','Clientes','Tende
   if (!html.includes('>'+label+'</button>')) throw new Error('missing primary observatory area: '+label);
 }
 
-// Historical lineage must remain visible on the titles of both topic cards
-// without promoting a thematic link into a claim-specific accreditation.
+// Non-accredited historical lineage must remain hidden from the public UI.
 for (const token of [
   'function identityWithHistoricalContext(row,context)',
-  "row._section==='architectures'||context==='architecture'",
-  "['analyst_basis','principles','context','vendors']",
-  "['sources','drivers','domain','evolution','observed']",
+  'const SHOW_UNACCREDITED_RESEARCH=false;',
+  'if(SHOW_UNACCREDITED_RESEARCH) try {',
   'traceable(identityWithHistoricalContext(row,context)',
-  'const archaeology=sourceArchaeology(field,item)'
 ]) if (!js.includes(token)) throw new Error('historical title lineage regression: '+token);
 
 // The deploy must hydrate additional Git-history source leads in the same
@@ -70,22 +67,16 @@ for (const token of [
   "_historical:row._historical?.__identity__||[]"
 ]) if(!js.includes(token)) throw new Error("archived evidence UI missing: "+token);
 
-// Layered SASE/SSE architecture fits must separate certified capabilities
-// from expandable unsupported hypotheses without discarding their history.
+// Layered SASE/SSE architecture fits show only certified capabilities.
 for(const token of [
   "const heading=layerItem&&atomicCurrentProof(layerItem.evidence)",
-  "pendingTagHtml(layerField,x.layer,0)",
   "const vendors=Array.isArray(x.vendors)?x.vendors:[]",
-  "const pendingTags=vendors.map((vendor,i)=>{",
-  "pendingTagHtml(vendorField,vendor,i)",
   "class=\"tag-list layer-heading\"",
   "class=\"tag-list layer-vendors\"",
   "Encajes acreditados (\u0027+count+\u0027)",
-  "Por verificar (",
   "const displayLayers=[...distinctLayers.values()]"
 ]) if(!js.includes(token))throw new Error("architecture layer confidence tabs missing: "+token);
-if(js.includes("vendors.filter((v,i)=>atomicCurrentProof(itemFor(layerField"))
-  throw new Error("architecture hides unverified vendors");
+if(js.includes("Hipótesis sin acreditar ("))throw new Error('Unproven architecture vendors are displayed');
 
 console.log('UI smoke v4.4.0 PASS');
 
@@ -115,7 +106,7 @@ if (acceptsProof([{...statement,accrediting:false}])) throw new Error('Rejected 
 if (acceptsProof([{...statement,atomic:false}])) throw new Error('Unbound statement accepted');
 
 // v6.1: all data values use badges; unsupported ones must never inherit proof.
-for (const token of ['function atomicCurrentProof(', 'function pendingTagHtml(', 'confidence-tag unverified', 'elements=value.map(', 'if(!sourcedScalarForTable(field))return pendingTagHtml(field,value,0)', 'f&&hasValue(f.value)?renderValue(']) {
+for (const token of ['function atomicCurrentProof(', 'function pendingTagHtml(', 'elements=value.map(', "if(!sourcedScalarForTable(field))return '';", 'f&&hasValue(f.value)?renderValue(']) {
   if (!js.includes(token)) throw new Error('business-evidence UI regression: '+token);
 }
 if (js.includes('unverified-clues')) throw new Error('legacy disclosure remains instead of uniform tags');
