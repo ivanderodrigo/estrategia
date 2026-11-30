@@ -260,3 +260,69 @@ def derive_verified_westcon_areas(row: dict[str, Any], *, checked_date: str) -> 
             })
             accepted["westcon_area"] += 1
     return accepted
+
+
+def derive_verified_procurement_opportunity_areas(
+    row: dict[str, Any], *, checked_date: str,
+) -> Counter[str]:
+    """Label an *empty* opportunity area from a buyer-bound official TED title.
+
+    This is a thematic classification of a published procurement need, NEVER
+    evidence of current commercial pipeline, purchase, contract award, vendor
+    deployment or Westcon participation. Preserve pre-existing editorial
+    opportunity assessments without modification.
+    """
+    fields = row.setdefault("fields", {})
+    prior = fields.get("opportunity_area") or {}
+    if prior.get("value") not in (None, "", []):
+        return Counter()
+
+    accepted: Counter[str] = Counter()
+    for title, source in _eligible_title_evidence(row):
+        for field_id, area, matched, rule in literal_claims(title):
+            if field_id != "technology_domains":
+                continue
+            field = fields.get("opportunity_area") or {}
+            previous = [item for item in field.get("items") or [] if isinstance(item, dict)]
+            if any(canonical(item.get("value")) == canonical(area)
+                   and any(ev.get("method") == "ted-title-opportunity-area-v1"
+                           and ev.get("url") == source["url"]
+                           for ev in item.get("evidence") or [] if isinstance(ev, dict))
+                   for item in previous):
+                continue
+            proof = dict(source)
+            proof.update({
+                "retrieved_at": checked_date,
+                "description": (
+                    f"{row['name']} · {source['url'].rsplit('/', 1)[-1]} · "
+                    f"título de licitación «{title}» · término «{matched}» "
+                    f"clasificado como ámbito «{area}». "
+                    "La licitación no acredita oportunidad comercial vigente, "
+                    "adjudicación, fabricante instalado ni participación de Westcon."
+                ),
+                "method": "ted-title-opportunity-area-v1",
+                "derivation_rule": "official-TED-title ∩ TITLE_RULES.domain",
+                "derivation_rule_id": rule,
+                "derived_from_field": "evidenced_needs",
+                "derived_from_value": title,
+                "source_binding": "claim-specific",
+                "researched_entity": row["name"],
+                "field": "opportunity_area",
+                "item_value": area,
+                "matched_terms": [matched],
+                "atomic": True,
+                "accrediting": True,
+            })
+            fields["opportunity_area"] = merge_field(field, {
+                "value": [area],
+                "items": [{"value": area, "evidence": [proof],
+                           "confidence": 0.68, "claim_type": "interpretation",
+                           "assertion_status": "DERIVADO"}],
+                "confidence": 0.68,
+                "claim_type": "interpretation",
+                "assertion_status": "DERIVADO",
+                "qualifier": ("Categoría tecnológica del título oficial de licitación; "
+                              "no equivale a oportunidad de venta, uso ni adjudicación."),
+            })
+            accepted["opportunity_area"] += 1
+    return accepted

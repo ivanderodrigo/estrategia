@@ -24,7 +24,8 @@ from engine.enrichment import merge_field
 from engine.model import canonical
 from engine.research.ted import TED_SEARCH_URL, _cpv_codes, _first
 from engine.research.ted_title_signals import (
-    recover_verified_title_signals, derive_verified_westcon_areas, literal_claims,
+    recover_verified_title_signals, derive_verified_westcon_areas,
+    derive_verified_procurement_opportunity_areas, literal_claims,
 )
 from engine.storage import atomic_write_json, read_json
 
@@ -470,6 +471,7 @@ def revalidate(
                 stats["description_technologies_accredited"] += reconcile_description_technologies(row, notice, number, today)
                 title_signals = recover_verified_title_signals(row, checked_date=today)
                 title_signals.update(derive_verified_westcon_areas(row, checked_date=today))
+                title_signals.update(derive_verified_procurement_opportunity_areas(row, checked_date=today))
                 stats["title_atomic_claims_accredited"] += sum(title_signals.values())
                 count = reconcile_notice(
                     row, notice, claimed_number=number, checked_date=today,

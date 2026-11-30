@@ -3,9 +3,11 @@
 import unittest
 
 from engine.knowledge_provenance import typed_evidence_sufficient
+from engine.gaps import build_gaps
 from engine.provenance import evidence_for_item
 from engine.research.ted_title_signals import (
     literal_claims, recover_verified_title_signals, derive_verified_westcon_areas,
+    derive_verified_procurement_opportunity_areas,
 )
 from scripts.backfill_ted_title_signals import backfill
 
@@ -95,7 +97,7 @@ class VerifiedTedTitleExtraction(unittest.TestCase):
         data = {"clients_public": [record(), {"name": "Sin fuentes", "fields": {}}]}
         first = backfill(data, checked_date="2026-11-27")
         self.assertEqual(first["buyers_with_new_atomic_claims"], 1)
-        self.assertEqual(first["new_atomic_claims"], 8)
+        self.assertEqual(first["new_atomic_claims"], 10)
         self.assertFalse(backfill(data, checked_date="2026-11-27").get("new_atomic_claims"))
 
     def test_derived_westcon_area_requires_reproducible_official_title(self):
@@ -128,6 +130,50 @@ class VerifiedTedTitleExtraction(unittest.TestCase):
         other = record()
         other["fields"]["evidenced_needs"]["items"][0]["evidence"][0]["method"] = "search-discovery"
         self.assertFalse(derive_verified_westcon_areas(other, checked_date="2026-11-27"))
+
+    def test_opportunity_area_is_only_a_thematic_label_of_literal_ted_need(self):
+        buyer = record()
+        counts = derive_verified_procurement_opportunity_areas(buyer, checked_date="2026-11-27")
+        self.assertEqual(counts["opportunity_area"], 2)
+        field = buyer["fields"]["opportunity_area"]
+        self.assertEqual(set(field["value"]), {"Cloud", "Cybersecurity"})
+        self.assertEqual(field["assertion_status"], "DERIVADO")
+        for item in field["items"]:
+            proof = item["evidence"][0]
+            self.assertEqual(proof["field"], "opportunity_area")
+            self.assertEqual(proof["researched_entity"], BUYER)
+            self.assertEqual(proof["item_value"], item["value"])
+            self.assertEqual(proof["derived_from_value"], TITLE)
+            self.assertIn("no acredita oportunidad comercial vigente", proof["description"])
+            self.assertEqual(len(evidence_for_item(
+                item["evidence"], BUYER, item["value"], field_id="opportunity_area"
+            )), 1)
+        self.assertFalse(derive_verified_procurement_opportunity_areas(buyer, checked_date="2026-11-28"))
+
+    def test_existing_editorial_opportunity_is_never_overwritten(self):
+        buyer = record()
+        existing = {"value": ["Oportunidad comercial validada"], "evidence": []}
+        buyer["fields"]["opportunity_area"] = existing
+        self.assertFalse(derive_verified_procurement_opportunity_areas(buyer, checked_date="2026-11-27"))
+        self.assertIs(buyer["fields"]["opportunity_area"], existing)
+
+    def test_no_thematic_opportunity_from_an_unrelated_or_unverified_title(self):
+        unrelated = record(title="Gestión de redes sociales y seguridad de edificios")
+        self.assertFalse(derive_verified_procurement_opportunity_areas(unrelated, checked_date="2026-11-27"))
+        wrong = record()
+        wrong["fields"]["evidenced_needs"]["items"][0]["evidence"][0]["atomic"] = False
+        self.assertFalse(derive_verified_procurement_opportunity_areas(wrong, checked_date="2026-11-27"))
+
+    def test_ted_derived_area_closes_only_its_own_supported_gap(self):
+        buyer = record()
+        data = {"schemas": {"clients_public": [{"id": "opportunity_area", "decision_required": True}]},
+                "clients_public": [buyer]}
+        before = build_gaps(data)
+        self.assertTrue(any(g["field"] == "opportunity_area" for g in before["gaps"]))
+        derive_verified_procurement_opportunity_areas(buyer, checked_date="2026-11-27")
+        after = build_gaps(data)
+        self.assertFalse(any(g["field"] == "opportunity_area" for g in after["gaps"]))
+        self.assertNotIn("westcon_fit", buyer["fields"])
 
 
 if __name__ == "__main__":
