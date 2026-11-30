@@ -1,6 +1,6 @@
 {
   "version": "4.3.0",
-  "updated_at": 1796011300.7746418,
+  "updated_at": 1796056368.5569015,
   "runs": [
     {
       "version": "4.0.0",
@@ -3700,6 +3700,61 @@
       ],
       "elapsed_s": 1374.94,
       "finished_at": 1796011300.7728155
+    },
+    {
+      "version": "4.3.0",
+      "profile": "daily",
+      "started_at": 1796055624.1432307,
+      "requested_max_runtime_s": 720,
+      "effective_max_runtime_s": 720,
+      "budget_model": "independent-research-and-build-deadlines",
+      "effective_research_and_build_budget_s": 1350,
+      "budgets": {
+        "research_s": 630,
+        "fallback_s": 0,
+        "build_reserve_s": 90,
+        "build_hard_timeout_s": 720
+      },
+      "stages": [
+        {
+          "research": "ok",
+          "fetch_attempts": 231,
+          "fetch_successes": 175,
+          "cache_hits": 285,
+          "documents_processed": 460,
+          "search_queries_attempted": 10,
+          "search_queries_succeeded": 10,
+          "search_urls_discovered": 5,
+          "candidate_values_seen": 175,
+          "candidate_values_promoted": 83,
+          "candidate_values_rejected": 92,
+          "candidate_fields_rejected": 41,
+          "structured_growth_paused_for_debt": false,
+          "pages_relevant": 166,
+          "candidate_evidences": 67,
+          "accepted_evidences": 24,
+          "fields_enriched": 24,
+          "values_added": 37,
+          "entities_added": 0,
+          "stop_reason": "complete",
+          "error": ""
+        },
+        {
+          "build": "ok",
+          "build_timeout_s": 720,
+          "gaps": 16520,
+          "debt_breakdown": {},
+          "gaps_closed_vs_release_baseline": -15122,
+          "gaps_previous_run": 16796,
+          "gaps_delta_vs_previous_run": -276,
+          "gaps_closed_vs_previous_run": 276,
+          "distributor_gaps": 1598,
+          "integrator_gaps": 4494,
+          "quality_score": 100
+        }
+      ],
+      "elapsed_s": 744.41,
+      "finished_at": 1796056368.554444
     }
   ]
 }
