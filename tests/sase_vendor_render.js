@@ -57,6 +57,19 @@ assert(html.includes('>Cisco</span>'));
 assert(html.includes('>Zscaler</span>'));
 assert(html.includes('>Palo Alto Networks</span>'));
 assert(html.includes('>Check Point</span>'));
+// A cached snapshot may still contain a broad market URL on the vendor item.
+// The browser itself must refuse to treat that link as a green vendor proof.
+const fakeFramework={url:'https://example.org/sase-overview',source:'Analyst report'};
+const precise={url:'https://example.org/cisco-sdwan',atomic:true,
+  source_binding:'claim-specific',field:'layers',item_value:'Cisco',layer:'WAN'};
+const adversarial={value:[{layer:'WAN',vendors:['Fortanix','Cisco'],
+  vendor_items:[{value:'Fortanix',confidence:.99,evidence:[fakeFramework]},
+                {value:'Cisco',confidence:.86,evidence:[precise]}]}],items:[]};
+const guarded=sandbox.renderValue(adversarial,null,'card','layers');
+assert(guarded.includes('Fabricantes con encaje acreditado (1)'),
+  'Generic SASE article must not accredit Fortanix');
+assert(guarded.includes('Hipótesis sin acreditar (1)'),
+  'Unsupported vendor must remain inspectable but separated');
 const official=JSON.parse(fs.readFileSync('config/current/sase_layer_vendor_sources.json','utf8'));
 assert(official.sources.length>=15,'Official manufacturer source registry incomplete');
 for(const source of official.sources){

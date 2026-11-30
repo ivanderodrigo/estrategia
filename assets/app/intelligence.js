@@ -599,18 +599,27 @@
         // Historical merges sometimes repeat the very same layer several
         // times. Collapse presentation duplicates, retaining the strongest
         // claim-specific proof for each layer/vendor pair.
+        // Defence in depth: this also protects a cached/older public snapshot
+        // until the server has regenerated its strictly filtered projection.
+        const vendorWithExactLayerProof=(layer,vendor,index)=>{
+          const item=itemFor({value:layer.vendors||[],items:layer.vendor_items||[],evidence:[]},vendor,index);
+          const evidence=(item.evidence||[]).filter(ev=>ev&&ev.atomic===true&&
+            ev.source_binding==='claim-specific'&&ev.field==='layers'&&
+            norm(ev.item_value)===norm(vendor)&&norm(ev.layer)===norm(layer.layer));
+          return {...item,evidence};
+        };
         const distinctLayers=new Map();
         for(const layer of value){
           const key=norm(layer.layer);
           if(!distinctLayers.has(key)){
             distinctLayers.set(key,{...layer,vendors:[...(layer.vendors||[])],
-              vendor_items:[...(layer.vendor_items||[])]});
+              vendor_items:(layer.vendors||[]).map((vendor,i)=>vendorWithExactLayerProof(layer,vendor,i))});
             continue;
           }
           const kept=distinctLayers.get(key);
-          for(const vendor of layer.vendors||[]){
+          for(const [index,vendor] of (layer.vendors||[]).entries()){
             const id=norm(vendor);
-            const candidate=itemFor({value:layer.vendors||[],items:layer.vendor_items||[],evidence:[]},vendor,0);
+            const candidate=vendorWithExactLayerProof(layer,vendor,index);
             const at=kept.vendors.findIndex(x=>norm(x)===id);
             if(at<0){kept.vendors.push(vendor);kept.vendor_items.push(candidate);continue;}
             const previous=itemFor({value:kept.vendors,items:kept.vendor_items||[],evidence:[]},vendor,at);

@@ -36,6 +36,19 @@ def reconcile_architecture_quarantine(manifest, touched):
     return len(resolved)
 
 
+def mark_exact_source_verified(item):
+    """Keep visible colour, score and substantiation aligned after attachment."""
+    item["confidence"]=.86
+    item["fact_confidence"]=.86
+    item["interpretation_confidence"]=.86
+    item["confidence_band"]="high"
+    item["evidence_color"]="green"
+    item["evidence_level"]="strong"
+    item["action_risk"]="bajo"
+    item["confidence_reason"]="Capacidad acreditada mediante documentación oficial específica del fabricante."
+    item["assertion_status"]="CONFIRMADO"
+
+
 def apply():
     spec=json.loads(REGISTRY.read_text(encoding="utf-8"))
     payload=json.loads(PUBLISHED.read_text(encoding="utf-8"))
@@ -116,10 +129,7 @@ def apply():
                 ids.insert(0,eid)
             # Displayed confidence is based on this exact vendor capability,
             # not on unrelated generic SASE market publications.
-            item["confidence"]=max(float(item.get("confidence") or 0),.86)
-            item["confidence_band"]="high"
-            item["confidence_reason"]="Capacidad acreditada mediante documentación oficial específica del fabricante."
-            item["assertion_status"]="CONFIRMADO"
+            mark_exact_source_verified(item)
             touched.add((layer_name,vendor))
         counts["source_records"]+=1
     # Source schema is also copied into field.items for some renderers and
@@ -140,9 +150,7 @@ def apply():
             evidences=vendor_item.setdefault("evidence_ids",[])
             if eid not in evidences:
                 evidences.insert(0,eid)
-            vendor_item["confidence"]=max(float(vendor_item.get("confidence") or 0),.86)
-            vendor_item["confidence_band"]="high"
-            vendor_item["confidence_reason"]="Capacidad acreditada mediante documentación oficial específica del fabricante."
+            mark_exact_source_verified(vendor_item)
     counts["vendor_layer_pairs"]=len(touched)
     expected={(x["layer"],x["vendor"]) for x in spec["sources"]}
     if touched != expected:

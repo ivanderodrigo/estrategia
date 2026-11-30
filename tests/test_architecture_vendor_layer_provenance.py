@@ -7,7 +7,9 @@ import unittest
 from engine.publication import (
     _downgrade_unbound_architecture_layer_vendors, public_payloads,
 )
-from scripts.attach_sase_layer_vendor_sources import reconcile_architecture_quarantine
+from scripts.attach_sase_layer_vendor_sources import (
+    reconcile_architecture_quarantine, mark_exact_source_verified,
+)
 
 
 def proof(*, vendor="Cisco", layer="WAN / SD-WAN", architecture="SASE / SSE"):
@@ -111,6 +113,18 @@ class ArchitectureVendorLayerProvenanceTest(unittest.TestCase):
         self.assertEqual(report["downgraded_without_specific_proof"], 2)
         self.assertEqual(report["reaccredited_after_official_binding"], 1)
         self.assertEqual(len(report["examples"]), 2)
+
+    def test_postbuild_official_source_updates_all_confidence_indicators(self):
+        claim = {"value": "Cisco", "confidence": .38, "evidence_color": "red",
+                 "fact_confidence": 0, "interpretation_confidence": 0,
+                 "assertion_status": "PENDIENTE_DE_CONTRASTAR_AFIRMACION"}
+        mark_exact_source_verified(claim)
+        self.assertEqual(claim["confidence"], .86)
+        self.assertEqual(claim["fact_confidence"], .86)
+        self.assertEqual(claim["interpretation_confidence"], .86)
+        self.assertEqual(claim["evidence_color"], "green")
+        self.assertEqual(claim["evidence_level"], "strong")
+        self.assertEqual(claim["assertion_status"], "CONFIRMADO")
 
 
 if __name__ == "__main__":
