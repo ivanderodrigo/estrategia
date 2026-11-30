@@ -9,6 +9,7 @@ from .knowledge_provenance import accrediting_evidence, provenance_kind
 from .storage import atomic_write_many, json_bytes, read_json
 from .vendor_labels import non_vendor_reason
 from .vendor_claims import VENDOR_RELATION_FIELDS, exact_vendor_source
+from .public_visibility import project_verified_public_rows
 
 
 _VENDOR_RELATION_FIELDS = VENDOR_RELATION_FIELDS
@@ -234,6 +235,57 @@ def _downgrade_unbound_architecture_layer_vendors(
                                 "vendor": vendor, "reason": "no_exact_vendor_layer_proof",
                             })
     return rows, exceptions
+
+
+def _bind_official_sase_capabilities(rows: list[dict[str, Any]]) -> int:
+    """Accredit reviewed SASE pairs *before* projecting verified-only JSON.
+
+    Previously this step ran only after the pipeline wrote the public file.
+    That ordering required unverified candidates to remain in the public JSON
+    so a later script could locate them.  The new order keeps candidates in
+    canonical data and allows a genuinely fail-closed public projection.
+    """
+    spec = read_json("config/current/sase_layer_vendor_sources.json", {})
+    attached: set[tuple[str, str]] = set()
+    for row in rows:
+        if row.get("name") != "SASE / SSE":
+            continue
+        field = (row.get("fields") or {}).get("layers") or {}
+        collections = [field.get("value") or []] + [
+            [item.get("value")] for item in field.get("items") or []
+            if isinstance(item, dict)
+        ]
+        for doc in spec.get("sources") or []:
+            if doc.get("status") != "VERIFIED_VENDOR_CAPABILITY":
+                continue
+            for collection in collections:
+                for layer in collection:
+                    if not isinstance(layer, dict) or layer.get("layer") != doc.get("layer"):
+                        continue
+                    for vendor in layer.get("vendor_items") or []:
+                        if vendor.get("value") != doc.get("vendor"):
+                            continue
+                        evidence = {
+                            "source": doc["vendor"], "title": doc["title"],
+                            "url": doc["url"], "description": doc["description"],
+                            "date": doc["reviewed_at"], "retrieved_at": doc["reviewed_at"],
+                            "provenance_origin": "PUBLIC_PRIMARY",
+                            "source_type": "manufacturer-product-documentation",
+                            "source_grade": "A", "official": True,
+                            "classification": "public", "atomic": True,
+                            "field": "layers", "item_value": doc["vendor"],
+                            "architecture": "SASE / SSE", "layer": doc["layer"],
+                            "source_binding": "claim-specific",
+                            "freshness_status": "current",
+                        }
+                        sources = vendor.setdefault("evidence", [])
+                        if not any(ev.get("url") == evidence["url"] and
+                                   ev.get("layer") == evidence["layer"] and
+                                   ev.get("item_value") == evidence["item_value"]
+                                   for ev in sources if isinstance(ev, dict)):
+                            sources.append(evidence)
+                            attached.add((doc["layer"], doc["vendor"]))
+    return len(attached)
 
 
 def _evidence_key(ev: dict[str, Any]) -> str:
@@ -519,6 +571,8 @@ def public_payloads(
     quarantined: list[dict[str, str]] = []
     unbound_vendor_claims: list[dict[str, str]] = []
     unbound_architecture_vendors: list[dict[str, str]] = []
+    verified_visibility: dict[str, dict[str, int]] = {}
+    sase_capabilities_bound = 0
     for section in SECTIONS:
         registry: dict[str, dict[str, Any]] = {}
         repaired, rebound = _rebind_exact_item_evidence(data.get(section) or [])
@@ -528,8 +582,11 @@ def public_payloads(
         clean_rows, unbound = _downgrade_unbound_public_vendor_claims(clean_rows, section)
         unbound_vendor_claims.extend(unbound)
         if section == "architectures":
+            sase_capabilities_bound = _bind_official_sase_capabilities(clean_rows)
             clean_rows, unbound_layers = _downgrade_unbound_architecture_layer_vendors(clean_rows)
             unbound_architecture_vendors.extend(unbound_layers)
+        clean_rows, visible_stats = project_verified_public_rows(clean_rows, section)
+        verified_visibility[section] = visible_stats
         publication_data[section] = clean_rows
         rows = _compact_object(clean_rows, registry)
         payload = {"version": VERSION, "section": section, "rows": rows, "evidence": registry}
@@ -551,6 +608,11 @@ def public_payloads(
             meta.pop(key, None)
     meta["version"] = VERSION
     meta["source_coverage"] = coverage_meta
+    meta["verified_only_publication"] = {
+        "policy": "Sin prueba vigente y específica del dato, el valor se conserva sólo en el corpus de investigación; nunca se publica en la aplicación ni en sus exportaciones.",
+        "by_section": verified_visibility,
+        "official_sase_vendor_sources_bound_before_projection": sase_capabilities_bound,
+    }
     meta["exact_source_rebindings"] = rebound_meta
     meta["vendor_label_quarantine"] = {
         "removed_from_public_views": len(quarantined),
@@ -558,7 +620,6 @@ def public_payloads(
             section: sum(1 for item in quarantined if item["section"] == section)
             for section in ("distributors", "integrators")
         },
-        "examples": quarantined[:40],
         "policy": "Sólo etiquetas genéricas; el valor y sus fuentes permanecen en la memoria interna/histórica, no se acreditan como fabricantes.",
     }
     meta["vendor_relation_evidence_quarantine"] = {
@@ -567,14 +628,17 @@ def public_payloads(
             section: sum(1 for item in unbound_vendor_claims if item["section"] == section)
             for section in ("distributors", "integrators")
         },
-        "examples": unbound_vendor_claims[:40],
         "policy": "Relaciones conservadas como hipótesis; verde sólo con evidencia atómica de entidad, campo y fabricante.",
     }
     meta["architecture_vendor_layer_evidence_quarantine"] = {
         "downgraded_without_specific_proof": len(unbound_architecture_vendors),
-        # Small, bounded registry (currently 139 pairs). Retain sufficient
-        # identities to reconcile later official-source attachments exactly.
-        "examples": unbound_architecture_vendors[:200],
+        "reaccredited_after_official_binding": len({
+            (doc.get("layer"), doc.get("vendor"))
+            for doc in (read_json("config/current/sase_layer_vendor_sources.json", {}).get("sources") or [])
+            if doc.get("status") == "VERIFIED_VENDOR_CAPABILITY"
+        }),
+        # Do not publish the identity of unaccredited associations in the
+        # public manifest. Research keeps the original candidates internally.
         "policy": (
             "Cada fabricante de una capa exige prueba pública atómica vinculada a "
             "arquitectura, capa y fabricante; un marco Gartner/Forrester no lo acredita."
@@ -589,9 +653,6 @@ def public_payloads(
     ]
     meta["historical_semantic_misclassification"] = {
         "excluded_claim_source_pairs": len(misclassified),
-        "examples": [{"entity": x.get("entity"), "value": x.get("value"),
-                      "field": x.get("field"), "url": (x.get("source") or {}).get("url")}
-                     for x in misclassified[:20]],
         "policy": "Antiguas verificaciones de categorías que no son fabricantes: se conserva la fuente histórica, nunca se acredita la relación de fabricante.",
     }
     manifest = {
@@ -600,7 +661,7 @@ def public_payloads(
         "meta": meta,
         "schemas": data.get("schemas") or {},
         "source_catalog": _public_source_catalog(publication_data),
-        "counts": {section: len(data.get(section) or []) for section in SECTIONS},
+        "counts": {section: len(publication_data.get(section) or []) for section in SECTIONS},
         "confidence_distribution": _confidence_distribution(publication_data),
         "sections": section_meta,
     }

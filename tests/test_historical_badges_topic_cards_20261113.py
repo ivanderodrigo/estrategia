@@ -16,7 +16,7 @@ class HistoryTrendArchitectureRegression(unittest.TestCase):
     def test_feed_only_news_not_duplicated_as_empty_claim(self):
         js=(ROOT/"assets/app/intelligence.js").read_text(encoding="utf-8")
         self.assertIn("!c.feed_only&&c.id!=='recent_signals'",js)
-        self.assertIn("if((context==='trend'||row._section==='architectures')&&!rendered&&!historical)return ''",js)
+        self.assertIn("return rendered?`<div class=\"card-evidence-group\">${rendered}</div>`:'';",js)
 
     def test_architecture_existing_context_receives_exact_primary_citation(self):
         val="Convergencia de conectividad WAN, acceso Zero Trust y controles de seguridad cloud-delivered."

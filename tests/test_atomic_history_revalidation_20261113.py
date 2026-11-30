@@ -64,11 +64,11 @@ class HistoricalSourceIdentityTests(unittest.TestCase):
 
 
 class StatusVisualTests(unittest.TestCase):
-    def test_unresearched_differs_from_unaccredited(self):
+    def test_unresearched_and_unaccredited_are_both_hidden(self):
         js=(ROOT/"assets/app/intelligence.js").read_text(encoding="utf-8")
         css=(ROOT/"assets/app/intelligence.css").read_text(encoding="utf-8")
-        self.assertIn('confidence-tag not-researched',js)
-        self.assertIn('confidence-tag unverified',js)
+        self.assertIn("function pendingTagHtml(field,value,index){\n    return '';",js)
+        self.assertIn("if(!sourcedScalarForTable(field))return '';",js)
         self.assertIn('.confidence-tag.not-researched',css)
 
     def test_official_password_manager_comparisons_claim_specific(self):

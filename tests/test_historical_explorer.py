@@ -13,14 +13,13 @@ class HistoricalExplorerTest(unittest.TestCase):
         self.assertEqual(d["candidate_count"], 674)
         self.assertTrue(all(x["status"] == "HISTORICAL_CANDIDATE_NOT_REVALIDATED" for x in d["candidates"]))
 
-    def test_explorer_is_linked_and_warns_of_historical_uncertainty(self):
+    def test_historical_clues_have_no_public_explorer(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         page = (ROOT / "memoria-historica.html").read_text(encoding="utf-8")
-        self.assertIn('href="memoria-historica.html"', home)
-        self.assertIn("candidate_index.json", page)
-        self.assertIn("HISTÓRICO", page.upper())
-        self.assertIn("sin revalidación actual", page)
-        self.assertIn('rel="noopener noreferrer"', page)
+        self.assertNotIn('href="memoria-historica.html"', home)
+        self.assertNotIn("candidate_index.json", page)
+        self.assertIn("Memoria de investigación no publicada", page)
+        self.assertIn('noindex,nofollow', page)
 
 if __name__ == "__main__":
     unittest.main()
