@@ -175,13 +175,32 @@ def project_verified_public_rows(
             for name, field in (raw.get("fields") or {}).items()
             if isinstance(field, dict)
         }
-        # A vendor explicitly named in an accredited same-market analyst
-        # roster is an independently sourced *market* fact, not a proven
-        # vendor/layer capability. _retain_field has already checked its
-        # exact field and item evidence; requiring a verified layer as well
-        # discarded seven accredited Gartner pairs. Layers remain gated
-        # separately above, so vendor market membership cannot imply SASE
-        # functionality (or create an unproven Fortanix/SASE layer).
+        if section == "architectures" and "vendors" in row["fields"]:
+            # An architecture-wide vendor badge needs either an evidenced
+            # layer or explicit membership in a vetted analyst market roster.
+            # A product page about SOC operations alone cannot infer a Modern
+            # SOC architecture fit. Conversely, Gartner's seven precise
+            # same-market memberships are *market* facts, not layer proofs.
+            layers = row["fields"].get("layers", {}).get("value") or []
+            covered = {_norm(v) for lay in layers for v in lay.get("vendors") or []}
+            vendors = row["fields"]["vendors"]
+            previous = list(vendors.get("value") or [])
+            items = vendors.get("items") or []
+            allowed = set(covered)
+            for item in items:
+                if any(provenance_kind(ev) == "PUBLIC_ANALYST"
+                       and ev.get("topic_market_match") is True
+                       and ev.get("verification_method") == "same-market-explicit-vendor-list"
+                       for ev in item.get("evidence") or []):
+                    allowed.add(_norm(item.get("value")))
+            vendors["value"] = [v for v in previous if _norm(v) in allowed]
+            vendors["items"] = [item for item in items
+                                if _norm(item.get("value")) in allowed]
+            vendors["evidence"] = [deepcopy(ev) for item in vendors["items"]
+                                   for ev in item.get("evidence") or []]
+            removed = len(previous) - len(vendors["value"])
+            counts["visible"] -= removed
+            counts["hidden"] += removed
         # Never publish a card/row whose fields have no substantiated value.
         if not any((f.get("value") is True or f.get("value") is False
                     or f.get("value") not in (None, "", [], {}))

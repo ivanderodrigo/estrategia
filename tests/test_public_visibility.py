@@ -79,11 +79,18 @@ class VerifiedPublicProjectionTest(unittest.TestCase):
         self.assertNotIn("Unproven SASE", json.dumps(payload))
 
     def test_exact_market_vendor_proof_does_not_require_a_layer_proof(self):
+        market_proof = proof("Verified Vendor", "vendors", entity="Campus market",
+                             url="https://www.gartner.com/en/documents/7860081",
+                             provenance_origin="PUBLIC_ANALYST", official=False,
+                             source_type="analyst-market-comparison",
+                             verification_method="same-market-explicit-vendor-list",
+                             topic_market_match=True)
         row = {"name": "Campus market", "fields": {
-            "vendors": {"value": ["Verified Vendor", "Unproven Vendor"],
+            "vendors": {"value": ["Verified Vendor", "Official feature, not architecture", "Unproven Vendor"],
                         "items": [
-                            {"value": "Verified Vendor", "evidence": [proof(
-                                "Verified Vendor", "vendors", entity="Campus market")]},
+                            {"value": "Verified Vendor", "evidence": [market_proof]},
+                            {"value": "Official feature, not architecture", "evidence": [proof(
+                                "Official feature, not architecture", "vendors", entity="Campus market")]},
                             {"value": "Unproven Vendor", "evidence": []},
                         ]},
             "layers": {"value": [{"layer": "Network access", "vendors": ["Unproven Vendor"],
