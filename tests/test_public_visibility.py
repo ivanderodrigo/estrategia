@@ -58,6 +58,26 @@ class VerifiedPublicProjectionTest(unittest.TestCase):
         self.assertNotIn('"analytics"', text)
         self.assertEqual(manifest["counts"]["manufacturers"], 1)
 
+    def test_list_taxonomy_keeps_only_surviving_item_proof_at_field_level(self):
+        row = {"name": "Acme", "fields": {"domain": {
+            "value": ["Cybersecurity", "Unproven SASE"],
+            "items": [
+                {"value": "Cybersecurity", "evidence": [proof("Cybersecurity", "domain")]},
+                {"value": "Unproven SASE", "evidence": []},
+            ],
+        }}}
+        projected, _ = project_verified_public_rows([row], "manufacturers")
+        field = projected[0]["fields"]["domain"]
+        self.assertEqual(field["value"], ["Cybersecurity"])
+        self.assertEqual(len(field["evidence"]), 1)
+        self.assertEqual(field["evidence"][0]["item_value"], "Cybersecurity")
+        files, _ = public_payloads({"manufacturers": [row], "schemas": {}, "meta": {}})
+        payload = json.loads(files["data/public/sections/manufacturers.json"])
+        published = payload["rows"][0]["fields"]["domain"]
+        self.assertEqual(published["value"], ["Cybersecurity"])
+        self.assertEqual(len(published["evidence_ids"]), 1)
+        self.assertNotIn("Unproven SASE", json.dumps(payload))
+
     def test_unproven_entity_is_not_published(self):
         rows, stats = project_verified_public_rows([{"name": "Invented company", "fields": {
             "market_position": {"value": "Leader", "evidence": []},

@@ -122,9 +122,16 @@ def _retain_field(field: dict[str, Any], section: str, entity: str,
         # Reconstruct them from the already-filtered values, not the raw list.
         if kept_values and isinstance(kept_values[0], dict) and "layer" in kept_values[0]:
             f["items"] = []
+            f["evidence"] = []
         else:
             f["items"] = kept_items
-        f["evidence"] = []
+            # The field-level provenance must be the union of the exact
+            # *surviving* item proofs.  Portfolio release checks and the
+            # browser read field.evidence_ids for list-valued taxonomies.
+            # Clearing it incorrectly made verified Cloudflare/Sonar domains
+            # look unsourced.  Never carry evidence for rejected candidates.
+            f["evidence"] = [deepcopy(ev) for item in kept_items
+                             for ev in item.get("evidence") or []]
         return f
 
     exact = [ev for ev in [*field_sources,
