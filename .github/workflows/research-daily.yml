@@ -47,7 +47,9 @@ jobs:
       profile: daily
       max_runtime: 720
       fallback_runtime: 0
-      timeout_minutes: 35
+      # The workflow performs two full canonical rebuilds. The previous 35m
+      # limit was unsafe with the 801-entity dataset and 720s rebuild cap.
+      timeout_minutes: 50
       commit_message: "chore: inteligencia pública diaria"
 
   health:

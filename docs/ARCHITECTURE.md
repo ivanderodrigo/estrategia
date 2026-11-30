@@ -67,6 +67,16 @@ prueba permanecen abiertas. El informe público
 además del backlog completo. Los cierres netos se miden regenerando el mismo
 inventario de gaps antes/después, nunca restando ejecuciones o URLs visitadas.
 
+### Supervisor con doble presupuesto
+
+La publicación programada tiene dos límites independientes: investigación web
+acotada por perfil y reconstrucción canónica (`--build-runtime`, 720 s por defecto
+en Actions). El Daily anterior agotaba 240 s en `engine.pipeline`, aunque una
+reconstrucción completa del dataset tardó ~345 s el 30-11-2026; una descarga
+exitosa acababa así en fallo artificial de publicación. El job Daily dispone
+ahora de 50 minutos para el rastreo, dos rebuilds, auditorías y publicación,
+mientras el watchdog conserva checkpoints y detección explícita de fallos.
+
 La cola de descubrimiento no promociona por sí sola un candidato externo. Una señal necesita evidencia suficiente y, cuando corresponde, corroboración independiente antes de incorporarse como hecho.
 
 ## Seguridad

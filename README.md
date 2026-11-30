@@ -46,6 +46,9 @@ La v4 sustituye la evolución acumulativa anterior por una arquitectura canónic
   todos los campos vacíos, hechos no acreditados y derivaciones pendientes.
   `data/public/evidence_graph_status.json` muestra los resultados de las
   nuevas reglas; ningún hueco se elimina por una mera reinterpretación del KPI.
+- **Supervisor reparado:** el crawl y el rebuild tienen deadlines independientes;
+  720 s para reconstruir los 135 MB canónicos, frente al límite anterior de
+  240 s que mataba el Daily incluso después de encontrar evidencias.
 
 
 > **Versionado:** v4.4.0 identifica la aplicación/motor de descubrimiento. El `VERSION` canónico del dataset permanece en 4.3.0 hasta una migración explícita del esquema de datos; así los workflows pueden validar el snapshot publicado antes de investigar.

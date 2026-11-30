@@ -12,6 +12,10 @@ on:
       fallback_runtime:
         required: true
         type: number
+      build_runtime:
+        required: false
+        type: number
+        default: 720
       timeout_minutes:
         required: true
         type: number
@@ -78,6 +82,7 @@ jobs:
           --profile "${{ inputs.profile }}"
           --max-runtime "${{ inputs.max_runtime }}"
           --fallback-runtime "${{ inputs.fallback_runtime }}"
+          --build-runtime "${{ inputs.build_runtime }}"
       - name: Restore verified SASE/SSE manufacturer sources after rebuilding
         run: python scripts/attach_sase_layer_vendor_sources.py
       - name: Bind historical verification telemetry to the generated snapshot
