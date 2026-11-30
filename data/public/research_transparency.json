@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "snapshot_generated_at": "2026-11-30T08:42:21.312574+00:00",
+  "snapshot_generated_at": "2026-11-30T12:49:26.920979+00:00",
   "research_started_at": "2026-11-30T03:38:47.616592+00:00",
   "research_finished_at": "2026-11-30T03:59:00.848493+00:00",
   "profile": "deep",
@@ -380,19 +380,19 @@
     "target_max_empty_pct": 10.0,
     "status": "breach",
     "expected_fields": 19430,
-    "populated_fields": 10090,
-    "empty_fields": 9340,
-    "empty_pct": 48.07,
+    "populated_fields": 10215,
+    "empty_fields": 9215,
+    "empty_pct": 47.43,
     "allowed_empty_fields": 1943,
-    "fields_to_research_target": 7397,
-    "open_gap_tasks": 16653,
+    "fields_to_research_target": 7272,
+    "open_gap_tasks": 16800,
     "allowed_open_tasks": 1943,
-    "tasks_to_research_target": 14710,
-    "open_tasks_per_declared_field_pct": 85.71,
-    "distinct_incomplete_entity_fields": 11379,
-    "additional_claim_level_tasks": 5274,
-    "claims_awaiting_evidence": 5274,
-    "derived_support_tasks": 4066,
+    "tasks_to_research_target": 14857,
+    "open_tasks_per_declared_field_pct": 86.46,
+    "distinct_incomplete_entity_fields": 11350,
+    "additional_claim_level_tasks": 5450,
+    "claims_awaiting_evidence": 5273,
+    "derived_support_tasks": 4296,
     "sections": {
       "architectures": {
         "expected_fields": 72,
@@ -414,12 +414,12 @@
       },
       "clients_public": {
         "expected_fields": 12400,
-        "populated_fields": 6658,
-        "empty_fields": 5742,
-        "empty_pct": 46.31,
-        "fields_to_research_target": 4502,
-        "open_gap_tasks": 7070,
-        "open_tasks_per_declared_field_pct": 57.02
+        "populated_fields": 6783,
+        "empty_fields": 5617,
+        "empty_pct": 45.3,
+        "fields_to_research_target": 4377,
+        "open_gap_tasks": 7217,
+        "open_tasks_per_declared_field_pct": 58.2
       },
       "distributors": {
         "expected_fields": 1508,
@@ -4956,6 +4956,93 @@
       "historical_source_to_revalidate": "https://xmcyber.com/partner/"
     },
     {
+      "section": "clients_public",
+      "entity": "Consejería de Digitalización",
+      "field": "technology_signals",
+      "country_context": "ES",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"Consejería de Digitalización\" \"Datos\"",
+      "site_query_examples": [
+        "\"Consejería de Digitalización\" cybersecurity networking cloud site:contrataciondelestado.es",
+        "\"Consejería de Digitalización\" ciberseguridad redes nube site:boe.es",
+        "\"Consejería de Digitalización\" cibersegurança rede nuvem site:incibe.es",
+        "\"Consejería de Digitalización\" cybersecurity networking cloud site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Junta de Gobierno Local del Ayuntamiento de Fuenlabrada",
+      "field": "technology_signals",
+      "country_context": "ES",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"Junta de Gobierno Local del Ayuntamiento de Fuenlabrada\" \"colaboración\"",
+      "site_query_examples": [
+        "\"Junta de Gobierno Local del Ayuntamiento de Fuenlabrada\" cybersecurity networking cloud site:contrataciondelestado.es",
+        "\"Junta de Gobierno Local del Ayuntamiento de Fuenlabrada\" ciberseguridad redes nube site:boe.es",
+        "\"Junta de Gobierno Local del Ayuntamiento de Fuenlabrada\" cibersegurança rede nuvem site:incibe.es",
+        "\"Junta de Gobierno Local del Ayuntamiento de Fuenlabrada\" cybersecurity networking cloud site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Secretaria-Geral do Ministério da Administração Interna",
+      "field": "technology_signals",
+      "country_context": "PT",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"Secretaria-Geral do Ministério da Administração Interna\" \"Data center\"",
+      "site_query_examples": [
+        "\"Secretaria-Geral do Ministério da Administração Interna\" cybersecurity networking cloud site:base.gov.pt",
+        "\"Secretaria-Geral do Ministério da Administração Interna\" ciberseguridad redes nube site:diariodarepublica.pt",
+        "\"Secretaria-Geral do Ministério da Administração Interna\" cibersegurança rede nuvem site:cncs.gov.pt",
+        "\"Secretaria-Geral do Ministério da Administração Interna\" cybersecurity networking cloud site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+      "historical_source_to_revalidate": ""
+    },
+    {
       "section": "distributors",
       "entity": "EET Portugal",
       "field": "westcon_overlap",
@@ -5016,6 +5103,93 @@
       "historical_source_to_revalidate": ""
     },
     {
+      "section": "clients_public",
+      "entity": "Autoridade Tributária e Aduaneira",
+      "field": "technology_signals",
+      "country_context": "PT",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"Autoridade Tributária e Aduaneira\" \"Aplicações\"",
+      "site_query_examples": [
+        "\"Autoridade Tributária e Aduaneira\" cybersecurity networking cloud site:base.gov.pt",
+        "\"Autoridade Tributária e Aduaneira\" ciberseguridad redes nube site:diariodarepublica.pt",
+        "\"Autoridade Tributária e Aduaneira\" cibersegurança rede nuvem site:cncs.gov.pt",
+        "\"Autoridade Tributária e Aduaneira\" cybersecurity networking cloud site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "Dirección General de Racionalización y Centralización de la Contratación-Junta de Contratación Centralizada",
+      "field": "technology_signals",
+      "country_context": "ES",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"Dirección General de Racionalización y Centralización de la Contratación-Junta de Contratación Centralizada\" \"Data center\"",
+      "site_query_examples": [
+        "\"Dirección General de Racionalización y Centralización de la Contratación-Junta de Contratación Centralizada\" cybersecurity networking cloud site:contrataciondelestado.es",
+        "\"Dirección General de Racionalización y Centralización de la Contratación-Junta de Contratación Centralizada\" ciberseguridad redes nube site:boe.es",
+        "\"Dirección General de Racionalización y Centralización de la Contratación-Junta de Contratación Centralizada\" cibersegurança rede nuvem site:incibe.es",
+        "\"Dirección General de Racionalización y Centralización de la Contratación-Junta de Contratación Centralizada\" cybersecurity networking cloud site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "clients_public",
+      "entity": "IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos",
+      "field": "technology_signals",
+      "country_context": "ES",
+      "tier": "P0",
+      "status": "not-researched",
+      "attempts": 0,
+      "preferred_families": [
+        "procurement",
+        "official",
+        "news"
+      ],
+      "source_types": [
+        "TED",
+        "PLACSP",
+        "BASE.gov.pt",
+        "portal oficial del comprador"
+      ],
+      "query_example": "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" \"Data center\"",
+      "site_query_examples": [
+        "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" cybersecurity networking cloud site:contrataciondelestado.es",
+        "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" ciberseguridad redes nube site:boe.es",
+        "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" cibersegurança rede nuvem site:incibe.es",
+        "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" cybersecurity networking cloud site:ted.europa.eu"
+      ],
+      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+      "historical_source_to_revalidate": ""
+    },
+    {
       "section": "clients_private",
       "entity": "BBVA",
       "field": "technology_signals",
@@ -5042,35 +5216,6 @@
         "\"BBVA\" cybersecurity networking cloud site:revistasic.es"
       ],
       "source_rationale": "Tecnologías y plataformas se validan mejor en páginas técnicas y casos de uso explícitos.",
-      "historical_source_to_revalidate": ""
-    },
-    {
-      "section": "clients_public",
-      "entity": "IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos",
-      "field": "technology_signals",
-      "country_context": "ES",
-      "tier": "P1",
-      "status": "insufficient-support",
-      "attempts": 6,
-      "preferred_families": [
-        "procurement",
-        "official",
-        "news"
-      ],
-      "source_types": [
-        "TED",
-        "PLACSP",
-        "BASE.gov.pt",
-        "portal oficial del comprador"
-      ],
-      "query_example": "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" \"Data center\"",
-      "site_query_examples": [
-        "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" cybersecurity networking cloud site:contrataciondelestado.es",
-        "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" ciberseguridad redes nube site:boe.es",
-        "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" cibersegurança rede nuvem site:incibe.es",
-        "\"IZFE - Sociedad Foral de Servicios Informáticos - IZFE - Sociedad Foral de Servicios Informáticos\" cybersecurity networking cloud site:ted.europa.eu"
-      ],
-      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
       "historical_source_to_revalidate": ""
     },
     {
@@ -5193,64 +5338,6 @@
       "historical_source_to_revalidate": ""
     },
     {
-      "section": "clients_public",
-      "entity": "Consejo de Administración de la Sociedad de Gestión de Activos procedentes de la Reestructuración Bancaria, S.A",
-      "field": "identified_vendors",
-      "country_context": "ES",
-      "tier": "P1",
-      "status": "not-researched",
-      "attempts": 0,
-      "preferred_families": [
-        "procurement",
-        "official",
-        "news"
-      ],
-      "source_types": [
-        "TED",
-        "PLACSP",
-        "BASE.gov.pt",
-        "portal oficial del comprador"
-      ],
-      "query_example": "\"Consejo de Administración de la Sociedad de Gestión de Activos procedentes de la Reestructuración Bancaria, S.A\" \"NOVEDADES\"",
-      "site_query_examples": [
-        "\"Consejo de Administración de la Sociedad de Gestión de Activos procedentes de la Reestructuración Bancaria, S.A\" technology vendor site:contrataciondelestado.es",
-        "\"Consejo de Administración de la Sociedad de Gestión de Activos procedentes de la Reestructuración Bancaria, S.A\" fabricante tecnología site:boe.es",
-        "\"Consejo de Administración de la Sociedad de Gestión de Activos procedentes de la Reestructuración Bancaria, S.A\" fabricante tecnologia site:incibe.es",
-        "\"Consejo de Administración de la Sociedad de Gestión de Activos procedentes de la Reestructuración Bancaria, S.A\" technology vendor site:ted.europa.eu"
-      ],
-      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-      "historical_source_to_revalidate": ""
-    },
-    {
-      "section": "clients_public",
-      "entity": "Junta de Gobierno Local del Ayuntamiento de Fuenlabrada",
-      "field": "identified_vendors",
-      "country_context": "ES",
-      "tier": "P1",
-      "status": "not-researched",
-      "attempts": 0,
-      "preferred_families": [
-        "procurement",
-        "official",
-        "news"
-      ],
-      "source_types": [
-        "TED",
-        "PLACSP",
-        "BASE.gov.pt",
-        "portal oficial del comprador"
-      ],
-      "query_example": "\"Junta de Gobierno Local del Ayuntamiento de Fuenlabrada\" \"Aumentar\"",
-      "site_query_examples": [
-        "\"Junta de Gobierno Local del Ayuntamiento de Fuenlabrada\" technology vendor site:contrataciondelestado.es",
-        "\"Junta de Gobierno Local del Ayuntamiento de Fuenlabrada\" fabricante tecnología site:boe.es",
-        "\"Junta de Gobierno Local del Ayuntamiento de Fuenlabrada\" fabricante tecnologia site:incibe.es",
-        "\"Junta de Gobierno Local del Ayuntamiento de Fuenlabrada\" technology vendor site:ted.europa.eu"
-      ],
-      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-      "historical_source_to_revalidate": ""
-    },
-    {
       "section": "distributors",
       "entity": "Arrow ECS",
       "field": "differential_capabilities",
@@ -5304,93 +5391,6 @@
         "\"Idiomund\" cybersecurity networking cloud site:incibe.es"
       ],
       "source_rationale": "Capacidades y servicios deben provenir de catálogos o páginas de solución de la propia entidad.",
-      "historical_source_to_revalidate": ""
-    },
-    {
-      "section": "clients_public",
-      "entity": "Junta de Gobierno del Ayuntamiento de Ciudad Real",
-      "field": "identified_vendors",
-      "country_context": "ES",
-      "tier": "P1",
-      "status": "not-found",
-      "attempts": 1,
-      "preferred_families": [
-        "procurement",
-        "official",
-        "news"
-      ],
-      "source_types": [
-        "TED",
-        "PLACSP",
-        "BASE.gov.pt",
-        "portal oficial del comprador"
-      ],
-      "query_example": "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" \"NOVEDADES\"",
-      "site_query_examples": [
-        "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" technology vendor site:contrataciondelestado.es",
-        "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" fabricante tecnología site:boe.es",
-        "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" fabricante tecnologia site:incibe.es",
-        "\"Junta de Gobierno del Ayuntamiento de Ciudad Real\" technology vendor site:ted.europa.eu"
-      ],
-      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-      "historical_source_to_revalidate": ""
-    },
-    {
-      "section": "clients_public",
-      "entity": "Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.",
-      "field": "identified_vendors",
-      "country_context": "ES",
-      "tier": "P1",
-      "status": "not-found",
-      "attempts": 1,
-      "preferred_families": [
-        "procurement",
-        "official",
-        "news"
-      ],
-      "source_types": [
-        "TED",
-        "PLACSP",
-        "BASE.gov.pt",
-        "portal oficial del comprador"
-      ],
-      "query_example": "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" \"Redes\"",
-      "site_query_examples": [
-        "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" technology vendor site:contrataciondelestado.es",
-        "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" fabricante tecnología site:boe.es",
-        "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" fabricante tecnologia site:incibe.es",
-        "\"Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A.\" technology vendor site:ted.europa.eu"
-      ],
-      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-      "historical_source_to_revalidate": ""
-    },
-    {
-      "section": "clients_public",
-      "entity": "RADIO TELEVISIÓN MADRID, S.A.U.",
-      "field": "identified_vendors",
-      "country_context": "ES",
-      "tier": "P1",
-      "status": "not-found",
-      "attempts": 1,
-      "preferred_families": [
-        "procurement",
-        "official",
-        "news"
-      ],
-      "source_types": [
-        "TED",
-        "PLACSP",
-        "BASE.gov.pt",
-        "portal oficial del comprador"
-      ],
-      "query_example": "\"RADIO TELEVISIÓN MADRID, S.A.U.\" \"Redes\"",
-      "site_query_examples": [
-        "\"RADIO TELEVISIÓN MADRID, S.A.U.\" technology vendor site:contrataciondelestado.es",
-        "\"RADIO TELEVISIÓN MADRID, S.A.U.\" fabricante tecnología site:boe.es",
-        "\"RADIO TELEVISIÓN MADRID, S.A.U.\" fabricante tecnologia site:incibe.es",
-        "\"RADIO TELEVISIÓN MADRID, S.A.U.\" technology vendor site:ted.europa.eu"
-      ],
-      "source_rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
       "historical_source_to_revalidate": ""
     },
     {
@@ -5715,18 +5715,18 @@
     }
   ],
   "backlog": {
-    "total": 16653,
+    "total": 16800,
     "debt_breakdown": {
-      "empty_schema_fields": 7313,
-      "claims_awaiting_evidence": 5274,
-      "derived_support": 4066,
+      "empty_schema_fields": 7231,
+      "claims_awaiting_evidence": 5273,
+      "derived_support": 4296,
       "other_open_debt": 0
     },
     "tiers": {
-      "P0": 58,
-      "P1": 371,
-      "P2": 5006,
-      "P3": 11218
+      "P0": 99,
+      "P1": 618,
+      "P2": 6885,
+      "P3": 9198
     }
   },
   "disclaimer": "Los resultados de búsqueda, rutas, prioridades y temas vigilados no son hechos acreditados ni previsiones de mercado."
