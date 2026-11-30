@@ -36,6 +36,10 @@ ALLOWED = [
     "data/current/run_history.json",
     "data/current/quality_report.json",
     "data/public/debt_overview.json",
+    # v8 evidence-graph provenance and closure counters must ship with the
+    # snapshot they describe; omitting this new sidecar silently left a 404
+    # on Pages even though the build generated it successfully.
+    "data/public/evidence_graph_status.json",
     "data/public/research_transparency.json",
     "data/public/audit_integrity.json",
     "data/public/manifest.json",

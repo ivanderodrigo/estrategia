@@ -596,8 +596,42 @@
         // mapping legible even where nested cards are clipped by layout.
         // Each manufacturer preserves its strongest exact per-layer evidence;
         // duplicate appearances without proof do not become accredited.
-        const vendorIndex=new Map();
+        // Historical merges sometimes repeat the very same layer several
+        // times. Collapse presentation duplicates, retaining the strongest
+        // claim-specific proof for each layer/vendor pair.
+        // Defence in depth: this also protects a cached/older public snapshot
+        // until the server has regenerated its strictly filtered projection.
+        const vendorWithExactLayerProof=(layer,vendor,index)=>{
+          const item=itemFor({value:layer.vendors||[],items:layer.vendor_items||[],evidence:[]},vendor,index);
+          const evidence=(item.evidence||[]).filter(ev=>ev&&ev.atomic===true&&
+            ev.source_binding==='claim-specific'&&ev.field==='layers'&&
+            norm(ev.item_value)===norm(vendor)&&norm(ev.layer)===norm(layer.layer));
+          return {...item,evidence};
+        };
+        const distinctLayers=new Map();
         for(const layer of value){
+          const key=norm(layer.layer);
+          if(!distinctLayers.has(key)){
+            distinctLayers.set(key,{...layer,vendors:[...(layer.vendors||[])],
+              vendor_items:(layer.vendors||[]).map((vendor,i)=>vendorWithExactLayerProof(layer,vendor,i))});
+            continue;
+          }
+          const kept=distinctLayers.get(key);
+          for(const [index,vendor] of (layer.vendors||[]).entries()){
+            const id=norm(vendor);
+            const candidate=vendorWithExactLayerProof(layer,vendor,index);
+            const at=kept.vendors.findIndex(x=>norm(x)===id);
+            if(at<0){kept.vendors.push(vendor);kept.vendor_items.push(candidate);continue;}
+            const previous=itemFor({value:kept.vendors,items:kept.vendor_items||[],evidence:[]},vendor,at);
+            if(!atomicCurrentProof(previous.evidence)&&atomicCurrentProof(candidate.evidence)){
+              const pos=kept.vendor_items.findIndex(x=>norm(x.value)===id);
+              if(pos>=0)kept.vendor_items[pos]=candidate;
+            }
+          }
+        }
+        const displayLayers=[...distinctLayers.values()];
+        const vendorIndex=new Map();
+        for(const layer of displayLayers){
           const vendors=Array.isArray(layer.vendors)?layer.vendors:[];
           for(const [i,vendor] of vendors.entries()){
             const name=String(vendor||'').trim();
@@ -610,17 +644,26 @@
           }
         }
         const roster=[...vendorIndex.values()];
+        const provenRoster=roster.filter(v=>atomicCurrentProof(v.evidence));
+        const pendingRoster=roster.filter(v=>!atomicCurrentProof(v.evidence));
         const rosterField={value:roster.map(v=>v.value),items:roster,evidence:[],_historical:field._historical||[]};
-        const rosterHtml=roster.map((vendor,i)=>{
-          const verified=atomicCurrentProof(vendor.evidence);
+        const rosterHtml=provenRoster.map(vendor=>{
+          const i=roster.findIndex(x=>norm(x.value)===norm(vendor.value));
           return '<span class="tag-entry">'+
-            (verified?tagHtml(rosterField,vendor.value,i):pendingTagHtml(rosterField,vendor.value,i))+
+            tagHtml(rosterField,vendor.value,i)+
             '</span>';
         }).join('');
-        const summary='<div class="architecture-vendor-summary"><strong>Fabricantes asociados ('+
-          roster.length+')</strong><div class="tag-list architecture-vendor-tabs">'+
-          (rosterHtml||'<span>Sin fabricantes identificados</span>')+'</div></div>';
-        return '<div class="architecture-layer-content">'+summary+'<div class="layer-list">'+value.map(x=>{
+        const pendingHtml=pendingRoster.map(vendor=>{
+          const i=roster.findIndex(x=>norm(x.value)===norm(vendor.value));
+          return '<span class="tag-entry">'+pendingTagHtml(rosterField,vendor.value,i)+'</span>';
+        }).join('');
+        const summary='<div class="architecture-vendor-summary"><strong>Fabricantes con encaje acreditado ('+
+          provenRoster.length+')</strong><div class="tag-list architecture-vendor-tabs">'+
+          (rosterHtml||'<span>Sin encajes acreditados aún</span>')+'</div>'+
+          (pendingRoster.length?'<details class="architecture-pending-vendors"><summary>Hipótesis sin acreditar ('+
+          pendingRoster.length+')</summary><div class="tag-list">'+pendingHtml+'</div></details>':'')+
+          '<small>Un encaje funcional no acredita una plataforma SASE completa ni interoperabilidad entre fabricantes.</small></div>';
+        return '<div class="architecture-layer-content">'+summary+'<div class="layer-list">'+displayLayers.map(x=>{
           const layerItem=(field.items||[]).find(it=>it?.value?.layer===x.layer);
           const layerField={value:[x.layer],items:layerItem?[{
             ...layerItem,value:x.layer
@@ -630,18 +673,24 @@
             :pendingTagHtml(layerField,x.layer,0);
           const vendors=Array.isArray(x.vendors)?x.vendors:[];
           const vendorField={value:vendors,items:x.vendor_items||[],evidence:[],_historical:field._historical||[]};
-          const tags=vendors.map((vendor,i)=>{
+          const verifiedTags=vendors.map((vendor,i)=>{
             const item=itemFor(vendorField,vendor,i);
             const verified=atomicCurrentProof(item.evidence);
-            return '<span class="tag-entry">'+
-              (verified?tagHtml(vendorField,vendor,i):pendingTagHtml(vendorField,vendor,i))+
-              '</span>';
+            return verified?'<span class="tag-entry">'+tagHtml(vendorField,vendor,i)+'</span>':'';
           }).join('');
+          const pendingTags=vendors.map((vendor,i)=>{
+            const item=itemFor(vendorField,vendor,i);
+            return !atomicCurrentProof(item.evidence)
+              ?'<span class="tag-entry">'+pendingTagHtml(vendorField,vendor,i)+'</span>':'';
+          }).join('');
+          const count=vendors.filter((vendor,i)=>atomicCurrentProof(itemFor(vendorField,vendor,i).evidence)).length;
           return '<div class="layer"><div class="tag-list layer-heading"><span class="tag-entry">'+
-            heading+'</span></div><div class="layer-vendor-caption">Fabricantes ('+vendors.length+')</div>'+
+            heading+'</span></div><div class="layer-vendor-caption">Encajes acreditados ('+count+')</div>'+
             '<div class="tag-list layer-vendors">'+
-            (tags||'<span class="tag confidence-tag not-researched">Sin fabricantes identificados</span>')+
-            '</div>'+(x.note?'<small class="layer-note">'+esc(x.note)+'</small>':'')+'</div>';
+            (verifiedTags||'<span class="tag confidence-tag not-researched">Sin fabricantes acreditados</span>')+
+            '</div>'+(pendingTags?'<details class="architecture-pending-vendors"><summary>Por verificar ('+
+              (vendors.length-count)+')</summary><div class="tag-list">'+pendingTags+'</div></details>':'')+
+            (x.note?'<small class="layer-note">'+esc(x.note)+'</small>':'')+'</div>';
         }).join('')+'</div></div>';
       }
       // Uniform badges for verified and unverified elements: no mixed dropdowns.

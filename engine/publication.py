@@ -144,6 +144,98 @@ def _downgrade_unproven_public_claim(claim: dict[str, Any]) -> None:
     )
 
 
+def _exact_architecture_layer_vendor_source(
+    source: dict[str, Any], architecture: str, layer: str, vendor: str,
+) -> bool:
+    """A framework citation is not evidence for an architecture/vendor pair.
+
+    Require all four coordinates (architecture, layer, field, vendor) on the
+    *same* accredited claim. A Gartner SASE framework article, for example,
+    may support the layer taxonomy but cannot certify Fortanix, Cisco or any
+    other manufacturer merely by being copied onto each vendor item.
+    """
+    if (not isinstance(source, dict) or source.get("atomic") is not True
+            or not accrediting_evidence(source)):
+        return False
+    if str(source.get("source_binding") or "").casefold() not in {
+        "claim-specific", "atomic-item", "entity-owned-item",
+    }:
+        return False
+    return all((
+        str(source.get("field") or "") == "layers",
+        str(source.get("architecture") or "").casefold() == architecture.casefold(),
+        str(source.get("layer") or "").casefold() == layer.casefold(),
+        str(source.get("item_value") or "").casefold() == vendor.casefold(),
+    ))
+
+
+def _downgrade_unbound_architecture_layer_vendors(
+    rows: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    """Audit vendor badges in nested architecture layers before publication.
+
+    There are two serialized copies of some layer values (`field.value` and
+    `field.items[].value`). Both must be treated identically. Keep the source
+    corpus untouched in canonical storage; suppress only invalid *vendor*
+    attribution in the public copy. General architecture citations still
+    support the descriptive taxonomy at field/layer level.
+    """
+    exceptions: list[dict[str, str]] = []
+    seen: set[tuple[str, str, str]] = set()
+    for row in rows:
+        architecture = str(row.get("name") or "")
+        field = (row.get("fields") or {}).get("layers") or {}
+        if not isinstance(field, dict):
+            continue
+        candidates = [field.get("value")]
+        candidates.extend(item.get("value") for item in field.get("items") or []
+                          if isinstance(item, dict))
+        for collection in candidates:
+            layers = collection if isinstance(collection, list) else [collection]
+            for layer_row in layers:
+                if not isinstance(layer_row, dict):
+                    continue
+                layer = str(layer_row.get("layer") or "")
+                for item in layer_row.get("vendor_items") or []:
+                    if not isinstance(item, dict):
+                        continue
+                    vendor = str(item.get("value") or "")
+                    if not vendor:
+                        continue
+                    exact = [source for source in item.get("evidence") or []
+                             if _exact_architecture_layer_vendor_source(
+                                 source, architecture, layer, vendor)]
+                    item["evidence"] = exact
+                    if exact:
+                        # The former 0.99 often counted unrelated framework
+                        # URLs. Recompute conservatively from specific proof.
+                        primary = any(provenance_kind(source) in {
+                            "PUBLIC_PRIMARY", "WESTCON_DOCUMENT_CURRENT",
+                            "WESTCON_FIRST_PARTY_CURRENT",
+                        } and source.get("freshness_status") != "stale"
+                            for source in exact)
+                        score = 0.86 if primary else 0.72
+                        item["confidence"] = score
+                        item["confidence_band"] = "high" if primary else "medium"
+                        item["evidence_color"] = "green" if primary else "yellow"
+                        item["evidence_level"] = "strong" if primary else "moderate"
+                        item["confidence_reason"] = (
+                            "Prueba específica del fabricante y de esta capa arquitectónica."
+                            if primary else
+                            "Fuente específica de la capa y el fabricante; falta prueba primaria vigente."
+                        )
+                    else:
+                        _downgrade_unproven_public_claim(item)
+                        key = (architecture, layer, vendor)
+                        if key not in seen:
+                            seen.add(key)
+                            exceptions.append({
+                                "architecture": architecture, "layer": layer,
+                                "vendor": vendor, "reason": "no_exact_vendor_layer_proof",
+                            })
+    return rows, exceptions
+
+
 def _evidence_key(ev: dict[str, Any]) -> str:
     if provenance_kind(ev) in {"WESTCON_DOCUMENT", "WESTCON_DOCUMENT_CURRENT", "WESTCON_FIRST_PARTY_CURRENT"}:
         raw = "|".join(str(ev.get(k) or "") for k in ("document_id", "statement_id", "document", "slide", "field", "item_value"))
@@ -426,6 +518,7 @@ def public_payloads(
     publication_data = dict(data)
     quarantined: list[dict[str, str]] = []
     unbound_vendor_claims: list[dict[str, str]] = []
+    unbound_architecture_vendors: list[dict[str, str]] = []
     for section in SECTIONS:
         registry: dict[str, dict[str, Any]] = {}
         repaired, rebound = _rebind_exact_item_evidence(data.get(section) or [])
@@ -434,6 +527,9 @@ def public_payloads(
         quarantined.extend(exceptions)
         clean_rows, unbound = _downgrade_unbound_public_vendor_claims(clean_rows, section)
         unbound_vendor_claims.extend(unbound)
+        if section == "architectures":
+            clean_rows, unbound_layers = _downgrade_unbound_architecture_layer_vendors(clean_rows)
+            unbound_architecture_vendors.extend(unbound_layers)
         publication_data[section] = clean_rows
         rows = _compact_object(clean_rows, registry)
         payload = {"version": VERSION, "section": section, "rows": rows, "evidence": registry}
@@ -473,6 +569,16 @@ def public_payloads(
         },
         "examples": unbound_vendor_claims[:40],
         "policy": "Relaciones conservadas como hipótesis; verde sólo con evidencia atómica de entidad, campo y fabricante.",
+    }
+    meta["architecture_vendor_layer_evidence_quarantine"] = {
+        "downgraded_without_specific_proof": len(unbound_architecture_vendors),
+        # Small, bounded registry (currently 139 pairs). Retain sufficient
+        # identities to reconcile later official-source attachments exactly.
+        "examples": unbound_architecture_vendors[:200],
+        "policy": (
+            "Cada fabricante de una capa exige prueba pública atómica vinculada a "
+            "arquitectura, capa y fabricante; un marco Gartner/Forrester no lo acredita."
+        ),
     }
     semantic_registry = read_json("config/current/historical_semantic_verified.json", {})
     misclassified = [

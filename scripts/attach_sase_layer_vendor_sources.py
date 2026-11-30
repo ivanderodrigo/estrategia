@@ -19,6 +19,36 @@ REGISTRY=ROOT/"config/current/sase_layer_vendor_sources.json"
 PUBLISHED=ROOT/"data/public/sections/architectures.json"
 
 
+def reconcile_architecture_quarantine(manifest, touched):
+    """Final public audit must reflect sources attached AFTER the pipeline."""
+    meta=manifest.setdefault("meta",{})
+    quarantine=meta.get("architecture_vendor_layer_evidence_quarantine")
+    if not isinstance(quarantine,dict):
+        return 0
+    examples=quarantine.get("examples") or []
+    resolved=[item for item in examples if isinstance(item,dict)
+              and item.get("architecture")=="SASE / SSE"
+              and (item.get("layer"),item.get("vendor")) in touched]
+    quarantine["examples"]=[item for item in examples if item not in resolved]
+    quarantine["downgraded_without_specific_proof"]=max(
+        0,int(quarantine.get("downgraded_without_specific_proof") or 0)-len(resolved))
+    quarantine["reaccredited_after_official_binding"]=len(resolved)
+    return len(resolved)
+
+
+def mark_exact_source_verified(item):
+    """Keep visible colour, score and substantiation aligned after attachment."""
+    item["confidence"]=.86
+    item["fact_confidence"]=.86
+    item["interpretation_confidence"]=.86
+    item["confidence_band"]="high"
+    item["evidence_color"]="green"
+    item["evidence_level"]="strong"
+    item["action_risk"]="bajo"
+    item["confidence_reason"]="Capacidad acreditada mediante documentación oficial específica del fabricante."
+    item["assertion_status"]="CONFIRMADO"
+
+
 def apply():
     spec=json.loads(REGISTRY.read_text(encoding="utf-8"))
     payload=json.loads(PUBLISHED.read_text(encoding="utf-8"))
@@ -99,10 +129,7 @@ def apply():
                 ids.insert(0,eid)
             # Displayed confidence is based on this exact vendor capability,
             # not on unrelated generic SASE market publications.
-            item["confidence"]=max(float(item.get("confidence") or 0),.86)
-            item["confidence_band"]="high"
-            item["confidence_reason"]="Capacidad acreditada mediante documentación oficial específica del fabricante."
-            item["assertion_status"]="CONFIRMADO"
+            mark_exact_source_verified(item)
             touched.add((layer_name,vendor))
         counts["source_records"]+=1
     # Source schema is also copied into field.items for some renderers and
@@ -123,9 +150,7 @@ def apply():
             evidences=vendor_item.setdefault("evidence_ids",[])
             if eid not in evidences:
                 evidences.insert(0,eid)
-            vendor_item["confidence"]=max(float(vendor_item.get("confidence") or 0),.86)
-            vendor_item["confidence_band"]="high"
-            vendor_item["confidence_reason"]="Capacidad acreditada mediante documentación oficial específica del fabricante."
+            mark_exact_source_verified(vendor_item)
     counts["vendor_layer_pairs"]=len(touched)
     expected={(x["layer"],x["vendor"]) for x in spec["sources"]}
     if touched != expected:
@@ -139,6 +164,8 @@ def apply():
     # intermediate projection; otherwise green tabs and audit coverage differ.
     manifest_file=ROOT/"data/public/manifest.json"
     manifest=json.loads(manifest_file.read_text(encoding="utf-8"))
+    counts["quarantine_resolved_after_exact_sources"]=reconcile_architecture_quarantine(
+        manifest,touched)
     manifest.setdefault("meta",{}).setdefault("source_coverage",{})["architectures"]=(
         _source_coverage(payload["rows"],registry)
     )
