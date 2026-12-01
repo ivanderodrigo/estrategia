@@ -19,7 +19,19 @@ export const zones = [
  ['mdm','Gestión UEM','app'],['idp','Identidad / MFA','key'],['ztna','Conector ZTNA','router']]},
  {id:'cloud-zone',name:'Nube y operaciones',tone:'violet',items:[
  ['cloud','SaaS','cloud'],['vpc','VPC / VNet','cloud'],['workload','Contenedores','chip'],
- ['soc','SOC / SIEM','app'],['ci','CI/CD','app'],['backup','Backup cloud','storage']]}
+ ['soc','SOC / SIEM','app'],['ci','CI/CD','app'],['backup','Backup cloud','storage']]},
+ {id:'trust',name:'Identidad y servicios de confianza',tone:'cyan',items:[
+ ['radius','RADIUS / NAC','key'],['directory','Directorio','rack'],['kms','KMS / HSM','key'],
+ ['vault','Bóveda de secretos','key'],['policy','Gestor de políticas','app'],['mail','Gateway de correo','wall']]},
+ {id:'continuity',name:'Continuidad y segundo CPD',tone:'violet',items:[
+ ['dci','Transporte DCI','router'],['drfabric','Fabric de respaldo','switch'],['replica','Réplica de datos','storage'],
+ ['drhost','Cómputo de DR','rack'],['drapp','ERP de respaldo','app'],['probe','Sonda de servicio','app']]},
+ {id:'ops',name:'Operaciones y automatización',tone:'amber',items:[
+ ['sensor','Sensor NDR / OT','radio'],['asset','Inventario','db'],['pipeline','Analizador de código','app'],
+ ['orchestrator','Orquestador RPA','app'],['robot','Robot de proceso','chip'],['browser','Navegador aislado','app']]},
+ {id:'voice-zone',name:'Voz y atención al cliente',tone:'cyan',items:[
+ ['pstn','Red telefónica','globe'],['sbc','SBC de borde','router'],['pbx','Centralita IP','rack'],
+ ['ivr','IVR','app'],['queue','Cola de atención','app'],['agent','Puesto de agente','phone']]}
 ].map((z,i)=>({...z,x:12+(i%3)*384,y:10+Math.floor(i/3)*326}));
 export const nodes=zones.flatMap(z=>z.items.map(([id,label,type],i)=>({
  id,label,type,tone:z.tone,zone:z.id,x:z.x+62+i%3*122,y:z.y+95+Math.floor(i/3)*125
@@ -35,3 +47,5 @@ function add(a,b){if(!links.has(edgeKey(a,b)))links.set(edgeKey(a,b),[a,b]);}
 for(const s of scenarios)for(const {path} of s.phases)path.slice(1).forEach((b,i)=>add(path[i],b));
 for(const pair of infrastructure)add(...pair.split(' '));
 export const edges=[...links.values()];
+
+export const mapView='0 0 1166 '+(Math.ceil(zones.length/3)*326+6);

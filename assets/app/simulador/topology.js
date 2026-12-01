@@ -1,4 +1,4 @@
-import {zones,nodes,edges} from './network.js';
+import {zones,nodes,edges,mapView} from './network.js';
 export {zones,nodes,edges,scenarios,edgeKey} from './network.js';
 const equipment={
  building:'<path class="top" d="m-25 -9 24 -14 25 14 -24 14z"/><path class="left" d="m-25 -9 25 14v31l-25-14z"/><path class="right" d="m0 5 24-14v31L0 36z"/><path class="etch" d="m-20 1 14 8m-14-1 14 8m-14-1 14 8M6 9l12-7M6 17l12-7M6 25l12-7"/>',
@@ -41,7 +41,7 @@ export function drawPacket(svg,route,running){
  motion.setAttribute('repeatCount','indefinite');packet.append(motion);motion.beginElement();
 }
 export function renderMap(svg,onNode){
- svg.setAttribute('viewBox','0 0 1166 658');
+ svg.setAttribute('viewBox',mapView);
  const panels=zones.map(z=>'<g class="zone '+z.tone+'"><rect x="'+z.x+'" y="'+z.y+'" width="366" height="304" rx="14"/><text x="'+(z.x+16)+'" y="'+(z.y+30)+'">'+z.name+'</text></g>').join('');
  svg.innerHTML='<title>Topología de red corporativa</title>'+panels+edges.map((e,i)=>'<g class="link" data-from="'+e[0]+'" data-to="'+e[1]+'"><path id="route'+i+'" d="'+path(e)+'"/><circle r="3"><animateMotion dur="'+(3+i%3)+'s" begin="-'+(i*.7)+'s" repeatCount="indefinite"><mpath href="#route'+i+'"/></animateMotion></circle></g>').join('')+nodes.map(n=>'<g class="node '+n.tone+'" transform="translate('+n.x+' '+n.y+')" data-id="'+n.id+'" tabindex="0" role="button" aria-label="'+n.label+'"><title>'+n.label+'</title><ellipse class="halo" cy="15" rx="47" ry="21"/><path class="pedestal" d="m-40 12 38-20 43 20-39 22z"/><g transform="translate(0 -6) scale(.8)">'+equipment[n.type]+'</g><text y="44">'+n.label+'</text></g>').join('');
  svg.querySelectorAll('.node').forEach(el=>{

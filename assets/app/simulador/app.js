@@ -1,3 +1,5 @@
+import {casesFor} from './bindings.js';
+import {mapView} from './network.js';
 import {nodes,edges,zones,scenarios,edgeKey,renderMap,drawPacket} from './topology.js';
 const $=id=>document.getElementById(id);
 const element=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text??'',className:cls??''});
@@ -23,6 +25,7 @@ async function start(){
   const id=family.id+'/'+entry.vendor;
   offers.set(id,{...entry,id,family,brand:vendors[entry.vendor],nodes:entry.nodes??family.nodes});
  }));
+ for(const o of offers.values())o.cases=casesFor(o,scenarios);
  const region=$('region'),map=$('map'),ctx=$('context'),canvas=$('canvas'),traffic=$('traffic');
  region.value=saved.region==='PT'?'PT':'ES';
  const available=o=>o.brand.region.includes(region.value);
@@ -38,11 +41,34 @@ async function start(){
  let phaseIndex=0,autoAdvance=false,phaseTimer;
  const stage=$('phase'),stageBar=$('stageBar');
  const flow=$('flow'),zone=$('zone');
+ const assigned=new Map();
+ for(const [sid,ids] of Object.entries(saved.routeOffers??{})){
+  if(!Array.isArray(ids))continue;
+  const valid=ids.filter(id=>offers.get(id)?.cases.some(c=>c.scenario.id===sid)&&available(offers.get(id)));
+  if(valid.length)assigned.set(sid,new Set(valid));
+ }
+ let expanded=null;
+ function binding(id,sid){return offers.get(id)?.cases.find(c=>c.scenario.id===sid);}
+ function routeEntries(){
+  return [...(assigned.get(flow.value)??[])].map(id=>({offer:offers.get(id),anchors:binding(id,flow.value).anchors}));
+ }
+ function applyCase(id,sid){
+  if(!binding(id,sid)||!available(offers.get(id)))return;
+  if(!assigned.has(sid))assigned.set(sid,new Set());
+  assigned.get(sid).add(id);
+  if(flow.value!==sid){flow.value=sid;flow.onchange();}
+  selected=id;node=null;expanded=id;zone.value='';zoom();
+  persist();catalog();render();
+ }
+ function choose(id){
+  expanded=expanded===id?null:id;
+  catalog();render();
+ }
  for(const s of scenarios)flow.add(new Option(s.name,s.id));
  for(const z of zones)zone.add(new Option(z.name,z.id));
  function zoom(){
   const z=zones.find(z=>z.id===zone.value);
-  map.setAttribute('viewBox',z?[z.x-4,z.y-4,374,312].join(' '):'0 0 1166 658');
+  map.setAttribute('viewBox',z?[z.x-4,z.y-4,374,312].join(' '):mapView);
   map.classList.toggle('zoomed',!!z);
  }
  zone.onchange=zoom;
@@ -51,7 +77,7 @@ async function start(){
   const scenario=scenarios.find(s=>s.id===flow.value);
   stage.replaceChildren();
   scenario?.phases.forEach((p,i)=>stage.add(new Option((i+1)+' · '+p.name,String(i))));
-  render();
+  persist();catalog();render();
  };
  $('playPhases').onclick=()=>{
   autoAdvance=!autoAdvance;
@@ -66,7 +92,7 @@ async function start(){
  function step(delta){phaseIndex+=delta;stage.value=String(phaseIndex);render();}
  $('prevPhase').onclick=()=>step(-1);
  $('nextPhase').onclick=()=>step(1);
- const persist=()=>{try{localStorage.setItem(storeKey,JSON.stringify({region:region.value,layers:[...layers],placements:Object.fromEntries([...placements].map(([id,set])=>[id,[...set]])),running}));}catch{}};
+ const persist=()=>{try{localStorage.setItem(storeKey,JSON.stringify({region:region.value,routeOffers:Object.fromEntries([...assigned].map(([sid,ids])=>[sid,[...ids]])),route:flow.value,layers:[...layers],placements:Object.fromEntries([...placements].map(([id,set])=>[id,[...set]])),running}));}catch{}};
  const showContext=()=>{if(ctx.getBoundingClientRect().bottom>innerHeight||ctx.getBoundingClientRect().top<0)ctx.scrollIntoView({block:'nearest'});};
  function select(id,scroll=true,anchor=null){
   if(!offers.has(id)||!available(offers.get(id)))return;
@@ -83,7 +109,7 @@ async function start(){
   const first=!nav.children.length;
   nav.replaceChildren();
   for(const [i,f] of families.entries()){
-   const matches=f.offers.map(o=>offers.get(f.id+'/'+o.vendor)).filter(o=>available(o)&&[f.name,o.brand.name,...o.features].join(' ').toLocaleLowerCase('es').includes(q));
+   const matches=f.offers.map(o=>offers.get(f.id+'/'+o.vendor)).filter(o=>available(o)&&[f.name,o.brand.name,...o.features,...o.cases.map(c=>c.scenario.name)].join(' ').toLocaleLowerCase('es').includes(q));
    if(!matches.length)continue;
    const box=document.createElement('details');box.dataset.family=i;box.open=!!q||open.has(String(i))||(first&&i===0);
    const title=element('summary',f.name);title.append(element('small',String(matches.length)));box.append(title);
@@ -91,13 +117,26 @@ async function start(){
     const b=element('button','','offer');b.dataset.offer=o.id;b.title='Activar '+f.name+' de '+o.brand.name;
     const mark=element('span','','mark'),img=document.createElement('img');img.src=o.brand.logo;img.alt='';img.onerror=()=>mark.replaceChildren(o.brand.name.slice(0,3));mark.append(img);
     b.append(mark,element('span',o.brand.name),element('span','⠿','grip'));
-    bindOffer(b,o.id);box.append(b);
+    b.title='Elegir caso de uso de '+o.brand.name;
+    b.setAttribute('aria-expanded',String(expanded===o.id));
+    bindOffer(b,o.id,null);box.append(b);
+    if(expanded===o.id){
+     box.open=true;
+     const choices=element('div','','case-picker');
+     choices.append(element('strong','Casos de uso de '+o.brand.name));
+     for(const c of o.cases){
+      const pick=element('button',c.scenario.name,'case-choice');
+      pick.setAttribute('aria-pressed',String(assigned.get(c.scenario.id)?.has(o.id)&&flow.value===c.scenario.id));
+      bindOffer(pick,o.id,c.scenario.id);choices.append(pick);
+     }
+     box.append(choices);
+    }
    }
    nav.append(box);
   }
   if(!nav.children.length)nav.append(element('p','Sin coincidencias.'));
  }
- function bindOffer(button,id){
+ function bindOffer(button,id,caseId){
   let origin=null,ghost=null,suppressClick=false;
   function reset(){
    ghost?.remove();ghost=null;origin=null;canvas.classList.remove('dragging');
@@ -112,29 +151,25 @@ async function start(){
    if(!origin)return;
    if(!ghost&&Math.hypot(e.clientX-origin.x,e.clientY-origin.y)>6){
     ghost=element('span','','drag-label');
-    ghost.append(button.querySelector('.mark').cloneNode(true),element('span',offers.get(id).brand.name));
+    const img=element('img');img.src=offers.get(id).brand.logo;img.alt='';ghost.append(img,element('span',offers.get(id).brand.name));
     document.body.append(ghost);canvas.classList.add('dragging');suppressClick=true;
    }
    if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';}
   };
   button.onpointerup=e=>{
    const dropped=ghost&&canvas.contains(document.elementFromPoint(e.clientX,e.clientY));
-   let anchor=null;
+   reset();
    if(dropped){
-    const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse());
-    const candidates=nodes.filter(n=>offers.get(id).nodes.includes(n.id)&&(!zone.value||zone.value===n.zone));
-    candidates.sort((a,b)=>Math.hypot(a.x-point.x,a.y-point.y)-Math.hypot(b.x-point.x,b.y-point.y));
-    const under=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-anchor],.node');
-    const target=under?.dataset.anchor??under?.dataset.id;
-    anchor=candidates.find(n=>n.id===target)?.id??candidates[0]?.id;
+    const sid=caseId??flow.value;
+    if(binding(id,sid))applyCase(id,sid);
+    else{expanded=id;catalog();render();}
    }
-   reset();if(dropped&&anchor)select(id,false,anchor);
   };
   button.onpointercancel=reset;
   button.onlostpointercapture=reset;
-  button.onclick=e=>{if(!suppressClick||e.detail===0)select(id);suppressClick=false;};
+  button.onclick=e=>{if(!suppressClick||e.detail===0){if(caseId)applyCase(id,caseId);else choose(id);}suppressClick=false;};
  }
- function inspectNode(id){flow.value='';node=id;selected=null;render();showContext();}
+ function inspectNode(id){node=id;selected=null;render();showContext();}
  function drawLogos(){
   map.querySelector('.brands')?.remove();
   const ns='http://www.w3.org/2000/svg';
@@ -144,11 +179,11 @@ async function start(){
    return el;
   }
   const group=svgEl('g',{class:'brands'}),bins=new Map();
-  for(const id of layers){
-   const o=offers.get(id);
-   for(const anchor of placements.get(id)){
+  const entries=flow.value?routeEntries():[...layers].map(id=>({offer:offers.get(id),anchors:placements.get(id)}));
+  for(const {offer,anchors} of entries){
+   for(const anchor of anchors){
     if(!bins.has(anchor))bins.set(anchor,[]);
-    bins.get(anchor).push(o);
+    bins.get(anchor).push(offer);
    }
   }
   for(const [anchor,items] of bins){
@@ -158,7 +193,7 @@ async function start(){
     const badge=svgEl('g',{class:'vendor-badge','data-anchor':anchor,transform:'translate('+x+' '+y+')',role:'button',tabindex:'0','aria-label':o.brand.name+' · '+o.family.name});
     const title=svgEl('title',{});title.textContent=o.brand.name+' · '+o.family.name;
     badge.append(title,svgEl('rect',{x:-17,y:-9,width:34,height:17,rx:4}),svgEl('image',{href:o.brand.logo,x:-15,y:-8,width:30,height:14}));
-    badge.onclick=()=>select(o.id,true,anchor);badge.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(o.id,true,anchor);}};
+    badge.onclick=()=>{if(flow.value){selected=o.id;node=null;render();showContext();}else select(o.id,true,anchor);};badge.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();badge.onclick();}};
     group.append(badge);
    });
   }
@@ -167,6 +202,7 @@ async function start(){
  function render(){
   const scenario=scenarios.find(s=>s.id===flow.value);
   const phase=scenario?.phases[phaseIndex];
+  const allHops=new Set(scenario?.phases.flatMap(p=>p.path.slice(1).map((b,i)=>edgeKey(p.path[i],b))));
   const steps=new Map(phase?.path.slice(1).map((b,i)=>[edgeKey(phase.path[i],b),b]));
   const current=offers.get(selected),ids=new Set(phase?phase.path:node?[node]:[...layers].flatMap(id=>offers.get(id).nodes));
   clearTimeout(phaseTimer);
@@ -181,24 +217,44 @@ async function start(){
    },Math.max(5000,phase.path.length*800+1000));
    $('prevPhase').disabled=phaseIndex===0;
    $('nextPhase').disabled=phaseIndex===scenario.phases.length-1;
-   $('stageDetail').textContent=phase.protocol+' · '+phase.detail;
+   $('stageDetail').textContent=phase.plane+' · '+phase.protocol+' · '+phase.detail;
   }
   map.querySelectorAll('.node').forEach(el=>{el.classList.toggle('on',ids.has(el.dataset.id));el.classList.toggle('inactive',!!ids.size&&!ids.has(el.dataset.id));});
   map.querySelectorAll('.link').forEach(el=>{const {from,to}=el.dataset;
+   el.classList.toggle('route-hop',allHops.has(edgeKey(from,to)));
    const dest=steps.get(edgeKey(from,to)),on=scenario?!!dest:ids.has(from)&&ids.has(to);
    const motion=el.querySelector('animateMotion');motion.setAttribute('keyPoints',dest===from?'1;0':'0;1');motion.setAttribute('keyTimes','0;1');motion.setAttribute('calcMode','linear');el.classList.toggle('on',on);el.classList.toggle('muted-link',!!ids.size&&!on);el.querySelector('circle').style.display=running&&!phase&&(!ids.size||on)?'':'none';});
   drawPacket(map,phase?.path,running);
   drawLogos();
   traffic.setAttribute('aria-pressed',String(running));
   running?map.unpauseAnimations():map.pauseAnimations();
-  const count=[...layers].reduce((n,id)=>n+placements.get(id).size,0);
-  $('activeCount').textContent=layers.size+' soluciones · '+count+' ubicaciones';
+  const active=flow.value?(assigned.get(flow.value)??new Set()):layers;
+  const count=flow.value?routeEntries().reduce((n,e)=>n+e.anchors.length,0):[...layers].reduce((n,id)=>n+placements.get(id).size,0);
+  $('activeCount').textContent=active.size+(active.size===1?' solución':' soluciones')+' · '+count+(count===1?' ubicación':' ubicaciones');
   const list=$('activeList');list.replaceChildren();
-  for(const id of layers){const o=offers.get(id),b=element('button',o.family.name+' · '+o.brand.name+' ('+placements.get(id).size+')');b.setAttribute('aria-pressed',String(id===selected));b.onclick=()=>select(id);list.append(b);}
-  document.querySelectorAll('.offer').forEach(b=>{b.classList.toggle('selected',b.dataset.offer===selected);b.setAttribute('aria-pressed',String(layers.has(b.dataset.offer)));});
+  for(const id of active){const o=offers.get(id),b=element('button',o.family.name+' · '+o.brand.name);b.setAttribute('aria-pressed',String(id===selected));b.onclick=()=>{if(flow.value){selected=id;node=null;render();showContext();}else select(id);};list.append(b);}
+  document.querySelectorAll('.offer').forEach(b=>{b.classList.toggle('selected',b.dataset.offer===selected);b.setAttribute('aria-pressed',String(active.has(b.dataset.offer)));});
   ctx.replaceChildren();
   if(scenario){
    ctx.append(element('div','RECORRIDO SIMULADO','eyebrow'),element('h3',scenario.name),element('p',phase.path.map(id=>nodes.find(n=>n.id===id).label).join(' → ')));
+   if(node)ctx.append(element('p','Equipo seleccionado · '+nodes.find(n=>n.id===node).label));
+   for(const {offer,anchors} of routeEntries()){
+    const points=nodes.filter(n=>anchors.includes(n.id)).map(n=>n.label);
+    const line=element('div','','route-provider');
+    line.append(element('strong',offer.brand.name+' · '+offer.family.name),element('span',points.join(' · ')));
+    const source=element('a','Ficha del fabricante');source.href=offer.source??offer.brand.source;source.target='_blank';source.rel='noopener noreferrer';
+    const remove=element('button','Retirar de este caso');
+    remove.onclick=()=>{assigned.get(flow.value).delete(offer.id);selected=null;persist();catalog();render();};
+    line.append(source,remove);ctx.append(line);
+   }
+   if(!routeEntries().length)ctx.append(element('p','Fabricantes para este recorrido'));
+   const choices=element('div','','nodeoffers');
+   for(const o of offers.values()){
+    const c=binding(o.id,flow.value);
+    if(!available(o)||!c||active.has(o.id)||(node&&!c.anchors.includes(node)))continue;
+    const b=element('button',o.brand.name+' · '+o.family.name);b.onclick=()=>applyCase(o.id,flow.value);choices.append(b);
+   }
+   ctx.append(choices);
   }else if(current){
    ctx.append(element('div',current.brand.brand+' · '+current.brand.region,'eyebrow'),element('h3',current.family.name+' · '+current.brand.name),element('p',current.family.description));
    const ul=element('ul');for(const f of current.features)ul.append(element('li',featureLabels[f]??f));ctx.append(ul);
@@ -222,13 +278,13 @@ async function start(){
    actions.append(remove,source);ctx.append(actions);
   }else if(node){
    ctx.append(element('div','INSPECTOR DE NODO','eyebrow'),element('h3',nodes.find(n=>n.id===node).label),element('p','Soluciones aplicables a este punto del escenario.'));
-   const box=element('div','','nodeoffers');for(const o of offers.values()){if(!available(o)||!o.nodes.includes(node))continue;const b=element('button',o.family.name+' · '+o.brand.name);b.onclick=()=>select(o.id,true,node);box.append(b);}ctx.append(box);
-  }else ctx.append(element('div','INSPECTOR','eyebrow'),element('h3','Activa una solución'),element('p','Arrastra un fabricante al tapiz o pulsa su logo. Verás sus funciones y los nodos donde interviene.'));
+   const box=element('div','','nodeoffers');for(const o of offers.values()){if(!available(o)||!o.nodes.includes(node))continue;const b=element('button',o.family.name+' · '+o.brand.name);b.onclick=()=>{expanded=o.id;catalog();render();$('catalog').scrollIntoView({block:'nearest'});};box.append(b);}ctx.append(box);
+  }else ctx.append(element('div','INSPECTOR','eyebrow'),element('h3','Activa una solución'),element('p','Abre un fabricante y elige su caso de uso. Puedes pulsar el caso o arrastrarlo al tapiz para situar sus logos en el recorrido.'));
  }
  renderMap(map,inspectNode);
- region.onchange=()=>{for(const id of layers)if(!available(offers.get(id))){layers.delete(id);placements.delete(id);}if(!layers.has(selected)){selected=[...layers].at(-1);selectedAnchor=placements.get(selected)?.values().next().value;}catalog();render();persist();};
+ region.onchange=()=>{for(const set of assigned.values())for(const id of set)if(!available(offers.get(id)))set.delete(id);for(const id of layers)if(!available(offers.get(id))){layers.delete(id);placements.delete(id);}if(!layers.has(selected)){selected=[...layers].at(-1);selectedAnchor=placements.get(selected)?.values().next().value;}catalog();render();persist();};
  $('query').oninput=()=>{catalog();render();};
  traffic.onclick=()=>{running=!running;persist();render();};
- catalog();render();
+ if(scenarios.some(s=>s.id===saved.route)){flow.value=saved.route;flow.onchange();}else{catalog();render();}
 }
 start().catch(()=>{$('context').textContent='No se ha podido cargar el simulador. Recarga la página para volver a intentarlo.';});
