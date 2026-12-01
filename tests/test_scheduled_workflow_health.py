@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from scripts.audit_scheduled_workflows import SCHEDULES, classify, evaluate
+from scripts.audit_scheduled_workflows import CRONS, SCHEDULES, classify, evaluate, latest_due
 
 
 NOW = datetime(2026, 11, 18, 18, tzinfo=timezone.utc)
@@ -36,6 +36,46 @@ class ScheduledHealthTests(unittest.TestCase):
 
     def test_good_recent_schedule_is_green(self):
         self.assertEqual(classify([run()], NOW, 48)["status"], "PASS")
+
+    def test_daily_run_older_than_due_slot_is_not_hidden_by_80_hour_window(self):
+        now = datetime(2026, 12, 1, 21, tzinfo=timezone.utc)  # Tuesday
+        result = classify([run(created="2026-11-30T16:53:00Z")], now, 80,
+                          cron="17 5 * * 1-5")
+        self.assertEqual(result["status"], "MISSED")
+        self.assertEqual(result["expected_latest_due_at"], "2026-12-01T05:17:00+00:00")
+
+    def test_monthly_run_still_under_960_hours_is_missed_after_grace(self):
+        now = datetime(2026, 12, 1, 18, tzinfo=timezone.utc)
+        previous = run(created="2026-11-01T03:41:00Z")
+        result = classify([previous], now, 960, cron="41 3 1 * *")
+        self.assertEqual(result["status"], "MISSED")
+        self.assertEqual(result["expected_latest_due_at"], "2026-12-01T03:41:00+00:00")
+
+    def test_git_hub_delayed_weekly_schedule_remains_green(self):
+        # A previous real scheduled event arrived over twelve hours late.
+        now = datetime(2026, 12, 1, 18, tzinfo=timezone.utc)
+        late = run(created="2026-12-01T11:04:00Z")
+        result = classify([late], now, 120, cron="29 22 * * 0,1,3,5")
+        self.assertEqual(result["status"], "PASS")
+
+    def test_monthly_slot_not_due_during_grace(self):
+        now = datetime(2026, 12, 1, 17, tzinfo=timezone.utc)
+        self.assertEqual(latest_due("41 3 1 * *", now).isoformat(),
+                         "2026-11-01T03:41:00+00:00")
+
+    def test_cron_matches_sunday_and_step_schedules(self):
+        now = datetime(2026, 11, 30, 15, tzinfo=timezone.utc)
+        self.assertEqual(latest_due("11 2 * * 0", now).isoformat(),
+                         "2026-11-29T02:11:00+00:00")
+        self.assertEqual(latest_due("7 */6 * * *", now).isoformat(),
+                         "2026-11-30T00:07:00+00:00")
+
+    def test_monitor_utc_crons_match_real_workflow_definitions(self):
+        root = Path(__file__).resolve().parents[1]
+        for workflow, cron in CRONS.items():
+            with self.subTest(workflow=workflow):
+                source = (root / ".github/workflows" / workflow).read_text(encoding="utf-8")
+                self.assertTrue(f'cron: "{cron}"' in source or f"cron: '{cron}'" in source)
 
     def test_query_failure_never_claims_full_success(self):
         def offline(workflow, token):

@@ -1,9 +1,9 @@
 """Persistent, bounded provider health for discovery-only search.
 
-Repeated transport failures or empty result-card responses often indicate
-rate limiting or bot blocking. Continuing to submit every query to the same
-provider consumes the research deadline without producing candidate sources.
-This memory controls *search routing*, never a factual evidence decision.
+Only repeated transport failures trigger a provider-wide circuit breaker.
+An empty result for a narrow, subject-bound query does not prove that the
+search index is unavailable to other entities. This memory controls *search
+routing*, never a factual evidence decision.
 """
 
 from __future__ import annotations
@@ -11,11 +11,14 @@ from __future__ import annotations
 from typing import Any
 
 FAILURE_THRESHOLD = 3
-EMPTY_THRESHOLD = 8
 
 
 def available(health: dict[str, Any], provider: str, *, now: float) -> bool:
     record = health.get(provider) or {}
+    # Older snapshots lack a circuit reason and could have been paused after
+    # eight empty result-card responses. Do not perpetuate those false pauses.
+    if record.get("circuit_reason") != "failure" and int(record.get("consecutive_failures") or 0) < FAILURE_THRESHOLD:
+        return True
     return float(record.get("circuit_until_ts") or 0) <= now
 
 
@@ -36,19 +39,23 @@ def observe(
         if misses >= FAILURE_THRESHOLD:
             # 15 minutes initially; exponential backoff capped at six hours.
             item["circuit_until_ts"] = int(now + min(21_600, 900 * 2 ** min(5, misses - FAILURE_THRESHOLD)))
+            item["circuit_reason"] = "failure"
     elif outcome == "empty":
         empty = max(0, int(item.get("consecutive_empty") or 0)) + 1
         item["consecutive_empty"] = empty
         item["consecutive_failures"] = 0
         item["empty_total"] = max(0, int(item.get("empty_total") or 0)) + 1
-        if empty >= EMPTY_THRESHOLD:
-            item["circuit_until_ts"] = int(now + 900)
+        # A query may legitimately find no subject-matched URLs. Such an
+        # outcome must not silence an entire index for other entities.
+        item.pop("circuit_until_ts", None)
+        item.pop("circuit_reason", None)
     else:
         item["consecutive_failures"] = 0
         item["consecutive_empty"] = 0
         item["yield_total"] = max(0, int(item.get("yield_total") or 0)) + 1
         item["last_yield_ts"] = int(now)
         item.pop("circuit_until_ts", None)
+        item.pop("circuit_reason", None)
 
 
 def public_summary(health: dict[str, Any], *, now: float) -> dict[str, dict[str, Any]]:

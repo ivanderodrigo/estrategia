@@ -96,3 +96,22 @@ jobs:
           active=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow source-verification.yml --branch main --limit 30 --json status --jq 'any(.[]; .status != "completed")')
           if [ "$active" = true ]; then exit 0; fi
           gh workflow run source-verification.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+  reconcile-missed-research:
+    # Independent from the audit job: a missed GitHub cron should be restored
+    # even if a snapshot consistency check failed. Never run on code pushes or
+    # workflow_run events, since those would duplicate research dispatches.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Recover only research cron occurrences missing after a 14-hour grace
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.recover_missed_research --execute
