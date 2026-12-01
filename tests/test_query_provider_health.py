@@ -20,12 +20,32 @@ class ProviderHealthTests(unittest.TestCase):
         self.assertEqual(health["bing_rss"]["consecutive_failures"], 0)
         self.assertIsNone(public_summary(health, now=2_001)["bing_rss"]["retry_after_ts"])
 
-    def test_repeated_empty_result_cards_trigger_temporary_pause(self):
+    def test_repeated_empty_result_cards_do_not_silence_other_entities(self):
         health = {}
-        for n in range(8):
+        for n in range(45):
             observe(health, "duckduckgo_html", "empty", now=5_000 + n)
-        self.assertFalse(available(health, "duckduckgo_html", now=5_100))
+        self.assertTrue(available(health, "duckduckgo_html", now=5_100))
         self.assertTrue(available(health, "duckduckgo_html", now=6_000))
+        self.assertEqual(public_summary(health, now=5_100)["duckduckgo_html"]["empty_total"], 45)
+
+    def test_old_empty_circuit_is_ignored_when_resuming_research(self):
+        previous = {"bing_rss": {"consecutive_empty": 8, "consecutive_failures": 0,
+                                 "circuit_until_ts": 99_999}}
+        self.assertTrue(available(previous, "bing_rss", now=5_000))
+        observe(previous, "bing_rss", "empty", now=5_001)
+        self.assertNotIn("circuit_until_ts", previous["bing_rss"])
+
+    @patch("engine.research.query_discovery._search_provider", return_value=[])
+    def test_many_empty_queries_still_search_both_indexes(self, provider):
+        health = {}
+        _, stats = discover(
+            Mock(), [f'"Entidad {n}" especialización' for n in range(12)],
+            fallback_family="official", providers=["bing_rss", "duckduckgo_html"],
+            timeout_s=7, max_queries=12, results_per_query=2, provider_health=health,
+        )
+        self.assertEqual(provider.call_count, 24)
+        self.assertEqual(stats["provider_circuit_skips"], 0)
+        self.assertEqual(stats["empty_result_queries"], 12)
 
     def test_mature_candidate_yield_prefers_independent_index(self):
         health = {

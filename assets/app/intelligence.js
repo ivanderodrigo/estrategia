@@ -1179,16 +1179,18 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
       }
       const entries=Object.values(report.workflows||{});
       const descriptions={PASS:'Última programación correcta',FAIL:'Última programación fallida',
-        STALE:'Último éxito antiguo',RUNNING:'Ejecución en curso',UNKNOWN:'Sin resultado verificable'};
+        MISSED:'Horario previsto sin ejecución',STALE:'Último éxito antiguo',
+        RUNNING:'Ejecución en curso',UNKNOWN:'Sin resultado verificable'};
       target.innerHTML='<div><b>Salud de las tareas · '+esc(localDateTime(report.generated_at))+'</b>'+
-        '<span>Se comprueba cada workflow por separado. Una publicación correcta no oculta los fallos de programación.</span></div>'+
+        '<span>Se comprueba cada horario UTC con un margen de 14 h para retrasos. Una publicación correcta no oculta los fallos de programación.</span></div>'+
         entries.map(entry=>{
           const outcome=descriptions[entry.status]||'No comprobable';
           const last=entry.scheduled_run||{};
           const safeRun=/^https:\/\/github\.com\/ivanderodrigo\/estrategia\/actions\/runs\/\d+$/.test(last.url||'');
           const link=safeRun?'<a target="_blank" rel="noopener noreferrer" href="'+esc(last.url)+'">Ver ejecución</a>':'Sin ejecución programada';
+          const due=entry.status==='MISSED'&&entry.expected_latest_due_at?' · Debía ejecutarse: '+esc(localDateTime(entry.expected_latest_due_at)):'';
           return '<div><b>'+esc(entry.name||'Tarea')+' · '+esc(outcome)+'</b><span>'+
-            esc(last.created_at?localDateTime(last.created_at):entry.reason||'Sin datos')+' · '+link+'</span></div>';
+            esc(last.created_at?localDateTime(last.created_at):entry.reason||'Sin datos')+due+' · '+link+'</span></div>';
         }).join('');
     });
   }
