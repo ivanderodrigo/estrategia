@@ -20,6 +20,8 @@ on:
       # research stays unchanged. Publish its new warnings without rebuilding.
       - 'data/public/source_verification_status.json'
       - 'data/public/news_publication_dates.json'
+      - 'scripts/build_pages_artifact.py'
+      - 'tests/test_pages_publication_boundary.py'
       - 'CNAME'
       - '.github/workflows/pages-deploy.yml'
   workflow_dispatch:
