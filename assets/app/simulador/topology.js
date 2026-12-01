@@ -27,12 +27,11 @@ function path(route){
  }
  return segments.join(' ');
 }
-export function drawPacket(svg,route,running){
- svg.querySelector('.flow-packet')?.remove();
+export function drawPacket(svg,route,running,color){
  if(!route)return;
  const ns='http://www.w3.org/2000/svg',packet=document.createElementNS(ns,'circle');
  packet.setAttribute('class','flow-packet');packet.setAttribute('r',5);
- svg.append(packet);
+ packet.style.fill=color;svg.append(packet);
  if(route.length===1||!running){
   packet.setAttribute('cx',byId[route[0]].x);packet.setAttribute('cy',byId[route[0]].y);return;
  }

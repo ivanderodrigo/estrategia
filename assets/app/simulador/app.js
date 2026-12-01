@@ -1,3 +1,4 @@
+import {createCamera} from './camera.js';
 import {casesFor} from './bindings.js';
 import {mapView} from './network.js';
 import {nodes,edges,zones,scenarios,edgeKey,renderMap,drawPacket} from './topology.js';
@@ -46,6 +47,45 @@ async function start(){
   if(!Array.isArray(ids))continue;
   const valid=ids.filter(id=>offers.get(id)?.cases.some(c=>c.scenario.id===sid));
   if(valid.length)assigned.set(sid,new Set(valid));
+ }
+ const sceneCases=new Map();
+ const palette=['#78f3cb','#ecb26c','#b9a2ff','#70caff','#ff93b9','#d0df76'];
+ function addScene(sid,index=0){
+  const scenario=scenarios.find(item=>item.id===sid);
+  if(!scenario||sceneCases.has(sid))return;
+  const used=new Set([...sceneCases.values()].map(item=>item.color));
+  const color=palette.find(color=>!used.has(color))??palette[sceneCases.size%palette.length];
+  sceneCases.set(sid,{scenario,color,index:scenario.phases[index]?Number(index):0});
+ }
+ if(Array.isArray(saved.composition)){
+  for(const entry of saved.composition)if(entry)addScene(entry.sid,entry.index);
+ }else{
+  for(const sid of assigned.keys())addScene(sid,sid===saved.route?saved.phaseIndex:0);
+ }
+ function visibleCases(){return flow.value?[...sceneCases.values()]:[];}
+ function removeScene(sid){
+  sceneCases.delete(sid);assigned.delete(sid);
+  if(flow.value===sid){flow.value=[...sceneCases.keys()].at(-1)??'';flow.onchange();}
+  else{persist();catalog();render();}
+ }
+ function renderCases(){
+  const strip=$('caseStrip');strip.replaceChildren();
+  for(const [sid,{scenario,color}] of sceneCases){
+   const chip=element('div','','scene-chip');chip.style.setProperty('--case-color',color);
+   const pick=element('button',scenario.name),remove=element('button','×');
+   pick.setAttribute('aria-pressed',String(sid===flow.value));
+   pick.onclick=()=>{flow.value=sid;flow.onchange();};
+   remove.setAttribute('aria-label','Quitar caso '+scenario.name);remove.onclick=()=>removeScene(sid);
+   chip.append(pick);
+   for(const id of assigned.get(sid)??[]){
+    const o=offers.get(id);if(!available(o))continue;
+    const unpin=element('button','','unpin'),img=element('img');img.src=o.brand.logo;img.alt='';
+    unpin.setAttribute('aria-label','Retirar '+o.brand.name+' del caso '+scenario.name);unpin.title=unpin.getAttribute('aria-label');
+    unpin.append(img,element('span','×'));unpin.onclick=()=>removeCase(id,sid);chip.append(unpin);
+   }
+   chip.append(remove);strip.append(chip);
+  }
+  $('emptyScene').disabled=!sceneCases.size&&!layers.size&&!pinned().length;
  }
  let expanded=null;
  function binding(id,sid){return offers.get(id)?.cases.find(c=>c.scenario.id===sid);}
@@ -136,18 +176,20 @@ async function start(){
  }
  $('expandScene').onclick=()=>expand(!panel.classList.contains('expanded-scene'));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(catalogPanel.classList.contains('catalog-open'))toggleCatalog(false);else expand(false);}});
- function zoom(){
+ const camera=createCamera(map,{hand:$('hand'),closer:$('closer'),farther:$('farther'),percentage:$('percentage')});
+ function zoom(force=false){
   const z=zones.find(z=>z.id===zone.value);
   const phase=scenarios.find(item=>item.id===flow.value)?.phases[phaseIndex];
   let view=mapView;
   if(z)view=[z.x-5,z.y-5,376,314].join(' ');
   else if(phase&&!zone.value){
-   const activeNodes=nodes.filter(n=>phase.path.includes(n.id));
+   const activeIds=new Set(visibleCases().flatMap(c=>c.scenario.phases[c.index].path));
+   const activeNodes=nodes.filter(n=>activeIds.has(n.id));
    const xs=activeNodes.map(n=>n.x),ys=activeNodes.map(n=>n.y);
    const left=Math.min(...xs)-78,top=Math.min(...ys)-54;
    view=[left,top,Math.max(...xs)+78-left,Math.max(...ys)+64-top].join(' ');
   }
-  map.setAttribute('viewBox',view);
+  camera.fit(view,force===true);
  }
  zone.onchange=zoom;
  function bringScene(){
@@ -155,14 +197,16 @@ async function start(){
   const r=head.getBoundingClientRect();
   if(r.top<0||r.top>innerHeight*.28)head.scrollIntoView({block:'start'});
  }
- $('refit').onclick=()=>{zone.value='';zoom();bringScene();};
+ $('refit').onclick=()=>{zone.value='';zoom(true);bringScene();};
+ $('fitCamera').onclick=$('refit').onclick;
  flow.onchange=e=>{
+  addScene(flow.value);
   $('placementStatus').textContent='';
-  autoAdvance=false;phaseIndex=0;selected=null;node=null;zone.value='';zoom();
+  autoAdvance=false;phaseIndex=sceneCases.get(flow.value)?.index??0;selected=null;node=null;zone.value='';zoom();
   const scenario=scenarios.find(s=>s.id===flow.value);
   stage.replaceChildren();
   scenario?.phases.forEach((p,i)=>stage.add(new Option((i+1)+' · '+p.name,String(i))));
-  persist();catalog();render();if(e?.isTrusted)bringScene();
+  stage.value=String(phaseIndex);persist();catalog();render();if(e?.isTrusted)bringScene();
  };
  $('playPhases').onclick=()=>{
   autoAdvance=!autoAdvance;
@@ -173,11 +217,11 @@ async function start(){
   }
   render();
  };
- stage.onchange=()=>{phaseIndex=Number(stage.value);render();};
- function step(delta){phaseIndex+=delta;stage.value=String(phaseIndex);render();}
+ stage.onchange=()=>{phaseIndex=Number(stage.value);render();persist();};
+ function step(delta){phaseIndex+=delta;stage.value=String(phaseIndex);render();persist();}
  $('prevPhase').onclick=()=>step(-1);
  $('nextPhase').onclick=()=>step(1);
- const persist=()=>{try{localStorage.setItem(storeKey,JSON.stringify({region:region.value,routeOffers:Object.fromEntries([...assigned].map(([sid,ids])=>[sid,[...ids]])),route:flow.value,phaseIndex,layers:[...layers],placements:Object.fromEntries([...placements].map(([id,set])=>[id,[...set]])),running}));}catch{}};
+ const persist=()=>{try{localStorage.setItem(storeKey,JSON.stringify({region:region.value,routeOffers:Object.fromEntries([...assigned].map(([sid,ids])=>[sid,[...ids]])),route:flow.value,phaseIndex,composition:[...sceneCases].map(([sid,c])=>({sid,index:sid===flow.value?phaseIndex:c.index})),layers:[...layers],placements:Object.fromEntries([...placements].map(([id,set])=>[id,[...set]])),running}));}catch{}};
  const showContext=()=>{if(ctx.getBoundingClientRect().bottom>innerHeight||ctx.getBoundingClientRect().top<0)ctx.scrollIntoView({block:'nearest'});};
  function select(id,scroll=true,anchor=null){
   if(!offers.has(id)||!available(offers.get(id)))return;
@@ -286,10 +330,10 @@ async function start(){
    return el;
   }
   const group=svgEl('g',{class:'brands'}),bins=new Map();
-  const entries=phase?routeEntries():[...pinned(),...[...layers].map(id=>({offer:offers.get(id),anchors:placements.get(id)}))];
+  const entries=phase?pinned().filter(e=>sceneCases.has(e.sid)):[...pinned(),...[...layers].map(id=>({offer:offers.get(id),anchors:placements.get(id)}))];
   for(const entry of entries){
    for(const anchor of entry.anchors){
-    const viewing=phase??entry.scenario?.phases.find(p=>p.path.length>1&&p.path.includes(anchor));
+    const viewing=(phase?entry.scenario.phases[sceneCases.get(entry.sid).index]:null)??entry.scenario?.phases.find(p=>p.path.length>1&&p.path.includes(anchor));
     const route=viewing?.path??[anchor],i=route.indexOf(anchor);
     if(i===-1)continue;
     const peer=route[i+1]??route[i-1];
@@ -318,9 +362,19 @@ async function start(){
  function render(){
   const scenario=scenarios.find(s=>s.id===flow.value);
   const phase=scenario?.phases[phaseIndex];
+  if(scenario&&sceneCases.has(flow.value))sceneCases.get(flow.value).index=phaseIndex;
+  const visible=visibleCases();
   const allHops=new Set(scenario?.phases.flatMap(p=>p.path.slice(1).map((b,i)=>edgeKey(p.path[i],b))));
-  const steps=new Map(phase?.path.slice(1).map((b,i)=>[edgeKey(phase.path[i],b),b]));
-  const current=offers.get(selected),ids=new Set(phase?phase.path:node?[node]:[...layers].flatMap(id=>offers.get(id).nodes));
+  const steps=new Map(),routeNodes=new Set();
+  for(const c of visible){
+   const path=c.scenario.phases[c.index].path;
+   path.forEach((id,i)=>{routeNodes.add(id);if(i){
+    const key=edgeKey(path[i-1],id),colors=steps.get(key)?.colors??[];
+    if(!colors.includes(c.color))colors.push(c.color);
+    steps.set(key,{dest:id,colors});
+   }});
+  }
+  const current=offers.get(selected),ids=phase?routeNodes:new Set(node?[node]:[...layers].flatMap(id=>offers.get(id).nodes));
   clearTimeout(phaseTimer);
   if(!phase)autoAdvance=false;
   stageBar.hidden=!phase;
@@ -338,9 +392,16 @@ async function start(){
   map.querySelectorAll('.node').forEach(el=>{el.classList.toggle('on',ids.has(el.dataset.id));el.classList.toggle('inactive',!!ids.size&&!ids.has(el.dataset.id));});
   map.querySelectorAll('.link').forEach(el=>{const {from,to}=el.dataset;
    el.classList.toggle('route-hop',allHops.has(edgeKey(from,to)));
-   const dest=steps.get(edgeKey(from,to)),on=scenario?!!dest:ids.has(from)&&ids.has(to);
+   const segment=steps.get(edgeKey(from,to)),dest=segment?.dest;const wire=el.querySelector('path');wire.style.stroke=segment?.colors[0]??'';
+   el.querySelectorAll('.shared-wire').forEach(w=>w.remove());
+   segment?.colors.slice(1).forEach((color,i)=>{
+    const overlay=wire.cloneNode(false);overlay.removeAttribute('id');overlay.setAttribute('class','shared-wire');
+    overlay.style.stroke=color;overlay.style.strokeDasharray='8 '+(8*(segment.colors.length-1));overlay.style.strokeDashoffset=String(-8*(i+1));el.append(overlay);
+   });const on=scenario?!!dest:ids.has(from)&&ids.has(to);
    const motion=el.querySelector('animateMotion');motion.setAttribute('keyPoints',dest===from?'1;0':'0;1');motion.setAttribute('keyTimes','0;1');motion.setAttribute('calcMode','linear');el.classList.toggle('on',on);el.classList.toggle('muted-link',!!ids.size&&!on);el.querySelector('circle').style.display=running&&!phase&&(!ids.size||on)?'':'none';});
-  drawPacket(map,phase?.path,running);
+  map.querySelectorAll('.flow-packet').forEach(p=>p.remove());
+  for(const c of visible)drawPacket(map,c.scenario.phases[c.index].path,running,c.color);
+  renderCases();
   zoom();drawLogos(phase);
   renderPicker();
   traffic.setAttribute('aria-pressed',String(running));
@@ -360,7 +421,7 @@ async function start(){
    const o=offers.get(id),b=element('button',o.brand.name+' · Vista global');b.onclick=()=>select(id);list.append(b);
   }
   $('clearCase').disabled=!routeEntries().length;
-  $('clearAll').disabled=!pinned().length&&!layers.size;
+  $('clearAll').disabled=!sceneCases.size&&!pinned().length&&!layers.size;
   if(!list.children.length)list.append(element('small','Aún no has añadido fabricantes.'));
   document.querySelectorAll('button.offer').forEach(b=>{b.classList.toggle('selected',b.dataset.offer===selected);b.setAttribute('aria-pressed',String(active.has(b.dataset.offer)));});
   ctx.replaceChildren();
@@ -419,18 +480,19 @@ async function start(){
  function clearPins(all){
   if(all){
    for(const {sid,offer} of pinned())assigned.get(sid).delete(offer.id);
-   layers.clear();placements.clear();flow.value='';flow.onchange();
+   sceneCases.clear();layers.clear();placements.clear();flow.value='';flow.onchange();
   }
   else for(const {offer} of routeEntries())assigned.get(flow.value).delete(offer.id);
   selected=null;node=null;selectedAnchor=null;persist();catalog();render();
   $('placementStatus').textContent=all?'Tapiz limpio.':'Fabricantes retirados de este caso.';
  }
+ $('emptyScene').onclick=()=>clearPins(true);
  $('clearAll').onclick=()=>clearPins(true);
  $('clearCase').onclick=()=>clearPins(false);
  renderMap(map,inspectNode);
  region.onchange=()=>{$('placementStatus').textContent='';for(const id of layers)if(!available(offers.get(id))){layers.delete(id);placements.delete(id);}if(!layers.has(selected)){selected=[...layers].at(-1);selectedAnchor=placements.get(selected)?.values().next().value;}catalog();render();persist();};
  $('query').oninput=()=>{catalog();render();};
  traffic.onclick=()=>{running=!running;persist();render();};
- if(scenarios.some(s=>s.id===saved.route)||(!('route' in saved)&&!layers.size)){flow.value=saved.route??'guest';flow.onchange();const scenario=scenarios.find(s=>s.id===flow.value);if(scenario?.phases[saved.phaseIndex]){phaseIndex=saved.phaseIndex;stage.value=String(phaseIndex);persist();render();}}else{catalog();render();}
+ if(scenarios.some(s=>s.id===saved.route)){flow.value=saved.route;flow.onchange();const scenario=scenarios.find(s=>s.id===flow.value);if(scenario?.phases[saved.phaseIndex]){phaseIndex=saved.phaseIndex;stage.value=String(phaseIndex);persist();render();}}else{catalog();render();}
 }
 start().catch(()=>{$('context').textContent='No se ha podido cargar el simulador. Recarga la página para volver a intentarlo.';});
