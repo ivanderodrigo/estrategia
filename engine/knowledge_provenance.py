@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from .model import canonical
+from .presentation_sources import (PRESENTATIONS_APP_URL, PRESENTATIONS_SOURCE_REVISION)
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTECTED_SECTIONS = ("trends", "architectures")
@@ -993,7 +994,7 @@ def provenance_summary(data: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def sync_document_sources(data: dict[str, Any]) -> None:
-    """Expose typed documentary sources in the source catalogue without inventing a URL."""
+    """Expose the verified public FY27 slide library, without upgrading claims."""
     catalog = data.setdefault("source_catalog", [])
     existing = {
         str(item.get("document_id") or item.get("name") or "").casefold()
@@ -1006,8 +1007,10 @@ def sync_document_sources(data: dict[str, Any]) -> None:
             "class": "WESTCON_DOCUMENT",
             "scope": ["ES"],
             "dimensions": ["manufacturers", "architectures", "trends", "services"],
-            "url": "",
+            "url": PRESENTATIONS_APP_URL,
             "document": "Westcon_Comstor_Espana_FY27_completa.pptx",
+            "source_revision": PRESENTATIONS_SOURCE_REVISION,
+            "source_note": "Copia pública de la presentación FY2027 aportada al proyecto; no es una corroboración independiente.",
         },
         {
             "document_id": "westcon-verticals-fy27",
@@ -1021,6 +1024,17 @@ def sync_document_sources(data: dict[str, Any]) -> None:
     )
     for item in documents:
         key = str(item["document_id"]).casefold()
-        if key not in existing:
-            catalog.append(dict(item))
-            existing.add(key)
+        if key in existing:
+            # A canonical snapshot may carry the previous URL-less registry.
+            # Refresh only its exact Westcon document entry, not user-curated
+            # or unrelated external source links.
+            for entry in catalog:
+                if (isinstance(entry, dict)
+                        and str(entry.get("document_id") or "").casefold() == key
+                        and not entry.get("url") and item.get("url")):
+                    entry["url"] = item["url"]
+                    entry["source_revision"] = item["source_revision"]
+                    entry["source_note"] = item["source_note"]
+            continue
+        catalog.append(dict(item))
+        existing.add(key)

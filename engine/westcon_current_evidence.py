@@ -14,6 +14,8 @@ from copy import deepcopy
 from typing import Any, Mapping
 
 from .model import canonical
+from .presentation_sources import (PRESENTATIONS_APP_URL, PRESENTATIONS_SOURCE_REVISION,
+                                   corporate_slide_permalink, corporate_slide_url)
 
 CURRENT_KINDS = {"WESTCON_DOCUMENT_CURRENT", "WESTCON_FIRST_PARTY_CURRENT"}
 
@@ -64,6 +66,14 @@ def _document_evidence(document: Mapping[str, Any], *, field: str, value: Any, s
     ev["item_value"] = value
     ev["atomic"] = True
     ev["slide"] = int(slides[0]) if slides else None
+    # The FY27 first-party deck now has inspectable public slide facsimiles.
+    # The slide is a specific proof of what *Westcon says*, not independent
+    # corroboration of third-party relationships or marketing assertions.
+    if slide_url := corporate_slide_url(ev["slide"]):
+        ev["url"] = slide_url
+        ev["source_permalink"] = corporate_slide_permalink(ev["slide"])
+        ev["source_revision"] = PRESENTATIONS_SOURCE_REVISION
+        ev["presentation_app_url"] = PRESENTATIONS_APP_URL
     if len(slides) > 1:
         ev["supporting_slides"] = [int(x) for x in slides]
     ev["title"] = f"{document.get('title')} · slide {ev.get('slide')}"
