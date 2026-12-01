@@ -16,18 +16,19 @@
 <script defer src="assets/app/commercial.js?v=20261026"></script>
 <script defer src="assets/app/business-intelligence.js?v=20261113-evidence-r2"></script>
 <script defer src="assets/app/vendor-hygiene.js?v=20261127-v2"></script>
-<script defer src="assets/app/intelligence.js?v=20261201-public-boundary-r1"></script>
-<link rel="stylesheet" href="assets/app/command-center.css?v=6.5.0">
-<link rel="stylesheet" href="assets/app/research-transparency.css?v=20261129-v4">
+<script defer src="assets/app/intelligence.js?v=20261201-methodology-r1"></script>
+<link rel="stylesheet" href="assets/app/command-center.css?v=6.6.0">
+<link rel="stylesheet" href="assets/app/research-transparency.css?v=6.6.0">
+<link rel="stylesheet" href="assets/app/methodology.css?v=6.6.0">
 <script defer src="assets/app/audit-intelligence.js?v=20261114-audit-integrity-r2"></script>
-<script defer src="assets/app/command-center.js?v=20261201-public-boundary-r1"></script>
-<script defer src="assets/app/research-transparency.js?v=20261129-v5"></script>
+<script defer src="assets/app/command-center.js?v=6.6.0"></script>
+<script defer src="assets/app/research-transparency.js?v=6.6.0"></script>
 </head>
 <body>
 <header class="appbar">
   <div class="brand">
     <div class="brandmark" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div><b>WESTCON IBERIA</b><small>Business Intelligence · v6.5.1</small></div>
+    <div><b>WESTCON IBERIA</b><small>Business Intelligence · v6.6.0</small></div>
   </div>
   <nav id="tabs" aria-label="Áreas de inteligencia">
     <button class="active" id="homeNav" type="button">Visión general</button>
@@ -37,6 +38,7 @@
     <button data-view="clientes" type="button">Clientes</button>
     <button data-view="tendencias" type="button">Tendencias</button>
     <button data-view="arquitecturas" type="button">Arquitecturas</button>
+    <button data-view="metodologia" type="button">Arquitectura y método</button>
   </nav>
   <div class="utility-wrap">
     <button id="utilityMenuToggle" class="utility-menu-toggle" type="button" aria-expanded="false" aria-controls="utilityMenu" aria-label="Abrir opciones">☰</button>
@@ -45,7 +47,7 @@
       <button id="dataStatusBtn" class="utility-item" type="button"><span class="data-status-dot"></span><span id="dataStatusLabel">Datos · cargando…</span></button>
       <button id="confidenceHelpBtn" class="utility-item" type="button"><span class="confidence-mini high"></span><span class="confidence-mini medium"></span><span class="confidence-mini low"></span><span>Confianza</span></button>
       <button id="btnSources" class="utility-item" type="button">Fuentes</button>
-      <button id="btnResearchCriteria" class="utility-item" type="button">Criterios de búsqueda</button>
+      <button id="btnResearchCriteria" class="utility-item" type="button">Arquitectura y criterios de búsqueda</button>
       <button id="btnExport" class="utility-item primary-menu" type="button">Generar informe / PPT</button>
       <div class="utility-text-size" role="group" aria-label="Tamaño del texto">
         <span>Tamaño de texto</span>
@@ -60,13 +62,13 @@
   <div class="cc-hero">
     <div class="cc-kicker">WESTCON IBERIA / INTELIGENCIA ESTRATÉGICA</div>
     <h1 id="commandTitle">El ecosistema tecnológico, convertido en decisiones.</h1>
-    <p>Fabricantes, competidores, integradores, clientes y tecnologías. Información trazable, relaciones relevantes y señales útiles para el negocio, sin confundir una ausencia de datos con un hecho no verificado.</p>
-    <div class="cc-actions"><button type="button" data-cc-go="integradores">Analizar el canal</button><button type="button" data-cc-go="clientes" class="cc-secondary">Explorar clientes</button><button type="button" data-research-scroll class="cc-secondary">Cómo investigamos</button></div>
+    <p>Fabricantes, competidores, integradores, clientes y tecnologías. Relaciones, tendencias y señales contrastadas para orientar decisiones de negocio.</p>
+    <div class="cc-actions"><button type="button" data-cc-go="integradores">Analizar el canal</button><button type="button" data-cc-go="clientes" class="cc-secondary">Explorar clientes</button><button type="button" data-cc-go="metodologia" class="cc-secondary">Arquitectura y criterios de búsqueda</button></div>
     <div id="ccFreshness" class="cc-freshness">Comprobando la fecha de los datos…</div>
   </div>
   <div class="cc-section-header"><h2>Universo de inteligencia</h2><span>España y Portugal · datos del observatorio</span></div>
   <div id="ccMetrics" class="cc-metrics" aria-live="polite">Cargando datos...</div>
-  <div class="cc-main-grid">
+  <div class="cc-main-grid cc-main-grid-single">
     <section class="cc-panel"><div class="cc-panel-head"><div><span class="cc-eyebrow">EXPLORACIÓN</span><h2>Seis perspectivas. Una sola inteligencia.</h2></div></div>
       <div class="cc-domains">
         <button type="button" data-cc-go="fabricantes"><b>Fabricantes</b><span>Portfolio, capacidades, alianzas y alternativas</span><i>Explorar</i></button>
@@ -77,13 +79,7 @@
         <button type="button" data-cc-go="arquitecturas"><b>Arquitecturas</b><span>Soluciones multivendor y encaje tecnológico</span><i>Explorar</i></button>
       </div>
     </section>
-    <section class="cc-panel cc-integrity"><span class="cc-eyebrow">RIGOR Y TRAZABILIDAD</span><h2>Lo que sabemos y lo que falta</h2><p>La calidad no se mide sumando celdas vacías. Distinguimos afirmaciones que necesitan fuentes, cálculos que necesitan datos y atributos sin información.</p><div id="ccDebt" class="cc-debt">Cargando diagnóstico…</div><details><summary>Ver la auditoría por área</summary><div id="ccAudit" role="status" aria-live="polite"><p>Preparando auditoría por área, fuentes y fecha de publicación…</p></div></details></section>
   </div>
-  <section id="researchObservatory" class="cc-panel research-observatory" aria-labelledby="researchObservatoryTitle">
-    <h2 id="researchObservatoryTitle">Investigación y vigilancia tecnológica</h2>
-    <p>Cargando la actividad real del motor de investigación…</p>
-  </section>
-  <div class="cc-method"><b>Regla editorial</b><span>La aplicación muestra únicamente datos con evidencia específica verificable. Los indicios, hipótesis e inferencias no acreditados se conservan para investigación interna y no aparecen en fichas ni informes.</span></div>
 </section>
 <section id="fabricantes" class="view active">
     <div class="page-head">
@@ -205,6 +201,51 @@
     <div id="architectureGrid" class="card-grid architecture-grid"></div>
     <div class="news-search-toolbar"><label for="architectureNewsSearch"><span>Buscar novedades y publicaciones</span><input id="architectureNewsSearch" type="search" placeholder="Filtrar arquitectura, publicación o fabricante…" autocomplete="off" aria-label="Buscar noticias de arquitecturas"></label></div>
     <section id="architectureNews" class="manufacturer-news" aria-label="Noticias y publicaciones acreditadas de arquitecturas"></section>
+  </section>
+  <section id="metodologia" class="view methodology-view" aria-labelledby="methodologyTitle">
+    <div class="page-head">
+      <div><div class="eyebrow">ARQUITECTURA DEL OBSERVATORIO</div>
+        <h1 id="methodologyTitle">Cómo se investiga y de dónde sale cada dato.</h1>
+        <p>Arquitectura de extremo a extremo, criterios de búsqueda, dominios configurados y consultas realmente ejecutadas. El registro operativo se actualiza con la investigación publicada.</p></div>
+    </div>
+    <div class="methodology-summary">
+      <span><strong>01</strong> Localizar fuentes</span><span><strong>02</strong> Comprobar afirmaciones</span><span><strong>03</strong> Publicar datos acreditados</span>
+    </div>
+    <section class="methodology-block" aria-labelledby="methodFlowTitle">
+      <div class="methodology-block-head"><div class="eyebrow">01 / DISEÑO DEL SISTEMA</div><h2 id="methodFlowTitle">Del origen al dato público</h2><p>Seis componentes conectados. Una búsqueda encuentra páginas candidatas; solo la validación convierte una afirmación concreta en información publicada.</p></div>
+      <ol class="methodology-flow">
+        <li><span class="methodology-step">01 · ORIGEN</span><h3>Fuentes</h3><p>Documentación oficial de Westcon, fabricantes, directorios de partners, webs de empresas y contratación pública ES/PT.</p></li>
+        <li><span class="methodology-step">02 · PLANIFICACIÓN</span><h3>Priorizar</h3><p>El modelo identifica entidad, campo pendiente, relevancia y fuente preferida; organiza trabajo P0–P3 y memoria de visitas.</p></li>
+        <li><span class="methodology-step">03 · DESCUBRIMIENTO</span><h3>Buscar</h3><p>Primero URLs oficiales conocidas y sitemaps; después consultas dirigidas por empresa, tecnología, atributo e idioma.</p></li>
+        <li><span class="methodology-step">04 · VALIDACIÓN</span><h3>Contrastar</h3><p>Se comprueba que la fuente respalda el valor exacto para la entidad y el campo. Se consideran procedencia, fecha y corroboración.</p></li>
+        <li><span class="methodology-step">05 · MODELO</span><h3>Relacionar</h3><p>Las entidades, relaciones y evidencias se normalizan en el modelo canónico. Los indicios no acreditados permanecen en investigación interna.</p></li>
+        <li><span class="methodology-step">06 · PUBLICACIÓN</span><h3>Consultar</h3><p>La proyección pública contiene campos con soporte verificable. La interfaz permite filtrar, seguir las fuentes y generar informes.</p></li>
+      </ol>
+    </section>
+    <section class="methodology-block" aria-labelledby="methodDataTitle">
+      <div class="methodology-block-head"><div class="eyebrow">02 / CAPAS Y OPERACIÓN</div><h2 id="methodDataTitle">Qué se almacena, qué se muestra y cuándo cambia</h2></div>
+      <div class="methodology-layers">
+        <article><span>INVESTIGACIÓN INTERNA</span><h3>Base de trabajo</h3><p>Fuentes candidatas, intentos, tareas pendientes, histórico y evidencias para contrastar.</p><code>data/current/ · engine/research/</code></article>
+        <article><span>PUBLICACIÓN CONTROLADA</span><h3>Datos verificables</h3><p>Secciones públicas, trazabilidad por campo e indicadores reales del ciclo de investigación.</p><code>data/public/ · engine/public_visibility.py</code></article>
+        <article><span>CONSUMO</span><h3>Aplicación y briefing</h3><p>Vistas de fabricantes, canal, clientes, tendencias y arquitecturas; filtros e informes.</p><code>assets/app/ · GitHub Pages</code></article>
+      </div>
+      <div class="methodology-cadence" aria-label="Frecuencia programada de investigación">
+        <div><b>Diaria</b><strong>05:17 UTC · L–V</strong><span>Señales y cambios recientes</span></div>
+        <div><b>Profunda</b><strong>22:29 UTC · D, L, X, V</strong><span>Relaciones y contraste de fuentes</span></div>
+        <div><b>Exhaustiva</b><strong>Día 1 · 03:41 UTC</strong><span>Cobertura e histórico</span></div>
+      </div>
+      <p class="methodology-cadence-note">Horarios de ejecución programada en GitHub Actions (UTC), sujetos a disponibilidad del servicio. <a href="https://github.com/ivanderodrigo/estrategia/actions" target="_blank" rel="noopener noreferrer">Consultar ejecuciones</a>.</p>
+    </section>
+    <section id="researchObservatory" class="cc-panel research-observatory" aria-labelledby="researchObservatoryTitle">
+      <h2 id="researchObservatoryTitle">Fuentes, términos y búsquedas reales</h2>
+      <p>Cargando la actividad del motor de investigación…</p>
+    </section>
+    <details class="methodology-audit cc-panel cc-integrity">
+      <summary>Auditoría técnica de cobertura y datos pendientes</summary>
+      <p>Desglose operativo para revisar las tareas de investigación y validación. No representa oportunidades de negocio ni conclusiones sobre el mercado.</p>
+      <div id="ccDebt" class="cc-debt">Cargando diagnóstico…</div>
+      <div id="ccAudit" role="status" aria-live="polite"><p>Preparando auditoría por área…</p></div>
+    </details>
   </section>
 </main>
 

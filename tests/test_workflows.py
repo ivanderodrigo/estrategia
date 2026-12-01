@@ -144,7 +144,7 @@ class WorkflowIntegrity(unittest.TestCase):
         self.assertIn("snapshot_generated_at===m.generated_at", frontend)
 
     def test_published_scheduling_copy_matches_actual_utc_cron(self) -> None:
-        frontend = (ROOT / "assets/app/intelligence.js").read_text(encoding="utf-8")
+        frontend = (ROOT / "index.html").read_text(encoding="utf-8")
         schedules = {
             "daily": ("17 5 * * 1-5", "05:17 UTC"),
             "weekly": ("29 22 * * 0,1,3,5", "22:29 UTC"),
@@ -154,7 +154,7 @@ class WorkflowIntegrity(unittest.TestCase):
             workflow = (WORKFLOWS / f"research-{profile}.yml").read_text(encoding="utf-8")
             self.assertIn(cron, workflow)
             self.assertIn(label, frontend)
-        self.assertIn("horarios indicados son UTC", frontend)
+        self.assertIn("Horarios de ejecución programada en GitHub Actions (UTC)", frontend)
 
     def test_reusable_runner_serializes_validates_and_preserves_diagnostics(self) -> None:
         text = (WORKFLOWS / "research-run.yml").read_text(encoding="utf-8")

@@ -18,10 +18,10 @@ class TagErgonomicsV422(unittest.TestCase):
         version=(ROOT/'VERSION').read_text(encoding='utf-8').strip()
         self.assertEqual(version, "4.3.0")
         self.assertIn("Observatorio Tecnológico", html)
-        self.assertIn("Business Intelligence · v6.5.1", html)
+        self.assertIn("Business Intelligence · v6.6.0", html)
         self.assertRegex(html, r"intelligence\.js\?v=\d{8}-[a-z0-9-]+")
         self.assertNotIn("intelligence.js?v=20261113-atomic-r3", html)
-        self.assertIn("App v6.5.1", js)
+        self.assertIn("App v6.6.0", js)
         self.assertIn("meta.version||'4.3.0'", js)
 
 

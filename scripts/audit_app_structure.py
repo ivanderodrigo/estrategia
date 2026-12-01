@@ -2,7 +2,7 @@
 """Static structural checks for the published SPA entry points.
 
 Checks actual local asset paths, duplicate DOM ids, link fragment targets,
-frontend JS parsing and the browser's seven mandatory observatory tabs.
+frontend JS parsing and the browser's eight mandatory observatory tabs.
 """
 from __future__ import annotations
 from html.parser import HTMLParser
@@ -59,7 +59,7 @@ def check():
         stats[html]={"ids":len(parser.ids),"local_references":len(parser.refs),
                      "tabs":parser.targets}
         if html=="index.html":
-            expected={"fabricantes","mayoristas","integradores","clientes","tendencias","arquitecturas"}
+            expected={"fabricantes","mayoristas","integradores","clientes","tendencias","arquitecturas","metodologia"}
             if not expected.issubset(set(parser.targets)):
                 errors.append(f"index.html: missing tabs {sorted(expected-set(parser.targets))}")
             for required in ("commandCenter","ccAudit","ccFreshness","ccDebt"):
