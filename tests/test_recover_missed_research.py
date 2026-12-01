@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
 
-from scripts.recover_missed_research import plan_recovery, reconcile
+from scripts.recover_missed_research import RESEARCH_WORKFLOWS, plan_recovery, reconcile
 
 NOW = datetime(2026, 12, 1, 21, tzinfo=timezone.utc)
 
@@ -20,6 +20,20 @@ class MissedResearchRecoveryTests(unittest.TestCase):
         monthly = plan_recovery("research-monthly.yml", [run("schedule", "2026-11-01T03:41:00Z")], NOW)
         self.assertEqual(daily["action"], "dispatch")
         self.assertEqual(monthly["action"], "dispatch")
+
+    def test_recovers_observed_historical_and_ted_cron_gaps(self):
+        historical = plan_recovery("historical-source-diligence.yml", [
+            run("schedule", "2026-11-30T14:19:45Z")], NOW)
+        ted = plan_recovery("ted-cpv-revalidate.yml", [
+            run("schedule", "2026-11-24T12:31:24Z"),
+            run("workflow_dispatch", "2026-11-30T12:44:07Z")], NOW)
+        self.assertEqual(historical["action"], "dispatch")
+        self.assertEqual(ted["action"], "dispatch")
+
+    def test_source_verification_has_separate_reconciliation_job(self):
+        self.assertNotIn("source-verification.yml", RESEARCH_WORKFLOWS)
+        with self.assertRaises(ValueError):
+            plan_recovery("source-verification.yml", [], NOW)
 
     def test_does_not_dispatch_before_14_hour_grace(self):
         now = datetime(2026, 12, 1, 17, tzinfo=timezone.utc)
@@ -50,18 +64,18 @@ class MissedResearchRecoveryTests(unittest.TestCase):
     def test_dry_run_does_not_dispatch(self, github):
         github.return_value = {"workflow_runs": []}
         plans = reconcile(execute=False, token="test", now=NOW)
-        self.assertEqual(len(plans), 3)
-        self.assertEqual(github.call_count, 3)
+        self.assertEqual(len(plans), len(RESEARCH_WORKFLOWS))
+        self.assertEqual(github.call_count, len(RESEARCH_WORKFLOWS))
         self.assertTrue(all(plan["action"] == "dispatch" for plan in plans))
 
     @patch("scripts.recover_missed_research._github_request")
     def test_execute_dispatches_once_per_missing_workflow(self, github):
         github.return_value = {"workflow_runs": []}
         plans = reconcile(execute=True, token="test", now=NOW)
-        self.assertEqual(github.call_count, 6)
-        self.assertEqual(sum(plan["action"] == "dispatched" for plan in plans), 3)
+        self.assertEqual(github.call_count, 2 * len(RESEARCH_WORKFLOWS))
+        self.assertEqual(sum(plan["action"] == "dispatched" for plan in plans), len(RESEARCH_WORKFLOWS))
         dispatches = [call for call in github.call_args_list if call.kwargs.get("payload")]
-        self.assertEqual(len(dispatches), 3)
+        self.assertEqual(len(dispatches), len(RESEARCH_WORKFLOWS))
         self.assertTrue(all(call.kwargs["payload"] == {"ref": "main"} for call in dispatches))
 
 

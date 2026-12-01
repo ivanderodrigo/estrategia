@@ -17,7 +17,14 @@ from urllib.request import Request, urlopen
 
 from scripts.audit_scheduled_workflows import CRONS, CRON_GRACE_HOURS, REPO, latest_due
 
-RESEARCH_WORKFLOWS = ("research-daily.yml", "research-weekly.yml", "research-monthly.yml")
+# Source diligence and TED/CPV have also had missing cron occurrences. They
+# share the research-writer lock and support workflow_dispatch. Source
+# verification already has its own independent snapshot reconciliation job;
+# exclude it here to avoid a two-job dispatch race in the integrity monitor.
+RESEARCH_WORKFLOWS = (
+    "research-daily.yml", "research-weekly.yml", "research-monthly.yml",
+    "historical-source-diligence.yml", "ted-cpv-revalidate.yml",
+)
 
 
 def _created_at(run: dict) -> datetime | None:
