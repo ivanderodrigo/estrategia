@@ -1,8 +1,8 @@
-// App v6.5.0
+// App v6.5.1
 (() => {
   'use strict';
-  const APP_VERSION = '6.5.0';
-  const state = {historicalSections:{}, historicalSummary:null, historicalChecks:{}, historicalQuarantine:[], historicalStructured:new Set(), historicalVerifiedRecords:new Map(), data:null, manifest:null, loadedSections:new Set(), lastRun:null, view:'fabricantes', fontScale:Number(localStorage.getItem('westcon-font-scale')||1), sort:{}, columnOrder:{}, columnHidden:{}, columnWidths:{}, filters:{}, filteredRows:{}, baseRows:{}, headerCriteria:{}, analysisOpen:{}, filterTimers:{}, reportView:null, dragCol:null, resize:null, traceSource:null, helpSource:null};
+  const APP_VERSION = '6.5.1';
+  const state = {historicalSummary:null, data:null, manifest:null, loadedSections:new Set(), lastRun:null, view:'fabricantes', fontScale:Number(localStorage.getItem('westcon-font-scale')||1), sort:{}, columnOrder:{}, columnHidden:{}, columnWidths:{}, filters:{}, filteredRows:{}, baseRows:{}, headerCriteria:{}, analysisOpen:{}, filterTimers:{}, reportView:null, dragCol:null, resize:null, traceSource:null, helpSource:null};
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -44,7 +44,6 @@
     market_players:'analyst',analyst_basis:'analyst',recent_signals:'news',iberia_context:'news',layers:'technology',vendors:'technology'
   };
   const PUBLIC_PROCUREMENT_CRITERIA_FIELDS=new Set(['notice_id','request_or_need','technology_signals','identified_vendors','identified_integrators','known_architectures','technology_domains','estimated_amount','milestone_date','procurement_stage','source_portal','cpv_codes','evidenced_needs','opportunity_area']);
-  const SHOW_UNACCREDITED_RESEARCH=false;
   let vendorHygienePolicyPromise=null;
   function hydrateEvidence(obj, registry){
     if(Array.isArray(obj)) return obj.map(x=>hydrateEvidence(x,registry));
@@ -70,95 +69,8 @@
       window.WestconVendorHygiene.downgradeUnboundVendorItems(state.data[section]);
     }
     state.loadedSections.add(section);
-    // Public historical clues and deeper Git-history clues are separate,
-    // explicitly NON-accrediting layers. Merge only their item-bound links.
-    if(SHOW_UNACCREDITED_RESEARCH) try {
-      const [leadRes,archiveRes]=await Promise.all([
-        fetch('data/public/historical/current/'+section+'.json',{cache:'no-store'}),
-        fetch('data/public/historical/current/git_'+section+'.json',{cache:'no-store'})
-      ]);
-      const leadData=leadRes.ok?await leadRes.json():{};
-      const archiveData=archiveRes.ok?await archiveRes.json():{};
-      const historicalEntities=leadData.status==='HISTORICAL_LEADS_NOT_ACCREDITED'
-        ?(leadData.entities||{}):{};
-      const archiveEntities=archiveData.status==='GIT_HISTORICAL_LEADS_NOT_ACCREDITED'
-        ?(archiveData.entities||{}):{};
-      state.historicalSections[section]=historicalEntities;
-      for(const row of state.data[section]||[]){
-          const key=historicalKey(row.name);
-          const entries={};
-          for(const source of [historicalEntities[key]||{},archiveEntities[key]||{}]){
-            for(const [fieldId,claims] of Object.entries(source)){
-              if(!Array.isArray(claims))continue;
-              const list=entries[fieldId]||(entries[fieldId]=[]);
-              for(const claim of claims){
-                const valueKey=historicalKey(claim.value);
-                if(!valueKey)continue;
-                let existing=list.find(v=>historicalKey(v.value)===valueKey);
-                if(!existing){existing={...claim,urls:[]};list.push(existing);}
-                for(const url of claim.urls||[]){
-                  if(/^https:\/\//i.test(url)&&!existing.urls.includes(url))existing.urls.push(url);
-                }
-              }
-            }
-          }
-          // Historical URLs rejected for wrong-vendor attribution must remain
-          // visible as clearly DISCARDED archive references, not disappear.
-          for(const rejected of state.historicalQuarantine||[]){
-            if(rejected.section!==section||historicalKey(rejected.entity)!==key)continue;
-            const fieldId=String(rejected.field||'');
-            const valueKey=historicalKey(rejected.value);
-            const url=String(rejected.url||'');
-            if(!fieldId||!valueKey||!/^https:\/\/[^\s"'<>]+$/i.test(url))continue;
-            const claims=entries[fieldId]||(entries[fieldId]=[]);
-            let existing=claims.find(v=>historicalKey(v.value)===valueKey);
-            if(!existing){existing={value:rejected.value,urls:[],rejected_urls:[]};claims.push(existing);}
-            if(!Array.isArray(existing.rejected_urls))existing.rejected_urls=[];
-            if(!existing.rejected_urls.some(item=>item.url===url))
-              existing.rejected_urls.push({url,reason:rejected.reason||'No corresponde al fabricante indicado'});
-          }
-          row._historical={};
-          for(const [fieldId,claims] of Object.entries(entries)){
-            const annotated=(Array.isArray(claims)?claims:[]).map(claim=>({...claim,verified_urls:(claim.urls||[]).filter(url=>state.historicalStructured.has([section,historicalKey(row.name),fieldId,historicalKey(claim.value),url].join('|')))}));
-            row._historical[fieldId]=annotated;
-            // Only manually reviewed, exact entity+field+value+URL citations can
-            // upgrade a pending displayed item. Generic text hits never can.
-            if(section==='manufacturers'&&fieldId==='competitors'){
-              const target=row.fields?.[fieldId];
-              if(target){
-                for(const h of annotated){
-                  const matching=(h.verified_urls||[]).find(url=>state.historicalVerifiedRecords.has([section,historicalKey(row.name),fieldId,historicalKey(h.value),url].join('|')));
-                  if(!matching)continue;
-                  const ev={url:matching,source:'Gartner Peer Insights',title:'Alternativas al producto: '+row.name,
-                    description:'Competidor de producto identificado expresamente en el listado de alternativas de Gartner.',
-                    provenance_origin:'PUBLIC_ANALYST',source_type:'analyst-peer-review',source_grade:'B',
-                    source_binding:'claim-specific',atomic:true,field:fieldId,item_value:h.value,
-                    researched_entity:row.name,retrieved_at:reviewedHistoricalDate(),freshness_status:'current'};
-                  if(!Array.isArray(target.value))target.value=[];
-                  if(!target.value.some(v=>historicalKey(v)===historicalKey(h.value)))target.value.push(h.value);
-                  if(!Array.isArray(target.items))target.items=[];
-                  let item=target.items.find(it=>historicalKey(it.value)===historicalKey(h.value));
-                  if(!item){item={value:h.value,evidence:[],confidence:.76};target.items.push(item);}
-                  if(!Array.isArray(item.evidence))item.evidence=[];
-                  if(!item.evidence.some(e=>e.url===matching&&historicalKey(e.item_value)===historicalKey(h.value)))item.evidence.push(ev);
-                  item.confidence=Math.max(Number(item.confidence||0),.76);
-                }
-              }
-            }
-            const target=row.fields?.[fieldId];
-            if(target&&Array.isArray(claims))target._historical=annotated;
-          }
-          // Architecture layer/vendor chips are rendered from the nested
-          // `layers` field, while historical vendor links belong to `vendors`.
-          // Preserve exact vendor-by-vendor historical citations in those chips.
-          if(section==='architectures'&&row.fields?.layers){
-            row.fields.layers._historical=[
-              ...(row._historical.layers||[]),...(row._historical.vendors||[])
-            ];
-          }
-        }
-    } catch(e){console.warn('Referencias históricas no disponibles',section);}
-
+    // Accreditation happens on the server before projection. The browser
+    // must not ingest, rebind or promote historical candidate claims.
   }
   async function ensureViewData(view){for(const section of (VIEW_SECTIONS[view]||[])) await ensureSection(section);}
   async function ensureAllData(){for(const section of PUBLIC_SECTIONS) await ensureSection(section);}
@@ -199,7 +111,7 @@
     const host=$('#decisionDesk');if(!host||!window.WestconObservatory)return;
     const O=window.WestconObservatory;
     const sectionOptions=Object.entries(O.sections).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
-    host.innerHTML=`<section class="decision-desk"><div class="desk-heading"><div><div class="eyebrow">DE LA EVIDENCIA A LA ACCIÓN</div><h2>Tu mesa de observación</h2><p>Busca necesidades, tecnologías y actores. Cada dato conserva su fuente; las próximas acciones son propuestas de trabajo.</p></div><button type="button" id="deskExport">Descargar briefing</button></div><div class="desk-filters"><label>Buscar en el conocimiento acreditado<input id="deskSearch" type="search" placeholder="Ej.: SASE, Extreme, sanidad…"></label><label>Ámbito<select id="deskScope"><option value="">España y Portugal / otros</option><option>ES</option><option>PT</option></select></label><label>Tipo de entidad<select id="deskSection"><option value="">Todos</option>${sectionOptions}</select></label></div><div class="desk-toggles"><label><input type="checkbox" id="deskUpcoming"> Hitos publicados en los próximos 90 días</label><label><input type="checkbox" id="deskWatched"> Solo mi seguimiento</label><span>Seguimiento guardado en este navegador</span></div><p id="deskCount" role="status"></p><div id="deskCards" class="desk-cards"></div><button type="button" id="deskMore" hidden>Mostrar más</button><details class="desk-method"><summary>Cómo se selecciona esta información</summary><p>Se incluyen valores con evidencia acreditativa publicada. Las listas exigen una fuente del valor exacto. Se ordenan primero los hitos futuros de contratación sin estado de cierre explícito y después las fichas con comprobaciones más recientes. Un hito publicado puede no ser un plazo de presentación: confirma su significado y vigencia en el expediente. La fecha de comprobación no es la fecha de una noticia. Las pistas históricas permanecen en las tablas y en la memoria histórica.</p></details></section>`;
+    host.innerHTML=`<section class="decision-desk"><div class="desk-heading"><div><div class="eyebrow">DE LA EVIDENCIA A LA ACCIÓN</div><h2>Tu mesa de observación</h2><p>Busca necesidades, tecnologías y actores. Cada dato conserva su fuente; las próximas acciones son propuestas de trabajo.</p></div><button type="button" id="deskExport">Descargar briefing</button></div><div class="desk-filters"><label>Buscar en el conocimiento acreditado<input id="deskSearch" type="search" placeholder="Ej.: SASE, Extreme, sanidad…"></label><label>Ámbito<select id="deskScope"><option value="">España y Portugal / otros</option><option>ES</option><option>PT</option></select></label><label>Tipo de entidad<select id="deskSection"><option value="">Todos</option>${sectionOptions}</select></label></div><div class="desk-toggles"><label><input type="checkbox" id="deskUpcoming"> Hitos publicados en los próximos 90 días</label><label><input type="checkbox" id="deskWatched"> Solo mi seguimiento</label><span>Seguimiento guardado en este navegador</span></div><p id="deskCount" role="status"></p><div id="deskCards" class="desk-cards"></div><button type="button" id="deskMore" hidden>Mostrar más</button><details class="desk-method"><summary>Cómo se selecciona esta información</summary><p>Se incluyen valores con evidencia acreditativa publicada. Las listas exigen una fuente del valor exacto. Se ordenan primero los hitos futuros de contratación sin estado de cierre explícito y después las fichas con comprobaciones más recientes. Un hito publicado puede no ser un plazo de presentación: confirma su significado y vigencia en el expediente. La fecha de comprobación no es la fecha de una noticia. Las pistas históricas quedan en investigación interna y no aparecen en estas tablas.</p></details></section>`;
     state.deskRows=O.build(state.data);state.deskLimit=12;
     for(const id of ['deskSearch','deskScope','deskSection','deskUpcoming','deskWatched'])$('#'+id).addEventListener(id==='deskSearch'?'input':'change',()=>{state.deskLimit=12;renderDeskCards();});
     $('#deskMore').addEventListener('click',()=>{state.deskLimit+=12;renderDeskCards();});
@@ -213,7 +125,7 @@
   function renderDeskCards(){
     const rows=deskSelection(),watched=observatoryWatch();state.deskSelected=rows;
     $('#deskCount').textContent=`${rows.length.toLocaleString('es-ES')} fichas con datos acreditados · ${rows.filter(r=>r.upcoming).length} con hito próximo · ${watched.length} en seguimiento`;
-    $('#deskCards').innerHTML=rows.slice(0,state.deskLimit).map(r=>{const chosen=r.facts.slice(0,5),rest=r.facts.slice(5);return `<article class="desk-card"><div class="desk-card-top"><span>${esc(r.label)} · ${esc(r.scope)}</span><button type="button" data-watch-id="${esc(r.id)}" aria-pressed="${watched.includes(r.id)}" aria-label="${watched.includes(r.id)?'Dejar de seguir':'Seguir'} ${esc(r.name)}">${watched.includes(r.id)?'★ Siguiendo':'☆ Seguir'}</button></div><h3>${esc(r.name)}</h3><p class="desk-date">${r.upcoming?'Hito próximo · ':r.closed?'Estado de cierre publicado · ':''}${r.checked?'Comprobación más reciente: '+new Date(r.checked).toLocaleDateString('es-ES',{timeZone:'UTC'}):'Sin fecha de comprobación normalizada'}</p><ul class="desk-facts">${chosen.map(deskFactHtml).join('')}</ul>${rest.length?`<details><summary>Ver los ${rest.length} datos restantes</summary><ul class="desk-facts">${rest.map(deskFactHtml).join('')}</ul></details>`:''}<div class="desk-action"><b>Próxima acción propuesta</b><p>${esc(deskAction(r))}</p></div></article>`;}).join('')||'<div class="desk-empty"><h3>No hay resultados con estos filtros</h3><p>Prueba con otro término o amplía el ámbito. El conocimiento histórico sigue disponible en las tablas y en la memoria histórica.</p></div>';
+    $('#deskCards').innerHTML=rows.slice(0,state.deskLimit).map(r=>{const chosen=r.facts.slice(0,5),rest=r.facts.slice(5);return `<article class="desk-card"><div class="desk-card-top"><span>${esc(r.label)} · ${esc(r.scope)}</span><button type="button" data-watch-id="${esc(r.id)}" aria-pressed="${watched.includes(r.id)}" aria-label="${watched.includes(r.id)?'Dejar de seguir':'Seguir'} ${esc(r.name)}">${watched.includes(r.id)?'★ Siguiendo':'☆ Seguir'}</button></div><h3>${esc(r.name)}</h3><p class="desk-date">${r.upcoming?'Hito próximo · ':r.closed?'Estado de cierre publicado · ':''}${r.checked?'Comprobación más reciente: '+new Date(r.checked).toLocaleDateString('es-ES',{timeZone:'UTC'}):'Sin fecha de comprobación normalizada'}</p><ul class="desk-facts">${chosen.map(deskFactHtml).join('')}</ul>${rest.length?`<details><summary>Ver los ${rest.length} datos restantes</summary><ul class="desk-facts">${rest.map(deskFactHtml).join('')}</ul></details>`:''}<div class="desk-action"><b>Próxima acción propuesta</b><p>${esc(deskAction(r))}</p></div></article>`;}).join('')||'<div class="desk-empty"><h3>No hay resultados con estos filtros</h3><p>Prueba con otro término o amplía el ámbito. Aquí sólo se muestran fichas respaldadas por evidencias específicas.</p></div>';
     $('#deskMore').hidden=rows.length<=state.deskLimit;
   }
   function exportDeskBrief(){
@@ -271,9 +183,8 @@
         esc(count(run.historical_trails.claim_review.accredited_existing))+' ya tienen soporte actual en el campo exacto; '+
         esc(count(run.historical_trails.claim_review.pending_revalidation))+' requieren lectura de contenido. Este cotejo automático no equivale a validar de nuevo cada fuente externa.</p>':'')+
       ''+
-      '<p>Las comprobaciones de acceso a fuentes históricas se identifican dentro del mismo panel azul de trazabilidad, sin convertir automáticamente una URL accesible en un hecho acreditado.</p>'+
-      (Object.keys(state.historicalChecks||{}).length?'<p>Fuentes históricas consultadas por el comprobador: '+esc(count(Object.keys(state.historicalChecks).length))+'.</p>':'')+
-      '<p><a href="memoria-historica.html">Explorar memoria histórica y fuentes ↗</a></p></div>'+
+      '<p>El detalle histórico permanece en el repositorio de investigación; sólo se publica este resumen agregado. Una URL accesible no acredita un hecho.</p>'+
+      '<p><a href="memoria-historica.html">Por qué no mostramos hipótesis históricas</a></p></div>'+
       '<div class="observatorio-panel"><h2>Explorar el observatorio</h2><p>Consulta la información con sus fuentes y fechas antes de convertir una señal en una propuesta comercial.</p>'+
       '<div class="observatorio-links">'+nav.map(([id,label])=>'<button type="button" data-observatorio-jump="'+esc(id)+'">'+esc(label)+' →</button>').join('')+'</div></div></details>';
     renderDecisionDesk();
@@ -283,13 +194,10 @@
     ({fabricantes:renderManufacturers,mayoristas:renderDistributors,integradores:renderIntegrators,clientes:renderClients,tendencias:renderTrends,arquitecturas:renderArchitectures}[state.view]||(()=>{}))();
   }
   async function load(){
-    const [res, runRes, historyRes, checkedRes, structuredRes, quarantineRes, newsDatesRes] = await Promise.all([
+    const [res, runRes, historyRes, newsDatesRes] = await Promise.all([
       fetch('data/public/manifest.json', {cache:'no-store'}),
       fetch('data/public/last_run.json', {cache:'no-store'}).catch(()=>null),
       fetch('data/public/historical/current/summary.json', {cache:'no-store'}).catch(()=>null),
-      fetch('data/public/historical/current/source_checks.json', {cache:'no-store'}).catch(()=>null),
-      fetch('data/public/historical/current/structured_verification.json', {cache:'no-store'}).catch(()=>null),
-      fetch('data/public/historical/current/quarantined_links.json', {cache:'no-store'}).catch(()=>null),
       fetch('data/public/news_publication_dates.json', {cache:'no-store'}).catch(()=>null)
     ]);
     if(!res.ok) throw new Error(`No se pudo cargar data/public/manifest.json (${res.status})`);
@@ -301,17 +209,8 @@
     window.WestconPublicationDates={};
     if(newsDatesRes?.ok){try{window.WestconPublicationDates=(await newsDatesRes.json()).dates||{};}catch(_){}}
     if(historyRes?.ok){ try{state.historicalSummary=await historyRes.json();}catch(_){state.historicalSummary=null;} }
-    if(checkedRes?.ok){try{const check=await checkedRes.json();state.historicalChecks=check.results||{};}catch(_){state.historicalChecks={};}}
-    if(quarantineRes?.ok){try{
-      const archive=await quarantineRes.json();
-      state.historicalQuarantine=Array.isArray(archive.records)?archive.records:[];
-    }catch(_){state.historicalQuarantine=[];}}
-    if(structuredRes?.ok){try{
-      const review=await structuredRes.json();
-      const accepted=(review.claims||[]).filter(c=>c.status==='VERIFIED_EXPLICIT_ALTERNATIVE'||c.status==='VERIFIED_CURATED_DIRECT_SOURCE');
-      state.historicalVerifiedRecords=new Map(accepted.map(c=>[[c.section,historicalKey(c.entity),c.field,historicalKey(c.value),c.source_url].join('|'),c]));
-      state.historicalStructured=new Set(state.historicalVerifiedRecords.keys());
-    }catch(_){state.historicalStructured=new Set();state.historicalVerifiedRecords=new Map();}}
+    // Historical claim-level reports stay in the research repository. The
+    // published browser receives aggregates, not rejected candidate records.
     await ensureViewData(state.view);
     bind();
     renderAll();
@@ -916,7 +815,6 @@
   function reorderColumn(view,from,to){if(!view||from===to)return;const schema=state.data.schemas[view]||[];let order=(state.columnOrder[view]||schema.map(x=>x.id)).filter(x=>schema.some(c=>c.id===x));const a=order.indexOf(from),b=order.indexOf(to);if(a<0||b<0)return;order.splice(b,0,order.splice(a,1)[0]);state.columnOrder[view]=order;localStorage.setItem(`westcon-cols-${view}`,JSON.stringify(order));renderCurrent(view);}
   function renderCurrent(view){({manufacturers:renderManufacturers,integrators:renderIntegrators,distributors:renderDistributors,clients_public:renderClients,clients_private:renderClients}[view]||(()=>{}))();}
   function historicalKey(value){return norm(value).replace(/[^a-z0-9]+/g,' ').trim();}
-  function reviewedHistoricalDate(){return String(state.lastRun?.generated_at||state.manifest?.generated_at||'').slice(0,10);}
   function sourceArchaeology(field,item){
     const all=Array.isArray(field?._historical)?field._historical:[];
     if(!all.length)return '';
@@ -1264,7 +1162,7 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
     const debtSummary=Object.entries(labels).filter(([key])=>Number(debt[key]||0)>0)
       .map(([key,label])=>'<div class="update-stat"><b>'+esc(debt[key])+'</b><span>'+esc(label)+'</span></div>').join('');
     const counts=[['Fabricantes',run.manufacturers??state.manifest?.counts?.manufacturers??state.data?.manufacturers?.length??0],['Mayoristas',run.distributors??state.manifest?.counts?.distributors??state.data?.distributors?.length??0],['Integradores',run.integrators??state.manifest?.counts?.integrators??state.data?.integrators?.length??0],['Clientes',run.clients??((state.manifest?.counts?.clients_public??state.data?.clients_public?.length??0)+(state.manifest?.counts?.clients_private??state.data?.clients_private?.length??0))],['Tendencias',run.trends??state.manifest?.counts?.trends??state.data?.trends?.length??0],['Arquitecturas',run.architectures??state.manifest?.counts?.architectures??state.data?.architectures?.length??0]];
-    body.innerHTML=`<p class="update-note">Los huecos son tareas de investigación y validación, no equivalen a casillas vacías. Un campo puede originar varias tareas. Integridad 100/100 no significa cobertura completa. ${esc(gapGoalLabel(run.research_gaps))}</p><div class="update-hero">${debtSummary}<div class="update-stat primary"><b>${esc(status)}</b><span>Última publicación: ${esc(localDateTime(finished))} · ${esc(ageText(finished))} · ciclo ${esc(updateProfileLabel(run.profile))}</span></div><div class="update-stat"><b>${esc(run.sources??meta.source_count??0)}</b><span>fuentes / familias activas</span></div><div class="update-stat"><b>${esc(run.traceable_fields??'Por investigar')}</b><span>campos trazables publicados</span></div><div class="update-stat"><b>${esc(run.research_gaps??'Por investigar')}</b><span>huecos que el motor volverá a investigar</span></div></div><div class="update-cycles"><div class="update-cycle"><b>DIARIA · incremental</b><strong>05:17 UTC · lunes a viernes</strong><span>Ciclo programado de lunes a viernes. Busca cambios recientes, nuevas relaciones, señales, empleo, casos y evidencias que puedan modificar confianza.</span></div><div class="update-cycle"><b>SEMANAL · profunda</b><strong>Domingo, lunes, miércoles y viernes · 22:29 UTC</strong><span>Investigación profunda programada cuatro noches por semana. Amplía partner locators, webs de integradores, mayoristas, clientes públicos/privados, contratación, certificaciones, servicios, casos, portales de empleo y fuentes de mercado.</span></div><div class="update-cycle"><b>MENSUAL · exhaustiva</b><strong>Día 1 de cada mes · 03:41 UTC</strong><span>Revisa long-tail, huecos persistentes, nuevas entidades, tendencias, arquitecturas, evidencias envejecidas y cobertura general.</span></div></div><div class="update-scope"><div><b>Qué datos pueden cambiar</b><span>Fabricante↔integrador, fabricante↔mayorista, fabricantes de cada integrador, servicios, especializaciones, verticales, casos, certificaciones, empleo, competidores, métricas y actores de tendencias, encaje de arquitecturas, fuentes, fechas y confianza.</span></div><div><b>Cómo comprobarlo</b><span>Este botón muestra la última publicación y el tipo de ciclo. En GitHub → Actions puedes verificar research-daily, research-weekly y research-monthly y comprobar si finalizaron correctamente.</span></div><div><b>Qué ocurre con una celda vacía</b><span>No se da por buena: entra en la cola de investigación y genera nuevas rutas de búsqueda. Si aparece una señal débil puede publicarse en rojo; si se corrobora, la confianza puede subir a amarillo o verde.</span></div><div><b>Qué ocurre con evidencia antigua</b><span>El motor conserva fecha y vigencia, vuelve a sondear la relación y puede mantener, degradar o elevar su confianza según la nueva evidencia encontrada.</span></div></div><div class="update-note">Los horarios indicados son UTC, que GitHub Actions utiliza para los cron programados; la hora en España cambia entre invierno y verano. El resultado de cada ejecución se debe consultar en GitHub Actions. La automatización actualiza inteligencia pública y trazabilidad; no genera salidas prescriptivas.</div><div class="update-scope">${counts.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)} entidades en la fotografía publicada</span></div>`).join('')}</div>`;
+    body.innerHTML=`<p class="update-note">Los huecos son tareas de investigación y validación, no equivalen a casillas vacías. Un campo puede originar varias tareas. Integridad 100/100 no significa cobertura completa. ${esc(gapGoalLabel(run.research_gaps))}</p><div class="update-hero">${debtSummary}<div class="update-stat primary"><b>${esc(status)}</b><span>Última publicación: ${esc(localDateTime(finished))} · ${esc(ageText(finished))} · ciclo ${esc(updateProfileLabel(run.profile))}</span></div><div class="update-stat"><b>${esc(run.sources??meta.source_count??0)}</b><span>fuentes / familias activas</span></div><div class="update-stat"><b>${esc(run.traceable_fields??'Por investigar')}</b><span>campos trazables publicados</span></div><div class="update-stat"><b>${esc(run.research_gaps??'Por investigar')}</b><span>huecos que el motor volverá a investigar</span></div></div><div class="update-cycles"><div class="update-cycle"><b>DIARIA · incremental</b><strong>05:17 UTC · lunes a viernes</strong><span>Ciclo programado de lunes a viernes. Busca cambios recientes, nuevas relaciones, señales, empleo, casos y evidencias que puedan modificar confianza.</span></div><div class="update-cycle"><b>SEMANAL · profunda</b><strong>Domingo, lunes, miércoles y viernes · 22:29 UTC</strong><span>Investigación profunda programada cuatro noches por semana. Amplía partner locators, webs de integradores, mayoristas, clientes públicos/privados, contratación, certificaciones, servicios, casos, portales de empleo y fuentes de mercado.</span></div><div class="update-cycle"><b>MENSUAL · exhaustiva</b><strong>Día 1 de cada mes · 03:41 UTC</strong><span>Revisa long-tail, huecos persistentes, nuevas entidades, tendencias, arquitecturas, evidencias envejecidas y cobertura general.</span></div></div><div class="update-scope"><div><b>Qué datos pueden cambiar</b><span>Fabricante↔integrador, fabricante↔mayorista, fabricantes de cada integrador, servicios, especializaciones, verticales, casos, certificaciones, empleo, competidores, métricas y actores de tendencias, encaje de arquitecturas, fuentes, fechas y confianza.</span></div><div><b>Cómo comprobarlo</b><span>Este botón muestra la última publicación y el tipo de ciclo. En GitHub → Actions puedes verificar research-daily, research-weekly y research-monthly y comprobar si finalizaron correctamente.</span></div><div><b>Qué ocurre con una celda vacía</b><span>No se da por buena: se mantiene en la cola interna de investigación. Las señales débiles no se publican; sólo aparece el valor cuando existe evidencia actual y específica.</span></div><div><b>Qué ocurre con evidencia antigua</b><span>El motor conserva fecha y vigencia, vuelve a sondear la relación y puede mantener, degradar o elevar su confianza según la nueva evidencia encontrada.</span></div></div><div class="update-note">Los horarios indicados son UTC, que GitHub Actions utiliza para los cron programados; la hora en España cambia entre invierno y verano. El resultado de cada ejecución se debe consultar en GitHub Actions. La automatización actualiza inteligencia pública y trazabilidad; no genera salidas prescriptivas.</div><div class="update-scope">${counts.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)} entidades en la fotografía publicada</span></div>`).join('')}</div>`;
     renderScheduledHealth();
   }
 

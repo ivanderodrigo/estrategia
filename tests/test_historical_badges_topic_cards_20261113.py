@@ -6,12 +6,13 @@ from engine.verified_research import apply_verified_research
 ROOT=Path(__file__).resolve().parents[1]
 
 class HistoryTrendArchitectureRegression(unittest.TestCase):
-    def test_frontend_attaches_exact_source_to_badge(self):
+    def test_frontend_never_promotes_historical_candidates_to_verified_badges(self):
         js=(ROOT/"assets/app/intelligence.js").read_text(encoding="utf-8")
-        self.assertIn("state.historicalVerifiedRecords=new Map",js)
-        self.assertIn("item.evidence.push(ev)",js)
-        self.assertIn("historicalKey(e.item_value)===historicalKey(h.value)",js)
-        self.assertIn("if(section==='manufacturers'&&fieldId==='competitors')",js)
+        self.assertNotIn("SHOW_UNACCREDITED_RESEARCH",js)
+        self.assertNotIn("historicalVerifiedRecords",js)
+        self.assertNotIn("item.evidence.push(ev)",js)
+        self.assertNotIn("fetch('data/public/historical/current/'+section",js)
+        self.assertIn("state.data[section]=hydrateEvidence(payload.rows||[],payload.evidence||{})",js)
 
     def test_feed_only_news_not_duplicated_as_empty_claim(self):
         js=(ROOT/"assets/app/intelligence.js").read_text(encoding="utf-8")

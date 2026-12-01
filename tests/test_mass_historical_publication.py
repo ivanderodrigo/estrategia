@@ -66,13 +66,12 @@ class HistoricalPublicationTests(unittest.TestCase):
         self.assertEqual(summary["unique_urls"], 0)
         self.assertEqual(json.loads(files["data/public/historical/current/architectures.json"])["entities"], {})
 
-    def test_frontend_displays_explicit_not_accredited_history_label(self):
+    def test_frontend_does_not_load_or_display_unaccredited_history(self):
         js=(ROOT / "assets/app/intelligence.js").read_text(encoding="utf-8")
         self.assertIn("sourceArchaeology(field,item)", js)
-        self.assertIn("Las referencias históricas no acreditan por sí solas.", js)
-        self.assertIn("relación acreditada mediante otra fuente actual", js)
-        self.assertIn("HISTORICAL_LEADS_NOT_ACCREDITED", js)
-        self.assertIn("const archaeology=sourceArchaeology(field,item)", js)
+        self.assertNotIn("HISTORICAL_LEADS_NOT_ACCREDITED", js)
+        self.assertNotIn("fetch('data/public/historical/current/'+section", js)
+        self.assertIn("Las pistas históricas quedan en investigación interna", js)
 
 
 if __name__ == "__main__":

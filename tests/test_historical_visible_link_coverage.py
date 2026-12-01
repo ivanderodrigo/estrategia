@@ -46,7 +46,8 @@ class HistoricalVisibleLinkCoverage(unittest.TestCase):
                                  for item in modern_soc['fields']['vendors']['items']))
         self.assertTrue(any(c['value'] == 'Anomali' and c['urls'] for c in sources))
         frontend = (ROOT / 'assets/app/intelligence.js').read_text(encoding='utf-8')
-        self.assertIn('const SHOW_UNACCREDITED_RESEARCH=false;', frontend)
+        self.assertNotIn('SHOW_UNACCREDITED_RESEARCH', frontend)
+        self.assertNotIn("fetch('data/public/historical/current/'+section", frontend)
 
     def test_audit_explicitly_separates_urls_from_accreditation(self):
         result = evaluate()

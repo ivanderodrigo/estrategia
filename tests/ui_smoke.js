@@ -6,7 +6,7 @@ const css = fs.readFileSync('assets/app/intelligence.css', 'utf8');
 
 for (const token of [
   'data/public/manifest.json', 'ensureSection', 'ensureViewData', 'clients_public',
-  'clients_private', 'reorderColumn', 'columnChooser', 'currentColumnWidth', 'App v6.5.0',
+  'clients_private', 'reorderColumn', 'columnChooser', 'currentColumnWidth', 'App v6.5.1',
   'atomic-evidence-missing', 'Sin fuente actual acreditada para esta afirmación',
   'analysisPanel', 'WestconFilters.apply', 'sessionStorage', 'savedFilters',
   'openFilteredReport', 'WestconReports.build', 'generateFilteredCsv', 'window.print',
@@ -36,7 +36,7 @@ if (js.includes('data-col-toggle data-view=')) throw new Error('column chooser c
 if (!js.includes('data-view="${esc(view)}" data-col-toggle="${esc(c.id)}"')) throw new Error('column chooser does not expose the selected column id');
 
 const html = fs.readFileSync('index.html', 'utf8');
-if (!html.includes('assets/app/intelligence.js?v=20261130-tender-history'))
+if (!html.includes('assets/app/intelligence.js?v=20261201-public-boundary-r1'))
   throw new Error('the corrected status script must bust the published cache');
 if (!html.includes('assets/app/vendor-hygiene.js?v=20261127-v2'))
   throw new Error('published app does not load vendor hygiene guard');
@@ -49,23 +49,16 @@ for (const label of ['Fabricantes','Mayoristas','Integradores','Clientes','Tende
   if (!html.includes('>'+label+'</button>')) throw new Error('missing primary observatory area: '+label);
 }
 
-// Non-accredited historical lineage must remain hidden from the public UI.
+// Historic candidates remain usable by the server research jobs, but neither
+// the browser nor the Pages artifact may load or promote them.
 for (const token of [
-  'function identityWithHistoricalContext(row,context)',
-  'const SHOW_UNACCREDITED_RESEARCH=false;',
-  'if(SHOW_UNACCREDITED_RESEARCH) try {',
-  'traceable(identityWithHistoricalContext(row,context)',
-]) if (!js.includes(token)) throw new Error('historical title lineage regression: '+token);
-
-// The deploy must hydrate additional Git-history source leads in the same
-// blue field trace, without crediting an archived URL as current proof.
-for (const token of [
-  "git_'+section+'.json",
-  "GIT_HISTORICAL_LEADS_NOT_ACCREDITED",
-  "historicalEntities[key]||{},archiveEntities[key]||{}",
-  "state.historicalSections[section]=historicalEntities",
-  "_historical:row._historical?.__identity__||[]"
-]) if(!js.includes(token)) throw new Error("archived evidence UI missing: "+token);
+  'SHOW_UNACCREDITED_RESEARCH',
+  "fetch('data/public/historical/current/'+section",
+  'GIT_HISTORICAL_LEADS_NOT_ACCREDITED',
+  'state.historicalVerifiedRecords=new Map',
+]) if(js.includes(token)) throw new Error('unaccredited research reached browser: '+token);
+if(!js.includes('state.data[section]=hydrateEvidence(payload.rows||[],payload.evidence||{})'))
+  throw new Error('browser must hydrate preverified public projection');
 
 // Layered SASE/SSE architecture fits show only certified capabilities.
 for(const token of [

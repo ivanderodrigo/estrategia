@@ -115,3 +115,21 @@ contadores de valores visibles, valores ocultos y fichas ocultas. La regla es
 **fail-closed**: no tener prueba significa no aparecer, no sólo verse en rojo.
 Esta separación es de *visualización*, no un control de confidencialidad del
 repositorio GitHub público.
+
+## Frontera física del despliegue Pages (01-12-2026)
+
+Además del filtro por afirmación, `scripts/build_pages_artifact.py` construye
+el sitio desde una **lista positiva de archivos**, no copiando todo
+`data/public`. La aplicación recibe las siete proyecciones verificadas, los
+informes públicos y sólo dos agregados históricos (`summary.json` y
+`verification_status.json`). Los JSON/CSV de candidatos, colas, enlaces
+históricos, comprobaciones individuales, ejemplos descartados y resultados de
+contraste permanecen disponibles para los workflows, pero **no se empaquetan
+en el sitio web**. El informe de revisión de fuentes se publica sin
+`live_claim_review.review_examples`; sus contadores por área se conservan.
+
+La validación de Pages comprueba esta frontera en cada despliegue. Ningún
+resultado sin prueba se hace visible por el mero hecho de conocer su URL
+histórica o de haber recibido HTTP 200. Al ser público el repositorio, esta
+frontera impide exposición desde GitHub Pages; no convierte el repositorio en
+un almacén privado ni debe utilizarse para guardar información confidencial.
