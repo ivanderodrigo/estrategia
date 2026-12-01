@@ -57,6 +57,13 @@ class PagesPublicationBoundaryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must be empty"):
             build(self.output)
 
+    def test_standard_site_directory_inside_checkout_is_allowed(self):
+        # GitHub Actions runs the build in <checkout>/_site, not /tmp.
+        with TemporaryDirectory(prefix="pages-checkout-", dir=ROOT) as folder:
+            output = Path(folder) / "_site"
+            build(output)
+            self.assertTrue((output / "data/public/manifest.json").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

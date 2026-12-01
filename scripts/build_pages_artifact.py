@@ -35,8 +35,10 @@ def build(destination: Path, *, source: Path = ROOT) -> dict[str, int]:
     source = source.resolve()
     if destination.exists() and any(destination.iterdir()):
         raise ValueError(f"Destination must be empty to prevent stale unverified files: {destination}")
-    protected = (source, source / "data", source / "assets/app", source / "config")
-    if any(destination == path or path in destination.parents for path in protected):
+    protected = (source / "data", source / "assets/app", source / "config")
+    if destination == source or any(
+        destination == path or path in destination.parents for path in protected
+    ):
         raise ValueError("Destination cannot replace research data or source assets")
 
     def copy(relative: str) -> None:
