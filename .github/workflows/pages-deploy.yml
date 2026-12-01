@@ -67,6 +67,7 @@ jobs:
           python scripts/validate_active_portfolio_public.py
           python scripts/audit_competitor_portfolio_separation.py
           python scripts/audit_full_visible_source_coverage.py
+          python -m unittest discover -s tests -p 'test_pages_publication_boundary.py' -v
           # The live evidence registries can legitimately advance before the
           # next canonical snapshot is integrated. They are verified in the
           # canonical research/integration jobs, not in this read-only deploy.
@@ -84,16 +85,12 @@ jobs:
           node tests/filter_builder_v410.js
       - name: Build immutable site from checked-out main
         run: |
-          mkdir -p _site/assets/app _site/data/public _site/config/current
-          cp index.html 404.html memoria-historica.html _site/
-          cp assets/favicon.svg _site/assets/
-          cp -R assets/app/. _site/assets/app/
-          cp -R data/public/. _site/data/public/
-          cp config/current/non_vendor_labels.json _site/config/current/
-          [ -f CNAME ] && cp CNAME _site/CNAME || true
+          python scripts/build_pages_artifact.py --destination _site
           echo "Publishing commit $(git rev-parse HEAD)"
           test -s _site/data/public/manifest.json
           test -s _site/config/current/non_vendor_labels.json
+          test ! -e _site/data/public/historical/current/pending_review_queue.json
+          test ! -e _site/data/public/historical/current/source_checks.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
