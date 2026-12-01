@@ -265,12 +265,14 @@
       "name": "SSE",
       "description": "Acceso seguro a internet y aplicaciones",
       "nodes": [
+        "sse",
+        "laptop",
+        "home",
         "mobile",
         "internet",
         "cloud",
-        "hq",
-        "router",
-        "wan"
+        "ztna",
+        "app"
       ],
       "offers": [
         {
@@ -313,9 +315,11 @@
       "name": "LAN y campus",
       "description": "Conectividad dentro de la sede",
       "nodes": [
-        "hq",
+        "ap",
+        "branchap",
         "switch",
-        "branch"
+        "access",
+        "core"
       ],
       "offers": [
         {
@@ -340,6 +344,11 @@
           "features": [
             "Guest Wi-Fi",
             "Captive Portal"
+          ],
+          "nodes": [
+            "ap",
+            "branchap",
+            "mobile"
           ]
         }
       ],
@@ -349,10 +358,10 @@
       "name": "WAN y transporte",
       "description": "Interconexión de sedes y centros de datos",
       "nodes": [
-        "branch",
+        "sdwan",
         "router",
         "wan",
-        "dc"
+        "access"
       ],
       "offers": [
         {
@@ -360,6 +369,11 @@
           "features": [
             "Wireless WAN",
             "Private 5G"
+          ],
+          "nodes": [
+            "cell",
+            "internet",
+            "access"
           ]
         },
         {
@@ -369,8 +383,8 @@
             "DCI"
           ],
           "nodes": [
-            "router",
             "wan",
+            "router",
             "dc"
           ]
         },
@@ -379,6 +393,11 @@
           "features": [
             "IP/MPLS",
             "Segment Routing"
+          ],
+          "nodes": [
+            "router",
+            "wan",
+            "dc"
           ]
         },
         {
@@ -401,9 +420,8 @@
       "name": "Firewall y SASE",
       "description": "Inspección en el perímetro",
       "nodes": [
-        "wan",
         "firewall",
-        "dc",
+        "sdwan",
         "internet"
       ],
       "offers": [
@@ -434,7 +452,7 @@
           ],
           "nodes": [
             "firewall",
-            "dc"
+            "soc"
           ]
         }
       ],
@@ -444,10 +462,10 @@
       "name": "Seguridad de aplicaciones",
       "description": "Protección y entrega de aplicaciones",
       "nodes": [
-        "internet",
-        "firewall",
-        "dc",
-        "server"
+        "waf",
+        "app",
+        "vpc",
+        "workload"
       ],
       "offers": [
         {
@@ -470,6 +488,11 @@
           "features": [
             "API Discovery",
             "Runtime API Protection"
+          ],
+          "nodes": [
+            "app",
+            "workload",
+            "waf"
           ]
         },
         {
@@ -479,8 +502,9 @@
             "Software Composition Analysis"
           ],
           "nodes": [
-            "server",
-            "cloud"
+            "ci",
+            "app",
+            "workload"
           ]
         }
       ],
@@ -490,10 +514,11 @@
       "name": "Identidad y acceso",
       "description": "Autenticación de usuarios y protección de credenciales",
       "nodes": [
-        "mobile",
-        "internet",
+        "idp",
+        "home",
+        "sse",
         "cloud",
-        "hq"
+        "app"
       ],
       "offers": [
         {
@@ -519,9 +544,10 @@
             "Secrets Management"
           ],
           "nodes": [
-            "mobile",
-            "internet",
-            "cloud"
+            "idp",
+            "laptop",
+            "home",
+            "ci"
           ]
         }
       ],
@@ -531,9 +557,10 @@
       "name": "Endpoint y movilidad",
       "description": "Protección y gestión de dispositivos",
       "nodes": [
-        "mobile",
+        "laptop",
         "hq",
-        "branch",
+        "mobile",
+        "home",
         "server"
       ],
       "offers": [
@@ -549,6 +576,12 @@
           "features": [
             "UEM",
             "Patch Management"
+          ],
+          "nodes": [
+            "mdm",
+            "mobile",
+            "laptop",
+            "hq"
           ]
         },
         {
@@ -558,9 +591,10 @@
             "Secure Browser"
           ],
           "nodes": [
-            "mobile",
+            "home",
+            "laptop",
             "internet",
-            "cloud"
+            "sse"
           ]
         }
       ],
@@ -570,10 +604,11 @@
       "name": "SOC y visibilidad",
       "description": "Detección, investigación y respuesta",
       "nodes": [
-        "switch",
-        "wan",
+        "soc",
+        "firewall",
         "dc",
-        "server"
+        "server",
+        "workload"
       ],
       "offers": [
         {
@@ -581,6 +616,11 @@
           "features": [
             "NDR",
             "XDR"
+          ],
+          "nodes": [
+            "core",
+            "dc",
+            "soc"
           ]
         },
         {
@@ -588,6 +628,9 @@
           "features": [
             "Threat Intelligence",
             "SIEM/SOAR"
+          ],
+          "nodes": [
+            "soc"
           ]
         },
         {
@@ -595,6 +638,9 @@
           "features": [
             "MDR",
             "SOC 24x7"
+          ],
+          "nodes": [
+            "soc"
           ]
         },
         {
@@ -611,9 +657,10 @@
             "DDoS Protection"
           ],
           "nodes": [
-            "router",
             "wan",
-            "firewall"
+            "router",
+            "internet",
+            "soc"
           ]
         }
       ],
@@ -624,9 +671,8 @@
       "description": "Protección de la información en tránsito y en reposo",
       "nodes": [
         "storage",
-        "server",
-        "dc",
-        "wan"
+        "db",
+        "backup"
       ],
       "offers": [
         {
@@ -637,10 +683,10 @@
             "Confidential Computing"
           ],
           "nodes": [
-            "dc",
-            "server",
+            "db",
             "storage",
-            "cloud"
+            "workload",
+            "server"
           ]
         },
         {
@@ -662,9 +708,9 @@
             "Email Security"
           ],
           "nodes": [
+            "cloud",
             "mobile",
-            "internet",
-            "cloud"
+            "laptop"
           ]
         }
       ],
@@ -674,11 +720,9 @@
       "name": "Cloud y datacenter",
       "description": "Cómputo, almacenamiento e infraestructura",
       "nodes": [
-        "cloud",
-        "internet",
-        "dc",
-        "server",
-        "storage"
+        "vpc",
+        "workload",
+        "backup"
       ],
       "offers": [
         {
@@ -702,6 +746,11 @@
           "features": [
             "High Availability",
             "Fault Tolerant Computing"
+          ],
+          "nodes": [
+            "server",
+            "dc",
+            "app"
           ]
         }
       ],
@@ -711,10 +760,10 @@
       "name": "Exposición y activos",
       "description": "Inventario y evaluación de exposición",
       "nodes": [
-        "branch",
-        "switch",
-        "dc",
-        "server"
+        "soc",
+        "server",
+        "laptop",
+        "access"
       ],
       "offers": [
         {
@@ -724,8 +773,10 @@
             "OT Security"
           ],
           "nodes": [
-            "branch",
-            "switch"
+            "plc",
+            "ot",
+            "access",
+            "soc"
           ]
         },
         {
@@ -735,8 +786,8 @@
             "Adversarial Exposure Validation"
           ],
           "nodes": [
-            "hq",
-            "dc",
+            "soc",
+            "laptop",
             "server"
           ]
         },
@@ -745,6 +796,11 @@
           "features": [
             "Exposure Management",
             "Attack Path Management"
+          ],
+          "nodes": [
+            "idp",
+            "server",
+            "vpc"
           ]
         }
       ],
@@ -754,10 +810,11 @@
       "name": "DNS, DHCP e IPAM",
       "description": "Servicios de direccionamiento y resolución",
       "nodes": [
-        "hq",
+        "dns",
         "switch",
+        "core",
         "dc",
-        "server"
+        "access"
       ],
       "offers": [
         {
@@ -775,8 +832,9 @@
       "name": "Comunicaciones",
       "description": "Voz y colaboración entre sedes",
       "nodes": [
-        "hq",
-        "router",
+        "voice",
+        "switch",
+        "core",
         "wan",
         "branch"
       ],
@@ -786,6 +844,11 @@
           "features": [
             "SBC",
             "Teams Phone"
+          ],
+          "nodes": [
+            "voice",
+            "router",
+            "wan"
           ]
         },
         {
@@ -802,8 +865,7 @@
       "name": "Automatización",
       "description": "Automatización de procesos de negocio",
       "nodes": [
-        "hq",
-        "internet",
+        "app",
         "cloud",
         "server"
       ],
