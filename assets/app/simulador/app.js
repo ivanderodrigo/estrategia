@@ -74,6 +74,7 @@ async function start(){
    stage.value=String(phaseIndex);autoAdvance=false;
   }
   persist();catalog();render();
+  bringScene();
   $('placementStatus').textContent='Logo de '+offers.get(id).brand.name+' añadido en '+anchorLabels(binding(id,sid))+'.';
  }
  function anchorLabels(route){return route.anchors.map(id=>nodes.find(n=>n.id===id).label).join(' · ');}
@@ -122,19 +123,46 @@ async function start(){
  }
  for(const s of [...scenarios].sort((a,b)=>a.name.localeCompare(b.name,'es')))flow.add(new Option(s.name,s.id));
  for(const z of zones)zone.add(new Option(z.name,z.id));
+ const panel=map.closest('.panel'),catalogPanel=$('sideCatalog'),head=panel.querySelector('.scene-head');
+ function toggleCatalog(open){
+  catalogPanel.classList.toggle('catalog-open',open);
+  $('openCatalog').setAttribute('aria-expanded',String(open));
+ }
+ $('openCatalog').onclick=()=>{toggleCatalog(!catalogPanel.classList.contains('catalog-open'));if(catalogPanel.classList.contains('catalog-open'))$('query').focus({preventScroll:true});};
+ $('closeCatalog').onclick=()=>{toggleCatalog(false);$('openCatalog').focus();};
+ function expand(on){
+  panel.classList.toggle('expanded-scene',on);document.body.classList.toggle('scene-mode',on);
+  $('expandScene').setAttribute('aria-pressed',String(on));$('expandScene').textContent=on?'Reducir':'Ampliar';
+ }
+ $('expandScene').onclick=()=>expand(!panel.classList.contains('expanded-scene'));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(catalogPanel.classList.contains('catalog-open'))toggleCatalog(false);else expand(false);}});
  function zoom(){
   const z=zones.find(z=>z.id===zone.value);
-  map.setAttribute('viewBox',z?[z.x-4,z.y-4,374,312].join(' '):mapView);
-  map.classList.toggle('zoomed',!!z);
+  const phase=scenarios.find(item=>item.id===flow.value)?.phases[phaseIndex];
+  let view=mapView;
+  if(z)view=[z.x-5,z.y-5,376,314].join(' ');
+  else if(phase&&!zone.value){
+   const activeNodes=nodes.filter(n=>phase.path.includes(n.id));
+   const xs=activeNodes.map(n=>n.x),ys=activeNodes.map(n=>n.y);
+   const left=Math.min(...xs)-78,top=Math.min(...ys)-54;
+   view=[left,top,Math.max(...xs)+78-left,Math.max(...ys)+64-top].join(' ');
+  }
+  map.setAttribute('viewBox',view);
  }
  zone.onchange=zoom;
- flow.onchange=()=>{
+ function bringScene(){
+  toggleCatalog(false);$('settings').open=false;
+  const r=head.getBoundingClientRect();
+  if(r.top<0||r.top>innerHeight*.28)head.scrollIntoView({block:'start'});
+ }
+ $('refit').onclick=()=>{zone.value='';zoom();bringScene();};
+ flow.onchange=e=>{
   $('placementStatus').textContent='';
   autoAdvance=false;phaseIndex=0;selected=null;node=null;zone.value='';zoom();
   const scenario=scenarios.find(s=>s.id===flow.value);
   stage.replaceChildren();
   scenario?.phases.forEach((p,i)=>stage.add(new Option((i+1)+' · '+p.name,String(i))));
-  persist();catalog();render();
+  persist();catalog();render();if(e?.isTrusted)bringScene();
  };
  $('playPhases').onclick=()=>{
   autoAdvance=!autoAdvance;
@@ -247,7 +275,7 @@ async function start(){
  function inspectNode(id){node=id;selected=null;render();showContext();}
  function reveal(id,sid){
   const badge=[...map.querySelectorAll('.vendor-badge')].find(el=>el.dataset.case===sid&&el.dataset.offer===id);
-  badge?.scrollIntoView({block:'center',inline:'center'});badge?.focus({preventScroll:true});
+  bringScene();badge?.focus({preventScroll:true});
  }
  function drawLogos(phase){
   map.querySelector('.brands')?.remove();
@@ -313,7 +341,7 @@ async function start(){
    const dest=steps.get(edgeKey(from,to)),on=scenario?!!dest:ids.has(from)&&ids.has(to);
    const motion=el.querySelector('animateMotion');motion.setAttribute('keyPoints',dest===from?'1;0':'0;1');motion.setAttribute('keyTimes','0;1');motion.setAttribute('calcMode','linear');el.classList.toggle('on',on);el.classList.toggle('muted-link',!!ids.size&&!on);el.querySelector('circle').style.display=running&&!phase&&(!ids.size||on)?'':'none';});
   drawPacket(map,phase?.path,running);
-  drawLogos(phase);
+  zoom();drawLogos(phase);
   renderPicker();
   traffic.setAttribute('aria-pressed',String(running));
   running?map.unpauseAnimations():map.pauseAnimations();
