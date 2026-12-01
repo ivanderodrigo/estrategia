@@ -57,6 +57,11 @@ class PagesPublicationBoundaryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must be empty"):
             build(self.output)
 
+    def test_artifact_builder_updates_trigger_pages_deployment(self):
+        workflow = (ROOT / ".github/workflows/pages-deploy.yml").read_text(encoding="utf-8")
+        self.assertIn("- 'scripts/build_pages_artifact.py'", workflow)
+        self.assertIn("- 'tests/test_pages_publication_boundary.py'", workflow)
+
     def test_standard_site_directory_inside_checkout_is_allowed(self):
         # GitHub Actions runs the build in <checkout>/_site, not /tmp.
         with TemporaryDirectory(prefix="pages-checkout-", dir=ROOT) as folder:
