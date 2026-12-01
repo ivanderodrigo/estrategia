@@ -18,12 +18,29 @@ equipment.db='<path class="right" d="M-19-12h38v25c0 11-38 11-38 0z"/><ellipse c
 equipment.chip='<rect class="right" x="-15" y="-15" width="30" height="30" rx="2"/><path class="etch" d="M-9-21v6m9-6v6m9-6v6m-18 30v6m9-6v6m9-6v6M-21-9h6m-6 9h6m-6 9h6m30-18h6m-6 9h6m-6 9h6"/>';
 equipment.radio='<path class="etch" d="m-12 20 12-36 12 36m-19-10h14m-25-24q-8 9 0 17m36-17q8 9 0 17"/>';
 equipment.key='<circle class="top" cx="-9" cy="-6" r="12"/><path class="etch" d="m0 1 17 18 5-6m-11 0 5-6"/>';
-export function renderMap(svg,onNode){
- const byId=Object.fromEntries(nodes.map(n=>[n.id,n]));
- function path([a,b]){
-  const u=byId[a],v=byId[b],x=(u.x+v.x)/2;
-  return 'M'+u.x+' '+u.y+' C'+x+' '+u.y+' '+x+' '+v.y+' '+v.x+' '+v.y;
+const byId=Object.fromEntries(nodes.map(n=>[n.id,n]));
+function path(route){
+ const first=byId[route[0]],segments=['M'+first.x+' '+first.y];
+ for(let i=1;i<route.length;i++){
+  const u=byId[route[i-1]],v=byId[route[i]],x=(u.x+v.x)/2;
+  segments.push('C'+x+' '+u.y+' '+x+' '+v.y+' '+v.x+' '+v.y);
  }
+ return segments.join(' ');
+}
+export function drawPacket(svg,route,running){
+ svg.querySelector('.flow-packet')?.remove();
+ if(!route)return;
+ const ns='http://www.w3.org/2000/svg',packet=document.createElementNS(ns,'circle');
+ packet.setAttribute('class','flow-packet');packet.setAttribute('r',5);
+ svg.append(packet);
+ if(route.length===1||!running){
+  packet.setAttribute('cx',byId[route[0]].x);packet.setAttribute('cy',byId[route[0]].y);return;
+ }
+ const motion=document.createElementNS(ns,'animateMotion');
+ motion.setAttribute('path',path(route));motion.setAttribute('dur',Math.max(2,route.length*.8)+'s');
+ motion.setAttribute('repeatCount','indefinite');packet.append(motion);motion.beginElement();
+}
+export function renderMap(svg,onNode){
  svg.setAttribute('viewBox','0 0 1166 658');
  const panels=zones.map(z=>'<g class="zone '+z.tone+'"><rect x="'+z.x+'" y="'+z.y+'" width="366" height="304" rx="14"/><text x="'+(z.x+16)+'" y="'+(z.y+30)+'">'+z.name+'</text></g>').join('');
  svg.innerHTML='<title>Topología de red corporativa</title>'+panels+edges.map((e,i)=>'<g class="link" data-from="'+e[0]+'" data-to="'+e[1]+'"><path id="route'+i+'" d="'+path(e)+'"/><circle r="3"><animateMotion dur="'+(3+i%3)+'s" begin="-'+(i*.7)+'s" repeatCount="indefinite"><mpath href="#route'+i+'"/></animateMotion></circle></g>').join('')+nodes.map(n=>'<g class="node '+n.tone+'" transform="translate('+n.x+' '+n.y+')" data-id="'+n.id+'" tabindex="0" role="button" aria-label="'+n.label+'"><title>'+n.label+'</title><ellipse class="halo" cy="15" rx="47" ry="21"/><path class="pedestal" d="m-40 12 38-20 43 20-39 22z"/><g transform="translate(0 -6) scale(.8)">'+equipment[n.type]+'</g><text y="44">'+n.label+'</text></g>').join('');

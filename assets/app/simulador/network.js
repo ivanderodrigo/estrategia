@@ -1,3 +1,5 @@
+import {scenarios} from './scenarios.js';
+export {scenarios};
 // Coordinates are local to each zone (three columns by two rows).
 export const zones = [
  {id:'campus',name:'Campus central',tone:'mint',items:[
@@ -22,16 +24,6 @@ export const zones = [
 export const nodes=zones.flatMap(z=>z.items.map(([id,label,type],i)=>({
  id,label,type,tone:z.tone,zone:z.id,x:z.x+62+i%3*122,y:z.y+95+Math.floor(i/3)*125
 })));
-export const scenarios=[
- ['wifi','Wi-Fi corporativo → ERP','laptop ap switch core router wan firewall dc server app db'],
- ['saas','Teletrabajo → SaaS','home internet sse cloud'],
- ['private','Acceso ZTNA → ERP','mobile internet sse ztna app'],
- ['otflow','Planta OT → datacenter','plc ot access sdwan wan firewall dc server'],
- ['backupflow','Copia de seguridad en nube','storage dc firewall internet vpc backup'],
- ['failover','Sede → salida 5G','branch branchap access cell internet'],
- ['public','Internet → aplicación publicada','internet waf app db'],
- ['build','Despliegue de contenedores','ci vpc workload']
-].map(([id,name,path])=>({id,name,path:path.split(' ')}));
 const infrastructure=[
  'voice switch','hq switch','sdwan internet','core dns','dc dns','server storage','firewall waf',
  'mobile mdm','sse idp','idp cloud','firewall soc','vpc soc','access sdwan','internet cloud',
@@ -40,6 +32,6 @@ const infrastructure=[
 const links=new Map();
 export function edgeKey(a,b){return [a,b].sort().join('/');}
 function add(a,b){if(!links.has(edgeKey(a,b)))links.set(edgeKey(a,b),[a,b]);}
-for(const s of scenarios)s.path.slice(1).forEach((b,i)=>add(s.path[i],b));
+for(const s of scenarios)for(const {path} of s.phases)path.slice(1).forEach((b,i)=>add(path[i],b));
 for(const pair of infrastructure)add(...pair.split(' '));
 export const edges=[...links.values()];
