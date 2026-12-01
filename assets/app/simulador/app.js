@@ -55,23 +55,30 @@ async function start(){
  function routeEntries(){
   return pinned().filter(entry=>entry.sid===flow.value);
  }
- function applyCase(id,sid,fromDrop=false){
+ function bestPhase(route){
+  const scores=route.scenario.phases.map(p=>{
+   const hits=route.anchors.filter(id=>p.path.includes(id)).length;
+   return hits?hits*10+Number(p.plane==='Datos')*2+Number(p.path.length>1):-1;
+  });
+  return scores.indexOf(Math.max(...scores));
+ }
+ function applyCase(id,sid){
   if(!binding(id,sid)||!available(offers.get(id)))return;
   if(!assigned.has(sid))assigned.set(sid,new Set());
   assigned.get(sid).add(id);
   if(flow.value!==sid){flow.value=sid;flow.onchange();}
   selected=id;node=null;expanded=id;zone.value='';zoom();
-  if(fromDrop){
+  {
    const route=binding(id,sid);
-   phaseIndex=route.scenario.phases.findIndex(p=>p.path.some(n=>route.anchors.includes(n)));
+   phaseIndex=bestPhase(route);
    stage.value=String(phaseIndex);autoAdvance=false;
   }
   persist();catalog();render();
   $('placementStatus').textContent='Logo de '+offers.get(id).brand.name+' añadido en '+anchorLabels(binding(id,sid))+'.';
  }
  function anchorLabels(route){return route.anchors.map(id=>nodes.find(n=>n.id===id).label).join(' · ');}
- function removeCase(id){
-  assigned.get(flow.value)?.delete(id);
+ function removeCase(id,sid=flow.value){
+  assigned.get(sid)?.delete(id);
   if(selected===id)selected=null;
   persist();catalog();render();
   $('placementStatus').textContent='Logo de '+offers.get(id).brand.name+' retirado de este caso.';
@@ -100,8 +107,7 @@ async function start(){
    if(added){
     const locate=element('button','Ver logo en el tapiz','locate');
     locate.onclick=()=>{
-     zone.value=nodes.find(n=>n.id===route.anchors[0]).zone;zoom();
-     map.scrollIntoView({block:'center'});map.querySelector('.vendor-badge[data-case="'+flow.value+'"][data-anchor="'+route.anchors[0]+'"][aria-label="'+offer.brand.name+' · '+offer.family.name+'"]')?.focus({preventScroll:true});
+     applyCase(offer.id,flow.value);reveal(offer.id,flow.value);
     };
     card.append(locate);
    }
@@ -143,7 +149,7 @@ async function start(){
  function step(delta){phaseIndex+=delta;stage.value=String(phaseIndex);render();}
  $('prevPhase').onclick=()=>step(-1);
  $('nextPhase').onclick=()=>step(1);
- const persist=()=>{try{localStorage.setItem(storeKey,JSON.stringify({region:region.value,routeOffers:Object.fromEntries([...assigned].map(([sid,ids])=>[sid,[...ids]])),route:flow.value,layers:[...layers],placements:Object.fromEntries([...placements].map(([id,set])=>[id,[...set]])),running}));}catch{}};
+ const persist=()=>{try{localStorage.setItem(storeKey,JSON.stringify({region:region.value,routeOffers:Object.fromEntries([...assigned].map(([sid,ids])=>[sid,[...ids]])),route:flow.value,phaseIndex,layers:[...layers],placements:Object.fromEntries([...placements].map(([id,set])=>[id,[...set]])),running}));}catch{}};
  const showContext=()=>{if(ctx.getBoundingClientRect().bottom>innerHeight||ctx.getBoundingClientRect().top<0)ctx.scrollIntoView({block:'nearest'});};
  function select(id,scroll=true,anchor=null){
   if(!offers.has(id)||!available(offers.get(id)))return;
@@ -171,7 +177,7 @@ async function start(){
     b.title='Elegir caso de uso de '+o.brand.name;
     b.setAttribute('aria-expanded',String(expanded===o.id));
     bindOffer(b,o.id,null);box.append(b);
-    if(expanded===o.id){
+    if(expanded===o.id||q){
      box.open=true;
      const choices=element('div','','case-picker');
      choices.append(element('strong','Casos de uso de '+o.brand.name));
@@ -229,9 +235,8 @@ async function start(){
    reset();
    if(dropped){
     const sid=caseId??flow.value;
-    if(binding(id,sid)){applyCase(id,sid,true);
-     const anchor=binding(id,sid).anchors[0];
-     map.querySelector('.vendor-badge[data-case="'+sid+'"][data-anchor="'+anchor+'"]')?.scrollIntoView({block:"center",inline:"nearest"});}
+    if(binding(id,sid)){applyCase(id,sid);
+     reveal(id,sid);}
     else{expanded=id;catalog();render();}
    }
   };
@@ -240,7 +245,11 @@ async function start(){
   button.onclick=e=>{if(!suppressClick||e.detail===0){if(caseId)applyCase(id,caseId);else choose(id);}suppressClick=false;};
  }
  function inspectNode(id){node=id;selected=null;render();showContext();}
- function drawLogos(){
+ function reveal(id,sid){
+  const badge=[...map.querySelectorAll('.vendor-badge')].find(el=>el.dataset.case===sid&&el.dataset.offer===id);
+  badge?.scrollIntoView({block:'center',inline:'center'});badge?.focus({preventScroll:true});
+ }
+ function drawLogos(phase){
   map.querySelector('.brands')?.remove();
   const ns='http://www.w3.org/2000/svg';
   function svgEl(tag,attrs){
@@ -249,18 +258,27 @@ async function start(){
    return el;
   }
   const group=svgEl('g',{class:'brands'}),bins=new Map();
-  const entries=[...pinned(),...[...layers].map(id=>({offer:offers.get(id),anchors:placements.get(id)}))];
-  for(const {offer,anchors,sid} of entries){
-   for(const anchor of anchors){
-    if(!bins.has(anchor))bins.set(anchor,[]);
-    bins.get(anchor).push({offer,sid});
+  const entries=phase?routeEntries():[...pinned(),...[...layers].map(id=>({offer:offers.get(id),anchors:placements.get(id)}))];
+  for(const entry of entries){
+   for(const anchor of entry.anchors){
+    const viewing=phase??entry.scenario?.phases.find(p=>p.path.length>1&&p.path.includes(anchor));
+    const route=viewing?.path??[anchor],i=route.indexOf(anchor);
+    if(i===-1)continue;
+    const peer=route[i+1]??route[i-1];
+    const key=peer?edgeKey(anchor,peer):anchor;
+    if(!bins.has(key))bins.set(key,[]);
+    bins.get(key).push({...entry,anchor,peer});
    }
   }
-  for(const [anchor,items] of bins){
-   const n=nodes.find(n=>n.id===anchor);
-   items.forEach(({offer:o,sid},i)=>{
-    const col=i%3,row=Math.floor(i/3),x=n.x+(col-(Math.min(items.length,3)-1)/2)*33,y=n.y+11-row*18;
-    const badge=svgEl('g',{class:'vendor-badge','data-case':sid??'','data-anchor':anchor,transform:'translate('+x+' '+y+')',role:'button',tabindex:'0','aria-label':o.brand.name+' · '+o.family.name});
+  for(const items of bins.values()){
+   const first=items[0],wire=first.peer?map.querySelector('.link[data-from="'+first.anchor+'"][data-to="'+first.peer+'"] path,.link[data-from="'+first.peer+'"][data-to="'+first.anchor+'"] path'):null;
+   const length=wire?.getTotalLength();
+   items.sort((a,b)=>Number(a.anchor!==wire?.parentNode.dataset.from)-Number(b.anchor!==wire?.parentNode.dataset.from));
+   items.forEach(({offer:o,sid,anchor},i)=>{
+    const nodePoint=nodes.find(n=>n.id===anchor);
+    const fraction=items.length===1?(wire?.parentNode.dataset.from===anchor?0.28:0.72):(i+1)/(items.length+1);
+    const {x,y}=wire?wire.getPointAtLength(length*fraction):nodePoint;
+    const badge=svgEl('g',{class:'vendor-badge','data-offer':o.id,'data-case':sid??'','data-anchor':anchor,transform:'translate('+x+' '+y+')',role:'button',tabindex:'0','aria-label':o.brand.name+' · '+o.family.name});
     const title=svgEl('title',{});title.textContent=o.brand.name+' · '+(sid?binding(o.id,sid).scenario.name:o.family.name);
     badge.append(title,svgEl('rect',{x:-17,y:-9,width:34,height:17,rx:4}),svgEl('image',{href:o.brand.logo,x:-15,y:-8,width:30,height:14}));
     badge.onclick=()=>{if(sid){applyCase(o.id,sid);showContext();}else select(o.id,true,anchor);};badge.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();badge.onclick();}};
@@ -295,7 +313,7 @@ async function start(){
    const dest=steps.get(edgeKey(from,to)),on=scenario?!!dest:ids.has(from)&&ids.has(to);
    const motion=el.querySelector('animateMotion');motion.setAttribute('keyPoints',dest===from?'1;0':'0;1');motion.setAttribute('keyTimes','0;1');motion.setAttribute('calcMode','linear');el.classList.toggle('on',on);el.classList.toggle('muted-link',!!ids.size&&!on);el.querySelector('circle').style.display=running&&!phase&&(!ids.size||on)?'':'none';});
   drawPacket(map,phase?.path,running);
-  drawLogos();
+  drawLogos(phase);
   renderPicker();
   traffic.setAttribute('aria-pressed',String(running));
   running?map.unpauseAnimations():map.pauseAnimations();
@@ -303,8 +321,20 @@ async function start(){
   const count=map.querySelectorAll('.vendor-badge').length;
   $('activeCount').textContent=count+(count===1?' logo en el tapiz':' logos en el tapiz');
   const list=$('activeList');list.replaceChildren();
-  for(const id of active){const o=offers.get(id),b=element('button',o.family.name+' · '+o.brand.name);b.setAttribute('aria-pressed',String(id===selected));b.onclick=()=>{if(flow.value){selected=id;node=null;render();showContext();}else select(id);};list.append(b);}
-  document.querySelectorAll('.offer').forEach(b=>{b.classList.toggle('selected',b.dataset.offer===selected);b.setAttribute('aria-pressed',String(active.has(b.dataset.offer)));});
+  for(const {offer,sid,scenario} of pinned()){
+   const group=element('div','','pin-item'),pick=element('button',offer.brand.name+' · '+scenario.name),remove=element('button','×');
+   pick.setAttribute('aria-pressed',String(selected===offer.id&&flow.value===sid));
+   pick.onclick=()=>{applyCase(offer.id,sid);reveal(offer.id,sid);};
+   remove.setAttribute('aria-label','Quitar '+offer.brand.name+' de '+scenario.name);remove.onclick=()=>removeCase(offer.id,sid);
+   group.append(pick,remove);list.append(group);
+  }
+  for(const id of layers){
+   const o=offers.get(id),b=element('button',o.brand.name+' · Vista global');b.onclick=()=>select(id);list.append(b);
+  }
+  $('clearCase').disabled=!routeEntries().length;
+  $('clearAll').disabled=!pinned().length&&!layers.size;
+  if(!list.children.length)list.append(element('small','Aún no has añadido fabricantes.'));
+  document.querySelectorAll('button.offer').forEach(b=>{b.classList.toggle('selected',b.dataset.offer===selected);b.setAttribute('aria-pressed',String(active.has(b.dataset.offer)));});
   ctx.replaceChildren();
   if(scenario){
    ctx.append(element('div','RECORRIDO SIMULADO','eyebrow'),element('h3',scenario.name),element('p',phase.path.map(id=>nodes.find(n=>n.id===id).label).join(' → ')));
@@ -358,10 +388,21 @@ async function start(){
    const box=element('div','','nodeoffers');for(const o of offers.values()){if(!available(o)||!o.nodes.includes(node))continue;const b=element('button',o.family.name+' · '+o.brand.name);b.onclick=()=>{expanded=o.id;catalog();render();$('catalog').scrollIntoView({block:'nearest'});};box.append(b);}ctx.append(box);
   }else ctx.append(element('div','INSPECTOR','eyebrow'),element('h3','Activa una solución'),element('p','Abre un fabricante y elige su caso de uso. Puedes pulsar el caso o arrastrarlo al tapiz para situar sus logos en el recorrido.'));
  }
+ function clearPins(all){
+  if(all){
+   for(const {sid,offer} of pinned())assigned.get(sid).delete(offer.id);
+   layers.clear();placements.clear();flow.value='';flow.onchange();
+  }
+  else for(const {offer} of routeEntries())assigned.get(flow.value).delete(offer.id);
+  selected=null;node=null;selectedAnchor=null;persist();catalog();render();
+  $('placementStatus').textContent=all?'Tapiz limpio.':'Fabricantes retirados de este caso.';
+ }
+ $('clearAll').onclick=()=>clearPins(true);
+ $('clearCase').onclick=()=>clearPins(false);
  renderMap(map,inspectNode);
  region.onchange=()=>{$('placementStatus').textContent='';for(const id of layers)if(!available(offers.get(id))){layers.delete(id);placements.delete(id);}if(!layers.has(selected)){selected=[...layers].at(-1);selectedAnchor=placements.get(selected)?.values().next().value;}catalog();render();persist();};
  $('query').oninput=()=>{catalog();render();};
  traffic.onclick=()=>{running=!running;persist();render();};
- if(scenarios.some(s=>s.id===saved.route)||(!('route' in saved)&&!layers.size)){flow.value=saved.route??'guest';flow.onchange();}else{catalog();render();}
+ if(scenarios.some(s=>s.id===saved.route)||(!('route' in saved)&&!layers.size)){flow.value=saved.route??'guest';flow.onchange();const scenario=scenarios.find(s=>s.id===flow.value);if(scenario?.phases[saved.phaseIndex]){phaseIndex=saved.phaseIndex;stage.value=String(phaseIndex);persist();render();}}else{catalog();render();}
 }
 start().catch(()=>{$('context').textContent='No se ha podido cargar el simulador. Recarga la página para volver a intentarlo.';});
