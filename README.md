@@ -149,6 +149,8 @@ La documentación Westcon histórica sigue siendo únicamente memoria de investi
 
 La acreditación distingue tres clases: (1) fuentes públicas actuales para hechos externos; (2) documentación/reglas Westcon **vigentes y atómicas** para hechos que Westcon conoce de primera mano sobre su propio portfolio, capacidades y servicios; y (3) histórico/PPT antiguos como pistas `RESEARCH_SEED` no acreditativas. La presentación corporativa FY2027 suministrada al proyecto documenta el portfolio de España. Para Portugal se aplica la regla operativa vigente aportada al proyecto: **mismo portfolio de España + Check Point**.
 
+La copia visual de la [presentación corporativa en la app Presentaciones](https://ivanderodrigo.github.io/presentaciones/) permite abrir directamente cada diapositiva FY2027 que respalda un dato propio de Westcon (portfolio/capacidades, con identidad de página y revisión de GitHub). Es una **fuente corporativa de primera parte aportada al proyecto**, no una confirmación pública independiente de market share, relaciones de terceros, despliegues en clientes o prestaciones ajenas. Las páginas 45 y 47, retiradas de la biblioteca pública, no reciben enlaces fabricados; tampoco se acreditan con ellas Juniper ni Ruckus como portfolio vigente.
+
 La UI presenta cada etiqueta multi-valor como una unidad separada y pulsable para evitar solapes de valor, confianza, estado e icono de trazabilidad.
 
 
