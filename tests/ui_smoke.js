@@ -6,7 +6,7 @@ const css = fs.readFileSync('assets/app/intelligence.css', 'utf8');
 
 for (const token of [
   'data/public/manifest.json', 'ensureSection', 'ensureViewData', 'clients_public',
-  'clients_private', 'reorderColumn', 'columnChooser', 'currentColumnWidth', 'App v6.5.1',
+  'clients_private', 'reorderColumn', 'columnChooser', 'currentColumnWidth', 'App v6.6.0',
   'atomic-evidence-missing', 'Sin fuente actual acreditada para esta afirmación',
   'analysisPanel', 'WestconFilters.apply', 'sessionStorage', 'savedFilters',
   'openFilteredReport', 'WestconReports.build', 'generateFilteredCsv', 'window.print',
@@ -36,8 +36,8 @@ if (js.includes('data-col-toggle data-view=')) throw new Error('column chooser c
 if (!js.includes('data-view="${esc(view)}" data-col-toggle="${esc(c.id)}"')) throw new Error('column chooser does not expose the selected column id');
 
 const html = fs.readFileSync('index.html', 'utf8');
-if (!html.includes('assets/app/intelligence.js?v=20261201-public-boundary-r1'))
-  throw new Error('the corrected status script must bust the published cache');
+if (!html.includes('assets/app/intelligence.js?v=20261201-methodology-r1'))
+  throw new Error('the methodology release must bust the published cache');
 if (!html.includes('assets/app/vendor-hygiene.js?v=20261127-v2'))
   throw new Error('published app does not load vendor hygiene guard');
 if (!js.includes('WestconVendorHygiene.quarantinePublicRows'))
@@ -45,7 +45,7 @@ if (!js.includes('WestconVendorHygiene.quarantinePublicRows'))
 if (!js.includes('WestconVendorHygiene.downgradeUnboundVendorItems'))
   throw new Error('published manufacturer badges bypass individual source binding');
 if (html.includes('data-view="observatorio"')) throw new Error('legacy Hoy en Westcon tab is still primary navigation');
-for (const label of ['Fabricantes','Mayoristas','Integradores','Clientes','Tendencias','Arquitecturas']) {
+for (const label of ['Fabricantes','Mayoristas','Integradores','Clientes','Tendencias','Arquitecturas','Arquitectura y método']) {
   if (!html.includes('>'+label+'</button>')) throw new Error('missing primary observatory area: '+label);
 }
 
@@ -73,19 +73,10 @@ if(js.includes("Hipótesis sin acreditar ("))throw new Error('Unproven architect
 
 console.log('UI smoke v4.4.0 PASS');
 
-// The target indicator executes from global update/status paths, outside
-// renderObservatorio() where its local formatter is defined. Catch runtime
-// ReferenceErrors instead of merely checking that the source parses.
-const goalBlock = js.slice(js.indexOf('function gapGoalLabel('), js.indexOf('function renderUpdateStatus(')).trim();
-if (!goalBlock.startsWith('function gapGoalLabel('))
-  throw new Error('research gap target indicator missing');
-const gapGoalLabel = new Function('return (' + goalBlock + ')')();
-if (!gapGoalLabel(17629).includes('16.630'))
-  throw new Error('research gap target does not render a scoped, localized count');
-if (!gapGoalLabel(999).includes('alcanzada numéricamente'))
-  throw new Error('research gap target reached state is incorrect');
-if (!gapGoalLabel(undefined).includes('no comprobable'))
-  throw new Error('research gap target silently treats unknown as zero');
+// Diagnostic goals are tracked internally; the public view prioritizes
+// architecture, concrete search criteria and verified research activity.
+if (js.includes('Meta ≤999 huecos') || js.includes('objetivo incumplido'))
+  throw new Error('self-justificatory gap target leaked into the public UI');
 
 // Directly confirmed portfolio statements have no public URL. They must be
 // recognized as exact proof without accepting an untyped or unrelated claim.

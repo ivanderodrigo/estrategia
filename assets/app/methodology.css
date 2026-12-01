@@ -1,0 +1,41 @@
+/* Dedicated observatory architecture, real search criteria and technical audit. */
+.cc-main-grid.cc-main-grid-single{grid-template-columns:minmax(0,1fr)}
+.cc-main-grid-single .cc-domains{grid-template-columns:repeat(3,minmax(0,1fr))}
+.methodology-view{--method-ink:#123b4c;--method-muted:#56717d}
+.methodology-view .page-head{margin-bottom:20px}
+.methodology-view .page-head h1{max-width:970px}
+.methodology-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.methodology-summary span{display:flex;align-items:center;gap:12px;background:#dff4ef;color:#155447;border:1px solid #b6e0d3;padding:13px 15px;border-radius:10px;font-size:14px;font-weight:800}
+.methodology-summary strong{font-variant-numeric:tabular-nums;font-size:21px}
+.methodology-block{background:#fff;border:1px solid #dbe5e9;border-radius:15px;padding:clamp(20px,3vw,30px);box-shadow:0 5px 22px rgba(8,35,53,.04);margin-bottom:20px}
+.methodology-block-head{margin-bottom:19px}
+.methodology-block-head h2{color:var(--method-ink);font-size:clamp(23px,2.4vw,30px);line-height:1.15;letter-spacing:-.02em;margin:8px 0}
+.methodology-block-head p{font-size:15px;color:var(--method-muted);max-width:900px;line-height:1.55;margin:6px 0 0}
+.methodology-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;list-style:none;padding:0;margin:0;counter-reset:none}
+.methodology-flow li{position:relative;background:#f4f8fa;border:1px solid #dfebef;border-top:4px solid #0b817c;border-radius:10px;padding:20px;min-width:0}
+.methodology-flow li:nth-child(3n+2){border-top-color:#e48a34}
+.methodology-flow li:nth-child(3n){border-top-color:#2b7fa0}
+.methodology-step{font-size:11px;color:#0b756f;letter-spacing:.1em;font-weight:900}
+.methodology-flow h3,.methodology-layers h3{margin:8px 0 8px;font-size:21px;color:var(--method-ink)}
+.methodology-flow p,.methodology-layers p{margin:0;color:var(--method-muted);font-size:14px;line-height:1.6}
+.methodology-layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.methodology-layers article{display:flex;flex-direction:column;align-items:flex-start;background:#f4f8fa;border:1px solid #dbe8eb;border-radius:11px;padding:21px;min-width:0}
+.methodology-layers article>span{font-size:11px;letter-spacing:.09em;color:#08776e;font-weight:900}
+.methodology-layers code{display:block;color:#2d5b6b;background:#e6f0f3;border-radius:5px;padding:7px;margin-top:auto;max-width:100%;overflow-wrap:anywhere;white-space:normal;font-size:12px}
+.methodology-layers p{margin-bottom:17px}
+.methodology-cadence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;border-top:1px solid #e4ebee;padding-top:18px}
+.methodology-cadence>div{display:grid;gap:5px}
+.methodology-cadence b{font-size:14px;color:#0c746d}
+.methodology-cadence strong{font-size:16px;color:var(--method-ink)}
+.methodology-cadence span,.methodology-cadence-note{font-size:13px;color:var(--method-muted);line-height:1.5}
+.methodology-cadence-note{margin:14px 0 0}
+.methodology-cadence-note a{color:#08766f;font-weight:800}
+.methodology-view .research-observatory{padding:clamp(20px,3vw,30px);margin:0 0 20px}
+.methodology-view .methodology-audit{margin:0 0 24px;padding:18px 24px}
+.methodology-audit>summary{cursor:pointer;color:#174e60;font-size:16px;font-weight:800;line-height:1.5}
+.methodology-audit>summary::marker{color:#087c73}
+.methodology-audit>p{font-size:13px;color:var(--method-muted);line-height:1.55}
+.methodology-view .cc-debt{grid-template-columns:repeat(3,minmax(0,1fr))}
+.methodology-view .cc-audit-table{min-width:620px}
+@media(max-width:900px){.cc-main-grid-single .cc-domains,.methodology-flow,.methodology-layers{grid-template-columns:repeat(2,minmax(0,1fr))}.methodology-view .cc-debt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.cc-main-grid-single .cc-domains,.methodology-summary,.methodology-flow,.methodology-layers,.methodology-cadence,.methodology-view .cc-debt{grid-template-columns:minmax(0,1fr)}.methodology-flow li{padding:17px}.methodology-block{padding:18px}.methodology-summary span{padding:10px 13px}.methodology-view .methodology-audit{padding:16px}.methodology-view .cc-audit-table{min-width:580px}.methodology-view #ccAudit{overflow-x:auto}}

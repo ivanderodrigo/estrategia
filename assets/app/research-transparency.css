@@ -1,7 +1,7 @@
-/* First-class research observability on the Westcon command centre. */
-#commandCenter .research-observatory{margin-top:20px;padding:clamp(19px,3vw,30px);scroll-margin-top:90px}
+/* Live research transparency within the dedicated architecture/method area. */
+.methodology-view .research-observatory{scroll-margin-top:110px}
 .rto-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
-#commandCenter .rto-header h2{font-size:clamp(24px,2.6vw,32px);margin:8px 0}
+.methodology-view .rto-header h2{font-size:clamp(24px,2.6vw,32px);margin:8px 0}
 .rto-header p{max-width:820px;margin:0 0 8px;line-height:1.6}
 .rto-header .cc-eyebrow{font-size:13px}
 .rto-date{background:#eef6f7;color:#205366;border-radius:9px;padding:9px 12px;font-size:14px;font-weight:650}
@@ -9,16 +9,6 @@
 .rto-metrics>div{border:1px solid #d9e6e9;border-radius:10px;padding:14px 16px;background:#f7fafb}
 .rto-metrics b{display:block;font-size:25px;color:#153e50;font-variant-numeric:tabular-nums}
 .rto-metrics span{font-size:14px;color:#526c78;line-height:1.4}
-.rto-slo{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;align-items:center;border:1px solid #e8b6a4;border-left:6px solid #c15131;background:#fff6f1;border-radius:12px;padding:18px 20px;margin:12px 0 22px}
-.rto-slo.met{background:#f0faf7;border-color:#95cdbb;border-left-color:#208365}
-.rto-slo-label{font-size:14px;letter-spacing:.02em;font-weight:800;color:#8b3c29}
-.rto-slo.met .rto-slo-label{color:#09674f}
-#commandCenter .rto-slo h3{color:#863923;font-size:22px;margin:6px 0 8px}
-#commandCenter .rto-slo.met h3{color:#116a52}
-.rto-slo p{margin:5px 0;line-height:1.5;font-size:15px}
-.rto-slo-target{border-left:1px solid #e2c0b3;padding-left:17px;display:grid;gap:4px}
-.rto-slo-target b{font-size:27px;color:#843a24;font-variant-numeric:tabular-nums}
-.rto-slo-target span{font-size:14px;color:#725248;line-height:1.4}
 .rto-tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid #d9e4e8;padding-bottom:9px}
 .rto-tabs button{border:1px solid transparent;border-radius:8px;background:transparent;color:#305768;padding:11px 16px;font-size:15px;cursor:pointer;font-weight:700}
 .rto-tabs button[aria-pressed=true]{background:#0d525b;color:white}
@@ -59,9 +49,9 @@
 .rto-lane span{display:flex;gap:6px;flex-wrap:wrap}
 .rto-lane code{font-size:13px;color:#365967;background:white;border:1px solid #dfebed;padding:5px;border-radius:5px}
 .rto-table-wrap{overflow-x:auto;max-width:100%}
-#commandCenter .rto-table{width:100%;min-width:550px;border-collapse:collapse;font-size:14px}
-#commandCenter .rto-table th,#commandCenter .rto-table td{position:static!important;background:transparent!important;color:#254a58!important;text-shadow:none!important;padding:11px 8px;text-align:left;border-bottom:1px solid #e1e8ec;white-space:normal;font-size:14px}
-#commandCenter .rto-table thead th{font-weight:800;background:#eaf3f5!important}
+.methodology-view .rto-table{width:100%;min-width:550px;border-collapse:collapse;font-size:14px}
+.methodology-view .rto-table th,.methodology-view .rto-table td{position:static!important;background:transparent!important;color:#254a58!important;text-shadow:none!important;padding:11px 8px;text-align:left;border-bottom:1px solid #e1e8ec;white-space:normal;font-size:14px}
+.methodology-view .rto-table thead th{font-weight:800;background:#eaf3f5!important}
 .rto-examples{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rto-examples li{padding:10px;background:#f7fafa;border-radius:7px;display:grid;gap:5px;font-size:14px}
 .rto-examples code{white-space:normal;overflow-wrap:anywhere;color:#14516a}
@@ -92,5 +82,5 @@
 .rto-alerts p{margin:8px 0 0}
 .rto-disclaimer{font-size:14px!important;margin:18px 0 0;color:#58717d;border-top:1px solid #e3ecee;padding-top:13px}
 @media(max-width:1000px){.rto-radar{grid-template-columns:repeat(3,minmax(0,1fr))}.rto-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.rto-two,.rto-list,.rto-alerts,.rto-lanes,.rto-slo{grid-template-columns:1fr}.rto-slo-target{border-left:none;border-top:1px solid #e2c0b3;padding:12px 0 0}.rto-radar{grid-template-columns:repeat(2,minmax(0,1fr))}.rto-tabs button{flex:1 1 42%}.rto-date{width:100%}}
+@media(max-width:700px){.rto-two,.rto-list,.rto-alerts,.rto-lanes{grid-template-columns:1fr}.rto-radar{grid-template-columns:repeat(2,minmax(0,1fr))}.rto-tabs button{flex:1 1 42%}.rto-date{width:100%}}
 @media(max-width:440px){.rto-radar{grid-template-columns:1fr}.rto-metrics{grid-template-columns:1fr 1fr}.rto-metrics b{font-size:19px}}

@@ -1,4 +1,4 @@
-// App v6.5.1
+// App v6.6.0
 (() => {
   'use strict';
   const APP_VERSION = '6.5.1';
@@ -172,7 +172,7 @@
       stat('Entidades añadidas',q.entities_added,'Requieren contexto comercial')+
       stat('Expedientes cerrados o vencidos',run.procurement_lifecycle?.closed_or_deadline_expired,'Solo expedientes; se conserva su historial')+
       '</div></section>'+
-      '<section class="observatorio-panel"><h2>Qué sigue pendiente</h2><p>'+esc(count(run.research_gaps))+' tareas abiertas; no son '+esc(count(run.research_gaps))+' casillas vacías. Un campo puede generar varias verificaciones.</p><p>'+esc(gapGoalLabel(run.research_gaps))+'</p>'+
+      '<section class="observatorio-panel"><h2>Estado de la investigación</h2><p>'+esc(count(run.research_gaps))+' tareas de verificación e investigación abiertas.</p><p>'+esc(methodAuditLabel())+'</p>'+
       (rows?'<table class="observatorio-debt"><tbody>'+rows+'</tbody></table>':'<p>El desglose por estados estará disponible tras la próxima publicación del motor actualizado.</p>')+
       '<p>Prioridad elevada (P0 + P1): '+esc(count(Number(priorities.P0||0)+Number(priorities.P1||0)))+' tareas, sujetas a relevancia y acreditación.</p></section></div>'+
       '<div class="observatorio-panel"><h2>Inteligencia con memoria histórica</h2>'+
@@ -241,7 +241,7 @@
     $('#dataStatusBtn')?.addEventListener('click', () => { closeUtilityMenu(); openModal('updateModal'); });
     $('#confidenceHelpBtn')?.addEventListener('click', () => { closeUtilityMenu(); openModal('confidenceModal'); });
     $('#btnSources')?.addEventListener('click', () => { closeUtilityMenu(); openModal('sourceModal'); });
-    $('#btnResearchCriteria')?.addEventListener('click', () => { closeUtilityMenu(); renderResearchCriteria(); openModal('criteriaModal'); });
+    $('#btnResearchCriteria')?.addEventListener('click', () => { closeUtilityMenu(); document.querySelector('#tabs [data-view="metodologia"]')?.click(); });
     $('#btnExport')?.addEventListener('click', () => { closeUtilityMenu(); openModal('exportModal'); });
     $$('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
     $$('.modal').forEach(modal => modal.addEventListener('click', e => { if(e.target===modal) closeModal(modal.id); }));
@@ -1142,13 +1142,8 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
     const mins=Math.max(0,Math.round(ms/60000)); if(mins<60)return `hace ${mins} min`; const hours=Math.round(mins/60); if(hours<48)return `hace ${hours} h`; return `hace ${Math.round(hours/24)} días`;
   }
   function updateProfileLabel(profile){return ({daily:'diaria',deep:'semanal profunda',exhaustive:'mensual exhaustiva',snapshot:'snapshot incluida'})[profile]||profile||'desconocida';}
-  function gapGoalLabel(total){
-    const n=Number(total);
-    if(!Number.isFinite(n)||n<0)return 'Meta de investigación: 999 huecos o menos; último total no comprobable.';
-    const remaining=Math.max(0,Math.ceil(n)-999);
-    return remaining
-      ? `Meta ≤999 huecos · faltan ${remaining.toLocaleString('es-ES')} cierres verificables según la última publicación.`
-      : 'Meta ≤999 huecos alcanzada numéricamente; mantener la auditoría de fuentes y registros.';
+  function methodAuditLabel(){
+    return 'Detalle de campos y verificaciones disponible en Arquitectura y método → Auditoría técnica.';
   }
   function renderUpdateStatus(){
     const run=state.lastRun||{}, meta=state.data?.meta||{}, finished=run.finished_at||meta.generated_at||'', ageHours=finished?Math.max(0,(Date.now()-new Date(finished).getTime())/36e5):9999;
@@ -1157,12 +1152,8 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
     if(label) label.textContent=finished?`Datos · ${updateProfileLabel(run.profile)} · ${ageText(finished)}`:`Datos · estado no disponible`;
     const body=$('#updateStatusBody'); if(!body)return;
     const status=run.status==='published'?'Publicado correctamente':(run.status||'Estado no disponible');
-    const debt=run.gap_status_summary?.by_status||{};
-    const labels={'not-researched':'Aún sin investigar','not-found':'Sin información pública suficiente','historical-validation':'Histórico por validar','derivation-pending':'Cálculo pendiente','insufficient-support':'Soporte insuficiente','source-unavailable':'Fuente no disponible'};
-    const debtSummary=Object.entries(labels).filter(([key])=>Number(debt[key]||0)>0)
-      .map(([key,label])=>'<div class="update-stat"><b>'+esc(debt[key])+'</b><span>'+esc(label)+'</span></div>').join('');
     const counts=[['Fabricantes',run.manufacturers??state.manifest?.counts?.manufacturers??state.data?.manufacturers?.length??0],['Mayoristas',run.distributors??state.manifest?.counts?.distributors??state.data?.distributors?.length??0],['Integradores',run.integrators??state.manifest?.counts?.integrators??state.data?.integrators?.length??0],['Clientes',run.clients??((state.manifest?.counts?.clients_public??state.data?.clients_public?.length??0)+(state.manifest?.counts?.clients_private??state.data?.clients_private?.length??0))],['Tendencias',run.trends??state.manifest?.counts?.trends??state.data?.trends?.length??0],['Arquitecturas',run.architectures??state.manifest?.counts?.architectures??state.data?.architectures?.length??0]];
-    body.innerHTML=`<p class="update-note">Los huecos son tareas de investigación y validación, no equivalen a casillas vacías. Un campo puede originar varias tareas. Integridad 100/100 no significa cobertura completa. ${esc(gapGoalLabel(run.research_gaps))}</p><div class="update-hero">${debtSummary}<div class="update-stat primary"><b>${esc(status)}</b><span>Última publicación: ${esc(localDateTime(finished))} · ${esc(ageText(finished))} · ciclo ${esc(updateProfileLabel(run.profile))}</span></div><div class="update-stat"><b>${esc(run.sources??meta.source_count??0)}</b><span>fuentes / familias activas</span></div><div class="update-stat"><b>${esc(run.traceable_fields??'Por investigar')}</b><span>campos trazables publicados</span></div><div class="update-stat"><b>${esc(run.research_gaps??'Por investigar')}</b><span>huecos que el motor volverá a investigar</span></div></div><div class="update-cycles"><div class="update-cycle"><b>DIARIA · incremental</b><strong>05:17 UTC · lunes a viernes</strong><span>Ciclo programado de lunes a viernes. Busca cambios recientes, nuevas relaciones, señales, empleo, casos y evidencias que puedan modificar confianza.</span></div><div class="update-cycle"><b>SEMANAL · profunda</b><strong>Domingo, lunes, miércoles y viernes · 22:29 UTC</strong><span>Investigación profunda programada cuatro noches por semana. Amplía partner locators, webs de integradores, mayoristas, clientes públicos/privados, contratación, certificaciones, servicios, casos, portales de empleo y fuentes de mercado.</span></div><div class="update-cycle"><b>MENSUAL · exhaustiva</b><strong>Día 1 de cada mes · 03:41 UTC</strong><span>Revisa long-tail, huecos persistentes, nuevas entidades, tendencias, arquitecturas, evidencias envejecidas y cobertura general.</span></div></div><div class="update-scope"><div><b>Qué datos pueden cambiar</b><span>Fabricante↔integrador, fabricante↔mayorista, fabricantes de cada integrador, servicios, especializaciones, verticales, casos, certificaciones, empleo, competidores, métricas y actores de tendencias, encaje de arquitecturas, fuentes, fechas y confianza.</span></div><div><b>Cómo comprobarlo</b><span>Este botón muestra la última publicación y el tipo de ciclo. En GitHub → Actions puedes verificar research-daily, research-weekly y research-monthly y comprobar si finalizaron correctamente.</span></div><div><b>Qué ocurre con una celda vacía</b><span>No se da por buena: se mantiene en la cola interna de investigación. Las señales débiles no se publican; sólo aparece el valor cuando existe evidencia actual y específica.</span></div><div><b>Qué ocurre con evidencia antigua</b><span>El motor conserva fecha y vigencia, vuelve a sondear la relación y puede mantener, degradar o elevar su confianza según la nueva evidencia encontrada.</span></div></div><div class="update-note">Los horarios indicados son UTC, que GitHub Actions utiliza para los cron programados; la hora en España cambia entre invierno y verano. El resultado de cada ejecución se debe consultar en GitHub Actions. La automatización actualiza inteligencia pública y trazabilidad; no genera salidas prescriptivas.</div><div class="update-scope">${counts.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)} entidades en la fotografía publicada</span></div>`).join('')}</div>`;
+    body.innerHTML=`<div class="update-hero"><div class="update-stat primary"><b>${esc(status)}</b><span>Última publicación: ${esc(localDateTime(finished))} · ${esc(ageText(finished))} · ciclo ${esc(updateProfileLabel(run.profile))}</span></div><div class="update-stat"><b>${esc(run.sources??meta.source_count??0)}</b><span>fuentes / familias activas</span></div><div class="update-stat"><b>${esc(run.traceable_fields??'—')}</b><span>campos trazables publicados</span></div></div><div class="update-scope">${counts.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)} entidades publicadas</span></div>`).join('')}</div><p class="update-note">Consulta «Arquitectura y método» para los criterios, las consultas ejecutadas y la programación del motor.</p>`;
     renderScheduledHealth();
   }
 

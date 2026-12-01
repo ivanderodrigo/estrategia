@@ -14,10 +14,6 @@
   const issues = report => {
     const f = report?.funnel || {}, backlog = report?.backlog || {};
     const alerts = [];
-    const slo=report?.coverage_slo||{};
-    if(slo.status==='breach')
-      alerts.push({severity:'high',label:'Objetivo máximo 10 % incumplido',message:
-        `${fmt(slo.empty_pct)} % de campos vacíos. Faltan como mínimo ${fmt(slo.fields_to_research_target)} campos con valor para alcanzar el objetivo; las evidencias pendientes se cuentan aparte.`});
     if (f.processing_coverage_pct != null && f.processing_coverage_pct < 25)
       alerts.push({severity:'high',label:'Capacidad de investigación',message:
         `Solo se procesó el ${fmt(f.processing_coverage_pct)} % de las entidades planificadas. Hay que reducir búsquedas improductivas y ampliar cobertura por ciclo.`});
@@ -56,22 +52,6 @@
     return `<div class="rto-metrics">${cards.map(([name,value])=>
       `<div><b>${esc(value)}</b><span>${esc(name)}</span></div>`).join('')}</div>`;
   }
-  function coverageSlo() {
-    const s=report.coverage_slo||{};
-    if(!Number(s.expected_fields))return '';
-    const breached=s.status!=='met';
-    return `<section class="rto-slo ${breached?'breach':'met'}" aria-label="Objetivo de cobertura y deuda pendiente">
-      <div><span class="rto-slo-label">DOBLE OBJETIVO · MÁXIMO ${fmt(s.target_max_empty_pct)} % VACÍOS Y ${fmt(s.target_max_empty_pct)} TAREAS POR 100 CAMPOS</span>
-        <h3>${fmt(s.empty_pct)} % de campos vacíos ${breached?'· objetivo incumplido':'· objetivo alcanzado'}</h3>
-        <p>${fmt(s.populated_fields)} de ${fmt(s.expected_fields)} campos tienen valor; ${fmt(s.empty_fields)} están vacíos.
-        Se necesitan ${fmt(s.fields_to_research_target)} campos adicionales para llegar al umbral.</p>
-        <p>Intensidad de deuda: <b>${fmt(s.open_tasks_per_declared_field_pct)} tareas abiertas por 100 campos</b>;
-        para el umbral también deben resolverse ${fmt(s.tasks_to_research_target)} tareas.
-        Esta intensidad incluye varias tareas sobre un mismo campo: no es un porcentaje de casillas vacías.</p>
-        <p class="rto-note">Tener valor no equivale a estar acreditado: permanecen ${fmt(s.claims_awaiting_evidence)} tareas de verificación y ${fmt(s.derived_support_tasks)} derivaciones pendientes. No se eliminan del total de huecos.</p>
-      </div><div class="rto-slo-target"><b>${fmt(s.open_gap_tasks)}</b><span>tareas abiertas en el backlog íntegro</span></div>
-    </section>`;
-  }
   function sectionTable() {
     const planned = report.planned_sections || {}, processed = report.processed_sections || {}, yieldBySection = report.section_source_yield || {};
     const keys = [...new Set([...Object.keys(planned),...Object.keys(processed),...Object.keys(yieldBySection)])];
@@ -107,7 +87,7 @@
       <p>Abajo se enumeran los dominios y filtros <code>site:</code> realmente configurados. Las consultas por entidad son <strong>ejemplos de la cola prevista, no búsquedas ejecutadas</strong>. Las búsquedas realizadas se consultan separadamente en el registro.</p></div>
       <h3>1. Enlaces oficiales directos por empresa (${fmt(direct.length)})</h3>
       <p>Estas son URLs exactas incluidas en el enrutador para comenzar por la fuente original de cada empresa. Se intenta recuperar su contenido antes de atribuir ningún fabricante o servicio.</p>
-      ${directRows?`<details class="rto-details" open><summary>Mostrar las ${fmt(direct.length)} fuentes directas configuradas y por qué</summary><div class="rto-table-wrap"><table class="rto-table rto-sites"><thead><tr><th>Entidad y motivo</th><th>URL oficial / alcance</th></tr></thead><tbody>${directRows}</tbody></table></div></details>`
+      ${directRows?`<details class="rto-details"><summary>Mostrar las ${fmt(direct.length)} fuentes directas configuradas y por qué</summary><div class="rto-table-wrap"><table class="rto-table rto-sites"><thead><tr><th>Entidad y motivo</th><th>URL oficial / alcance</th></tr></thead><tbody>${directRows}</tbody></table></div></details>`
         :'<p>Aún no se publica el registro de rutas oficiales directas.</p>'}
       <h3>2. Buscadores, dominios y filtros de exploración</h3>
       <p>Primero se prueban fuentes oficiales y enlaces documentales ya conocidos de cada entidad; después, estos dominios adicionales como descubrimiento. Cada sitio se muestra con el filtro exacto empleado en la búsqueda.</p>
@@ -157,7 +137,7 @@
         <button type="button" data-rto-log-export>Descargar registro CSV</button></div>
         <p class="rto-note">${fmt(logged.length)} registros publicados de ${fmt(report.executed_query_log_count)} disponibles; ${report.executed_query_log_truncated?'muestra limitada por tamaño':'sin truncamiento'}.</p>
         ${queryLogRows()}`
-        :'<p class="rto-log-empty">El ciclo publicado no conserva consultas individuales. Se muestran los sitios configurados y ejemplos planificados en «Cómo buscamos», sin presentarlos como ejecutados. La siguiente ejecución del motor publicará el registro real.</p>'}
+        :'<p class="rto-log-empty">El ciclo publicado no conserva consultas individuales. Se muestran los sitios configurados y ejemplos planificados en «Fuentes y criterios», sin presentarlos como ejecutados. La siguiente ejecución del motor publicará el registro real.</p>'}
       <h3>Sitios y URLs realmente intentados</h3>
       <p>Lista tomada de las descargas registradas, incluidas las fallidas, irrelevantes y rechazadas. <b>La evidencia aceptada se contabiliza por separado.</b></p>
       ${attempts?`<p class="rto-note">${fmt(attempted.length)} URLs del registro publicado; ${fmt(report.source_attempt_log_total||attempted.length)} intentos en el ciclo. ${report.source_attempt_log_truncated?'Se muestra una ventana de diagnóstico, no el registro íntegro.':''}</p>
@@ -233,14 +213,14 @@
       <p class="rto-note">Estas alertas representan riesgos de investigación, no incidentes de ciberseguridad ni predicciones de mercado.</p>`;
   }
   function render() {
-    const tabs=[['strategy','Cómo buscamos'],['trace','Consultas reales'],['campaign','Campañas y fuentes'],['priorities','Qué investigar'],['radar','Radar tecnológico'],['alerts','Alertas de cobertura']];
-    host.innerHTML=`<div class="rto-header"><div><span class="cc-eyebrow">TRANSPARENCIA · VIGILANCIA CONTINUA</span><h2 id="researchObservatoryTitle">Investigación y vigilancia tecnológica</h2>
-      <p>Rutas reales de búsqueda, rendimiento, agenda de huecos priorizados y radar de documentación. Sin confundir búsquedas con hechos.</p></div>
+    const tabs=[['strategy','Fuentes y criterios'],['trace','Consultas ejecutadas'],['campaign','Rendimiento de fuentes'],['priorities','Agenda de investigación'],['radar','Radar documental'],['alerts','Incidencias técnicas']];
+    host.innerHTML=`<div class="rto-header"><div><span class="cc-eyebrow">03 / CRITERIOS Y CONSULTAS TRAZABLES</span><h2 id="researchObservatoryTitle">Fuentes, términos y búsquedas reales</h2>
+      <p>Dominios configurados, consultas exactas del último ciclo, resultados por fuente y reglas para aceptar una evidencia.</p></div>
       <span class="rto-date">Último informe: ${esc(String(report.snapshot_generated_at||'sin fecha').slice(0,16).replace('T',' '))} UTC</span></div>
-      ${metrics()}${coverageSlo()}<nav class="rto-tabs" aria-label="Herramientas de investigación">${tabs.map(([id,label])=>
+      ${metrics()}<nav class="rto-tabs" aria-label="Herramientas de investigación">${tabs.map(([id,label])=>
         `<button type="button" data-rto-tab="${id}" aria-pressed="${tab===id}">${esc(label)}</button>`).join('')}</nav>
       <div class="rto-content" id="rtoContent">${({strategy,trace:queryLog,campaign:campaignSources,priorities:priorityList,radar,alerts})[tab]()}</div>
-      <p class="rto-disclaimer">${esc(report.disclaimer||'El descubrimiento de fuentes no acredita una afirmación.')}</p>`;
+      <p class="rto-disclaimer">Los registros de búsqueda son actividad del motor; las fichas públicas solo incluyen afirmaciones verificadas para el campo concreto.</p>`;
   }
   host.addEventListener('click', event => {
     const button=event.target.closest('button');if(!button)return;
@@ -279,9 +259,6 @@
     }
   });
   host.addEventListener('change',event=>{if(event.target.id==='rtoSection'){section=event.target.value;render();}});
-  document.querySelector('[data-research-scroll]')?.addEventListener('click',()=>{
-    host.scrollIntoView({behavior:'smooth',block:'start'});
-  });
   fetch('data/public/research_transparency.json',{cache:'no-store'}).then(response=>{
     if(!response.ok)throw Error(`HTTP ${response.status}`);
     return response.json();
