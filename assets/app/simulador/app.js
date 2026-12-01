@@ -1,6 +1,15 @@
-import {nodes,renderMap} from './topology.js';
+import {nodes,edges,renderMap} from './topology.js';
 const $=id=>document.getElementById(id);
 const element=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text??'',className:cls??''});
+const featureLabels={
+ SWG:'SWG · Filtrado de navegación web',CASB:'CASB · Control de aplicaciones cloud',
+ ZTNA:'ZTNA · Acceso a aplicaciones privadas',DLP:'DLP · Prevención de fugas de datos',
+ FWaaS:'FWaaS · Firewall como servicio',NAC:'NAC · Control de acceso a la red',
+ NGFW:'NGFW · Firewall de nueva generación',SSO:'SSO · Inicio de sesión único',
+ MFA:'MFA · Autenticación multifactor',ADC:'ADC · Entrega y balanceo de aplicaciones',
+ 'KMS/HSM':'KMS/HSM · Custodia y gestión de claves',NDR:'NDR · Detección y respuesta en red',
+ SAST:'SAST · Análisis estático del código',RBI:'RBI · Aislamiento remoto del navegador'
+};
 const storeKey='westcon.atlas.v1';
 function readState(){try{return JSON.parse(localStorage.getItem(storeKey))||{};}catch{return {};}}
 const saved=readState();
@@ -8,9 +17,10 @@ async function start(){
  const response=await fetch('./catalog.json');
  if(!response.ok)throw Error('catalog');
  const {vendors,families}=await response.json();
+ $('topologyCount').textContent=nodes.length+' nodos · '+edges.length+' enlaces';
  const offers=new Map();
  families.forEach((family,i)=>family.offers.forEach(entry=>{
-  const id=i+'-'+entry.vendor;
+  const id=family.id+'/'+entry.vendor;
   offers.set(id,{...entry,id,family,brand:vendors[entry.vendor],nodes:entry.nodes??family.nodes});
  }));
  const region=$('region'),map=$('map'),ctx=$('context'),canvas=$('canvas'),traffic=$('traffic');
@@ -30,19 +40,46 @@ async function start(){
   const first=!nav.children.length;
   nav.replaceChildren();
   for(const [i,f] of families.entries()){
-   const matches=f.offers.map(o=>offers.get(i+'-'+o.vendor)).filter(o=>available(o)&&[f.name,o.brand.name,...o.features].join(' ').toLocaleLowerCase('es').includes(q));
+   const matches=f.offers.map(o=>offers.get(f.id+'/'+o.vendor)).filter(o=>available(o)&&[f.name,o.brand.name,...o.features].join(' ').toLocaleLowerCase('es').includes(q));
    if(!matches.length)continue;
    const box=document.createElement('details');box.dataset.family=i;box.open=!!q||open.has(String(i))||(first&&i===0);
    const title=element('summary',f.name);title.append(element('small',String(matches.length)));box.append(title);
    for(const o of matches){
-    const b=element('button','','offer');b.dataset.offer=o.id;b.draggable=true;b.title='Activar '+f.name+' de '+o.brand.name;
+    const b=element('button','','offer');b.dataset.offer=o.id;b.title='Activar '+f.name+' de '+o.brand.name;
     const mark=element('span','','mark'),img=document.createElement('img');img.src=o.brand.logo;img.alt='';img.onerror=()=>mark.replaceChildren(o.brand.name.slice(0,3));mark.append(img);
     b.append(mark,element('span',o.brand.name),element('span','⠿','grip'));
-    b.onclick=()=>select(o.id);b.ondragstart=e=>{e.dataTransfer.setData('application/x-atlas',o.id);e.dataTransfer.effectAllowed='copy';canvas.classList.add('dragging');};b.ondragend=()=>canvas.classList.remove('dragging');box.append(b);
+    bindOffer(b,o.id);box.append(b);
    }
    nav.append(box);
   }
   if(!nav.children.length)nav.append(element('p','Sin coincidencias.'));
+ }
+ function bindOffer(button,id){
+  let origin=null,ghost=null,suppressClick=false;
+  function reset(){
+   ghost?.remove();ghost=null;origin=null;canvas.classList.remove('dragging');
+  }
+  button.ondragstart=e=>e.preventDefault();
+  button.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary)return;
+   origin={x:e.clientX,y:e.clientY};suppressClick=false;
+   button.setPointerCapture(e.pointerId);
+  };
+  button.onpointermove=e=>{
+   if(!origin)return;
+   if(!ghost&&Math.hypot(e.clientX-origin.x,e.clientY-origin.y)>6){
+    ghost=element('span',offers.get(id).brand.name,'drag-label');
+    document.body.append(ghost);canvas.classList.add('dragging');suppressClick=true;
+   }
+   if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';}
+  };
+  button.onpointerup=e=>{
+   const dropped=ghost&&canvas.contains(document.elementFromPoint(e.clientX,e.clientY));
+   reset();if(dropped)select(id);
+  };
+  button.onpointercancel=reset;
+  button.onlostpointercapture=reset;
+  button.onclick=e=>{if(!suppressClick||e.detail===0)select(id);suppressClick=false;};
  }
  function inspectNode(id){node=id;selected=null;render();showContext();}
  function render(){
@@ -58,10 +95,10 @@ async function start(){
   ctx.replaceChildren();
   if(current){
    ctx.append(element('div',current.brand.brand+' · '+current.brand.region,'eyebrow'),element('h3',current.family.name+' · '+current.brand.name),element('p',current.family.description));
-   const ul=element('ul');for(const f of current.features)ul.append(element('li',f));ctx.append(ul);
+   const ul=element('ul');for(const f of current.features)ul.append(element('li',featureLabels[f]??f));ctx.append(ul);
    ctx.append(element('p','Zona simulada · '+nodes.filter(n=>ids.has(n.id)).map(n=>n.label).join(', ')));
    const actions=element('div','','actions'),remove=element('button','Retirar del tapiz'),source=element('a','Ficha del fabricante');
-   source.href=current.brand.source;source.target='_blank';source.rel='noopener noreferrer';
+   source.href=current.source??current.brand.source;source.target='_blank';source.rel='noopener noreferrer';
    remove.onclick=()=>{layers.delete(selected);selected=[...layers].at(-1);persist();render();};
    actions.append(remove,source);ctx.append(actions);
   }else if(node){
@@ -70,8 +107,6 @@ async function start(){
   }else ctx.append(element('div','INSPECTOR','eyebrow'),element('h3','Activa una solución'),element('p','Arrastra un fabricante al tapiz o pulsa su logo. Verás sus funciones y los nodos donde interviene.'));
  }
  renderMap(map,inspectNode);
- canvas.ondragover=e=>{if(e.dataTransfer.types.includes('application/x-atlas')){e.preventDefault();e.dataTransfer.dropEffect='copy';}};
- canvas.ondrop=e=>{e.preventDefault();canvas.classList.remove('dragging');select(e.dataTransfer.getData('application/x-atlas'));};
  region.onchange=()=>{for(const id of layers)if(!available(offers.get(id)))layers.delete(id);if(!layers.has(selected))selected=[...layers].at(-1);catalog();render();persist();};
  $('query').oninput=()=>{catalog();render();};
  traffic.onclick=()=>{running=!running;persist();render();};
