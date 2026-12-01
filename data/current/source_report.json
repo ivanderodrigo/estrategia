@@ -1,9 +1,9 @@
 {
   "version": "4.3.0",
-  "sources": 3889,
-  "domains_unique": 566,
-  "official_evidences": 6018,
-  "traceable_fields": 9212,
+  "sources": 3992,
+  "domains_unique": 569,
+  "official_evidences": 6107,
+  "traceable_fields": 9260,
   "provenance": {
     "policy": "typed-provenance-non-destructive",
     "types": {
@@ -13,8 +13,8 @@
       "WESTCON_FIRST_PARTY_CURRENT": 223,
       "RESEARCH_SEED": 190,
       "LEGACY_UNRESOLVED": 173,
-      "PUBLIC_PRIMARY": 40129,
-      "PUBLIC_SECONDARY": 10891,
+      "PUBLIC_PRIMARY": 41109,
+      "PUBLIC_SECONDARY": 11871,
       "PUBLIC_ANALYST": 616
     },
     "legacy_unresolved_fields": 0,
@@ -38,30 +38,30 @@
     "model_revision": "r6-public-plus-current-westcon-first-party",
     "policy": "Hechos externos: fuente pública actual. Hechos propiedad de Westcon sobre portfolio/capacidades: documentación o regla Westcon vigente y atómica. Histórico: pista no acreditativa. Conclusiones internas/derivadas: inputs sustentados + regla trazable.",
     "support_rule": "CURRENT_PUBLIC_OR_CURRENT_WESTCON_OWNED_OR_TRACEABLE_DERIVATION",
-    "targets_total": 22505,
-    "targets_direct_supported": 15153,
+    "targets_total": 22800,
+    "targets_direct_supported": 15446,
     "targets_supported_westcon_only": 244,
-    "targets_supported_public_only": 14811,
+    "targets_supported_public_only": 15104,
     "targets_supported_westcon_and_public": 98,
     "claim_classes": {
-      "EXTERNAL_FACT": 19778,
+      "EXTERNAL_FACT": 19986,
       "DERIVED_FACT": 1534,
-      "INTERNAL_CLASSIFICATION": 1193
+      "INTERNAL_CLASSIFICATION": 1280
     },
-    "support_pending_occurrences": 7352,
+    "support_pending_occurrences": 7354,
     "support_pending_unique_claims": 7112,
-    "duplicate_pending_occurrences": 240,
-    "external_search_required_occurrences": 5241,
-    "external_search_required_unique": 5241,
-    "derived_support_required_occurrences": 2111,
-    "derived_support_required_unique": 1871,
+    "duplicate_pending_occurrences": 242,
+    "external_search_required_occurrences": 5237,
+    "external_search_required_unique": 5237,
+    "derived_support_required_occurrences": 2117,
+    "derived_support_required_unique": 1875,
     "historical_total": 258,
     "historical_supported_westcon": 111,
     "historical_supported_public": 39,
     "historical_supported_westcon_and_public": 25,
     "historical_search_required": 83,
-    "targets_supported": 15153,
-    "targets_search_required": 7352,
+    "targets_supported": 15446,
+    "targets_search_required": 7354,
     "unsupported_targets": [
       {
         "section": "manufacturers",
@@ -18686,20 +18686,6 @@
       {
         "section": "integrators",
         "entity": "AT&T",
-        "field": "capabilities",
-        "level": "item",
-        "value": "AI / Data",
-        "claim_class": "EXTERNAL_FACT",
-        "research_mode": "public-source-verification",
-        "derivation_rule": "direct support required",
-        "dependency_fields": [],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "evidence-support",
-        "preserve_value": true
-      },
-      {
-        "section": "integrators",
-        "entity": "AT&T",
         "field": "services",
         "level": "item",
         "value": "Servicios profesionales",
@@ -18745,20 +18731,6 @@
         "field": "services",
         "level": "item",
         "value": "Formación",
-        "claim_class": "EXTERNAL_FACT",
-        "research_mode": "public-source-verification",
-        "derivation_rule": "direct support required",
-        "dependency_fields": [],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "evidence-support",
-        "preserve_value": true
-      },
-      {
-        "section": "integrators",
-        "entity": "AT&T",
-        "field": "services",
-        "level": "item",
-        "value": "Marketplace / plataforma cloud",
         "claim_class": "EXTERNAL_FACT",
         "research_mode": "public-source-verification",
         "derivation_rule": "direct support required",
@@ -18927,20 +18899,6 @@
         "field": "technology_domains",
         "level": "item",
         "value": "AI / Data",
-        "claim_class": "EXTERNAL_FACT",
-        "research_mode": "public-source-verification",
-        "derivation_rule": "direct support required",
-        "dependency_fields": [],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "evidence-support",
-        "preserve_value": true
-      },
-      {
-        "section": "integrators",
-        "entity": "AT&T",
-        "field": "managed_services",
-        "level": "item",
-        "value": "Sí",
         "claim_class": "EXTERNAL_FACT",
         "research_mode": "public-source-verification",
         "derivation_rule": "direct support required",
@@ -54108,20 +54066,6 @@
         "entity": "UST-Global Spain",
         "field": "services",
         "level": "item",
-        "value": "Marketplace / plataforma cloud",
-        "claim_class": "EXTERNAL_FACT",
-        "research_mode": "public-source-verification",
-        "derivation_rule": "direct support required",
-        "dependency_fields": [],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "evidence-support",
-        "preserve_value": true
-      },
-      {
-        "section": "integrators",
-        "entity": "UST-Global Spain",
-        "field": "services",
-        "level": "item",
         "value": "Logística",
         "claim_class": "EXTERNAL_FACT",
         "research_mode": "public-source-verification",
@@ -57364,22 +57308,6 @@
         "entity": "European Commission, DG BUDG - Budget",
         "field": "westcon_area",
         "level": "item",
-        "value": "Cybersecurity",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "European Commission, DG BUDG - Budget",
-        "field": "westcon_area",
-        "level": "item",
         "value": "AI / Data",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
@@ -57509,6 +57437,38 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Cybersecurity",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Consejería de Educación de la Junta de Castilla y León",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Cybersecurity",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Consejería de Educación de la Junta de Castilla y León",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Data Center",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -57659,38 +57619,6 @@
         "dependency_fields": [],
         "support_basis": "SEARCH_REQUIRED",
         "expected_gap_kind": "evidence-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Secretaria-Geral do Ministério da Defesa Nacional",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Identity & Access",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Secretaria-Geral do Ministério da Defesa Nacional",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "AI / Data",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
         "preserve_value": true
       },
       {
@@ -58683,6 +58611,38 @@
       },
       {
         "section": "clients_public",
+        "entity": "Agencia Digital de Andalucía",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Data Center",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Agencia Digital de Andalucía",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Automation",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
         "entity": "Autoridade Nacional de Segurança Rodoviária",
         "field": "westcon_area",
         "level": "item",
@@ -58703,22 +58663,6 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Cybersecurity",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Autoridade Nacional de Segurança Rodoviária",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -60030,7 +59974,7 @@
         "entity": "Rectorado de la Universidad Nacional de Educación a Distancia",
         "field": "westcon_area",
         "level": "item",
-        "value": "Networking",
+        "value": "Cybersecurity",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -60239,6 +60183,22 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Identity & Access",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Ajuntament de Reus",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Cybersecurity",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -60563,6 +60523,22 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Networking",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Junta de Gobierno del Ayuntamiento de Torrent",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Automation",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -61016,7 +60992,7 @@
         "entity": "CONSEJERIA DE SOSTENIBILIDAD Y MEDIO AMBIENTE",
         "field": "westcon_area",
         "level": "item",
-        "value": "Networking",
+        "value": "Data Center",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -61032,7 +61008,7 @@
         "entity": "CONSEJERIA DE SOSTENIBILIDAD Y MEDIO AMBIENTE",
         "field": "westcon_area",
         "level": "item",
-        "value": "Data Center",
+        "value": "Cybersecurity",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -61129,22 +61105,6 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Data Center",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Secretaría General de la Consejería de Hacienda, Administraciones Públicas y Transformación Digital de la Junta de Comunidades de Castilla-La Mancha",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -61809,22 +61769,6 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Data Center",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Fundação para a Ciência e a Tecnologia, IP",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -62745,10 +62689,74 @@
       },
       {
         "section": "clients_public",
+        "entity": "Dirección General de Salud Digital y Sistemas de Información del Sistema Nacional de Salud",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Data Center",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Dirección General de Salud Digital y Sistemas de Información del Sistema Nacional de Salud",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Identity & Access",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Dirección General de Salud Digital y Sistemas de Información del Sistema Nacional de Salud",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Automation",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
         "entity": "Junta de Contratación del Ministerio de Educación, Formación Profesional y Deportes",
         "field": "westcon_area",
         "level": "item",
         "value": "AI / Data",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Junta de Contratación del Ministerio de Educación, Formación Profesional y Deportes",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Cybersecurity",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -63277,6 +63285,54 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Data Center",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Consejería de Economía, Empleo y Transformación Digital",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Data Center",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Consejería de Economía, Empleo y Transformación Digital",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Identity & Access",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Consejería de Economía, Empleo y Transformación Digital",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Automation",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -64076,38 +64132,6 @@
         "claim_class": "DERIVED_FACT",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "client signals/needs ∩ supported Westcon portfolio/capabilities",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Secretaria-Geral do Ministério do Trabalho, Solidariedade e Segurança Social",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Identity & Access",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Secretaria-Geral do Ministério do Trabalho, Solidariedade e Segurança Social",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Cybersecurity",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
         "dependency_fields": [
           "technology_signals"
         ],
@@ -65576,22 +65600,6 @@
       {
         "section": "clients_public",
         "entity": "Secretaría General de la Consejería de Hacienda, Administraciones Públicas y Transformación Digital de la Junta de Comunidades de Castilla-La Mancha",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Networking",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Secretaría General de la Consejería de Hacienda, Administraciones Públicas y Transformación Digital de la Junta de Comunidades de Castilla-La Mancha",
         "field": "westcon_fit",
         "level": "item",
         "value": "1Password",
@@ -65914,7 +65922,23 @@
         "entity": "MUNICIPIO DE ARGANIL",
         "field": "westcon_area",
         "level": "item",
-        "value": "Networking",
+        "value": "Cybersecurity",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "MUNICIPIO DE ARGANIL",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Identity & Access",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -66138,7 +66162,7 @@
         "entity": "Agencia para la Administración Digital de la CM",
         "field": "westcon_area",
         "level": "item",
-        "value": "Cybersecurity",
+        "value": "Data Center",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -66154,7 +66178,23 @@
         "entity": "Agencia para la Administración Digital de la CM",
         "field": "westcon_area",
         "level": "item",
-        "value": "Data Center",
+        "value": "Identity & Access",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Agencia para la Administración Digital de la CM",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Automation",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -67443,6 +67483,22 @@
       },
       {
         "section": "clients_public",
+        "entity": "Banco de España",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "AI / Data",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
         "entity": "Ayuntamiento de Reus",
         "field": "westcon_area",
         "level": "item",
@@ -68230,7 +68286,7 @@
         "entity": "Banco de España",
         "field": "westcon_area",
         "level": "item",
-        "value": "Data Center",
+        "value": "AI / Data",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -69206,39 +69262,7 @@
         "entity": "Banco de España",
         "field": "westcon_area",
         "level": "item",
-        "value": "Networking",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Banco de España",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Identity & Access",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Banco de España",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Data Center",
+        "value": "AI / Data",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -71974,7 +71998,7 @@
         "entity": "Dirección General de la Sociedad de Proyectos para la Transformación Digital, SAU",
         "field": "westcon_area",
         "level": "item",
-        "value": "Cybersecurity",
+        "value": "Automation",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -73031,6 +73055,22 @@
         "field": "westcon_area",
         "level": "item",
         "value": "AI / Data",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Consejería de Educación de la Junta de Castilla y León",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Data Center",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -135476,20 +135516,6 @@
       {
         "section": "integrators",
         "entity": "AT&T",
-        "field": "capabilities",
-        "level": "item",
-        "value": "AI / Data",
-        "claim_class": "EXTERNAL_FACT",
-        "research_mode": "public-source-verification",
-        "derivation_rule": "direct support required",
-        "dependency_fields": [],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "evidence-support",
-        "preserve_value": true
-      },
-      {
-        "section": "integrators",
-        "entity": "AT&T",
         "field": "services",
         "level": "item",
         "value": "Servicios profesionales",
@@ -135535,20 +135561,6 @@
         "field": "services",
         "level": "item",
         "value": "Formación",
-        "claim_class": "EXTERNAL_FACT",
-        "research_mode": "public-source-verification",
-        "derivation_rule": "direct support required",
-        "dependency_fields": [],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "evidence-support",
-        "preserve_value": true
-      },
-      {
-        "section": "integrators",
-        "entity": "AT&T",
-        "field": "services",
-        "level": "item",
-        "value": "Marketplace / plataforma cloud",
         "claim_class": "EXTERNAL_FACT",
         "research_mode": "public-source-verification",
         "derivation_rule": "direct support required",
@@ -135717,20 +135729,6 @@
         "field": "technology_domains",
         "level": "item",
         "value": "AI / Data",
-        "claim_class": "EXTERNAL_FACT",
-        "research_mode": "public-source-verification",
-        "derivation_rule": "direct support required",
-        "dependency_fields": [],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "evidence-support",
-        "preserve_value": true
-      },
-      {
-        "section": "integrators",
-        "entity": "AT&T",
-        "field": "managed_services",
-        "level": "item",
-        "value": "Sí",
         "claim_class": "EXTERNAL_FACT",
         "research_mode": "public-source-verification",
         "derivation_rule": "direct support required",
@@ -170898,20 +170896,6 @@
         "entity": "UST-Global Spain",
         "field": "services",
         "level": "item",
-        "value": "Marketplace / plataforma cloud",
-        "claim_class": "EXTERNAL_FACT",
-        "research_mode": "public-source-verification",
-        "derivation_rule": "direct support required",
-        "dependency_fields": [],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "evidence-support",
-        "preserve_value": true
-      },
-      {
-        "section": "integrators",
-        "entity": "UST-Global Spain",
-        "field": "services",
-        "level": "item",
         "value": "Logística",
         "claim_class": "EXTERNAL_FACT",
         "research_mode": "public-source-verification",
@@ -174138,22 +174122,6 @@
         "entity": "European Commission, DG BUDG - Budget",
         "field": "westcon_area",
         "level": "item",
-        "value": "Cybersecurity",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "European Commission, DG BUDG - Budget",
-        "field": "westcon_area",
-        "level": "item",
         "value": "AI / Data",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
@@ -174279,6 +174247,38 @@
       },
       {
         "section": "clients_public",
+        "entity": "Consejería de Educación de la Junta de Castilla y León",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Cybersecurity",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Consejería de Educación de la Junta de Castilla y León",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Data Center",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
         "entity": "Consorci Mar Parc de Salut de Barcelona",
         "field": "westcon_area",
         "level": "item",
@@ -174385,38 +174385,6 @@
         "dependency_fields": [],
         "support_basis": "SEARCH_REQUIRED",
         "expected_gap_kind": "evidence-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Secretaria-Geral do Ministério da Defesa Nacional",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Identity & Access",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Secretaria-Geral do Ministério da Defesa Nacional",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "AI / Data",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
         "preserve_value": true
       },
       {
@@ -175361,6 +175329,38 @@
       },
       {
         "section": "clients_public",
+        "entity": "Agencia Digital de Andalucía",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Data Center",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Agencia Digital de Andalucía",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Automation",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
         "entity": "Autoridade Nacional de Segurança Rodoviária",
         "field": "westcon_area",
         "level": "item",
@@ -175381,22 +175381,6 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Cybersecurity",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Autoridade Nacional de Segurança Rodoviária",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -176500,7 +176484,7 @@
         "entity": "Rectorado de la Universidad Nacional de Educación a Distancia",
         "field": "westcon_area",
         "level": "item",
-        "value": "Networking",
+        "value": "Cybersecurity",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -176645,6 +176629,22 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Identity & Access",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Ajuntament de Reus",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Cybersecurity",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -176921,6 +176921,22 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Networking",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Junta de Gobierno del Ayuntamiento de Torrent",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Automation",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -177214,7 +177230,7 @@
         "entity": "CONSEJERIA DE SOSTENIBILIDAD Y MEDIO AMBIENTE",
         "field": "westcon_area",
         "level": "item",
-        "value": "Networking",
+        "value": "Data Center",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -177230,7 +177246,7 @@
         "entity": "CONSEJERIA DE SOSTENIBILIDAD Y MEDIO AMBIENTE",
         "field": "westcon_area",
         "level": "item",
-        "value": "Data Center",
+        "value": "Cybersecurity",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -177327,22 +177343,6 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Data Center",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Secretaría General de la Consejería de Hacienda, Administraciones Públicas y Transformación Digital de la Junta de Comunidades de Castilla-La Mancha",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -177959,22 +177959,6 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Data Center",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Fundação para a Ciência e a Tecnologia, IP",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -178879,10 +178863,74 @@
       },
       {
         "section": "clients_public",
+        "entity": "Dirección General de Salud Digital y Sistemas de Información del Sistema Nacional de Salud",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Data Center",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Dirección General de Salud Digital y Sistemas de Información del Sistema Nacional de Salud",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Identity & Access",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Dirección General de Salud Digital y Sistemas de Información del Sistema Nacional de Salud",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Automation",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
         "entity": "Junta de Contratación del Ministerio de Educación, Formación Profesional y Deportes",
         "field": "westcon_area",
         "level": "item",
         "value": "AI / Data",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Junta de Contratación del Ministerio de Educación, Formación Profesional y Deportes",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Cybersecurity",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -179363,6 +179411,54 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Data Center",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Consejería de Economía, Empleo y Transformación Digital",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Data Center",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Consejería de Economía, Empleo y Transformación Digital",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Identity & Access",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Consejería de Economía, Empleo y Transformación Digital",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Automation",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -179935,38 +180031,6 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Networking",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Secretaria-Geral do Ministério do Trabalho, Solidariedade e Segurança Social",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Identity & Access",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Secretaria-Geral do Ministério do Trabalho, Solidariedade e Segurança Social",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Cybersecurity",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -181536,7 +181600,23 @@
         "entity": "MUNICIPIO DE ARGANIL",
         "field": "westcon_area",
         "level": "item",
-        "value": "Networking",
+        "value": "Cybersecurity",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "MUNICIPIO DE ARGANIL",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Identity & Access",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -181744,7 +181824,7 @@
         "entity": "Agencia para la Administración Digital de la CM",
         "field": "westcon_area",
         "level": "item",
-        "value": "Cybersecurity",
+        "value": "Data Center",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -181760,7 +181840,23 @@
         "entity": "Agencia para la Administración Digital de la CM",
         "field": "westcon_area",
         "level": "item",
-        "value": "Data Center",
+        "value": "Identity & Access",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Agencia para la Administración Digital de la CM",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Automation",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -182892,7 +182988,7 @@
         "entity": "Agencia Digital de Andalucía",
         "field": "westcon_area",
         "level": "item",
-        "value": "Automation",
+        "value": "UC / CX",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -182905,10 +183001,10 @@
       },
       {
         "section": "clients_public",
-        "entity": "Agencia Digital de Andalucía",
+        "entity": "Banco de España",
         "field": "westcon_area",
         "level": "item",
-        "value": "UC / CX",
+        "value": "AI / Data",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -183133,22 +183229,6 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Observability",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Agencia para la Administración Digital de la CM",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Automation",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -183680,22 +183760,6 @@
         "claim_class": "DERIVED_FACT",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "client signals/needs ∩ supported Westcon portfolio/capabilities",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Banco de España",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Data Center",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
         "dependency_fields": [
           "technology_signals"
         ],
@@ -184589,38 +184653,6 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Automation",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Banco de España",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Networking",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Banco de España",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Identity & Access",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -186620,7 +186652,7 @@
         "entity": "Dirección General de la Sociedad de Proyectos para la Transformación Digital, SAU",
         "field": "westcon_area",
         "level": "item",
-        "value": "Cybersecurity",
+        "value": "Automation",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -187356,22 +187388,6 @@
         "entity": "Consejería de Educación de la Junta de Castilla y León",
         "field": "westcon_area",
         "level": "item",
-        "value": "Cybersecurity",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Consejería de Educación de la Junta de Castilla y León",
-        "field": "westcon_area",
-        "level": "item",
         "value": "AI / Data",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
@@ -187389,6 +187405,22 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Cybersecurity",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Banco de España",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Data Center",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -188791,6 +188823,22 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Cybersecurity",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
+        "entity": "Secretaría General de la Consejería de Hacienda, Administraciones Públicas y Transformación Digital de la Junta de Comunidades de Castilla-La Mancha",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
