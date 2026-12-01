@@ -278,35 +278,138 @@
         {
           "vendor": "zscaler",
           "features": [
-            "SWG",
-            "CASB",
-            "ZTNA",
-            "DLP"
-          ]
+            "Zscaler Internet Access",
+            "Zscaler Private Access"
+          ],
+          "nodes": [
+            "sse",
+            "ztna"
+          ],
+          "routes": [
+            {
+              "id": "saas",
+              "anchors": [
+                "sse"
+              ],
+              "product": "Zscaler Internet Access",
+              "role": "Inspecciona la navegación y aplica la política de salida a SaaS.",
+              "source": "https://www.zscaler.com/resources/data-sheets/zscaler-internet-access.pdf#page=2"
+            },
+            {
+              "id": "dlp",
+              "anchors": [
+                "sse"
+              ],
+              "product": "Zscaler Internet Access",
+              "role": "Inspecciona la navegación y aplica la política de salida a SaaS.",
+              "source": "https://www.zscaler.com/resources/data-sheets/zscaler-internet-access.pdf#page=2"
+            },
+            {
+              "id": "private",
+              "anchors": [
+                "sse",
+                "ztna"
+              ],
+              "product": "Zscaler Private Access",
+              "role": "Autoriza el acceso privado y enlaza la aplicación mediante App Connector.",
+              "source": "https://help.zscaler.com/downloads/zpa/reference-architecture/protecting-private-applications-zpa-appprotection/protecting-private-applications-with-zpa-appprotection-reference-architecture.pdf#page=9"
+            },
+            {
+              "id": "denied",
+              "anchors": [
+                "sse"
+              ],
+              "product": "Zscaler Private Access",
+              "role": "Rechaza la sesión cuando la postura del equipo incumple la política.",
+              "source": "https://help.zscaler.com/zpa/about-accesspolicy"
+            }
+          ],
+          "slide": 28
         },
         {
           "vendor": "cloudflare",
           "features": [
-            "Secure Web Gateway",
-            "Zero Trust Network Access"
+            "Cloudflare Gateway",
+            "Cloudflare Access y Tunnel"
+          ],
+          "nodes": [
+            "sse",
+            "ztna"
+          ],
+          "routes": [
+            {
+              "id": "saas",
+              "anchors": [
+                "sse"
+              ],
+              "product": "Cloudflare Gateway",
+              "role": "Aplica políticas HTTP al acceso a SaaS.",
+              "source": "https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/"
+            },
+            {
+              "id": "private",
+              "anchors": [
+                "sse",
+                "ztna"
+              ],
+              "product": "Cloudflare Access y Tunnel",
+              "role": "Protege la aplicación privada publicada a través del túnel.",
+              "source": "https://developers.cloudflare.com/cloudflare-one/setup/secure-private-apps/private-web-app/"
+            }
           ]
         },
         {
           "vendor": "palo-alto-networks",
           "features": [
-            "SWG",
-            "CASB",
-            "ZTNA",
-            "FWaaS"
+            "Prisma Access"
           ],
-          "source": "https://www.paloaltonetworks.com/blog/sase/palo-alto-networks-named-the-only-leader-in-secureiqlabs-2026-sse-validation/"
+          "nodes": [
+            "sse",
+            "ztna"
+          ],
+          "routes": [
+            {
+              "id": "private",
+              "anchors": [
+                "sse",
+                "ztna"
+              ],
+              "product": "Prisma Access",
+              "role": "Conecta la sesión autorizada con la aplicación mediante ZTNA Connector.",
+              "source": "https://docs.paloaltonetworks.com/prisma-access/administration/ztna-connector-in-prisma-access/ztna-connector-requirements-and-guidelines"
+            }
+          ],
+          "slide": 23
         },
         {
           "vendor": "cisco",
           "features": [
-            "SSE",
-            "Zero Trust"
-          ]
+            "Cisco Secure Access"
+          ],
+          "nodes": [
+            "sse"
+          ],
+          "routes": [
+            {
+              "id": "saas",
+              "anchors": [
+                "sse"
+              ],
+              "product": "Cisco Secure Access",
+              "role": "Aplica la política de acceso del usuario al servicio solicitado.",
+              "source": "https://www.cisco.com/site/us/en/products/security/secure-access/index.html"
+            },
+            {
+              "id": "private",
+              "anchors": [
+                "sse"
+              ],
+              "product": "Cisco Secure Access",
+              "role": "Aplica la política de acceso del usuario al servicio solicitado.",
+              "source": "https://www.cisco.com/site/us/en/products/security/secure-access/index.html"
+            }
+          ],
+          "slide": 11
         }
       ],
       "id": "sse"
@@ -325,31 +428,143 @@
         {
           "vendor": "extreme-networks",
           "features": [
-            "Switching",
-            "Wi-Fi",
-            "Fabric",
-            "NAC"
-          ]
+            "Extreme Networks Campus",
+            "ExtremeControl",
+            "Extreme SLX"
+          ],
+          "nodes": [
+            "ap",
+            "switch",
+            "core",
+            "branchap",
+            "access",
+            "radius",
+            "dc"
+          ],
+          "routes": [
+            {
+              "id": "wifi",
+              "anchors": [
+                "ap",
+                "switch",
+                "core"
+              ],
+              "product": "Extreme Networks Campus",
+              "role": "Proporciona conectividad inalámbrica y conmutación en los equipos de campus señalados.",
+              "source": "https://www.extremenetworks.com/solutions/enterprise-networking"
+            },
+            {
+              "id": "guest",
+              "anchors": [
+                "branchap",
+                "access"
+              ],
+              "product": "Extreme Networks Campus",
+              "role": "Proporciona conectividad inalámbrica y conmutación en los equipos de campus señalados.",
+              "source": "https://www.extremenetworks.com/solutions/enterprise-networking"
+            },
+            {
+              "id": "dhcp",
+              "anchors": [
+                "switch",
+                "core"
+              ],
+              "product": "Extreme Networks Campus",
+              "role": "Proporciona conectividad inalámbrica y conmutación en los equipos de campus señalados.",
+              "source": "https://www.extremenetworks.com/solutions/enterprise-networking"
+            },
+            {
+              "id": "voicecall",
+              "anchors": [
+                "switch",
+                "access",
+                "core"
+              ],
+              "product": "Extreme Networks Campus",
+              "role": "Proporciona conectividad inalámbrica y conmutación en los equipos de campus señalados.",
+              "source": "https://www.extremenetworks.com/solutions/enterprise-networking"
+            },
+            {
+              "id": "nac",
+              "anchors": [
+                "radius"
+              ],
+              "product": "ExtremeControl",
+              "role": "Autoriza el acceso a la red mediante políticas de identidad.",
+              "source": "https://www.extremenetworks.com/products/network-access-control/extremecontrol/extremecontrol"
+            },
+            {
+              "id": "eastwest",
+              "anchors": [
+                "dc"
+              ],
+              "product": "Extreme SLX",
+              "role": "Conmuta el tráfico entre segmentos en el fabric del datacenter.",
+              "source": "https://www.extremenetworks.com/products/routers/switches-and-routers/slx-9540"
+            }
+          ],
+          "slide": 44
         },
         {
           "vendor": "cisco",
           "features": [
-            "Switching",
-            "Wi-Fi",
-            "NAC"
-          ]
+            "Cisco Catalyst Wireless"
+          ],
+          "nodes": [
+            "ap",
+            "branchap"
+          ],
+          "routes": [
+            {
+              "id": "wifi",
+              "anchors": [
+                "ap"
+              ],
+              "product": "Cisco Catalyst Wireless",
+              "role": "Ofrece acceso inalámbrico y actúa como autenticador en el intercambio 802.1X.",
+              "source": "https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center/Cisco-Validated-Solution-Profiles/b_cisco_validated_solution_wireless_automation_deployment.pdf#page=6"
+            },
+            {
+              "id": "guest",
+              "anchors": [
+                "branchap"
+              ],
+              "product": "Cisco Catalyst Wireless",
+              "role": "Ofrece acceso inalámbrico y actúa como autenticador en el intercambio 802.1X.",
+              "source": "https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center/Cisco-Validated-Solution-Profiles/b_cisco_validated_solution_wireless_automation_deployment.pdf#page=6"
+            },
+            {
+              "id": "nac",
+              "anchors": [
+                "ap"
+              ],
+              "product": "Cisco Catalyst Wireless",
+              "role": "Ofrece acceso inalámbrico y actúa como autenticador en el intercambio 802.1X.",
+              "source": "https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center/Cisco-Validated-Solution-Profiles/b_cisco_validated_solution_wireless_automation_deployment.pdf#page=6"
+            }
+          ],
+          "slide": 41
         },
         {
           "vendor": "weblib",
           "features": [
-            "Guest Wi-Fi",
-            "Captive Portal"
+            "Smart Wifi"
           ],
           "nodes": [
-            "ap",
-            "branchap",
-            "mobile"
-          ]
+            "portal"
+          ],
+          "routes": [
+            {
+              "id": "guest",
+              "anchors": [
+                "portal"
+              ],
+              "product": "Smart Wifi",
+              "role": "Presenta el portal cautivo y gestiona el registro del visitante.",
+              "source": "https://weblib.com/smart-wifi-try-and-buy/"
+            }
+          ],
+          "slide": 48
         }
       ],
       "id": "lan-y-campus"
@@ -367,51 +582,152 @@
         {
           "vendor": "ericsson",
           "features": [
-            "Wireless WAN",
-            "Private 5G"
+            "Ericsson Enterprise Wireless Solutions"
           ],
           "nodes": [
-            "cell",
-            "internet",
-            "access"
-          ]
+            "cell"
+          ],
+          "routes": [
+            {
+              "id": "failover",
+              "anchors": [
+                "cell"
+              ],
+              "product": "Ericsson Enterprise Wireless Solutions",
+              "role": "El router celular proporciona la salida de respaldo de la sede.",
+              "source": "https://docs.cradlepoint.com/r/NCOS-Configuration-of-Failover-and-Failback/Overview-of-Failover-and-Failback"
+            }
+          ],
+          "slide": 43
         },
         {
           "vendor": "ciena",
           "features": [
-            "Optical Transport",
-            "DCI"
+            "Ciena DCI"
           ],
           "nodes": [
-            "wan",
-            "router",
-            "dc"
-          ]
+            "dci"
+          ],
+          "routes": [
+            {
+              "id": "replicate",
+              "anchors": [
+                "dci"
+              ],
+              "product": "Ciena DCI",
+              "role": "Transporta los datos de replicación entre los dos centros.",
+              "source": "https://www.ciena.com/insights/how/How-DCI-Works.html"
+            },
+            {
+              "id": "encrypted",
+              "anchors": [
+                "dci"
+              ],
+              "product": "Ciena DCI",
+              "role": "Transporta los datos de replicación entre los dos centros.",
+              "source": "https://www.ciena.com/insights/how/How-DCI-Works.html"
+            }
+          ],
+          "slide": 40
         },
         {
           "vendor": "nokia",
           "features": [
-            "IP/MPLS",
-            "Segment Routing"
+            "Nokia 7750 Service Router"
           ],
           "nodes": [
-            "router",
-            "wan",
-            "dc"
-          ]
+            "wan"
+          ],
+          "routes": [
+            {
+              "id": "wifi",
+              "anchors": [
+                "wan"
+              ],
+              "product": "Nokia 7750 Service Router",
+              "role": "Encamina tráfico entre sedes en la red de transporte IP/MPLS.",
+              "source": "https://www.nokia.com/v3/assets/blte56b2b063d5f5560/bltad45827fbf001a13/6ae9ffaf809f2705b6041772/Nokia_7750_SR_a_Service_Router_Data_Sheet_EN.pdf#page=5"
+            },
+            {
+              "id": "otflow",
+              "anchors": [
+                "wan"
+              ],
+              "product": "Nokia 7750 Service Router",
+              "role": "Encamina tráfico entre sedes en la red de transporte IP/MPLS.",
+              "source": "https://www.nokia.com/v3/assets/blte56b2b063d5f5560/bltad45827fbf001a13/6ae9ffaf809f2705b6041772/Nokia_7750_SR_a_Service_Router_Data_Sheet_EN.pdf#page=5"
+            },
+            {
+              "id": "voicecall",
+              "anchors": [
+                "wan"
+              ],
+              "product": "Nokia 7750 Service Router",
+              "role": "Encamina tráfico entre sedes en la red de transporte IP/MPLS.",
+              "source": "https://www.nokia.com/v3/assets/blte56b2b063d5f5560/bltad45827fbf001a13/6ae9ffaf809f2705b6041772/Nokia_7750_SR_a_Service_Router_Data_Sheet_EN.pdf#page=5"
+            }
+          ],
+          "slide": 46
         },
         {
           "vendor": "extreme-networks",
           "features": [
-            "SD-WAN"
-          ]
+            "ExtremeCloud SD-WAN"
+          ],
+          "nodes": [
+            "sdwan"
+          ],
+          "routes": [
+            {
+              "id": "hybrid",
+              "anchors": [
+                "sdwan"
+              ],
+              "product": "ExtremeCloud SD-WAN",
+              "role": "Selecciona el camino de salida en el borde de la sede.",
+              "source": "https://www.extremenetworks.com/solutions/sd-wan"
+            },
+            {
+              "id": "otflow",
+              "anchors": [
+                "sdwan"
+              ],
+              "product": "ExtremeCloud SD-WAN",
+              "role": "Selecciona el camino de salida en el borde de la sede.",
+              "source": "https://www.extremenetworks.com/solutions/sd-wan"
+            }
+          ],
+          "slide": 44
         },
         {
           "vendor": "cisco",
           "features": [
-            "SD-WAN",
-            "Routing"
-          ]
+            "Cisco Catalyst SD-WAN"
+          ],
+          "nodes": [
+            "sdwan"
+          ],
+          "routes": [
+            {
+              "id": "hybrid",
+              "anchors": [
+                "sdwan"
+              ],
+              "product": "Cisco Catalyst SD-WAN",
+              "role": "Encamina la sesión de sede a través de la WAN definida por software.",
+              "source": "https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/cisco-validated-solution-profiles/validated_profile_financial_vertical_sda_sdwan.pdf#page=60"
+            },
+            {
+              "id": "otflow",
+              "anchors": [
+                "sdwan"
+              ],
+              "product": "Cisco Catalyst SD-WAN",
+              "role": "Encamina la sesión de sede a través de la WAN definida por software.",
+              "source": "https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/cisco-validated-solution-profiles/validated_profile_financial_vertical_sda_sdwan.pdf#page=60"
+            }
+          ],
+          "slide": 41
         }
       ],
       "id": "wan-y-transporte"
@@ -428,32 +744,139 @@
         {
           "vendor": "palo-alto-networks",
           "features": [
-            "NGFW",
-            "SASE"
-          ]
+            "Palo Alto Networks NGFW"
+          ],
+          "nodes": [
+            "firewall"
+          ],
+          "routes": [
+            {
+              "id": "wifi",
+              "anchors": [
+                "firewall"
+              ],
+              "product": "Palo Alto Networks NGFW",
+              "role": "Evalúa la política entre zonas en el cruce del perímetro.",
+              "source": "https://docs.paloaltonetworks.com/ngfw/administration/zone-protection-and-dos-protection/network-segmentation-using-zones"
+            },
+            {
+              "id": "otflow",
+              "anchors": [
+                "firewall"
+              ],
+              "product": "Palo Alto Networks NGFW",
+              "role": "Evalúa la política entre zonas en el cruce del perímetro.",
+              "source": "https://docs.paloaltonetworks.com/ngfw/administration/zone-protection-and-dos-protection/network-segmentation-using-zones"
+            },
+            {
+              "id": "backupflow",
+              "anchors": [
+                "firewall"
+              ],
+              "product": "Palo Alto Networks NGFW",
+              "role": "Evalúa la política entre zonas en el cruce del perímetro.",
+              "source": "https://docs.paloaltonetworks.com/ngfw/administration/zone-protection-and-dos-protection/network-segmentation-using-zones"
+            }
+          ],
+          "slide": 23
         },
         {
           "vendor": "check-point",
           "features": [
-            "NGFW",
-            "SASE"
+            "Quantum Force"
+          ],
+          "nodes": [
+            "firewall"
+          ],
+          "routes": [
+            {
+              "id": "wifi",
+              "anchors": [
+                "firewall"
+              ],
+              "product": "Quantum Force",
+              "role": "Inspecciona la sesión en el gateway de seguridad del perímetro.",
+              "source": "https://www.checkpoint.com/es/downloads/products/quantum-force-3980-datasheet.pdf#page=3"
+            },
+            {
+              "id": "otflow",
+              "anchors": [
+                "firewall"
+              ],
+              "product": "Quantum Force",
+              "role": "Inspecciona la sesión en el gateway de seguridad del perímetro.",
+              "source": "https://www.checkpoint.com/es/downloads/products/quantum-force-3980-datasheet.pdf#page=3"
+            },
+            {
+              "id": "backupflow",
+              "anchors": [
+                "firewall"
+              ],
+              "product": "Quantum Force",
+              "role": "Inspecciona la sesión en el gateway de seguridad del perímetro.",
+              "source": "https://www.checkpoint.com/es/downloads/products/quantum-force-3980-datasheet.pdf#page=3"
+            }
           ]
         },
         {
           "vendor": "cisco",
           "features": [
-            "Secure Firewall"
-          ]
+            "Cisco Secure Firewall"
+          ],
+          "nodes": [
+            "firewall"
+          ],
+          "routes": [
+            {
+              "id": "wifi",
+              "anchors": [
+                "firewall"
+              ],
+              "product": "Cisco Secure Firewall",
+              "role": "Aplica las reglas de acceso al tráfico que atraviesa el firewall.",
+              "source": "https://www.cisco.com/c/en/us/products/collateral/security/firewalls/secure-firewall-200-series/secure-firewall-200-ds.html"
+            },
+            {
+              "id": "otflow",
+              "anchors": [
+                "firewall"
+              ],
+              "product": "Cisco Secure Firewall",
+              "role": "Aplica las reglas de acceso al tráfico que atraviesa el firewall.",
+              "source": "https://www.cisco.com/c/en/us/products/collateral/security/firewalls/secure-firewall-200-series/secure-firewall-200-ds.html"
+            },
+            {
+              "id": "backupflow",
+              "anchors": [
+                "firewall"
+              ],
+              "product": "Cisco Secure Firewall",
+              "role": "Aplica las reglas de acceso al tráfico que atraviesa el firewall.",
+              "source": "https://www.cisco.com/c/en/us/products/collateral/security/firewalls/secure-firewall-200-series/secure-firewall-200-ds.html"
+            }
+          ],
+          "slide": 11
         },
         {
           "vendor": "firemon",
           "features": [
-            "Firewall Policy Management"
+            "FireMon Security Manager"
           ],
           "nodes": [
-            "firewall",
-            "soc"
-          ]
+            "policy"
+          ],
+          "routes": [
+            {
+              "id": "rule",
+              "anchors": [
+                "policy"
+              ],
+              "product": "FireMon Security Manager",
+              "role": "Recoge y analiza la política del firewall desde la consola de gestión.",
+              "source": "https://docs.firemon.com/enterprise/Content/SIP_Topics/About_Topics/About_Security_Manager.htm?TocPath=Support+Diagnostics%7C_____1"
+            }
+          ],
+          "slide": 15
         }
       ],
       "id": "firewall-y-sase"
@@ -471,40 +894,112 @@
         {
           "vendor": "f5",
           "features": [
-            "ADC",
-            "WAAP/WAF",
-            "API Security"
-          ]
+            "BIG-IP Advanced WAF",
+            "BIG-IP Local Traffic Manager"
+          ],
+          "nodes": [
+            "waf",
+            "adc"
+          ],
+          "routes": [
+            {
+              "id": "public",
+              "anchors": [
+                "waf"
+              ],
+              "product": "BIG-IP Advanced WAF",
+              "role": "Inspecciona la petición web en el punto de publicación.",
+              "source": "https://www.f5.com/es_es/products/big-ip-services/advanced-waf"
+            },
+            {
+              "id": "api",
+              "anchors": [
+                "waf"
+              ],
+              "product": "BIG-IP Advanced WAF",
+              "role": "Inspecciona la petición web en el punto de publicación.",
+              "source": "https://www.f5.com/es_es/products/big-ip-services/advanced-waf"
+            },
+            {
+              "id": "balance",
+              "anchors": [
+                "adc"
+              ],
+              "product": "BIG-IP Local Traffic Manager",
+              "role": "Comprueba la salud del servicio y dirige las conexiones al miembro disponible.",
+              "source": "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/manuals/product/ltm-implementations-11-6-0/34.html"
+            }
+          ],
+          "slide": 14
         },
         {
           "vendor": "cloudflare",
           "features": [
-            "Web Application Firewall",
-            "API Security"
+            "Cloudflare WAF"
+          ],
+          "nodes": [
+            "waf"
+          ],
+          "routes": [
+            {
+              "id": "public",
+              "anchors": [
+                "waf"
+              ],
+              "product": "Cloudflare WAF",
+              "role": "Evalúa las reglas de protección HTTP antes de entregar la petición al origen.",
+              "source": "https://developers.cloudflare.com/waf/"
+            },
+            {
+              "id": "api",
+              "anchors": [
+                "waf"
+              ],
+              "product": "Cloudflare WAF",
+              "role": "Evalúa las reglas de protección HTTP antes de entregar la petición al origen.",
+              "source": "https://developers.cloudflare.com/waf/"
+            }
           ]
         },
         {
           "vendor": "noname-security",
           "features": [
-            "API Discovery",
-            "Runtime API Protection"
+            "Akamai API Security"
           ],
           "nodes": [
-            "app",
-            "workload",
-            "waf"
-          ]
+            "apianalysis"
+          ],
+          "routes": [
+            {
+              "id": "apiobserve",
+              "anchors": [
+                "apianalysis"
+              ],
+              "product": "Akamai API Security",
+              "role": "Descubre endpoints y analiza la actividad de las API a partir de los datos observados.",
+              "source": "https://www.akamai.com/products/api-security"
+            }
+          ],
+          "slide": 21
         },
         {
           "vendor": "sonar",
           "features": [
-            "SAST",
-            "Software Composition Analysis"
+            "SonarQube"
           ],
           "nodes": [
-            "ci",
-            "app",
-            "workload"
+            "pipeline"
+          ],
+          "routes": [
+            {
+              "id": "sast",
+              "anchors": [
+                "pipeline"
+              ],
+              "product": "SonarQube",
+              "role": "Analiza el código y entrega al pipeline el resultado del control de calidad.",
+              "source": "https://www.sonarsource.com/resources/library/integrating-quality-gates-ci-cd-pipeline/"
+            }
           ]
         }
       ],
@@ -524,31 +1019,84 @@
         {
           "vendor": "okta",
           "features": [
-            "SSO",
-            "MFA",
-            "CIAM"
-          ]
+            "Okta con Active Directory",
+            "Okta SSO"
+          ],
+          "nodes": [
+            "idp"
+          ],
+          "routes": [
+            {
+              "id": "directory",
+              "anchors": [
+                "idp"
+              ],
+              "product": "Okta con Active Directory",
+              "role": "Usa el directorio integrado como fuente de identidad para el inicio de sesión.",
+              "source": "https://help.okta.com/en-us/content/topics/directory/ad-agent-main.htm"
+            },
+            {
+              "id": "saas",
+              "anchors": [
+                "idp"
+              ],
+              "product": "Okta SSO",
+              "role": "Autentica al usuario que inicia sesión en la aplicación federada.",
+              "source": "https://help.okta.com/oie/en-us/content/topics/security/healthinsight/saml-authentication.htm"
+            }
+          ],
+          "slide": 22
         },
         {
           "vendor": "ping-identity",
           "features": [
-            "SSO",
-            "MFA",
-            "Identity Orchestration"
-          ]
+            "PingFederate"
+          ],
+          "nodes": [
+            "idp"
+          ],
+          "routes": [
+            {
+              "id": "saas",
+              "anchors": [
+                "idp"
+              ],
+              "product": "PingFederate",
+              "role": "Gestiona la autenticación federada del usuario para el servicio solicitado.",
+              "source": "https://docs.pingidentity.com/solution-guides/multi-factor_authentication_use_cases/htg_integrate_mfa_with_sso_pid_with_pf.html"
+            },
+            {
+              "id": "directory",
+              "anchors": [
+                "idp"
+              ],
+              "product": "PingFederate",
+              "role": "Gestiona la autenticación federada del usuario para el servicio solicitado.",
+              "source": "https://docs.pingidentity.com/solution-guides/multi-factor_authentication_use_cases/htg_integrate_mfa_with_sso_pid_with_pf.html"
+            }
+          ],
+          "slide": 24
         },
         {
           "vendor": "1password",
           "features": [
-            "Password Management",
-            "Secrets Management"
+            "1Password Service Accounts"
           ],
           "nodes": [
-            "idp",
-            "laptop",
-            "home",
-            "ci"
-          ]
+            "vault"
+          ],
+          "routes": [
+            {
+              "id": "secrets",
+              "anchors": [
+                "vault"
+              ],
+              "product": "1Password Service Accounts",
+              "role": "Permite al trabajo autorizado recuperar una credencial de la bóveda.",
+              "source": "https://developer.1password.com/docs/service-accounts/"
+            }
+          ],
+          "slide": 29
         }
       ],
       "id": "identidad-y-acceso"
@@ -567,35 +1115,74 @@
         {
           "vendor": "crowdstrike",
           "features": [
-            "EDR/XDR",
-            "Endpoint Security"
-          ]
+            "Falcon Sensor"
+          ],
+          "nodes": [
+            "laptop"
+          ],
+          "routes": [
+            {
+              "id": "endpoint",
+              "anchors": [
+                "laptop"
+              ],
+              "product": "Falcon Sensor",
+              "role": "Aplica la orden de contención en el equipo afectado.",
+              "source": "https://developer.crowdstrike.com/falcon-sensor/ansible/modules/host-contain/"
+            }
+          ],
+          "slide": 13
         },
         {
           "vendor": "ivanti",
           "features": [
-            "UEM",
-            "Patch Management"
+            "Ivanti Neurons for MDM"
           ],
           "nodes": [
-            "mdm",
-            "mobile",
-            "laptop",
-            "hq"
-          ]
+            "mdm"
+          ],
+          "routes": [
+            {
+              "id": "uem",
+              "anchors": [
+                "mdm"
+              ],
+              "product": "Ivanti Neurons for MDM",
+              "role": "Gestiona las políticas del dispositivo y comunica su estado de cumplimiento.",
+              "source": "https://help.ivanti.com/mi/help/en_us/cld/admin/ivanti/93/all/en-us/AAD_Dev%20Compl%20policy.htm?Highlight=partner+device+compliance"
+            },
+            {
+              "id": "denied",
+              "anchors": [
+                "mdm"
+              ],
+              "product": "Ivanti Neurons for MDM",
+              "role": "Gestiona las políticas del dispositivo y comunica su estado de cumplimiento.",
+              "source": "https://help.ivanti.com/mi/help/en_us/cld/admin/ivanti/93/all/en-us/AAD_Dev%20Compl%20policy.htm?Highlight=partner+device+compliance"
+            }
+          ],
+          "slide": 17
         },
         {
           "vendor": "menlo-security",
           "features": [
-            "RBI",
-            "Secure Browser"
+            "Menlo Remote Browser Isolation"
           ],
           "nodes": [
-            "home",
-            "laptop",
-            "internet",
-            "sse"
-          ]
+            "browser"
+          ],
+          "routes": [
+            {
+              "id": "rbi",
+              "anchors": [
+                "browser"
+              ],
+              "product": "Menlo Remote Browser Isolation",
+              "role": "Ejecuta el contenido web en un navegador remoto aislado.",
+              "source": "https://www.menlosecurity.com/product/remote-browser-isolation"
+            }
+          ],
+          "slide": 19
         }
       ],
       "id": "endpoint-y-movilidad"
@@ -614,54 +1201,120 @@
         {
           "vendor": "vectra",
           "features": [
-            "NDR",
-            "XDR"
+            "Vectra AI NDR"
           ],
           "nodes": [
-            "core",
-            "dc",
-            "soc"
-          ]
+            "sensor"
+          ],
+          "routes": [
+            {
+              "id": "ndr",
+              "anchors": [
+                "sensor"
+              ],
+              "product": "Vectra AI NDR",
+              "role": "Observa una copia del tráfico para detectar comportamientos anómalos.",
+              "source": "https://www.vectra.ai/platform/cognito"
+            }
+          ],
+          "slide": 26
         },
         {
           "vendor": "anomali",
           "features": [
-            "Threat Intelligence",
-            "SIEM/SOAR"
+            "Anomali ThreatStream"
           ],
           "nodes": [
-            "soc"
-          ]
+            "intel"
+          ],
+          "routes": [
+            {
+              "id": "enrich",
+              "anchors": [
+                "intel"
+              ],
+              "product": "Anomali ThreatStream",
+              "role": "Aporta contexto de inteligencia a la consulta del SOC.",
+              "source": "https://docs.anomali.com/Content/ThreatStream%20API/intelligence_enrichments_api.htm"
+            }
+          ],
+          "slide": 8
         },
         {
           "vendor": "levelblue",
           "features": [
-            "MDR",
-            "SOC 24x7"
+            "LevelBlue Managed Threat Detection and Response"
           ],
           "nodes": [
-            "soc"
-          ]
+            "mdr"
+          ],
+          "routes": [
+            {
+              "id": "triage",
+              "anchors": [
+                "mdr"
+              ],
+              "product": "LevelBlue Managed Threat Detection and Response",
+              "role": "Investiga la alerta y comunica las conclusiones al equipo del cliente.",
+              "source": "https://cyber.levelblue.com/m/3dacdcc6e1a63f6b/original/SVG-Managed-Threat-Detection-Response-Service-Guide-Oct-2024.pdf#page=17"
+            }
+          ],
+          "slide": 18
         },
         {
           "vendor": "crowdstrike",
           "features": [
-            "Next-Gen SIEM",
-            "MDR"
-          ]
+            "Falcon Next-Gen SIEM"
+          ],
+          "nodes": [
+            "soc"
+          ],
+          "routes": [
+            {
+              "id": "soclogs",
+              "anchors": [
+                "soc"
+              ],
+              "product": "Falcon Next-Gen SIEM",
+              "role": "Ingiere telemetría de las fuentes conectadas para su investigación centralizada.",
+              "source": "https://developer.crowdstrike.com/ngsiem/data-ingestion/"
+            }
+          ],
+          "slide": 13
         },
         {
           "vendor": "netscout-arbor",
           "features": [
-            "Network Visibility",
-            "DDoS Protection"
+            "NETSCOUT nGeniusPULSE",
+            "NETSCOUT Arbor"
           ],
           "nodes": [
-            "wan",
-            "router",
-            "internet",
-            "soc"
-          ]
+            "probe",
+            "scrub",
+            "monitor"
+          ],
+          "routes": [
+            {
+              "id": "latency",
+              "anchors": [
+                "probe"
+              ],
+              "product": "NETSCOUT nGeniusPULSE",
+              "role": "Mide el tiempo de respuesta mediante pruebas activas del servicio.",
+              "source": "https://www.netscout.com/sites/default/files/2021-06/EPDS_013_EN-2102%20-%20nGeniusPULSE.pdf#page=2"
+            },
+            {
+              "id": "ddos",
+              "anchors": [
+                "scrub",
+                "monitor"
+              ],
+              "product": "NETSCOUT Arbor",
+              "role": "Detecta la anomalía de volumen y mitiga el tráfico dirigido al servicio.",
+              "source": "https://videos.netscout.com/watch/mAxV3wMqsNL3zJQ8u4D1Fc?chapter=1"
+            }
+          ],
+          "slide": 20
         }
       ],
       "id": "soc-y-visibilidad"
@@ -678,40 +1331,87 @@
         {
           "vendor": "fortanix",
           "features": [
-            "KMS/HSM",
-            "Tokenization",
-            "Confidential Computing"
+            "Fortanix Data Security Manager",
+            "Fortanix DSM Tokenization"
           ],
           "nodes": [
-            "db",
-            "storage",
-            "workload",
-            "server"
-          ]
+            "kms"
+          ],
+          "routes": [
+            {
+              "id": "keys",
+              "anchors": [
+                "kms"
+              ],
+              "product": "Fortanix Data Security Manager",
+              "role": "Controla el acceso al material criptográfico solicitado por la aplicación.",
+              "source": "https://support.fortanix.com/docs/what-key-management-features-are-available-in-fortanix-data-security-manager"
+            },
+            {
+              "id": "token",
+              "anchors": [
+                "kms"
+              ],
+              "product": "Fortanix DSM Tokenization",
+              "role": "Sustituye el dato sensible por un token para su uso en la aplicación.",
+              "source": "https://support.fortanix.com/docs/fortanix-data-security-manager-workflows"
+            }
+          ],
+          "slide": 16
         },
         {
           "vendor": "certes-networks",
           "features": [
-            "Network Encryption",
-            "Crypto Segmentation"
+            "Certes CEP"
           ],
           "nodes": [
-            "router",
-            "wan",
-            "dc"
-          ]
+            "enc1",
+            "enc2"
+          ],
+          "routes": [
+            {
+              "id": "encrypted",
+              "anchors": [
+                "enc1",
+                "enc2"
+              ],
+              "product": "Certes CEP",
+              "role": "Cifra y descifra el tráfico en los extremos del enlace entre centros.",
+              "source": "https://certesnetworks.com/wp-content/uploads/2021/06/CEP300_PS_Rev-C.pdf#page=1"
+            }
+          ],
+          "slide": 10
         },
         {
           "vendor": "proofpoint",
           "features": [
-            "DLP",
-            "Email Security"
+            "Proofpoint Email Protection",
+            "Proofpoint Email DLP"
           ],
           "nodes": [
-            "cloud",
-            "mobile",
-            "laptop"
-          ]
+            "mail"
+          ],
+          "routes": [
+            {
+              "id": "mailfilter",
+              "anchors": [
+                "mail"
+              ],
+              "product": "Proofpoint Email Protection",
+              "role": "Analiza el mensaje entrante antes de entregarlo al servicio de buzones.",
+              "source": "https://www.proofpoint.com/uk/products/email-security-and-protection"
+            },
+            {
+              "id": "maildlp",
+              "anchors": [
+                "mail"
+              ],
+              "product": "Proofpoint Email DLP",
+              "role": "Evalúa el contenido saliente y aplica la política de correo antes de la entrega.",
+              "source": "https://www.proofpoint.com/us/legal/trust/email-dlp-and-email-encryption"
+            }
+          ],
+          "slide": 25
         }
       ],
       "id": "seguridad-de-datos"
@@ -728,30 +1428,111 @@
         {
           "vendor": "amazon-web-services",
           "features": [
-            "Compute",
-            "Storage",
-            "Databases"
-          ]
+            "Amazon VPC",
+            "AWS Storage Gateway y AWS Backup",
+            "Amazon EKS"
+          ],
+          "nodes": [
+            "vpc",
+            "backup",
+            "workload"
+          ],
+          "routes": [
+            {
+              "id": "hybrid",
+              "anchors": [
+                "vpc"
+              ],
+              "product": "Amazon VPC",
+              "role": "Proporciona la red privada de destino para la carga de trabajo.",
+              "source": "https://aws.amazon.com/vpc/faqs/"
+            },
+            {
+              "id": "backupflow",
+              "anchors": [
+                "backup"
+              ],
+              "product": "AWS Storage Gateway y AWS Backup",
+              "role": "Guarda copias de volúmenes del entorno híbrido en AWS.",
+              "source": "https://docs.aws.amazon.com/storagegateway/latest/vgw/backing-up-volumes.html"
+            },
+            {
+              "id": "build",
+              "anchors": [
+                "workload"
+              ],
+              "product": "Amazon EKS",
+              "role": "Ejecuta la aplicación desplegada en el clúster Kubernetes.",
+              "source": "https://docs.aws.amazon.com/eks/latest/userguide/sample-deployment.html"
+            }
+          ],
+          "slide": 61
         },
         {
           "vendor": "microsoft-azure",
           "features": [
-            "Compute",
-            "Storage",
-            "Hybrid Networking"
-          ]
+            "Azure Virtual Network",
+            "Azure Backup Server",
+            "Azure Kubernetes Service"
+          ],
+          "nodes": [
+            "vpc",
+            "backup",
+            "workload"
+          ],
+          "routes": [
+            {
+              "id": "hybrid",
+              "anchors": [
+                "vpc"
+              ],
+              "product": "Azure Virtual Network",
+              "role": "Proporciona la red virtual donde reside la carga privada.",
+              "source": "https://azure.microsoft.com/es-es/products/virtual-network"
+            },
+            {
+              "id": "restore",
+              "anchors": [
+                "backup"
+              ],
+              "product": "Azure Backup Server",
+              "role": "Recupera una copia de una VM protegida para su restauración local.",
+              "source": "https://learn.microsoft.com/es-es/azure/backup/restore-azure-backup-server-vmware"
+            },
+            {
+              "id": "build",
+              "anchors": [
+                "workload"
+              ],
+              "product": "Azure Kubernetes Service",
+              "role": "Recibe el despliegue y ejecuta los contenedores en el clúster.",
+              "source": "https://learn.microsoft.com/en-us/azure///aks/learn/quick-kubernetes-deploy-cli"
+            }
+          ],
+          "slide": 62
         },
         {
           "vendor": "penguin-solutions",
           "features": [
-            "High Availability",
-            "Fault Tolerant Computing"
+            "Stratus ftServer"
           ],
           "nodes": [
-            "server",
-            "dc",
-            "app"
-          ]
+            "ft",
+            "standby"
+          ],
+          "routes": [
+            {
+              "id": "fault",
+              "anchors": [
+                "ft",
+                "standby"
+              ],
+              "product": "Stratus ftServer",
+              "role": "Mantiene la ejecución ante el fallo de un componente mediante redundancia local.",
+              "source": "https://www.penguinsolutions.com/en-us/products/stratus-ftserver"
+            }
+          ],
+          "slide": 63
         }
       ],
       "id": "cloud-y-datacenter"
@@ -769,39 +1550,67 @@
         {
           "vendor": "claroty",
           "features": [
-            "Asset Discovery",
-            "OT Security"
+            "Claroty xDome"
           ],
           "nodes": [
-            "plc",
-            "ot",
-            "access",
-            "soc"
-          ]
+            "sensor",
+            "asset"
+          ],
+          "routes": [
+            {
+              "id": "inventory",
+              "anchors": [
+                "sensor",
+                "asset"
+              ],
+              "product": "Claroty xDome",
+              "role": "Observa la comunicación industrial y mantiene un inventario de activos.",
+              "source": "https://web-assets.claroty.com/resource-downloads/xdome_ds_0722.pdf#page=2"
+            }
+          ],
+          "slide": 12
         },
         {
           "vendor": "attackiq",
           "features": [
-            "BAS",
-            "Adversarial Exposure Validation"
+            "AttackIQ Security Control Validation"
           ],
           "nodes": [
-            "soc",
-            "laptop",
-            "server"
-          ]
+            "bas"
+          ],
+          "routes": [
+            {
+              "id": "validate",
+              "anchors": [
+                "bas"
+              ],
+              "product": "AttackIQ Security Control Validation",
+              "role": "Valida la eficacia del control y compara el resultado con la evidencia recogida.",
+              "source": "https://www.attackiq.com/solutions/security-control-validation/"
+            }
+          ],
+          "slide": 9
         },
         {
           "vendor": "xm-cyber",
           "features": [
-            "Exposure Management",
-            "Attack Path Management"
+            "XM Cyber Attack Path Management"
           ],
           "nodes": [
-            "idp",
-            "server",
-            "vpc"
-          ]
+            "paths"
+          ],
+          "routes": [
+            {
+              "id": "exposure",
+              "anchors": [
+                "paths"
+              ],
+              "product": "XM Cyber Attack Path Management",
+              "role": "Relaciona exposiciones y prioriza rutas hacia activos críticos.",
+              "source": "https://xmcyber.com/attack-path-management/"
+            }
+          ],
+          "slide": 27
         }
       ],
       "id": "exposicion-y-activos"
@@ -820,10 +1629,41 @@
         {
           "vendor": "efficientip",
           "features": [
-            "DNS",
-            "DHCP",
-            "IPAM"
-          ]
+            "EfficientIP SOLIDserver DDI"
+          ],
+          "nodes": [
+            "dns"
+          ],
+          "routes": [
+            {
+              "id": "wifi",
+              "anchors": [
+                "dns"
+              ],
+              "product": "EfficientIP SOLIDserver DDI",
+              "role": "Atiende la resolución de nombres o la asignación DHCP en el servicio DDI.",
+              "source": "https://efficientip.com/wp-content/uploads/2026/02/ds-SOLIDserver-DDI-EN-260106.pdf#page=6"
+            },
+            {
+              "id": "dr",
+              "anchors": [
+                "dns"
+              ],
+              "product": "EfficientIP SOLIDserver DDI",
+              "role": "Atiende la resolución de nombres o la asignación DHCP en el servicio DDI.",
+              "source": "https://efficientip.com/wp-content/uploads/2026/02/ds-SOLIDserver-DDI-EN-260106.pdf#page=6"
+            },
+            {
+              "id": "dhcp",
+              "anchors": [
+                "dns"
+              ],
+              "product": "EfficientIP SOLIDserver DDI",
+              "role": "Atiende la resolución de nombres o la asignación DHCP en el servicio DDI.",
+              "source": "https://efficientip.com/wp-content/uploads/2026/02/ds-SOLIDserver-DDI-EN-260106.pdf#page=6"
+            }
+          ],
+          "slide": 42
         }
       ],
       "id": "dns-dhcp-e-ipam"
@@ -842,21 +1682,50 @@
         {
           "vendor": "audiocodes",
           "features": [
-            "SBC",
-            "Teams Phone"
+            "AudioCodes Mediant SBC"
           ],
           "nodes": [
-            "voice",
-            "router",
-            "wan"
-          ]
+            "sbc"
+          ],
+          "routes": [
+            {
+              "id": "inbound",
+              "anchors": [
+                "sbc"
+              ],
+              "product": "AudioCodes Mediant SBC",
+              "role": "Termina la troncal SIP y gestiona la interconexión de medios.",
+              "source": "https://techdocs.audiocodes.com/session-border-controller-sbc/mediant-500l-sbc/user-manual/version-740/Content/UM/Product-Overview.htm"
+            }
+          ],
+          "slide": 59
         },
         {
           "vendor": "avaya",
           "features": [
-            "UC",
-            "CCaaS"
-          ]
+            "Avaya Contact Center"
+          ],
+          "nodes": [
+            "pbx",
+            "ivr",
+            "queue",
+            "agent"
+          ],
+          "routes": [
+            {
+              "id": "inbound",
+              "anchors": [
+                "pbx",
+                "ivr",
+                "queue",
+                "agent"
+              ],
+              "product": "Avaya Contact Center",
+              "role": "Procesa la llamada del cliente y la distribuye al agente de la cola.",
+              "source": "https://support.avaya.com/css/public/documents/003963155#page=89"
+            }
+          ],
+          "slide": 60
         }
       ],
       "id": "comunicaciones"
@@ -873,10 +1742,25 @@
         {
           "vendor": "uipath",
           "features": [
-            "RPA",
-            "Process Mining",
-            "Document Understanding"
-          ]
+            "UiPath Orchestrator y Robot"
+          ],
+          "nodes": [
+            "orchestrator",
+            "robot"
+          ],
+          "routes": [
+            {
+              "id": "rpa",
+              "anchors": [
+                "orchestrator",
+                "robot"
+              ],
+              "product": "UiPath Orchestrator y Robot",
+              "role": "Asigna el trabajo, ejecuta el proceso y registra su resultado.",
+              "source": "https://docs.uipath.com/orchestrator/automation-cloud/latest/user-guide/about-jobs"
+            }
+          ],
+          "slide": 64
         }
       ],
       "id": "automatizacion"

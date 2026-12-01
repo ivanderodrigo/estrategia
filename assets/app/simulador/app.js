@@ -50,7 +50,7 @@ async function start(){
  let expanded=null;
  function binding(id,sid){return offers.get(id)?.cases.find(c=>c.scenario.id===sid);}
  function routeEntries(){
-  return [...(assigned.get(flow.value)??[])].map(id=>({offer:offers.get(id),anchors:binding(id,flow.value).anchors}));
+  return [...(assigned.get(flow.value)??[])].map(id=>({offer:offers.get(id),...binding(id,flow.value)}));
  }
  function applyCase(id,sid){
   if(!binding(id,sid)||!available(offers.get(id)))return;
@@ -109,7 +109,7 @@ async function start(){
   const first=!nav.children.length;
   nav.replaceChildren();
   for(const [i,f] of families.entries()){
-   const matches=f.offers.map(o=>offers.get(f.id+'/'+o.vendor)).filter(o=>available(o)&&[f.name,o.brand.name,...o.features,...o.cases.map(c=>c.scenario.name)].join(' ').toLocaleLowerCase('es').includes(q));
+   const matches=f.offers.map(o=>offers.get(f.id+'/'+o.vendor)).filter(o=>available(o)&&[f.name,o.brand.name,...o.features,...o.cases.flatMap(c=>[c.scenario.name,c.role])].join(' ').toLocaleLowerCase('es').includes(q));
    if(!matches.length)continue;
    const box=document.createElement('details');box.dataset.family=i;box.open=!!q||open.has(String(i))||(first&&i===0);
    const title=element('summary',f.name);title.append(element('small',String(matches.length)));box.append(title);
@@ -126,6 +126,7 @@ async function start(){
      choices.append(element('strong','Casos de uso de '+o.brand.name));
      for(const c of o.cases){
       const pick=element('button',c.scenario.name,'case-choice');
+      pick.title=c.product+' · '+c.role;
       pick.setAttribute('aria-pressed',String(assigned.get(c.scenario.id)?.has(o.id)&&flow.value===c.scenario.id));
       bindOffer(pick,o.id,c.scenario.id);choices.append(pick);
      }
@@ -238,14 +239,20 @@ async function start(){
   if(scenario){
    ctx.append(element('div','RECORRIDO SIMULADO','eyebrow'),element('h3',scenario.name),element('p',phase.path.map(id=>nodes.find(n=>n.id===id).label).join(' → ')));
    if(node)ctx.append(element('p','Equipo seleccionado · '+nodes.find(n=>n.id===node).label));
-   for(const {offer,anchors} of routeEntries()){
+   for(const {offer,anchors,product,role,source:documentation} of routeEntries()){
     const points=nodes.filter(n=>anchors.includes(n.id)).map(n=>n.label);
     const line=element('div','','route-provider');
-    line.append(element('strong',offer.brand.name+' · '+offer.family.name),element('span',points.join(' · ')));
-    const source=element('a','Ficha del fabricante');source.href=offer.source??offer.brand.source;source.target='_blank';source.rel='noopener noreferrer';
+    line.append(element('strong',offer.brand.name+' · '+product),element('span',role),element('span','Interviene en '+points.join(' · ')));
+    const source=element('a','Documentación del producto');source.href=documentation;source.target='_blank';source.rel='noopener noreferrer';
     const remove=element('button','Retirar de este caso');
     remove.onclick=()=>{assigned.get(flow.value).delete(offer.id);selected=null;persist();catalog();render();};
-    line.append(source,remove);ctx.append(line);
+    line.append(source);
+    if(offer.slide){
+     const slide=element('a','Presentación corporativa · pág. '+offer.slide);
+     slide.href='https://ivanderodrigo.github.io/presentaciones/assets/source-slides/corporate/slide-'+String(offer.slide).padStart(2,'0')+'.png';
+     slide.target='_blank';slide.rel='noopener noreferrer';line.append(slide);
+    }
+    line.append(remove);ctx.append(line);
    }
    if(!routeEntries().length)ctx.append(element('p','Fabricantes para este recorrido'));
    const choices=element('div','','nodeoffers');

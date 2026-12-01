@@ -7,7 +7,7 @@ export const zones = [
  ['voice','Teléfono IP','phone'],['hq','Puesto cableado','laptop'],['core','Core de campus','switch']]},
  {id:'edge',name:'Transporte y perímetro',tone:'amber',items:[
  ['router','Router de borde','router'],['wan','WAN / MPLS','globe'],['firewall','Firewall NGFW','wall'],
- ['sdwan','Edge SD-WAN','router'],['internet','Internet','globe'],['waf','WAF / ADC','wall']]},
+ ['sdwan','Edge SD-WAN','router'],['internet','Internet','globe'],['waf','WAF','wall']]},
  {id:'dc-zone',name:'Datacenter privado',tone:'violet',items:[
  ['dc','Fabric del DC','switch'],['server','Hipervisor / VM','rack'],['storage','Cabina SAN','storage'],
  ['dns','DNS / DHCP','rack'],['app','Aplicación ERP','app'],['db','Base de datos','db']]},
@@ -29,6 +29,14 @@ export const zones = [
  {id:'ops',name:'Operaciones y automatización',tone:'amber',items:[
  ['sensor','Sensor NDR / OT','radio'],['asset','Inventario','db'],['pipeline','Analizador de código','app'],
  ['orchestrator','Orquestador RPA','app'],['robot','Robot de proceso','chip'],['browser','Navegador aislado','app']]},
+ {id:'security-services',name:'Servicios de seguridad',tone:'cyan',items:[
+ ['portal','Portal de invitados','app'],['apianalysis','Análisis de API','app'],['intel','Inteligencia CTI','db'],
+ ['mdr','Analista MDR','app'],['bas','Validación BAS','app'],['paths','Rutas de exposición','app']]},
+ {id:'resilience',name:'Cifrado y resiliencia',tone:'violet',items:[
+ ['enc1','Cifrador CPD A','key'],['enc2','Cifrador CPD B','key'],['ft','Servidor tolerante a fallos','rack'],
+ ['standby','Módulo redundante','chip'],['scrub','Mitigación DDoS','wall'],['monitor','Monitor de borde','radio']]},
+ {id:'delivery',name:'Entrega de aplicaciones',tone:'violet',items:[
+ ['adc','Balanceador LTM','router'],['web1','Servidor web A','rack'],['web2','Servidor web B','rack']]},
  {id:'voice-zone',name:'Voz y atención al cliente',tone:'cyan',items:[
  ['pstn','Red telefónica','globe'],['sbc','SBC de borde','router'],['pbx','Centralita IP','rack'],
  ['ivr','IVR','app'],['queue','Cola de atención','app'],['agent','Puesto de agente','phone']]}
