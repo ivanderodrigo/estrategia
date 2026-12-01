@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-01T18:46:21.833762+00:00",
+  "generated_at": "2026-12-01T19:18:38.532652+00:00",
   "status": "FAIL",
   "scope": "Última ejecución por tarea y vencimiento UTC del cron, con margen de 14 horas para retrasos de GitHub Actions.",
   "workflows": {
     "research-daily.yml": {
       "name": "Investigación diaria",
       "max_age_hours": 80,
-      "status": "PASS",
-      "reason": "Última ejecución programada satisfactoria",
+      "status": "MISSED",
+      "reason": "No consta la ejecución del último horario programado",
       "scheduled_run": {
         "run_id": 46467100069,
         "event": "schedule",
@@ -24,7 +24,7 @@
         "created_at": "2026-11-30T20:25:27Z",
         "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46505948093"
       },
-      "expected_latest_due_at": "2026-11-30T05:17:00+00:00"
+      "expected_latest_due_at": "2026-12-01T05:17:00+00:00"
     },
     "research-weekly.yml": {
       "name": "Investigación profunda",
@@ -40,12 +40,12 @@
         "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46632899501"
       },
       "latest_run": {
-        "run_id": 46632899501,
-        "event": "schedule",
-        "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-01T11:04:37Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46632899501"
+        "run_id": 46724741935,
+        "event": "workflow_dispatch",
+        "status": "pending",
+        "conclusion": null,
+        "created_at": "2026-12-01T19:18:09Z",
+        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46724741935"
       },
       "expected_latest_due_at": "2026-11-30T22:29:00+00:00"
     },
@@ -109,12 +109,12 @@
         "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46615637806"
       },
       "latest_run": {
-        "run_id": 46638334198,
+        "run_id": 46724713894,
         "event": "workflow_run",
         "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-01T11:38:09Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46638334198"
+        "conclusion": "skipped",
+        "created_at": "2026-12-01T19:18:00Z",
+        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46724713894"
       },
       "expected_latest_due_at": "2026-11-30T20:11:00+00:00"
     },
@@ -132,12 +132,12 @@
         "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46555953819"
       },
       "latest_run": {
-        "run_id": 46718461669,
-        "event": "push",
-        "status": "in_progress",
+        "run_id": 46724760509,
+        "event": "workflow_run",
+        "status": "pending",
         "conclusion": null,
-        "created_at": "2026-12-01T18:45:29Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46718461669"
+        "created_at": "2026-12-01T19:18:15Z",
+        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46724760509"
       },
       "expected_latest_due_at": "2026-12-01T00:07:00+00:00"
     },
