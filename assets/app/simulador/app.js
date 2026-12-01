@@ -44,20 +44,28 @@ async function start(){
  const assigned=new Map();
  for(const [sid,ids] of Object.entries(saved.routeOffers??{})){
   if(!Array.isArray(ids))continue;
-  const valid=ids.filter(id=>offers.get(id)?.cases.some(c=>c.scenario.id===sid)&&available(offers.get(id)));
+  const valid=ids.filter(id=>offers.get(id)?.cases.some(c=>c.scenario.id===sid));
   if(valid.length)assigned.set(sid,new Set(valid));
  }
  let expanded=null;
  function binding(id,sid){return offers.get(id)?.cases.find(c=>c.scenario.id===sid);}
- function routeEntries(){
-  return [...(assigned.get(flow.value)??[])].map(id=>({offer:offers.get(id),...binding(id,flow.value)}));
+ function pinned(){
+  return [...assigned].flatMap(([sid,ids])=>[...ids].filter(id=>available(offers.get(id))).map(id=>({sid,offer:offers.get(id),...binding(id,sid)})));
  }
- function applyCase(id,sid){
+ function routeEntries(){
+  return pinned().filter(entry=>entry.sid===flow.value);
+ }
+ function applyCase(id,sid,fromDrop=false){
   if(!binding(id,sid)||!available(offers.get(id)))return;
   if(!assigned.has(sid))assigned.set(sid,new Set());
   assigned.get(sid).add(id);
   if(flow.value!==sid){flow.value=sid;flow.onchange();}
   selected=id;node=null;expanded=id;zone.value='';zoom();
+  if(fromDrop){
+   const route=binding(id,sid);
+   phaseIndex=route.scenario.phases.findIndex(p=>p.path.some(n=>route.anchors.includes(n)));
+   stage.value=String(phaseIndex);autoAdvance=false;
+  }
   persist();catalog();render();
   $('placementStatus').textContent='Logo de '+offers.get(id).brand.name+' añadido en '+anchorLabels(binding(id,sid))+'.';
  }
@@ -93,7 +101,7 @@ async function start(){
     const locate=element('button','Ver logo en el tapiz','locate');
     locate.onclick=()=>{
      zone.value=nodes.find(n=>n.id===route.anchors[0]).zone;zoom();
-     map.scrollIntoView({block:'center'});map.querySelector('.vendor-badge[data-anchor="'+route.anchors[0]+'"][aria-label="'+offer.brand.name+' · '+offer.family.name+'"]')?.focus({preventScroll:true});
+     map.scrollIntoView({block:'center'});map.querySelector('.vendor-badge[data-case="'+flow.value+'"][data-anchor="'+route.anchors[0]+'"][aria-label="'+offer.brand.name+' · '+offer.family.name+'"]')?.focus({preventScroll:true});
     };
     card.append(locate);
    }
@@ -169,12 +177,14 @@ async function start(){
      choices.append(element('strong','Casos de uso de '+o.brand.name));
      for(const c of o.cases){
       const already=assigned.get(c.scenario.id)?.has(o.id);
-      const pick=element('button',(already?'Ver caso · ':'Añadir logo · ')+c.scenario.name,'case-choice');
+      const pick=element('button','','case-choice'),handle=element('span','','case-handle'),logo=element('img');
+      logo.src=o.brand.logo;logo.alt='';logo.draggable=false;handle.append(logo);
+      const caption=element('span');caption.append(element('strong',c.scenario.name),element('small',already?'✓ En el tapiz':'Arrastra el logo al tapiz'));
+      pick.append(handle,caption);
       pick.title=c.product+' · '+c.role;
       pick.setAttribute('aria-pressed',String(assigned.get(c.scenario.id)?.has(o.id)&&flow.value===c.scenario.id));
       bindOffer(pick,o.id,c.scenario.id);
-      const activate=pick.onclick;
-      pick.onclick=e=>{activate(e);if(flow.value===c.scenario.id)$('flow').scrollIntoView({block:'start'});};
+      
       choices.append(pick);
      }
      box.append(choices);
@@ -185,9 +195,10 @@ async function start(){
   if(!nav.children.length)nav.append(element('p','Sin coincidencias.'));
  }
  function bindOffer(button,id,caseId){
-  let origin=null,ghost=null,suppressClick=false;
+  let origin=null,ghost=null,dock=null,suppressClick=false;
   function reset(){
-   ghost?.remove();ghost=null;origin=null;canvas.classList.remove('dragging');
+   ghost?.remove();dock?.remove();dock=null;ghost=null;origin=null;canvas.classList.remove('dragging');
+   map.querySelectorAll('.drop-preview').forEach(el=>el.classList.remove('drop-preview'));
   }
   button.ondragstart=e=>e.preventDefault();
   button.onpointerdown=e=>{
@@ -201,15 +212,26 @@ async function start(){
     ghost=element('span','','drag-label');
     const img=element('img');img.src=offers.get(id).brand.logo;img.alt='';ghost.append(img,element('span',offers.get(id).brand.name));
     document.body.append(ghost);canvas.classList.add('dragging');suppressClick=true;
+    const route=binding(id,caseId??flow.value);
+    if(route){
+     for(const anchor of route.anchors)map.querySelector('.node[data-id="'+anchor+'"]')?.classList.add('drop-preview');
+     const bounds=canvas.getBoundingClientRect();
+     if(bounds.top>innerHeight-80||bounds.bottom<80||innerWidth<=720){
+      dock=element('div','','canvas-dock');dock.append(element('strong','Soltar en el tapiz'),element('span',route.scenario.name+' · '+anchorLabels(route)));document.body.append(dock);
+     }
+    }
    }
    if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';}
   };
   button.onpointerup=e=>{
-   const dropped=ghost&&canvas.contains(document.elementFromPoint(e.clientX,e.clientY));
+   const target=document.elementFromPoint(e.clientX,e.clientY);
+   const dropped=ghost&&(canvas.contains(target)||dock?.contains(target));
    reset();
    if(dropped){
     const sid=caseId??flow.value;
-    if(binding(id,sid))applyCase(id,sid);
+    if(binding(id,sid)){applyCase(id,sid,true);
+     const anchor=binding(id,sid).anchors[0];
+     map.querySelector('.vendor-badge[data-case="'+sid+'"][data-anchor="'+anchor+'"]')?.scrollIntoView({block:"center",inline:"nearest"});}
     else{expanded=id;catalog();render();}
    }
   };
@@ -227,21 +249,21 @@ async function start(){
    return el;
   }
   const group=svgEl('g',{class:'brands'}),bins=new Map();
-  const entries=flow.value?routeEntries():[...layers].map(id=>({offer:offers.get(id),anchors:placements.get(id)}));
-  for(const {offer,anchors} of entries){
+  const entries=[...pinned(),...[...layers].map(id=>({offer:offers.get(id),anchors:placements.get(id)}))];
+  for(const {offer,anchors,sid} of entries){
    for(const anchor of anchors){
     if(!bins.has(anchor))bins.set(anchor,[]);
-    bins.get(anchor).push(offer);
+    bins.get(anchor).push({offer,sid});
    }
   }
   for(const [anchor,items] of bins){
    const n=nodes.find(n=>n.id===anchor);
-   items.forEach((o,i)=>{
+   items.forEach(({offer:o,sid},i)=>{
     const col=i%3,row=Math.floor(i/3),x=n.x+(col-(Math.min(items.length,3)-1)/2)*33,y=n.y+11-row*18;
-    const badge=svgEl('g',{class:'vendor-badge','data-anchor':anchor,transform:'translate('+x+' '+y+')',role:'button',tabindex:'0','aria-label':o.brand.name+' · '+o.family.name});
-    const title=svgEl('title',{});title.textContent=o.brand.name+' · '+o.family.name;
+    const badge=svgEl('g',{class:'vendor-badge','data-case':sid??'','data-anchor':anchor,transform:'translate('+x+' '+y+')',role:'button',tabindex:'0','aria-label':o.brand.name+' · '+o.family.name});
+    const title=svgEl('title',{});title.textContent=o.brand.name+' · '+(sid?binding(o.id,sid).scenario.name:o.family.name);
     badge.append(title,svgEl('rect',{x:-17,y:-9,width:34,height:17,rx:4}),svgEl('image',{href:o.brand.logo,x:-15,y:-8,width:30,height:14}));
-    badge.onclick=()=>{if(flow.value){selected=o.id;node=null;render();showContext();}else select(o.id,true,anchor);};badge.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();badge.onclick();}};
+    badge.onclick=()=>{if(sid){applyCase(o.id,sid);showContext();}else select(o.id,true,anchor);};badge.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();badge.onclick();}};
     group.append(badge);
    });
   }
@@ -277,9 +299,9 @@ async function start(){
   renderPicker();
   traffic.setAttribute('aria-pressed',String(running));
   running?map.unpauseAnimations():map.pauseAnimations();
-  const active=flow.value?(assigned.get(flow.value)??new Set()):layers;
-  const count=flow.value?routeEntries().reduce((n,e)=>n+e.anchors.length,0):[...layers].reduce((n,id)=>n+placements.get(id).size,0);
-  $('activeCount').textContent=active.size+(active.size===1?' solución':' soluciones')+' · '+count+(count===1?' ubicación':' ubicaciones');
+  const active=flow.value?new Set(routeEntries().map(e=>e.offer.id)):layers;
+  const count=map.querySelectorAll('.vendor-badge').length;
+  $('activeCount').textContent=count+(count===1?' logo en el tapiz':' logos en el tapiz');
   const list=$('activeList');list.replaceChildren();
   for(const id of active){const o=offers.get(id),b=element('button',o.family.name+' · '+o.brand.name);b.setAttribute('aria-pressed',String(id===selected));b.onclick=()=>{if(flow.value){selected=id;node=null;render();showContext();}else select(id);};list.append(b);}
   document.querySelectorAll('.offer').forEach(b=>{b.classList.toggle('selected',b.dataset.offer===selected);b.setAttribute('aria-pressed',String(active.has(b.dataset.offer)));});
@@ -337,7 +359,7 @@ async function start(){
   }else ctx.append(element('div','INSPECTOR','eyebrow'),element('h3','Activa una solución'),element('p','Abre un fabricante y elige su caso de uso. Puedes pulsar el caso o arrastrarlo al tapiz para situar sus logos en el recorrido.'));
  }
  renderMap(map,inspectNode);
- region.onchange=()=>{$('placementStatus').textContent='';for(const set of assigned.values())for(const id of set)if(!available(offers.get(id)))set.delete(id);for(const id of layers)if(!available(offers.get(id))){layers.delete(id);placements.delete(id);}if(!layers.has(selected)){selected=[...layers].at(-1);selectedAnchor=placements.get(selected)?.values().next().value;}catalog();render();persist();};
+ region.onchange=()=>{$('placementStatus').textContent='';for(const id of layers)if(!available(offers.get(id))){layers.delete(id);placements.delete(id);}if(!layers.has(selected)){selected=[...layers].at(-1);selectedAnchor=placements.get(selected)?.values().next().value;}catalog();render();persist();};
  $('query').oninput=()=>{catalog();render();};
  traffic.onclick=()=>{running=!running;persist();render();};
  if(scenarios.some(s=>s.id===saved.route)||(!('route' in saved)&&!layers.size)){flow.value=saved.route??'guest';flow.onchange();}else{catalog();render();}
