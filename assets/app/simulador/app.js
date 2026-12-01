@@ -59,12 +59,54 @@ async function start(){
   if(flow.value!==sid){flow.value=sid;flow.onchange();}
   selected=id;node=null;expanded=id;zone.value='';zoom();
   persist();catalog();render();
+  $('placementStatus').textContent='Logo de '+offers.get(id).brand.name+' añadido en '+anchorLabels(binding(id,sid))+'.';
+ }
+ function anchorLabels(route){return route.anchors.map(id=>nodes.find(n=>n.id===id).label).join(' · ');}
+ function removeCase(id){
+  assigned.get(flow.value)?.delete(id);
+  if(selected===id)selected=null;
+  persist();catalog();render();
+  $('placementStatus').textContent='Logo de '+offers.get(id).brand.name+' retirado de este caso.';
+ }
+ function renderPicker(){
+  const picker=$('routePicker'),focused=document.activeElement?.dataset.pickerId;
+  picker.replaceChildren();
+  if(!flow.value){
+   picker.append(element('p','Selecciona un caso arriba para ver qué fabricantes intervienen.'));
+   return;
+  }
+  for(const offer of offers.values()){
+   const route=binding(offer.id,flow.value);
+   if(!route||!available(offer))continue;
+   const added=assigned.get(flow.value)?.has(offer.id)??false;
+   const card=element('div','','pick-card'),btn=element('button','','logo-toggle');
+   btn.dataset.pickerId=offer.id;
+   const mark=element('span','','mark'),img=element('img');img.src=offer.brand.logo;img.alt='';mark.append(img);
+   const detail=element('span','','pick-detail');
+   detail.append(element('strong',offer.brand.name),element('small',anchorLabels(route)));
+   btn.append(mark,detail,element('span',added?'✓ Añadido':'+ Añadir','pick-action'));
+   btn.setAttribute('aria-pressed',String(added));
+   btn.setAttribute('aria-label',(added?'Retirar':'Añadir')+' logo de '+offer.brand.name+' en '+anchorLabels(route));
+   btn.onclick=()=>added?removeCase(offer.id):applyCase(offer.id,flow.value);
+   card.append(btn);
+   if(added){
+    const locate=element('button','Ver logo en el tapiz','locate');
+    locate.onclick=()=>{
+     zone.value=nodes.find(n=>n.id===route.anchors[0]).zone;zoom();
+     map.scrollIntoView({block:'center'});map.querySelector('.vendor-badge[data-anchor="'+route.anchors[0]+'"][aria-label="'+offer.brand.name+' · '+offer.family.name+'"]')?.focus({preventScroll:true});
+    };
+    card.append(locate);
+   }
+   picker.append(card);
+   if(focused===offer.id)btn.focus({preventScroll:true});
+  }
+  if(!picker.children.length)picker.append(element('p','Este caso no tiene fabricantes disponibles en el portfolio seleccionado.'));
  }
  function choose(id){
   expanded=expanded===id?null:id;
   catalog();render();
  }
- for(const s of scenarios)flow.add(new Option(s.name,s.id));
+ for(const s of [...scenarios].sort((a,b)=>a.name.localeCompare(b.name,'es')))flow.add(new Option(s.name,s.id));
  for(const z of zones)zone.add(new Option(z.name,z.id));
  function zoom(){
   const z=zones.find(z=>z.id===zone.value);
@@ -73,6 +115,7 @@ async function start(){
  }
  zone.onchange=zoom;
  flow.onchange=()=>{
+  $('placementStatus').textContent='';
   autoAdvance=false;phaseIndex=0;selected=null;node=null;zone.value='';zoom();
   const scenario=scenarios.find(s=>s.id===flow.value);
   stage.replaceChildren();
@@ -125,10 +168,14 @@ async function start(){
      const choices=element('div','','case-picker');
      choices.append(element('strong','Casos de uso de '+o.brand.name));
      for(const c of o.cases){
-      const pick=element('button',c.scenario.name,'case-choice');
+      const already=assigned.get(c.scenario.id)?.has(o.id);
+      const pick=element('button',(already?'Ver caso · ':'Añadir logo · ')+c.scenario.name,'case-choice');
       pick.title=c.product+' · '+c.role;
       pick.setAttribute('aria-pressed',String(assigned.get(c.scenario.id)?.has(o.id)&&flow.value===c.scenario.id));
-      bindOffer(pick,o.id,c.scenario.id);choices.append(pick);
+      bindOffer(pick,o.id,c.scenario.id);
+      const activate=pick.onclick;
+      pick.onclick=e=>{activate(e);if(flow.value===c.scenario.id)$('flow').scrollIntoView({block:'start'});};
+      choices.append(pick);
      }
      box.append(choices);
     }
@@ -227,6 +274,7 @@ async function start(){
    const motion=el.querySelector('animateMotion');motion.setAttribute('keyPoints',dest===from?'1;0':'0;1');motion.setAttribute('keyTimes','0;1');motion.setAttribute('calcMode','linear');el.classList.toggle('on',on);el.classList.toggle('muted-link',!!ids.size&&!on);el.querySelector('circle').style.display=running&&!phase&&(!ids.size||on)?'':'none';});
   drawPacket(map,phase?.path,running);
   drawLogos();
+  renderPicker();
   traffic.setAttribute('aria-pressed',String(running));
   running?map.unpauseAnimations():map.pauseAnimations();
   const active=flow.value?(assigned.get(flow.value)??new Set()):layers;
@@ -245,7 +293,7 @@ async function start(){
     line.append(element('strong',offer.brand.name+' · '+product),element('span',role),element('span','Interviene en '+points.join(' · ')));
     const source=element('a','Documentación del producto');source.href=documentation;source.target='_blank';source.rel='noopener noreferrer';
     const remove=element('button','Retirar de este caso');
-    remove.onclick=()=>{assigned.get(flow.value).delete(offer.id);selected=null;persist();catalog();render();};
+    remove.onclick=()=>removeCase(offer.id);
     line.append(source);
     if(offer.slide){
      const slide=element('a','Presentación corporativa · pág. '+offer.slide);
@@ -254,11 +302,11 @@ async function start(){
     }
     line.append(remove);ctx.append(line);
    }
-   if(!routeEntries().length)ctx.append(element('p','Fabricantes para este recorrido'));
+   if(!routeEntries().length)ctx.append(element('p','Elige un fabricante en «Añade logos al recorrido» para ver aquí su función y su documentación.'));
    const choices=element('div','','nodeoffers');
    for(const o of offers.values()){
     const c=binding(o.id,flow.value);
-    if(!available(o)||!c||active.has(o.id)||(node&&!c.anchors.includes(node)))continue;
+    if(!node||!available(o)||!c||active.has(o.id)||!c.anchors.includes(node))continue;
     const b=element('button',o.brand.name+' · '+o.family.name);b.onclick=()=>applyCase(o.id,flow.value);choices.append(b);
    }
    ctx.append(choices);
@@ -289,9 +337,9 @@ async function start(){
   }else ctx.append(element('div','INSPECTOR','eyebrow'),element('h3','Activa una solución'),element('p','Abre un fabricante y elige su caso de uso. Puedes pulsar el caso o arrastrarlo al tapiz para situar sus logos en el recorrido.'));
  }
  renderMap(map,inspectNode);
- region.onchange=()=>{for(const set of assigned.values())for(const id of set)if(!available(offers.get(id)))set.delete(id);for(const id of layers)if(!available(offers.get(id))){layers.delete(id);placements.delete(id);}if(!layers.has(selected)){selected=[...layers].at(-1);selectedAnchor=placements.get(selected)?.values().next().value;}catalog();render();persist();};
+ region.onchange=()=>{$('placementStatus').textContent='';for(const set of assigned.values())for(const id of set)if(!available(offers.get(id)))set.delete(id);for(const id of layers)if(!available(offers.get(id))){layers.delete(id);placements.delete(id);}if(!layers.has(selected)){selected=[...layers].at(-1);selectedAnchor=placements.get(selected)?.values().next().value;}catalog();render();persist();};
  $('query').oninput=()=>{catalog();render();};
  traffic.onclick=()=>{running=!running;persist();render();};
- if(scenarios.some(s=>s.id===saved.route)){flow.value=saved.route;flow.onchange();}else{catalog();render();}
+ if(scenarios.some(s=>s.id===saved.route)||(!('route' in saved)&&!layers.size)){flow.value=saved.route??'guest';flow.onchange();}else{catalog();render();}
 }
 start().catch(()=>{$('context').textContent='No se ha podido cargar el simulador. Recarga la página para volver a intentarlo.';});
