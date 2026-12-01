@@ -28,6 +28,7 @@ class MethodologyAreaTests(unittest.TestCase):
         self.assertNotIn('id="researchObservatory"', home)
         self.assertNotIn('id="ccDebt"', home)
         self.assertNotIn('id="ccAudit"', home)
+        self.assertIn('data-cc-go="metodologia"', home)
         self.assertIn('id="researchObservatory"', methodology)
         self.assertIn('<details class="methodology-audit', methodology)
         self.assertIn('id="ccDebt"', methodology)
@@ -56,6 +57,10 @@ class MethodologyAreaTests(unittest.TestCase):
         self.assertNotIn('${coverageSlo()}', self.ui)
         self.assertNotIn('Objetivo máximo 10 % incumplido', self.ui)
         self.assertNotIn('data-research-scroll', self.page)
+        freshness = (ROOT / 'assets/app/command-center.js').read_text(encoding='utf-8')
+        self.assertNotIn(' · Integridad estructural ', freshness)
+        self.assertNotIn(' · Verificación independiente de enlaces:', freshness)
+        self.assertNotIn(' · ALERTA:', freshness)
 
 
 if __name__ == '__main__':
