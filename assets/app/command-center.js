@@ -21,6 +21,7 @@ Promise.allSettled([getJson('data/public/manifest.json'),getJson('data/public/de
  const lastRun=rr.status==='fulfilled'?rr.value:null;
  const sourceCheck=vr.status==='fulfilled'?vr.value:null;
  const historyAudit=hr.status==='fulfilled'?hr.value:null;
+ const sourceMatchesSnapshot=Boolean(m&&sourceCheck?.snapshot_generated_at===m.generated_at);
  if(m?.counts){
   const c=m.counts,totalClients=Number(c.clients_public||0)+Number(c.clients_private||0);
   const tiles=[['Fabricantes',c.manufacturers],['Mayoristas',c.distributors],['Integradores',c.integrators],['Clientes',totalClients],['Tendencias y arquitecturas',Number(c.trends||0)+Number(c.architectures||0)]];
@@ -74,7 +75,7 @@ Promise.allSettled([getJson('data/public/manifest.json'),getJson('data/public/de
    'Se conservan sus URLs para auditoría, pero quedan excluidos de las relaciones comerciales acreditadas.</p>'+
    (examples?'<p>Ejemplos:</p><ul>'+examples+'</ul>':'')+'</section>';
  }
- if(sourceCheck?.status==='REVIEW_QUEUE_NOT_FACT_ACCREDITATION'){
+ if(sourceCheck?.status==='REVIEW_QUEUE_NOT_FACT_ACCREDITATION'&&sourceMatchesSnapshot){
   const live=sourceCheck.live_claim_review||{};
   const bySection=Object.entries(live.by_section||{});
   if(bySection.length){
@@ -110,6 +111,9 @@ Promise.allSettled([getJson('data/public/manifest.json'),getJson('data/public/de
     (statuses?'<ul>'+statuses+'</ul>':'<p>Historial programado aún no disponible.</p>')+
     (noContent?'<p class="cc-audit-warning">ALERTA: la última muestra de URL no pudo recuperar contenido de ninguna página. No existen nuevas acreditaciones semánticas derivadas de esa muestra.</p>':'')+
     '</section>';
+ }
+ if(sourceCheck?.status==='REVIEW_QUEUE_NOT_FACT_ACCREDITATION'&&!sourceMatchesSnapshot){
+  audit.innerHTML+='<section class="cc-audit-schedule"><h3>Verificación de fuentes de otro corte</h3><p>El informe independiente de revisión de fuentes no corresponde a esta fotografía; comprobar su fecha antes de usarlo.</p></section>';
  }
  if(historyAudit){
   const same=historyAudit.snapshot_generated_at===m?.generated_at;
