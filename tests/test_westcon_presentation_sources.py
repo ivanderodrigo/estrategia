@@ -91,6 +91,13 @@ class WestconPresentationSourcesTests(unittest.TestCase):
         self.assertEqual(rows[0]["url"], PRESENTATIONS_APP_URL)
         self.assertEqual(rows[0]["source_revision"], PRESENTATIONS_SOURCE_REVISION)
 
+    def test_presentation_is_visible_in_methodology_and_sources_modal(self):
+        root = Path(__file__).resolve().parents[1]
+        html = (root / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count(f'href="{PRESENTATIONS_APP_URL}"'), 2)
+        self.assertIn("Fuente corporativa aportada", html)
+        self.assertIn("Las capacidades se vinculan a la diapositiva concreta", html)
+
 
 if __name__ == "__main__":
     unittest.main()
