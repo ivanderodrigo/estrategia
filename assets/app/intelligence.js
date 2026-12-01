@@ -854,8 +854,17 @@
     const cols=activeColumns(schema,baseRows,view), ordered=sortedRows(rows,view),body=ordered.length?`<table data-view="${esc(view)}" class="data-table"><thead><tr><th class="entity-head name-col">Entidad</th>${cols.map(c=>headerCell(c,view)).join('')}</tr></thead><tbody>${ordered.map(row=>{const baseIdentityEvidence=(row.evidence||[]).filter(e=>atomicCurrentProof([e]));
 const linkedEvidence=(row.fields?.vendor_relations?.items||[]).filter(i=>atomicCurrentProof(i.evidence)).flatMap(i=>i.evidence||[]);
 const westconProof=(row.fields?.westcon_overlap?.items||[]).filter(i=>atomicCurrentProof(i.evidence)).flatMap(i=>i.evidence||[]);
-const identityEvidence=baseIdentityEvidence.length?baseIdentityEvidence:(westconProof.length?westconProof:linkedEvidence);
-const identity={value:row.name,evidence:identityEvidence.slice(0,6),confidence:.95,confidence_band:identityEvidence.length?'high':'low',qualifier:westconProof.length?'Relación documentada con al menos un fabricante Westcon. La confianza no se extiende a relaciones no verificadas.':'',_historical:row._historical?.__identity__||[]};
+// Public projection deliberately retains proof at field/item level, not row level.
+const membershipEvidence=['westcon_spain','westcon_portugal'].flatMap(fieldId=>{
+  const field=row.fields?.[fieldId];
+  if(field?.value!==true)return [];
+  return [...(field.evidence||[]),...(field.items||[]).filter(item=>item.value===true).flatMap(item=>item.evidence||[])]
+    .filter(ev=>ev.field===fieldId&&ev.item_value===true&&atomicCurrentProof([ev])&&(!ev.researched_entity||norm(ev.researched_entity)===norm(row.name)));
+});
+const identityEvidence=view==='manufacturers'
+  ?membershipEvidence.sort((a,b)=>Number(Boolean(b.url))-Number(Boolean(a.url)))
+  :(baseIdentityEvidence.length?baseIdentityEvidence:(westconProof.length?westconProof:linkedEvidence));
+const identity={value:row.name,evidence:identityEvidence.slice(0,6),confidence:.95,confidence_band:identityEvidence.length?'high':'low',qualifier:view==='manufacturers'&&membershipEvidence.length?'Pertenencia al portfolio Westcon acreditada. No acredita por sí sola el resto de capacidades ni relaciones.':westconProof.length?'Relación documentada con al menos un fabricante Westcon. La confianza no se extiende a relaciones no verificadas.':'',_historical:row._historical?.__identity__||[]};
 const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-id="${esc(row.id||'')}"><td class="name-cell name-col">${traceable(identity,`<div class="entity-name-line"><span class="tag confidence-tag ${identityTone} entity-pill"><span class="tag-label">${esc(row.name)}</span></span></div>`)}</td>${cols.map(col=>{const f=fieldFor(row,col);return `<td data-field="${esc(col.id)}" class="col-${esc(col.id)}" style="width:${currentColumnWidth(view,col.id)}px;min-width:${currentColumnWidth(view,col.id)}px">${f&&hasValue(f.value)?renderValue(f,null,'table',col.id):missingMarkup(col,row)}</td>`}).join('')}</tr>`}).join('')}</tbody></table>`:`<div class="empty-state">${esc(emptyText)}</div>`;
     return `<div class="table-shell">${columnChooser(schema,view,baseRows)}${coverageOverview(schema,baseRows,view)}<div class="table-scroll">${body}</div></div>${analysisPanel(view,schema,baseRows,rows)}`;
   }

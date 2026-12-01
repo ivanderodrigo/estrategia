@@ -1,6 +1,8 @@
 """The public FY27 slide library is a traceable *first-party* source only."""
 
 import json
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -97,6 +99,38 @@ class WestconPresentationSourcesTests(unittest.TestCase):
         self.assertEqual(html.count(f'href="{PRESENTATIONS_APP_URL}"'), 2)
         self.assertIn("Fuente corporativa aportada", html)
         self.assertIn("Las capacidades se vinculan a la diapositiva concreta", html)
+
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required for frontend regression")
+    def test_manufacturer_name_uses_exact_published_membership_proof(self):
+        root = Path(__file__).resolve().parents[1]
+        js = (root / "assets/app/intelligence.js").read_text(encoding="utf-8")
+        proof = js[js.index("  function atomicCurrentProof("):js.index("  function sourcedScalarForTable(")]
+        selection = js[js.index("const membershipEvidence="):js.index("const identity={value:row.name")]
+        script = """
+const assert=require('node:assert/strict');
+const norm=v=>String(v??'').toLowerCase();
+""" + proof + """
+function identity(row,view='manufacturers'){
+  const baseIdentityEvidence=[], westconProof=[], linkedEvidence=[];
+""" + selection + """
+  return identityEvidence;
+}
+const ev={provenance_origin:'WESTCON_DOCUMENT_CURRENT',document_id:'westcon-corporate-fy27',
+  field:'westcon_spain',item_value:true,atomic:true,accrediting:true,source_binding:'claim-specific',
+  freshness_status:'current',url:'https://example.test/slide-16.png'};
+const row={name:'Fortanix',evidence:[],fields:{westcon_spain:{value:true,evidence:[ev]}}};
+assert.deepEqual(identity(row),[ev]);
+assert.equal(identity({...row,fields:{westcon_spain:{value:true,evidence:[{...ev,item_value:false}]}}}).length,0);
+assert.equal(identity({...row,fields:{westcon_spain:{value:false,evidence:[ev]}}}).length,0);
+assert.equal(identity({...row,fields:{westcon_spain:{value:true,evidence:[{...ev,provenance_origin:'WESTCON_DOCUMENT'}]}}}).length,0);
+assert.equal(identity({...row,fields:{westcon_spain:{value:true,evidence:[{...ev,field:'capabilities'}]}}}).length,0);
+assert.equal(identity({...row,fields:{westcon_spain:{value:true,evidence:[{...ev,researched_entity:'Other vendor'}]}}}).length,0);
+const pt={...ev,provenance_origin:'WESTCON_FIRST_PARTY_CURRENT',field:'westcon_portugal',
+  statement_id:'current-rule',westcon_claim_scope:'portfolio-membership'};
+assert.deepEqual(identity({name:'Check Point',evidence:[],fields:{westcon_portugal:{value:true,evidence:[pt]}}}),[pt]);
+"""
+        subprocess.run(["node", "-e", script], check=True)
 
 
 if __name__ == "__main__":
