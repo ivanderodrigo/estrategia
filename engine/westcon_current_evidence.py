@@ -15,7 +15,7 @@ from typing import Any, Mapping
 
 from .model import canonical
 from .presentation_sources import (PRESENTATIONS_APP_URL, PRESENTATIONS_SOURCE_REVISION,
-                                   corporate_slide_permalink, corporate_slide_url)
+                                   corporate_claim_slide_url, corporate_slide_permalink)
 
 CURRENT_KINDS = {"WESTCON_DOCUMENT_CURRENT", "WESTCON_FIRST_PARTY_CURRENT"}
 
@@ -66,10 +66,9 @@ def _document_evidence(document: Mapping[str, Any], *, field: str, value: Any, s
     ev["item_value"] = value
     ev["atomic"] = True
     ev["slide"] = int(slides[0]) if slides else None
-    # The FY27 first-party deck now has inspectable public slide facsimiles.
-    # The slide is a specific proof of what *Westcon says*, not independent
-    # corroboration of third-party relationships or marketing assertions.
-    if slide_url := corporate_slide_url(ev["slide"]):
+    # Attribute a public image only when this specific slide states the claim.
+    # The first-party deck is not independent third-party corroboration.
+    if slide_url := corporate_claim_slide_url(ev["slide"], field=field, value=value):
         ev["url"] = slide_url
         ev["source_permalink"] = corporate_slide_permalink(ev["slide"])
         ev["source_revision"] = PRESENTATIONS_SOURCE_REVISION

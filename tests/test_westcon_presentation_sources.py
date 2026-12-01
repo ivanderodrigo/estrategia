@@ -6,8 +6,8 @@ from pathlib import Path
 
 from engine.knowledge_provenance import sync_document_sources
 from engine.presentation_sources import (
-    PRESENTATIONS_APP_URL, PRESENTATIONS_SOURCE_REVISION,
-    corporate_slide_permalink, corporate_slide_url,
+    CORPORATE_EXPLICIT_CAPABILITIES, PRESENTATIONS_APP_URL, PRESENTATIONS_SOURCE_REVISION,
+    corporate_claim_slide_url, corporate_slide_permalink, corporate_slide_url,
 )
 from engine.public_visibility import _supports
 from engine.westcon_current_evidence import _document_evidence
@@ -30,14 +30,46 @@ class WestconPresentationSourcesTests(unittest.TestCase):
         document = config["document"]
         fact = config["portfolio_spain"]["CrowdStrike"]
         evidence = _document_evidence(
-            document, field="capabilities", value="Endpoint Security", slides=fact["slides"])
+            document, field="capabilities", value="Cloud Security", slides=fact["slides"])
         self.assertTrue(evidence["url"].endswith("slide-13.png"))
         self.assertEqual(evidence["field"], "capabilities")
-        self.assertEqual(evidence["item_value"], "Endpoint Security")
+        self.assertEqual(evidence["item_value"], "Cloud Security")
         self.assertTrue(_supports(evidence, section="manufacturers", entity="CrowdStrike",
-                                  field="capabilities", value="Endpoint Security"))
+                                  field="capabilities", value="Cloud Security"))
         self.assertFalse(_supports(evidence, section="manufacturers", entity="CrowdStrike",
                                    field="capabilities", value="SASE"))
+
+    def test_slide_link_requires_literal_claim_support(self):
+        root = Path(__file__).resolve().parents[1]
+        config = json.loads((root / "config/current/westcon_fy27_document_facts.json").read_text(encoding="utf-8"))
+        document = config["document"]
+        fortanix = config["portfolio_spain"]["Fortanix"]
+        unsupported = _document_evidence(document, field="capabilities", value="Tokenization",
+                                         slides=fortanix["slides"])
+        self.assertNotIn("url", unsupported)
+        self.assertNotIn("source_permalink", unsupported)
+        supported = _document_evidence(document, field="capabilities", value="Runtime Encryption",
+                                       slides=fortanix["slides"])
+        self.assertTrue(supported["url"].endswith("slide-16.png"))
+        cisco = config["portfolio_spain"]["Cisco"]
+        self.assertNotIn("url", _document_evidence(document, field="capabilities", value="Wi-Fi",
+                                                   slides=cisco["slides"]))
+        self.assertTrue(_document_evidence(document, field="westcon_spain", value=True,
+                                           slides=fortanix["slides"])["url"].endswith("slide-16.png"))
+        self.assertNotIn("url", _document_evidence(document, field="market_share", value="42%",
+                                                  slides=fortanix["slides"]))
+
+    def test_explicit_capability_allowlist_is_grounded_in_current_config(self):
+        root = Path(__file__).resolve().parents[1]
+        config = json.loads((root / "config/current/westcon_fy27_document_facts.json").read_text(encoding="utf-8"))
+        for slide, labels in CORPORATE_EXPLICIT_CAPABILITIES.items():
+            with self.subTest(slide=slide):
+                self.assertTrue(corporate_slide_url(slide))
+                allowed = {str(label) for vendor in config["portfolio_spain"].values()
+                           if slide == vendor["slides"][0] for label in vendor["capabilities"]}
+                self.assertTrue(labels.issubset(allowed), labels - allowed)
+                for label in labels:
+                    self.assertTrue(corporate_claim_slide_url(slide, field="capabilities", value=label))
 
     def test_only_superseded_vendor_pages_are_missing_from_documented_portfolio(self):
         root = Path(__file__).resolve().parents[1]
