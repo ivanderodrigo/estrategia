@@ -1,3 +1,4 @@
+import {consoleButton,openLab} from './console.js';
 import {createCamera} from './camera.js';
 import {casesFor} from './bindings.js';
 import {mapView} from './network.js';
@@ -135,7 +136,7 @@ async function start(){
    steps.append(row);
   }
   card.append(element('strong','Intervención por fase'),steps,element('strong','Resultado del escenario'),element('p',route.scenario.phases.at(-1).detail));
-  const link=element('a','Documentación de '+route.product);link.href=route.source;link.target='_blank';link.rel='noopener noreferrer';card.append(link);
+  const link=element('a','Documentación de '+route.product);link.href=route.source;link.target='_blank';link.rel='noopener noreferrer';card.append(link,consoleButton(route,anchorLabels(route)));
   return card;
  }
  function renderPicker(){
@@ -368,6 +369,10 @@ async function start(){
     const title=svgEl('title',{});title.textContent=o.brand.name+' · '+(sid?binding(o.id,sid).scenario.name:o.family.name);
     badge.append(title,svgEl('rect',{x:-17,y:-9,width:34,height:17,rx:4}),svgEl('image',{href:o.brand.logo,x:-15,y:-8,width:30,height:14}));
     badge.onclick=()=>{if(sid){applyCase(o.id,sid);showContext();}else select(o.id,true,anchor);};badge.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();badge.onclick();}};
+    if(sid){
+     badge.oncontextmenu=e=>{e.preventDefault();const route=binding(o.id,sid);openLab(route,anchorLabels(route),badge);};
+     title.textContent+=' · Clic secundario para abrir la consola';
+    }
     group.append(badge);
    });
   }
@@ -449,7 +454,7 @@ async function start(){
     const source=element('a','Documentación del producto');source.href=documentation;source.target='_blank';source.rel='noopener noreferrer';
     const remove=element('button','Retirar de este caso');
     remove.onclick=()=>removeCase(offer.id);
-    line.append(coverageCard(binding(offer.id,flow.value)),source);
+    line.append(consoleButton(binding(offer.id,flow.value),points.join(" · ")),coverageCard(binding(offer.id,flow.value)),source);
     if(offer.slide){
      const slide=element('a','Presentación corporativa · pág. '+offer.slide);
      slide.href='https://ivanderodrigo.github.io/presentaciones/assets/source-slides/corporate/slide-'+String(offer.slide).padStart(2,'0')+'.png';
