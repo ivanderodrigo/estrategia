@@ -164,6 +164,20 @@ def _first_party_catalogue_boost(section: str, entity: str, field: str) -> float
             if isinstance(item, dict)
         ):
             return 1.75
+    # Reviewed vendor locators and local financial sources have a known
+    # acquisition path; give them priority without changing existing boosts.
+    for entry in read_json("config/current/iberian_channel_sources.json", {}).get("entries", []):
+        names = [entry.get("name")] + list(entry.get("aliases") or [])
+        if entry.get("section") != section or normalized not in {
+            " ".join(str(name or "").casefold().split()) for name in names
+        }:
+            continue
+        if entry.get("family") == "financial" and field == "revenue":
+            return 2.1
+        if entry.get("family") == "partners" and field in {
+            "distributors", "integrators", "vendor_relations",
+        }:
+            return 2.1
     return 1.0
 
 
