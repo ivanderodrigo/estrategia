@@ -124,6 +124,20 @@ async function start(){
   persist();catalog();render();
   $('placementStatus').textContent='Logo de '+offers.get(id).brand.name+' retirado de este caso.';
  }
+ function coverageCard(route){
+  const card=element('details','','coverage-card');
+  card.append(element('summary','Cobertura de '+route.product));
+  card.append(element('p',route.role),element('strong','Dónde interviene'),element('p',anchorLabels(route)));
+  const steps=element('ol');
+  for(const phase of route.scenario.phases.filter(p=>p.path.some(id=>route.anchors.includes(id)))){
+   const row=element('li');
+   row.append(element('strong',phase.name+' · '+phase.protocol),element('p',phase.detail));
+   steps.append(row);
+  }
+  card.append(element('strong','Intervención por fase'),steps,element('strong','Resultado del escenario'),element('p',route.scenario.phases.at(-1).detail));
+  const link=element('a','Documentación de '+route.product);link.href=route.source;link.target='_blank';link.rel='noopener noreferrer';card.append(link);
+  return card;
+ }
  function renderPicker(){
   const picker=$('routePicker'),focused=document.activeElement?.dataset.pickerId;
   picker.replaceChildren();
@@ -144,7 +158,7 @@ async function start(){
    btn.setAttribute('aria-pressed',String(added));
    btn.setAttribute('aria-label',(added?'Retirar':'Añadir')+' logo de '+offer.brand.name+' en '+anchorLabels(route));
    btn.onclick=()=>added?removeCase(offer.id):applyCase(offer.id,flow.value);
-   card.append(btn);
+   card.append(btn,coverageCard(route));
    if(added){
     const locate=element('button','Ver logo en el tapiz','locate');
     locate.onclick=()=>{
@@ -263,7 +277,7 @@ async function start(){
       pick.setAttribute('aria-pressed',String(assigned.get(c.scenario.id)?.has(o.id)&&flow.value===c.scenario.id));
       bindOffer(pick,o.id,c.scenario.id);
       
-      choices.append(pick);
+      choices.append(pick,coverageCard(c));
      }
      box.append(choices);
     }
@@ -435,7 +449,7 @@ async function start(){
     const source=element('a','Documentación del producto');source.href=documentation;source.target='_blank';source.rel='noopener noreferrer';
     const remove=element('button','Retirar de este caso');
     remove.onclick=()=>removeCase(offer.id);
-    line.append(source);
+    line.append(coverageCard(binding(offer.id,flow.value)),source);
     if(offer.slide){
      const slide=element('a','Presentación corporativa · pág. '+offer.slide);
      slide.href='https://ivanderodrigo.github.io/presentaciones/assets/source-slides/corporate/slide-'+String(offer.slide).padStart(2,'0')+'.png';
