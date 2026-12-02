@@ -5,6 +5,8 @@ from engine.public_visibility import project_verified_public_rows
 from engine.research.sources import seeds_for
 from engine.research.planner import _first_party_catalogue_boost
 from engine.verified_research import apply_iberian_channel_sources
+from engine.research.channel_directory import ingest_channel_directory, AUDIOCODES_PATH
+from engine.research.documents import Document, Link
 
 
 class IberianChannelSourcesTests(unittest.TestCase):
@@ -50,6 +52,29 @@ class IberianChannelSourcesTests(unittest.TestCase):
         self.assertEqual(field["items"][0]["evidence"][0]["provenance_origin"], "PUBLIC_SECONDARY")
         self.assertEqual(apply_iberian_channel_sources(data)["channel_revenue_observations"], 0)
 
+    def test_exact_official_directory_card(self):
+        vendor = {"name": "AudioCodes", "fields": {}}
+        partner = {"name": "Example Partner", "fields": {}}
+        data = {"manufacturers": [vendor], "integrators": [partner], "distributors": []}
+        url = "https://www.audiocodes.com" + AUDIOCODES_PATH
+        link = Link(url + "/example", "Example Partner")
+        document = Document(url, "Channel partners", "Gold Partner Example Partner Madrid, Spain", (link,), "digest")
+        self.assertEqual(ingest_channel_directory(data, vendor, document, "2026-12-02")["bindings"], 2)
+        self.assertEqual(vendor["fields"]["integrators"]["value"], ["Example Partner"])
+        self.assertEqual(partner["fields"]["vendor_relations"]["value"], ["AudioCodes"])
+        self.assertEqual(ingest_channel_directory(data, vendor, document, "2026-12-02")["bindings"], 0)
+
+    def test_directory_rejects_non_iberian_and_unofficial(self):
+        vendor = {"name": "AudioCodes", "fields": {}}
+        partner = {"name": "Example Partner", "fields": {}}
+        data = {"manufacturers": [vendor], "integrators": [partner], "distributors": []}
+        url = "https://www.audiocodes.com" + AUDIOCODES_PATH
+        link = Link(url + "/example", "Example Partner")
+        for document in (
+            Document(url, "Partners", "Gold Partner Example Partner Paris, France", (link,), "digest"),
+            Document(url.replace("www.audiocodes.com", "example.com"), "Partners", "Gold Partner Example Partner Madrid, Spain", (link,), "digest"),
+        ):
+            self.assertEqual(ingest_channel_directory(data, vendor, document, "2026-12-02")["bindings"], 0)
 
 if __name__ == "__main__":
     unittest.main()
