@@ -9,7 +9,8 @@ from .knowledge_provenance import accrediting_evidence, provenance_kind
 from .storage import atomic_write_many, json_bytes, read_json
 from .vendor_labels import non_vendor_reason
 from .vendor_claims import VENDOR_RELATION_FIELDS, exact_vendor_source
-from .public_visibility import project_verified_public_rows
+from .public_visibility import project_verified_public_rows, _supports
+from .model import canonical
 
 
 _VENDOR_RELATION_FIELDS = VENDOR_RELATION_FIELDS
@@ -559,6 +560,56 @@ def _public_source_catalog(data: dict[str, Any]) -> list[dict[str, Any]]:
     return sorted(output.values(), key=lambda row: (str(row.get("class") or ""), str(row.get("name") or "").casefold(), str(row.get("url") or "")))
 
 
+def _project_channel_overlap(rows, section, manufacturers):
+    """Intersect locally evidenced channel relations with portfolio membership in the same market."""
+    aliases = {"amazon web services aws": "aws", "amazon web services": "aws",
+               "f5 networks": "f5", "sonarsource": "sonar", "cradlepoint": "ericsson cradlepoint"}
+    markets = {"ES": {"ES"}, "PT": {"PT"}, "IBERIA": {"ES", "PT"}, "ES + PT": {"ES", "PT"}}
+    portfolio = {}
+    reverse = {}
+    for vendor in manufacturers:
+        fields = vendor.get("fields") or {}
+        countries = {country for country, flag in (("ES", "westcon_spain"), ("PT", "westcon_portugal"))
+                     if (fields.get(flag) or {}).get("value") is True}
+        if not countries:
+            continue
+        key = canonical(vendor["name"])
+        portfolio[key] = (vendor["name"], countries)
+        for item in (fields.get(section) or {}).get("items") or []:
+            reverse.setdefault(canonical(item.get("value")), []).append((key, item))
+
+    for row in rows:
+        fields = row.setdefault("fields", {})
+        matches = {}
+        def collect(key, item, evidence):
+            target = portfolio.get(aliases.get(key, key))
+            if not target:
+                return
+            name, countries = target
+            for ev in evidence:
+                if not countries.intersection(markets.get(ev.get("scope"), set())):
+                    continue
+                proof = {**ev, "field": "westcon_overlap", "item_value": name,
+                         "researched_entity": row["name"], "atomic": True, "source_binding": "claim-specific"}
+                entry = matches.setdefault(name, {"value": name, "confidence": item.get("confidence", .8),
+                                                   "claim_type": "fact", "evidence": {}})
+                entry["evidence"][_evidence_key(proof)] = proof
+
+        for field in ("vendor_relations", "westcon_overlap"):
+            for item in (fields.get(field) or {}).get("items") or []:
+                value = item.get("value")
+                evidence = [ev for ev in item.get("evidence") or []
+                            if _supports(ev, section=section, entity=row["name"], field=field, value=value)]
+                collect(canonical(value), item, evidence)
+        for key, item in reverse.get(canonical(row["name"]), []):
+            # Manufacturer rows have already passed the public evidence projection.
+            collect(key, item, item.get("evidence") or [])
+        items = [{**item, "evidence": list(item["evidence"].values())}
+                 for _, item in sorted(matches.items())]
+        fields["westcon_overlap"] = {"value": [item["value"] for item in items], "items": items,
+                                     "claim_type": "fact", "evidence": []}
+
+
 def public_payloads(
     data: dict[str, Any],
     last_run: dict[str, Any] | None = None,
@@ -585,6 +636,8 @@ def public_payloads(
             sase_capabilities_bound = _bind_official_sase_capabilities(clean_rows)
             clean_rows, unbound_layers = _downgrade_unbound_architecture_layer_vendors(clean_rows)
             unbound_architecture_vendors.extend(unbound_layers)
+        if section in {"distributors", "integrators"}:
+            _project_channel_overlap(clean_rows, section, publication_data.get("manufacturers", []))
         clean_rows, visible_stats = project_verified_public_rows(clean_rows, section)
         verified_visibility[section] = visible_stats
         publication_data[section] = clean_rows

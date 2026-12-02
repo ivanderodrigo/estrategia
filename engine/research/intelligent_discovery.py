@@ -153,6 +153,14 @@ def intelligent_discovery_queries(
         for offset, context in enumerate(SOURCE_VARIANTS):
             add(f'"{entity}" "{topics[offset % len(topics)]}" {context}')
 
+    if section in {"distributors", "integrators"} and {"vendor_relations", "westcon_overlap"}.intersection(targets):
+        local_catalogues = (("fabricantes", "marcas distribuídas") if section == "distributors"
+                            else ("partners tecnológicos", "parceiros tecnológicos"))
+        for country, catalogue in zip(("España", "Portugal"), local_catalogues):
+            add(f'"{entity}" "{catalogue}" {country}')
+        for host in _entity_official_hosts(row):
+            add(f'site:{host} (fabricantes OR parceiros OR alianzas OR fornecedores)')
+
     if section in {"distributors", "integrators"} and "vendor_relations" in targets and market_rows:
         # Rotate all indexed manufacturers through official linecards, ES and PT.
         known = sorted({str(v.get("name") or "").strip() for v in market_rows

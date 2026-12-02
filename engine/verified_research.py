@@ -144,14 +144,15 @@ def apply_iberian_channel_sources(data: dict[str, Any]) -> dict[str, int]:
         if row is None:
             continue
         source = {**fact["source"], "scope_provenance": "claim-specific"}
+        confidence = .9 if source.get("official") else .73
         if fact["scope"] == "ES + PT":
             source["scope"] = "IBERIA"
         stats["channel_relation_bindings"] += _channel_attach(
-            row, "vendor_relations", vendor["name"], source, .9)
+            row, "vendor_relations", vendor["name"], source, confidence)
         stats["channel_relation_bindings"] += _channel_attach(
-            vendor, section, row["name"], source, .9)
+            vendor, section, row["name"], source, confidence)
         if not (row.get("fields") or {}).get("scope", {}).get("value"):
-            _channel_attach(row, "scope", fact["scope"], source, .9)
+            _channel_attach(row, "scope", fact["scope"], source, confidence)
     return stats
 
 

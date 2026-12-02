@@ -698,7 +698,7 @@
   function filterAccessor(row,fieldId,column){if(fieldId==='entity')return row?.name||'';const col=column||{id:fieldId};return fieldFor(row,col)?.value;}
   function loadTablePref(view,key,fallback){try{return JSON.parse(localStorage.getItem(`westcon-table-${key}-${view}`)||'null')??fallback}catch(_){return fallback}}
   function hiddenCols(view){
-    if(!state.columnHidden[view]){const schema=state.data?.schemas?.[view]||[],defaults=schema.filter(c=>c.default_visible===false&&!c.essential).map(c=>c.id);state.columnHidden[view]=loadTablePref(view,'hidden',defaults);}
+    if(!state.columnHidden[view]){const schema=state.data?.schemas?.[view]||[],defaults=schema.filter(c=>c.default_visible===false&&!c.essential&&!(c.id==='revenue'&&['integrators','distributors'].includes(view))).map(c=>c.id);state.columnHidden[view]=loadTablePref(view,'hidden',defaults);}
     return state.columnHidden[view];
   }
   function widthMap(view){if(!state.columnWidths[view])state.columnWidths[view]=loadTablePref(view,'widths',{});return state.columnWidths[view];}
@@ -727,6 +727,9 @@
     renderCurrent(view);
   }
   function prominentColumn(col,rows,view){
+    if(evidenceFirstMode(view)&&['distributors','integrators'].includes(view)){
+      return ['scope','westcon_overlap','revenue'].includes(col.id);
+    }
     return !evidenceFirstMode(view)||col.essential||fieldCoverage(col,rows)>=.30;
   }
   function coverageOverview(schema,rows,view){
@@ -918,13 +921,25 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
     renderEntityNews("manufacturers",rows);
     setCount('#manufacturerCount',rows.length,all.length,'fabricantes');
   }
+  function channelRowsInScope(rows,scope){
+    if(scope==='all')return rows;
+    return rows.flatMap(row=>{
+      const field=row.fields?.westcon_overlap;
+      const items=(field?.items||[]).map(item=>({...item,evidence:(item.evidence||[]).filter(ev=>{
+        const area=String(ev.scope||'').toUpperCase();
+        return area===scope||area==='IBERIA'||area==='ES + PT';
+      })})).filter(item=>atomicCurrentProof(item.evidence));
+      if(!items.length&&!scopeMatch(row,scope))return [];
+      return [{...row,fields:{...row.fields,westcon_overlap:{...field,items,value:items.map(item=>item.value),evidence:items.flatMap(item=>item.evidence)}}}];
+    });
+  }
   function renderIntegrators(){
     const q=norm($('#integratorSearch')?.value), scope=$('#integratorScope')?.value||'all', vendor=$('#integratorVendor')?.value||'all';
     const all=state.data.integrators||[];
-    const base=all.filter(r=>{
-      const vendorText=norm(valueText(r.fields?.vendor_relations?.value||''));
-      const vendorOk=vendor==='all'||vendorText.includes(norm(vendor));
-      return (!q||rowBlob(r).includes(q))&&scopeMatch(r,scope)&&vendorOk;
+    const base=channelRowsInScope(all,scope).filter(r=>{
+      const matches=r.fields?.westcon_overlap?.value||[];
+      const vendorOk=vendor==='all'||matches.some(name=>norm(name)===norm(vendor));
+      return (!q||rowBlob(r).includes(q))&&vendorOk;
     });
     const rows=applyDynamicFilters('integrators',base,state.data.schemas.integrators);state.headerCriteria.integrators=[q&&`Búsqueda: ${$('#integratorSearch').value}`,scope!=='all'&&`País: ${scope}`,vendor!=='all'&&`Fabricante: ${vendor}`].filter(Boolean).join(' · ')||'Sin filtros de cabecera';
     $('#integratorTable').innerHTML=tableHtml(rows,state.data.schemas.integrators,'No hay partners/integradores con esos filtros.','integrators',base);
@@ -942,7 +957,7 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
     const archived=classified.filter(x=>!x.decision.relevant);
     const showUnconfirmed=Boolean($('#distributorIncludeUnconfirmed')?.checked);
     const visiblePool=showUnconfirmed?all:relevant;
-    const base=visiblePool.filter(r=>(!q||rowBlob(r).includes(q))&&scopeMatch(r,scope));
+    const base=channelRowsInScope(visiblePool,scope).filter(r=>!q||rowBlob(r).includes(q));
     const rows=applyDynamicFilters('distributors',base,state.data.schemas.distributors);
     state.headerCriteria.distributors=[!showUnconfirmed&&'Solo contexto acreditado',q&&('Búsqueda: '+$('#distributorSearch').value),scope!=='all'&&('País: '+scope)].filter(Boolean).join(' · ')||'Sin filtros';
     $('#distributorTable').innerHTML=tableHtml(rows,state.data.schemas.distributors,
