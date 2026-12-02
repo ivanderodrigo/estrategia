@@ -30,6 +30,7 @@ from ..provenance import evidence_for_item, evidence_for_relationship, infer_sco
 from ..settings import RESEARCH_POLICY, RESEARCH_PROFILES, VERSION
 from ..storage import atomic_write_json, prune_json_mapping, read_json
 from .documents import Document, Link, parse_document, sitemap_urls
+from .channel_directory import ingest_channel_directory
 from .client_discovery import discover_official_site
 from .claim_queries import SERVICE_RELATION_CUES, claim_search_query, service_template_parts
 from .extractors import (
@@ -1969,6 +1970,8 @@ def run(
         "unsourced_value_queries": 0,
         "precise_claim_queries": 0,
         "reciprocal_vendor_queries": 0,
+        "channel_directory_records": 0,
+        "channel_directory_bindings": 0,
         "official_navigation_links": 0,
         "manufacturer_revenue_rows_before": _count_populated_rows(data, "manufacturers", "revenue"),
         "manufacturer_revenue_acceptances": 0,
@@ -2331,11 +2334,22 @@ def run(
             candidates = _focus_candidates(
                 candidates, target, document, seed.official
             )
-            relevant = bool(candidates)
+            channel_counts = {"records": 0, "bindings": 0, "values_added": 0}
+            if (target["section"] == "manufacturers" and seed.official
+                    and seed.family == "partners"
+                    and set(target["fields"]) & {"distributors", "integrators"}):
+                channel_counts = ingest_channel_directory(data, row, document, _now_date())
+                stats["channel_directory_records"] += channel_counts["records"]
+                stats["channel_directory_bindings"] += channel_counts["bindings"]
+                stats["accepted_evidences"] += channel_counts["bindings"]
+                stats["fields_enriched"] += channel_counts["bindings"]
+                stats["values_added"] += channel_counts["values_added"]
+                family_stats["accepted_evidence"] += channel_counts["bindings"]
+            relevant = bool(candidates) or bool(channel_counts["records"])
             if relevant:
                 stats["pages_relevant"] += 1
                 family_stats["pages_relevant"] += 1
-            accepted_here = 0
+            accepted_here = channel_counts["bindings"]
 
             for field_id, candidate in candidates.items():
                 off_target = field_id not in target["fields"]
