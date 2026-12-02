@@ -260,9 +260,14 @@
       },
       {
         "id": "revenue",
-        "label": "Facturación / tamaño",
-        "type": "number",
-        "default_visible": false,
+        "label": "Facturación / escala pública",
+        "type": "list",
+        "default_visible": true,
+        "show_when_empty": true,
+        "revenue_scope": "entity",
+        "decision_required": true,
+        "clarify": true,
+        "help": "Ingresos publicados por ejercicio, moneda y ámbito. Distinguir filial española, grupo y estimación sectorial.",
         "research_availability": "conditional_public_disclosure"
       },
       {
