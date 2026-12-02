@@ -3,6 +3,7 @@ import unittest
 
 from engine.public_visibility import project_verified_public_rows
 from engine.research.sources import seeds_for
+from engine.research.web_intelligence import _filter_entity_seeds
 from engine.research.planner import _first_party_catalogue_boost
 from engine.verified_research import apply_iberian_channel_sources
 from engine.research.channel_directory import ingest_channel_directory, AUDIOCODES_PATH
@@ -25,6 +26,7 @@ class IberianChannelSourcesTests(unittest.TestCase):
         self.assertEqual(seeds[0].family, "financial")
         self.assertFalse(seeds[0].official)
         self.assertIn("channelpartner.es", seeds[0].url)
+        self.assertIn(seeds[0], _filter_entity_seeds(seeds, "TD SYNNEX", "distributors"))
 
     def test_reviewed_partner_is_bidirectional_and_public(self):
         data = {"manufacturers": [{"name": "Sonar", "id": "m-sonar", "fields": {}}],
