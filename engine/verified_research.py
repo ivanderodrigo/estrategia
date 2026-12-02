@@ -137,7 +137,9 @@ def apply_iberian_channel_sources(data: dict[str, Any]) -> dict[str, int]:
         row = _channel_row(data, section, fact["name"], fact.get("aliases", []), create=True)
         if row is None:
             continue
-        source = fact["source"]
+        source = {**fact["source"], "scope_provenance": "claim-specific"}
+        if fact["scope"] == "ES + PT":
+            source["scope"] = "IBERIA"
         stats["channel_relation_bindings"] += _channel_attach(
             row, "vendor_relations", vendor["name"], source, .9)
         stats["channel_relation_bindings"] += _channel_attach(
@@ -321,5 +323,4 @@ def apply_verified_research(data: dict[str, Any]) -> dict[str, int]:
             row["fields"][field_id] = merge_field(field, new)
             stats["existing_claims_accredited"] += 1
             break
-    stats.update(apply_iberian_channel_sources(data))
     return stats
