@@ -5,7 +5,8 @@ from engine.public_visibility import project_verified_public_rows
 from engine.research.sources import seeds_for
 from engine.research.web_intelligence import _filter_entity_seeds
 from engine.research.planner import _first_party_catalogue_boost
-from engine.verified_research import apply_iberian_channel_sources
+from engine.verified_research import apply_iberian_channel_sources, _channel_attach
+from engine.preservation import snapshot
 from engine.research.channel_directory import ingest_channel_directory, AUDIOCODES_PATH
 from engine.research.documents import Document, Link
 
@@ -53,6 +54,30 @@ class IberianChannelSourcesTests(unittest.TestCase):
         self.assertEqual(field["value"], ["2.163 M€ · ventas 2025 · España"])
         self.assertEqual(field["items"][0]["evidence"][0]["provenance_origin"], "PUBLIC_SECONDARY")
         self.assertEqual(apply_iberian_channel_sources(data)["channel_revenue_observations"], 0)
+
+    def test_existing_scalar_revenue_preserves_claim_identity_and_adds_other_year(self):
+        row = {"id": "dist-legacy", "name": "TD SYNNEX", "fields": {"revenue": {
+            "value": "2.163 M€ · ventas 2025 · España",
+            "evidence": [{"source": "Channel Partner", "title": "Ranking 2026",
+                          "date": "2026-04-08", "description": "Ventas 2025 en España",
+                          "url": "https://example.test/2026", "source_grade": "B",
+                          "provenance_origin": "PUBLIC_SECONDARY"}]}}}
+        data = {"distributors": [row], "integrators": [], "manufacturers": []}
+        before = snapshot(data)
+        self.assertTrue(before["evidences"])
+        apply_iberian_channel_sources(data)
+        self.assertEqual(row["fields"]["revenue"]["value"], "2.163 M€ · ventas 2025 · España")
+        source = {"source": "Example", "title": "Financial report",
+                  "date": "2026-12-02", "description": "TD SYNNEX · 1.800 M€ · ventas 2024 · España",
+                  "url": "https://example.test/2024", "source_grade": "B",
+                  "provenance_origin": "PUBLIC_SECONDARY"}
+        self.assertTrue(_channel_attach(row, "revenue", "1.800 M€ · ventas 2024 · España", source, .76))
+        self.assertEqual(row["fields"]["revenue_observations"]["value"], ["1.800 M€ · ventas 2024 · España"])
+        ev = row["fields"]["revenue_observations"]["items"][0]["evidence"][0]
+        self.assertEqual(ev["field"], "revenue_observations")
+        self.assertEqual(ev["item_value"], "1.800 M€ · ventas 2024 · España")
+        self.assertTrue(set(before["evidences"]) <= set(snapshot(data)["evidences"]))
+        self.assertFalse(_channel_attach(row, "revenue", "1.800 M€ · ventas 2024 · España", source, .76))
 
     def test_exact_official_directory_card(self):
         vendor = {"name": "AudioCodes", "fields": {}}
