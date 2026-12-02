@@ -152,6 +152,35 @@ def seeds_for(
         families.update(str(value) for value in (target.get("source_families") or []) if str(value))
     found: dict[tuple[str, str], SourceSeed] = {}
 
+    # Explicit channel routes are visited before guessed domain paths.
+    # A locator URL is a discovery lead, never an accredited relationship.
+    channel_fields = set(fields)
+    channel_registry = read_json("config/current/iberian_channel_sources.json", {})
+    for entry in channel_registry.get("entries") or []:
+        names = [entry.get("name")] + list(entry.get("aliases") or [])
+        if (entry.get("section") != section
+                or canonical(row.get("name")) not in {canonical(n) for n in names}):
+            continue
+        family = entry.get("family")
+        if family == "financial" and not channel_fields & {"revenue", "financials"}:
+            continue
+        if family == "partners" and not channel_fields & {
+            "distributors", "integrators", "vendor_relations", "westcon_overlap",
+            "competitor_vendor_overlap", "partner_levels", "partner_program",
+            "specializations", "certifications",
+        }:
+            continue
+        url = str(entry.get("url") or "")
+        if family not in {"financial", "partners"} or not url.startswith("https://"):
+            continue
+        official = entry.get("official") is True
+        found.setdefault((url, family), SourceSeed(
+            url=url, family=family, official=official,
+            source_grade="A" if official else "B",
+            source_type="iberian-channel-discovery-lead",
+            source_name=str(row.get("name")) if official else "Channel Partner",
+        ))
+
     # First-party, entity-bound partner directories solve a key cold-start
     # failure: high-priority integrator vendor relations were being sent to
     # general-purpose search engines before their own published alliance lists.
@@ -289,7 +318,8 @@ def seeds_for(
     ordered = sorted(
         found.values(),
         key=lambda item: (
-            (0 if vendor_research and item.source_type == "official-linecard-discovery-lead"
+            (-1 if item.source_type == "iberian-channel-discovery-lead"
+             else 0 if vendor_research and item.source_type == "official-linecard-discovery-lead"
              else 0 if item.source_type == "official-entity-source-lead"
              else 1 if vendor_research and item.official and catalogue_rank(item) <= 1
              else 2 if item.source_type == "historical-public-revalidation-seed"
