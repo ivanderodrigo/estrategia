@@ -65,6 +65,14 @@ def run():
                    and e.get("url")==c["source"]["url"]
                    and (
                        e.get("source_type") == "historical-verified-excerpt"
+                       or (c.get("field") == "recent_signals"
+                           and c["source"].get("verification_method") == "VERIFIED_FIRST_PARTY_NEWS_STATEMENT"
+                           and e.get("source_type") == "official-domain-discovery"
+                           and e.get("official") is True
+                           and e.get("method") == "web-evidence:news"
+                           and bool(e.get("content_digest"))
+                           and canonical(e.get("title")) == canonical(c["value"])
+                           and canonical(e.get("researched_entity")) == canonical(c["entity"]))
                        or (e.get("source_type") == "analyst-peer-review"
                            and e.get("verification_method") == "explicit-product-alternative"
                            and c.get("field") == "competitors"

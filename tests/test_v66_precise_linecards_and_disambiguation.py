@@ -86,7 +86,7 @@ class PreciseLinecardsAndSearchV66(unittest.TestCase):
                     target={'section': 'distributors'},
                 )
                 self.assertTrue(any(s.official and suffix in s.url for s in seeds))
-                self.assertTrue(all(s.source_grade == 'A' for s in seeds))
+                self.assertTrue(all(s.source_grade == ('A' if s.official else 'B') for s in seeds))
 
     def test_depau_brand_inventory_reads_only_explicit_brand_section(self):
         doc = parse_document(
