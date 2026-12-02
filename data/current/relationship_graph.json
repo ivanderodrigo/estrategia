@@ -1,6 +1,6 @@
 {
   "version": "4.3.0",
-  "generated_at": "2026-12-01T11:33:28.143805+00:00",
+  "generated_at": "2026-12-02T16:33:30.605992+00:00",
   "entities": [
     {
       "id": "clie_257c699509389edc",
@@ -3139,6 +3139,14 @@
       "historical_names": []
     },
     {
+      "id": "inte_1f783f924df51079",
+      "canonical_name": "A3Sec",
+      "entity_type": "integrator",
+      "country": "ES",
+      "aliases": [],
+      "historical_names": []
+    },
+    {
       "id": "inte_36065d71eda85ce5",
       "canonical_name": "ACKstorm by Izertis",
       "entity_type": "integrator",
@@ -3427,6 +3435,14 @@
       "historical_names": []
     },
     {
+      "id": "inte_9f19d05cfa2cd88b",
+      "canonical_name": "Excentia",
+      "entity_type": "integrator",
+      "country": "IBERIA",
+      "aliases": [],
+      "historical_names": []
+    },
+    {
       "id": "inte_7a39d3aba44c2ad2",
       "canonical_name": "Fujitsu Portugal",
       "entity_type": "integrator",
@@ -3583,6 +3599,14 @@
       "canonical_name": "Infosys",
       "entity_type": "integrator",
       "country": "GLOBAL",
+      "aliases": [],
+      "historical_names": []
+    },
+    {
+      "id": "inte_efefd68dab119d18",
+      "canonical_name": "Innotec Security",
+      "entity_type": "integrator",
+      "country": "ES",
       "aliases": [],
       "historical_names": []
     },
@@ -3893,6 +3917,14 @@
     {
       "id": "inte_b0fb9ff703847d17",
       "canonical_name": "Telefónica",
+      "entity_type": "integrator",
+      "country": "ES",
+      "aliases": [],
+      "historical_names": []
+    },
+    {
+      "id": "inte_45750c99d99fbdb9",
+      "canonical_name": "Telefónica Tech",
       "entity_type": "integrator",
       "country": "ES",
       "aliases": [],
@@ -8287,6 +8319,14 @@
       "canonical_name": "Soluções",
       "entity_type": "manufacturer",
       "country": "GLOBAL",
+      "aliases": [],
+      "historical_names": []
+    },
+    {
+      "id": "manu_345e9ea7c857e75d",
+      "canonical_name": "Sonar",
+      "entity_type": "manufacturer",
+      "country": "IBERIA",
       "aliases": [],
       "historical_names": []
     },
@@ -13637,9 +13677,10 @@
       "entity_b": "Palo Alto Networks",
       "countries": [
         "IBERIA",
-        "ES"
+        "ES",
+        "PT"
       ],
-      "country": "IBERIA + ES",
+      "country": "IBERIA + ES + PT",
       "evidence": [
         {
           "source": "TD SYNNEX",
@@ -13850,6 +13891,27 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "IT Channel Portugal",
+          "title": "Directório de distribuidores · TD SYNNEX",
+          "url": "https://www.itchannel.pt/directorio/distribuidores/td-synnex-portugal",
+          "retrieved_at": "2026-12-02",
+          "description": "La ficha portuguesa de TD SYNNEX incluye a Palo Alto Networks entre las marcas de distribución directa.",
+          "scope": "PT",
+          "official": false,
+          "source_grade": "B",
+          "source_type": "trade-channel-directory",
+          "provenance_origin": "PUBLIC_SECONDARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Palo Alto Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "TD SYNNEX",
+          "date": "2026-09-01"
         }
       ],
       "source": "TD SYNNEX",
@@ -15187,9 +15249,10 @@
       "entity_b_id": "manu_55357933a7310d2d",
       "entity_b": "AWS",
       "countries": [
-        "GLOBAL"
+        "GLOBAL",
+        "PT"
       ],
-      "country": "GLOBAL",
+      "country": "GLOBAL + PT",
       "evidence": [
         {
           "source": "Arrow ECS España",
@@ -15237,6 +15300,27 @@
           "revalidation": "",
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "IT Channel Portugal",
+          "title": "Directório de distribuidores · Arrow ECS",
+          "url": "https://www.itchannel.pt/directorio/distribuidores/arrow-ecs-portugal-",
+          "retrieved_at": "2026-12-02",
+          "description": "La ficha portuguesa de Arrow ECS incluye a AWS entre las marcas de distribución directa.",
+          "scope": "PT",
+          "official": false,
+          "source_grade": "B",
+          "source_type": "trade-channel-directory",
+          "provenance_origin": "PUBLIC_SECONDARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "AWS",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Arrow ECS",
+          "date": "2026-09-01"
         }
       ],
       "source": "Arrow ECS España",
@@ -15254,9 +15338,10 @@
       "entity_b_id": "manu_b81902f7302152cb",
       "entity_b": "Check Point",
       "countries": [
-        "GLOBAL"
+        "GLOBAL",
+        "PT"
       ],
-      "country": "GLOBAL",
+      "country": "GLOBAL + PT",
       "evidence": [
         {
           "source": "Arrow ECS España",
@@ -15351,6 +15436,27 @@
           "revalidation": "",
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "IT Channel Portugal",
+          "title": "Directório de distribuidores · Arrow ECS",
+          "url": "https://www.itchannel.pt/directorio/distribuidores/arrow-ecs-portugal-",
+          "retrieved_at": "2026-12-02",
+          "description": "La ficha portuguesa de Arrow ECS incluye a Check Point entre las marcas de distribución directa.",
+          "scope": "PT",
+          "official": false,
+          "source_grade": "B",
+          "source_type": "trade-channel-directory",
+          "provenance_origin": "PUBLIC_SECONDARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Check Point",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Arrow ECS",
+          "date": "2026-09-01"
         }
       ],
       "source": "Arrow ECS España",
@@ -15368,9 +15474,11 @@
       "entity_b_id": "manu_547cd2ba3a17b483",
       "entity_b": "F5",
       "countries": [
-        "GLOBAL"
+        "GLOBAL",
+        "ES",
+        "PT"
       ],
-      "country": "GLOBAL",
+      "country": "GLOBAL + ES + PT",
       "evidence": [
         {
           "source": "Arrow ECS España",
@@ -15387,6 +15495,48 @@
           "freshness_status": "unknown",
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Arrow ECS",
+          "title": "Portfolio de fabricantes de Arrow ECS España",
+          "url": "https://www.arrow.com/globalecs/es/productos/",
+          "retrieved_at": "2026-12-02",
+          "description": "Arrow ECS identifica a F5 en su página de canal (ES).",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "F5",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Arrow ECS",
+          "date": "2026-09-01"
+        },
+        {
+          "source": "IT Channel Portugal",
+          "title": "Directório de distribuidores · Arrow ECS",
+          "url": "https://www.itchannel.pt/directorio/distribuidores/arrow-ecs-portugal-",
+          "retrieved_at": "2026-12-02",
+          "description": "La ficha portuguesa de Arrow ECS incluye a F5 entre las marcas de distribución directa.",
+          "scope": "PT",
+          "official": false,
+          "source_grade": "B",
+          "source_type": "trade-channel-directory",
+          "provenance_origin": "PUBLIC_SECONDARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "F5",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Arrow ECS",
+          "date": "2026-09-01"
         }
       ],
       "source": "Arrow ECS España",
@@ -15537,6 +15687,27 @@
           "revalidation": "",
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Arrow ECS",
+          "title": "Distribución de Palo Alto Networks en España y Portugal",
+          "url": "https://www.arrow.com/globalecs/es/vendors/palo-alto-networks/",
+          "retrieved_at": "2026-12-02",
+          "description": "Arrow ECS identifica a Palo Alto Networks en su página de canal (ES + PT).",
+          "scope": "IBERIA",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Palo Alto Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Arrow ECS",
+          "date": "2026-09-01"
         }
       ],
       "source": "Arrow ECS España",
@@ -15790,8 +15961,8 @@
           "source": "Esprinet / V-Valley",
           "title": "Verificación de fuente histórica: Esprinet / V-Valley / vendor_relations",
           "description": "Extracto de evidencia: a sicurezza informatica i nostri partner che offrono soluzioni di cyber security logo a10 logo a10 logo acronis logo acronis logo avast logo avast logo barracuda logo barracuda logo bitdefender positive logo bitdefender check point logo cloudflare logo cloudfl",
-          "date": "2026-11-30",
-          "retrieved_at": "2026-11-30",
+          "date": "2026-12-01",
+          "retrieved_at": "2026-12-01",
           "provenance_origin": "PUBLIC_PRIMARY",
           "source_type": "historical-verified-excerpt",
           "verification_method": "VERIFIED_EXPLICIT_PARTNER_CONTEXT",
@@ -16002,8 +16173,8 @@
           "source": "Esprinet / V-Valley",
           "title": "Verificación de fuente histórica: Esprinet / V-Valley / vendor_relations",
           "description": "Extracto de evidencia: vices discover the service cerchio singolo servizi enablement cerchio singolo servizi enablement enablement services discover the service support services for microsoft cloud solutions logo microsoft logo microsoft logo microsoft azure logo microsoft azure mig",
-          "date": "2026-11-30",
-          "retrieved_at": "2026-11-30",
+          "date": "2026-12-01",
+          "retrieved_at": "2026-12-01",
           "provenance_origin": "PUBLIC_PRIMARY",
           "source_type": "historical-verified-excerpt",
           "verification_method": "VERIFIED_EXPLICIT_PARTNER_CONTEXT",
@@ -16079,9 +16250,10 @@
       "entity_b_id": "manu_55357933a7310d2d",
       "entity_b": "AWS",
       "countries": [
-        "ES"
+        "ES",
+        "PT"
       ],
-      "country": "ES",
+      "country": "ES + PT",
       "evidence": [
         {
           "source": "Exclusive Networks",
@@ -16876,6 +17048,48 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Exclusive Networks",
+          "title": "Catálogo de fabricantes en España",
+          "url": "https://www.exclusive-networks.com/es/ecosistema/fabricantes",
+          "retrieved_at": "2026-12-02",
+          "description": "Exclusive Networks identifica a AWS en su página de canal (ES).",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "AWS",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Exclusive Networks",
+          "date": "2026-09-01"
+        },
+        {
+          "source": "Exclusive Networks",
+          "title": "Catálogo de proveedores en Portugal",
+          "url": "https://www.exclusive-networks.com/pt/ecossistema/fornecedores",
+          "retrieved_at": "2026-12-02",
+          "description": "Exclusive Networks identifica a AWS en su página de canal (PT).",
+          "scope": "PT",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "AWS",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Exclusive Networks",
+          "date": "2026-09-01"
         }
       ],
       "source": "Exclusive Networks",
@@ -16893,9 +17107,10 @@
       "entity_b_id": "manu_d90ece3335c6a3e0",
       "entity_b": "Extreme Networks",
       "countries": [
-        "ES"
+        "ES",
+        "PT"
       ],
-      "country": "ES",
+      "country": "ES + PT",
       "evidence": [
         {
           "source": "Exclusive Networks España",
@@ -18072,6 +18287,48 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Exclusive Networks",
+          "title": "Catálogo de fabricantes en España",
+          "url": "https://www.exclusive-networks.com/es/ecosistema/fabricantes",
+          "retrieved_at": "2026-12-02",
+          "description": "Exclusive Networks identifica a Extreme Networks en su página de canal (ES).",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Extreme Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Exclusive Networks",
+          "date": "2026-09-01"
+        },
+        {
+          "source": "Exclusive Networks",
+          "title": "Catálogo de proveedores en Portugal",
+          "url": "https://www.exclusive-networks.com/pt/ecossistema/fornecedores",
+          "retrieved_at": "2026-12-02",
+          "description": "Exclusive Networks identifica a Extreme Networks en su página de canal (PT).",
+          "scope": "PT",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Extreme Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Exclusive Networks",
+          "date": "2026-09-01"
         }
       ],
       "source": "Exclusive Networks España",
@@ -18090,9 +18347,10 @@
       "entity_b": "Palo Alto Networks",
       "countries": [
         "ES",
-        "IBERIA"
+        "IBERIA",
+        "PT"
       ],
-      "country": "ES + IBERIA",
+      "country": "ES + IBERIA + PT",
       "evidence": [
         {
           "source": "Exclusive Networks España",
@@ -19063,6 +19321,48 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Exclusive Networks",
+          "title": "Catálogo de fabricantes en España",
+          "url": "https://www.exclusive-networks.com/es/ecosistema/fabricantes",
+          "retrieved_at": "2026-12-02",
+          "description": "Exclusive Networks identifica a Palo Alto Networks en su página de canal (ES).",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Palo Alto Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Exclusive Networks",
+          "date": "2026-09-01"
+        },
+        {
+          "source": "Exclusive Networks",
+          "title": "Catálogo de proveedores en Portugal",
+          "url": "https://www.exclusive-networks.com/pt/ecossistema/fornecedores",
+          "retrieved_at": "2026-12-02",
+          "description": "Exclusive Networks identifica a Palo Alto Networks en su página de canal (PT).",
+          "scope": "PT",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Palo Alto Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Exclusive Networks",
+          "date": "2026-09-01"
         }
       ],
       "source": "Exclusive Networks España",
@@ -19080,9 +19380,10 @@
       "entity_b_id": "manu_9ca85dba9e523e0d",
       "entity_b": "Proofpoint",
       "countries": [
-        "ES"
+        "ES",
+        "PT"
       ],
-      "country": "ES",
+      "country": "ES + PT",
       "evidence": [
         {
           "source": "Exclusive Networks España",
@@ -20037,6 +20338,48 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Exclusive Networks",
+          "title": "Catálogo de fabricantes en España",
+          "url": "https://www.exclusive-networks.com/es/ecosistema/fabricantes",
+          "retrieved_at": "2026-12-02",
+          "description": "Exclusive Networks identifica a Proofpoint en su página de canal (ES).",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Proofpoint",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Exclusive Networks",
+          "date": "2026-09-01"
+        },
+        {
+          "source": "Exclusive Networks",
+          "title": "Catálogo de proveedores en Portugal",
+          "url": "https://www.exclusive-networks.com/pt/ecossistema/fornecedores",
+          "retrieved_at": "2026-12-02",
+          "description": "Exclusive Networks identifica a Proofpoint en su página de canal (PT).",
+          "scope": "PT",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Proofpoint",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Exclusive Networks",
+          "date": "2026-09-01"
         }
       ],
       "source": "Exclusive Networks España",
@@ -26790,9 +27133,10 @@
       "entity_b_id": "manu_55357933a7310d2d",
       "entity_b": "AWS",
       "countries": [
-        "ES"
+        "ES",
+        "PT"
       ],
-      "country": "ES",
+      "country": "ES + PT",
       "evidence": [
         {
           "source": "TD SYNNEX Academy Spain",
@@ -27253,6 +27597,27 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "IT Channel Portugal",
+          "title": "Directório de distribuidores · TD SYNNEX",
+          "url": "https://www.itchannel.pt/directorio/distribuidores/td-synnex-portugal",
+          "retrieved_at": "2026-12-02",
+          "description": "La ficha portuguesa de TD SYNNEX incluye a AWS entre las marcas de distribución directa.",
+          "scope": "PT",
+          "official": false,
+          "source_grade": "B",
+          "source_type": "trade-channel-directory",
+          "provenance_origin": "PUBLIC_SECONDARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "AWS",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "TD SYNNEX",
+          "date": "2026-09-01"
         }
       ],
       "source": "TD SYNNEX Academy Spain",
@@ -27476,9 +27841,10 @@
       "entity_b_id": "manu_7af78c911d5b48be",
       "entity_b": "Cisco",
       "countries": [
-        "ES"
+        "ES",
+        "PT"
       ],
-      "country": "ES",
+      "country": "ES + PT",
       "evidence": [
         {
           "source": "TD SYNNEX",
@@ -27691,6 +28057,48 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a TD SYNNEX como mayorista premiado en enero de 2026.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "TD SYNNEX"
+        },
+        {
+          "source": "IT Channel Portugal",
+          "title": "Directório de distribuidores · TD SYNNEX",
+          "url": "https://www.itchannel.pt/directorio/distribuidores/td-synnex-portugal",
+          "retrieved_at": "2026-12-02",
+          "description": "La ficha portuguesa de TD SYNNEX incluye a Cisco entre las marcas de distribución directa.",
+          "scope": "PT",
+          "official": false,
+          "source_grade": "B",
+          "source_type": "trade-channel-directory",
+          "provenance_origin": "PUBLIC_SECONDARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "TD SYNNEX",
+          "date": "2026-09-01"
         }
       ],
       "source": "TD SYNNEX",
@@ -29823,6 +30231,27 @@
           "freshness_status": "current",
           "intelligence_tier": "C",
           "source_role": "Fuente pública secundaria"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a Axians entre sus partners premiados en Servicios gestionados. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Axians"
         }
       ],
       "source": "Cisco España",
@@ -30375,6 +30804,27 @@
           "freshness_status": "unknown",
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "AudioCodes",
+          "title": "Directorio oficial de partners",
+          "url": "https://www.audiocodes.com/partners/locators/channel-partner-locator/europe-middle-east-africa?page=3",
+          "date": "2026-12-02",
+          "description": "El localizador oficial de canal de AudioCodes identifica a BT Global Services Spain en Madrid con categoría Platinum.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "AudioCodes",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "BT Global Services Spain"
         }
       ],
       "source": "AudioCodes",
@@ -33709,6 +34159,27 @@
           "freshness_status": "current",
           "intelligence_tier": "C",
           "source_role": "Fuente pública secundaria"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a Ikusi entre sus partners premiados en Commercial. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "IKUSI"
         }
       ],
       "source": "Cisco España",
@@ -34439,6 +34910,27 @@
           "freshness_status": "unknown",
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a Italtel entre sus partners premiados en Cisco 360. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Italtel"
         }
       ],
       "source": "Cisco España",
@@ -34655,6 +35147,27 @@
           "freshness_status": "unknown",
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a Kiw entre sus partners premiados en Innovación. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Kiw"
         }
       ],
       "source": "Cisco España",
@@ -34810,6 +35323,27 @@
           "freshness_status": "current",
           "intelligence_tier": "C",
           "source_role": "Fuente pública secundaria"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a Kyndryl Spain entre sus partners premiados en Servicios y software. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Kyndryl"
         }
       ],
       "source": "Cisco España",
@@ -36707,6 +37241,27 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a Logicalis Spain entre sus partners premiados en Sostenibilidad. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Logicalis"
         }
       ],
       "source": "Logicalis Portugal",
@@ -37091,6 +37646,27 @@
           "atomic": true,
           "intelligence_tier": "C",
           "source_role": "Fuente pública secundaria"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a MásOrange entre sus partners premiados en Colaboración. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "MásOrange"
         }
       ],
       "source": "Cisco España",
@@ -37598,6 +38174,27 @@
           "freshness_status": "unknown",
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a Mira Telecomunicaciones entre sus partners premiados en Formación. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Mira Telecomunicaciones"
         }
       ],
       "source": "Cisco España",
@@ -38357,9 +38954,10 @@
       "entity_b_id": "manu_d90ece3335c6a3e0",
       "entity_b": "Extreme Networks",
       "countries": [
-        "GLOBAL"
+        "GLOBAL",
+        "ES"
       ],
-      "country": "GLOBAL",
+      "country": "GLOBAL + ES",
       "evidence": [
         {
           "source": "Nunsys",
@@ -38376,6 +38974,27 @@
           "freshness_status": "unknown",
           "intelligence_tier": "C",
           "source_role": "Fuente pública secundaria"
+        },
+        {
+          "source": "Nunsys",
+          "title": "Partners de comunicaciones de Nunsys",
+          "url": "https://www.nunsys.com/personas/nosotros/partners/",
+          "retrieved_at": "2026-12-02",
+          "description": "Nunsys identifica a Extreme Networks en su página de canal (ES).",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Extreme Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Nunsys",
+          "date": "2026-09-01"
         }
       ],
       "source": "Nunsys",
@@ -38434,6 +39053,48 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a Nunsys entre sus partners premiados en Crecimiento. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Nunsys"
+        },
+        {
+          "source": "Nunsys",
+          "title": "Partners de comunicaciones de Nunsys",
+          "url": "https://www.nunsys.com/personas/nosotros/partners/",
+          "retrieved_at": "2026-12-02",
+          "description": "Nunsys identifica a Cisco en su página de canal (ES).",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Nunsys",
+          "date": "2026-09-01"
         }
       ],
       "source": "Cisco España",
@@ -38487,9 +39148,10 @@
       "entity_b_id": "manu_473881415fde5e49",
       "entity_b": "Avaya",
       "countries": [
-        "GLOBAL"
+        "GLOBAL",
+        "ES"
       ],
-      "country": "GLOBAL",
+      "country": "GLOBAL + ES",
       "evidence": [
         {
           "source": "Nunsys · Partners tecnológicos",
@@ -38528,6 +39190,27 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Nunsys",
+          "title": "Partners de comunicaciones de Nunsys",
+          "url": "https://www.nunsys.com/personas/nosotros/partners/",
+          "retrieved_at": "2026-12-02",
+          "description": "Nunsys identifica a Avaya en su página de canal (ES).",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Avaya",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Nunsys",
+          "date": "2026-09-01"
         }
       ],
       "source": "Nunsys · Partners tecnológicos",
@@ -38930,6 +39613,27 @@
           "freshness_status": "current",
           "intelligence_tier": "C",
           "source_role": "Fuente pública secundaria"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a SATEC entre sus partners premiados en Sector público y SMB. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SATEC"
         }
       ],
       "source": "Cisco España",
@@ -39060,6 +39764,27 @@
           "freshness_status": "unknown",
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a SCC Spain entre sus partners premiados en Ecosistema. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SCC Spain"
         }
       ],
       "source": "Cisco España",
@@ -41158,6 +41883,27 @@
           "freshness_status": "unknown",
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a Vodafone Spain entre sus partners premiados en SMB. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Vodafone Spain"
         }
       ],
       "source": "Cisco España",
@@ -41211,9 +41957,10 @@
       "entity_b_id": "manu_7af78c911d5b48be",
       "entity_b": "Cisco",
       "countries": [
-        "GLOBAL"
+        "GLOBAL",
+        "PT"
       ],
-      "country": "GLOBAL",
+      "country": "GLOBAL + PT",
       "evidence": [
         {
           "source": "Warpcom",
@@ -41296,6 +42043,27 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Warpcom",
+          "title": "Parceiros tecnológicos de Warpcom",
+          "url": "https://warpcom.com/parceiros-tecnologicos/",
+          "retrieved_at": "2026-12-02",
+          "description": "Warpcom identifica a Cisco en su página de canal (PT).",
+          "scope": "PT",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-catalogue",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Warpcom",
+          "date": "2026-09-01"
         }
       ],
       "source": "Warpcom",
@@ -60644,6 +61412,47 @@
       "derived": false
     },
     {
+      "id": "rel_1b19f8850dfc411f",
+      "entity_a_id": "dist_875fe3d335c48247",
+      "entity_a": "Arrow ECS",
+      "relation": "distributes",
+      "entity_b_id": "manu_e2fc289d726805c3",
+      "entity_b": "Ivanti",
+      "countries": [
+        "PT"
+      ],
+      "country": "PT",
+      "evidence": [
+        {
+          "source": "IT Channel Portugal",
+          "title": "Directório de distribuidores · Arrow ECS",
+          "url": "https://www.itchannel.pt/directorio/distribuidores/arrow-ecs-portugal-",
+          "retrieved_at": "2026-12-02",
+          "description": "La ficha portuguesa de Arrow ECS incluye a Ivanti entre las marcas de distribución directa.",
+          "scope": "PT",
+          "official": false,
+          "source_grade": "B",
+          "source_type": "trade-channel-directory",
+          "provenance_origin": "PUBLIC_SECONDARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Ivanti",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Arrow ECS",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "IT Channel Portugal",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
       "id": "rel_ee8819d6830bf7cb",
       "entity_a_id": "dist_9c2054db8129cbb9",
       "entity_a": "Aseminfor",
@@ -67806,10 +68615,32 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "url": "https://www.esprinet.com/en/offer/manufacturers/hpe/",
+          "source": "Esprinet / V-Valley",
+          "title": "Verificación de fuente histórica: Esprinet / V-Valley / vendor_relations",
+          "description": "Extracto de evidencia:  intelligent edge and provide the right experience to make it all happen hewlett packard enterprise has the skills to offer the perfect combination between high quality valuable products consultancy and support services hpe s products from the edge to the clou",
+          "date": "2026-12-01",
+          "retrieved_at": "2026-12-01",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "source_type": "historical-verified-excerpt",
+          "verification_method": "VERIFIED_EXPLICIT_PARTNER_CONTEXT",
+          "classification": "public",
+          "source_grade": "A",
+          "source_binding": "claim-specific",
+          "freshness_status": "current",
+          "scope": "GLOBAL",
+          "official": true,
+          "field": "vendor_relations",
+          "item_value": "HPE",
+          "atomic": true,
+          "intelligence_tier": "A2",
+          "source_role": "Fuente primaria externa"
         }
       ],
       "source": "esprinet.com",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "confidence": 0.88,
       "status": "CONFIRMADO",
       "validity": "current",
@@ -94725,10 +95556,32 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "url": "https://www.v-valley.com/it/soluzioni/cyber-security/",
+          "source": "Esprinet / V-Valley",
+          "title": "Verificación de fuente histórica: Esprinet / V-Valley / vendor_relations",
+          "description": "Extracto de evidencia: matica i nostri partner che offrono soluzioni di cyber security logo a10 logo a10 logo acronis logo acronis logo avast logo avast logo barracuda logo barracuda logo bitdefender positive logo bitdefender check point logo cloudflare logo cloudflare logo cyberoo ",
+          "date": "2026-12-01",
+          "retrieved_at": "2026-12-01",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "source_type": "historical-verified-excerpt",
+          "verification_method": "VERIFIED_EXPLICIT_PARTNER_CONTEXT",
+          "classification": "public",
+          "source_grade": "A",
+          "source_binding": "claim-specific",
+          "freshness_status": "current",
+          "scope": "GLOBAL",
+          "official": true,
+          "field": "vendor_relations",
+          "item_value": "Cloudflare",
+          "atomic": true,
+          "intelligence_tier": "A2",
+          "source_role": "Fuente primaria externa"
         }
       ],
       "source": "v-valley.com",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "confidence": 0.88,
       "status": "CONFIRMADO",
       "validity": "current",
@@ -138821,6 +139674,47 @@
       "derived": false
     },
     {
+      "id": "rel_beec4c8a4df327aa",
+      "entity_a_id": "dist_0eca491548cf119b",
+      "entity_a": "Ingram Micro",
+      "relation": "distributes",
+      "entity_b_id": "manu_4bce63a8affa9c93",
+      "entity_b": "AudioCodes",
+      "countries": [
+        "PT"
+      ],
+      "country": "PT",
+      "evidence": [
+        {
+          "source": "IT Channel Portugal",
+          "title": "Directório de distribuidores · Ingram Micro",
+          "url": "https://www.itchannel.pt/directorio/distribuidores/ingram-micro-portugal",
+          "retrieved_at": "2026-12-02",
+          "description": "La ficha portuguesa de Ingram Micro incluye a AudioCodes entre las marcas de distribución directa.",
+          "scope": "PT",
+          "official": false,
+          "source_grade": "B",
+          "source_type": "trade-channel-directory",
+          "provenance_origin": "PUBLIC_SECONDARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "AudioCodes",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Ingram Micro",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "IT Channel Portugal",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
       "id": "rel_0647b603e1ead5d5",
       "entity_a_id": "dist_d781c1154ef8932d",
       "entity_a": "M. Hermida",
@@ -139449,6 +140343,88 @@
       ],
       "source": "niposom.pt",
       "date": "2026-11-13",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_f0a3fabc5f37665b",
+      "entity_a_id": "dist_37d1106390811b16",
+      "entity_a": "TD SYNNEX",
+      "relation": "distributes",
+      "entity_b_id": "manu_b1b45cd8ecd3cd17",
+      "entity_b": "Ericsson Cradlepoint",
+      "countries": [
+        "PT"
+      ],
+      "country": "PT",
+      "evidence": [
+        {
+          "source": "IT Channel Portugal",
+          "title": "Directório de distribuidores · TD SYNNEX",
+          "url": "https://www.itchannel.pt/directorio/distribuidores/td-synnex-portugal",
+          "retrieved_at": "2026-12-02",
+          "description": "La ficha portuguesa de TD SYNNEX incluye a Ericsson Cradlepoint entre las marcas de distribución directa.",
+          "scope": "PT",
+          "official": false,
+          "source_grade": "B",
+          "source_type": "trade-channel-directory",
+          "provenance_origin": "PUBLIC_SECONDARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Ericsson Cradlepoint",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "TD SYNNEX",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "IT Channel Portugal",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_0a71851b181864b7",
+      "entity_a_id": "dist_37d1106390811b16",
+      "entity_a": "TD SYNNEX",
+      "relation": "distributes",
+      "entity_b_id": "manu_d90ece3335c6a3e0",
+      "entity_b": "Extreme Networks",
+      "countries": [
+        "PT"
+      ],
+      "country": "PT",
+      "evidence": [
+        {
+          "source": "IT Channel Portugal",
+          "title": "Directório de distribuidores · TD SYNNEX",
+          "url": "https://www.itchannel.pt/directorio/distribuidores/td-synnex-portugal",
+          "retrieved_at": "2026-12-02",
+          "description": "La ficha portuguesa de TD SYNNEX incluye a Extreme Networks entre las marcas de distribución directa.",
+          "scope": "PT",
+          "official": false,
+          "source_grade": "B",
+          "source_type": "trade-channel-directory",
+          "provenance_origin": "PUBLIC_SECONDARY",
+          "classification": "public",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Extreme Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "TD SYNNEX",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "IT Channel Portugal",
+      "date": "2026-09-01",
       "confidence": 0.88,
       "status": "CONFIRMADO",
       "validity": "current",
@@ -153579,6 +154555,27 @@
           "atomic": true,
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a NTT Data Spain entre sus partners premiados en Networking y Enterprise. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "NTT Data Spain"
         }
       ],
       "source": "NTT DATA",
@@ -155777,6 +156774,170 @@
       ],
       "source": "nokia.com",
       "date": "2026-11-24",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_39e09388da77551c",
+      "entity_a_id": "inte_45750c99d99fbdb9",
+      "entity_a": "Telefónica Tech",
+      "relation": "partners_with",
+      "entity_b_id": "manu_7af78c911d5b48be",
+      "entity_b": "Cisco",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "Cisco España",
+          "title": "Premios de canal Cisco España 2026",
+          "url": "https://news-blogs.cisco.com/emea/es/2026/01/16/cisco-espana-premia-a-sus-partners-de-canal/",
+          "date": "2026-01-16",
+          "description": "Cisco España identifica a Telefónica Tech entre sus partners premiados en Security. Relación documentada en enero de 2026; no acredita el nivel contractual actual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-channel-award",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Telefónica Tech"
+        }
+      ],
+      "source": "Cisco España",
+      "date": "2026-01-16",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_b6beb10013c53ee9",
+      "entity_a_id": "inte_9f19d05cfa2cd88b",
+      "entity_a": "Excentia",
+      "relation": "partners_with",
+      "entity_b_id": "manu_345e9ea7c857e75d",
+      "entity_b": "Sonar",
+      "countries": [
+        "IBERIA"
+      ],
+      "country": "IBERIA",
+      "evidence": [
+        {
+          "source": "Sonar",
+          "title": "Directorio de socios EMEA",
+          "url": "https://www.sonarsource.com/company/partners/emea/",
+          "date": "2026-12-02",
+          "description": "El directorio oficial identifica a Excentia como Gold Partner para España, Portugal y Sudamérica.",
+          "scope": "IBERIA",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Sonar",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Excentia"
+        }
+      ],
+      "source": "Sonar",
+      "date": "2026-12-02",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_ed9794881705185c",
+      "entity_a_id": "inte_1f783f924df51079",
+      "entity_a": "A3Sec",
+      "relation": "partners_with",
+      "entity_b_id": "manu_e34dcfdc49bbc6cc",
+      "entity_b": "FireMon",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "FireMon",
+          "title": "Directorio oficial de partners",
+          "url": "https://www.firemon.com/es/partners/find-a-partner",
+          "date": "2026-12-02",
+          "description": "El directorio oficial de socios certificados de FireMon identifica a A3Sec en España; no especifica su categoría contractual.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "FireMon",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "A3Sec"
+        }
+      ],
+      "source": "FireMon",
+      "date": "2026-12-02",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_7a4256e5f82c4953",
+      "entity_a_id": "inte_efefd68dab119d18",
+      "entity_a": "Innotec Security",
+      "relation": "partners_with",
+      "entity_b_id": "manu_8c804d7d1311b1fa",
+      "entity_b": "Palo Alto Networks",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "Palo Alto Networks",
+          "title": "Directorio oficial de partners",
+          "url": "https://www.paloaltonetworks.com/partners/managed-security-service-providers/xmdr",
+          "date": "2026-12-02",
+          "description": "Palo Alto Networks identifica a Innotec Security como proveedor XMDR; describe su actividad de ciberseguridad en España y su pertenencia a Accenture.",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "official-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-02",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Palo Alto Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "Innotec Security"
+        }
+      ],
+      "source": "Palo Alto Networks",
+      "date": "2026-12-02",
       "confidence": 0.88,
       "status": "CONFIRMADO",
       "validity": "current",
