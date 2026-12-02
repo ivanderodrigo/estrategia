@@ -46,7 +46,7 @@ from .procurement_lifecycle import tender_lifecycle_report
 from .historical_publication import publish_historical_trails
 from .historical_claim_audit import audit_historical_claims
 from .westcon_current_evidence import apply_westcon_current_evidence
-from .verified_research import apply_verified_research
+from .verified_research import apply_verified_research, apply_iberian_channel_sources
 from .quality import audit
 from .preservation import (
     audit as audit_preservation,
@@ -143,6 +143,7 @@ def run() -> dict[str, Any]:
     normalize_fields(data)
     apply_curated_distributors(data)
     apply_curated(data)
+    channel_research = apply_iberian_channel_sources(data)
     normalize_fields(data)
     schema_stats = apply_business_schema(data)
 
@@ -199,6 +200,9 @@ def run() -> dict[str, Any]:
         data, read_json("config/current/westcon_fy27_document_facts.json", {})
     )
     verified_public_research = apply_verified_research(data)
+    channel_research_final = apply_iberian_channel_sources(data)
+    for key, count in channel_research_final.items():
+        channel_research[key] += count
     # HF6-R13-R3: enforce exact atomic binding after late migrations.
     normalize_fields(data)
     # HF6 R23: restore only evidence for surviving exact claims after the LAST
@@ -318,6 +322,7 @@ def run() -> dict[str, Any]:
         })
         raise ValueError("Quality gate failed: " + "; ".join(quality["errors"][:5]))
     meta["verified_research_20261113"] = verified_public_research
+    meta["iberian_channel_research"] = channel_research
     meta["source_count"] = metrics["sources"]
     meta["quality_score"] = quality["score"]
 

@@ -645,7 +645,7 @@ def extract_candidates(
         )
 
     if section in {"integrators", "distributors"}:
-        if section == "distributors" and family in {"financial", "official"}:
+        if family in {"financial", "official"}:
             add("revenue", revenues, revenue_terms, confidence=0.90 if official else 0.74)
         if family == "partners":
             if official:

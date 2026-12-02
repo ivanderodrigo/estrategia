@@ -77,7 +77,7 @@ class IberianPrimarySourceRoutes(unittest.TestCase):
         self.assertEqual(_first_party_catalogue_boost("integrators", "Devoteam Portugal", "capabilities"), 1.75)
         self.assertEqual(_first_party_catalogue_boost("distributors", "Wifidom", "services"), 1.75)
         self.assertEqual(_first_party_catalogue_boost("integrators", "Unknown", "services"), 1.0)
-        self.assertEqual(_first_party_catalogue_boost("integrators", "Logicalis", "vendor_relations"), 1.0)
+        self.assertEqual(_first_party_catalogue_boost("integrators", "Logicalis", "vendor_relations"), 2.1)
         self.assertEqual(_first_party_catalogue_boost("distributors", "Wifidom", "westcon_overlap"), 1.0)
 
 

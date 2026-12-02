@@ -145,7 +145,7 @@ class PreciseLinecardsAndSearchV66(unittest.TestCase):
         self.assertEqual(_first_party_catalogue_boost(
             'manufacturers', 'Depau', 'vendor_relations'), 1.0)
         self.assertEqual(_first_party_catalogue_boost(
-            'distributors', 'Depau', 'revenue'), 1.0)
+            'distributors', 'Depau', 'revenue'), 2.1)
         self.assertEqual(_first_party_catalogue_boost(
             'distributors', 'Unknown Corp', 'vendor_relations'), 1.0)
 

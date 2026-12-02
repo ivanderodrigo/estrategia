@@ -11,7 +11,7 @@ from copy import deepcopy
 from typing import Any
 
 from .enrichment import merge_field
-from .model import canonical
+from .model import canonical, stable_id
 from .storage import read_json
 from .vendor_claims import VENDOR_RELATION_FIELDS
 from .vendor_labels import non_vendor_reason
@@ -50,6 +50,103 @@ def _safe_research_merge(current: dict[str, Any], new: dict[str, Any]) -> dict[s
             return current
         return merge_field(current, {**new, "value": old_value})
     return merge_field(current, new)
+
+
+def _channel_row(data, section, name, aliases=(), *, create=False):
+    """Match only explicit names/aliases; do not merge parent and subsidiary."""
+    keys = {canonical(n) for n in (name, *aliases)}
+    matches = [r for r in data.get(section, []) if canonical(r.get("name")) in keys]
+    exact = [r for r in matches if canonical(r.get("name")) == canonical(name)]
+    if len(exact) == 1:
+        return exact[0]
+    if len(matches) == 1:
+        return matches[0]
+    if matches or not create:
+        return None
+    kind = "integrator" if section == "integrators" else "distributor"
+    row = {"id": stable_id(kind, name), "name": name, "fields": {}, "evidence": []}
+    data.setdefault(section, []).append(row)
+    return row
+
+
+def _channel_attach(row, field_id, value, source, confidence):
+    """Add exact claim evidence without promoting unrelated legacy items."""
+    fields = row.setdefault("fields", {})
+    old = fields.get(field_id) or {}
+    previous = old.get("value")
+    values = previous if isinstance(previous, list) else (
+        [previous] if previous not in (None, "", [], {}) else [])
+    exact = next((v for v in values if canonical(v) == canonical(value)), value)
+    if values and not isinstance(previous, list) and field_id == "scope":
+        if canonical(previous) != canonical(value):
+            return False
+    ev = {**source, "field": field_id, "item_value": exact, "atomic": True,
+          "source_binding": "claim-specific", "researched_entity": row["name"]}
+    existing = [*old.get("evidence", []), *[
+        e for item in old.get("items") or [] if canonical(item.get("value")) == canonical(exact)
+        for e in item.get("evidence") or []]]
+    if any(e.get("url") == ev["url"] and e.get("field") == field_id
+           and e.get("item_value") == exact and e.get("researched_entity") == row["name"]
+           for e in existing):
+        return False
+    # Revenue is a period-qualified observation, not a timeless scalar.
+    new_value = exact if field_id == "scope" and not isinstance(previous, list) else [exact]
+    spec = {"value": new_value, "evidence": [ev], "confidence": confidence,
+            "claim_type": "fact", "assertion_status": "CONFIRMADO",
+            "items": [{"value": exact, "evidence": [ev], "confidence": confidence,
+                       "claim_type": "fact", "assertion_status": "CONFIRMADO"}]}
+    merged = merge_field(old, spec)
+    # merge_field decorates all items; preserve untouched confidence and provenance.
+    original_items = {canonical(it.get("value")): it for it in old.get("items") or []
+                      if isinstance(it, dict)}
+    for index, item in enumerate(merged.get("items") or []):
+        key = canonical(item.get("value"))
+        if key != canonical(exact):
+            if key in original_items:
+                merged["items"][index] = deepcopy(original_items[key])
+            else:
+                item["confidence"] = old.get("confidence", .5)
+                item["fact_confidence"] = old.get("fact_confidence", .5)
+                item["confidence_band"] = old.get("confidence_band", "low")
+                item["assertion_status"] = old.get("assertion_status", "PENDIENTE_DE_CONTRASTAR_AFIRMACION")
+    fields[field_id] = merged
+    return True
+
+
+def apply_iberian_channel_sources(data: dict[str, Any]) -> dict[str, int]:
+    """Bind reviewed Spanish channel facts in both directions, independently."""
+    registry = read_json("config/current/iberian_channel_sources.json", {})
+    stats = {"channel_revenue_observations": 0, "channel_relation_bindings": 0}
+    for fact in registry.get("financial", []):
+        section = fact["section"]
+        if section not in {"distributors", "integrators"}:
+            continue
+        row = _channel_row(data, section, fact["name"], fact.get("aliases", []))
+        if row is not None:
+            stats["channel_revenue_observations"] += _channel_attach(
+                row, "revenue", fact["value"], fact["source"], .76)
+    for fact in registry.get("relations", []):
+        section = fact["section"]
+        if section not in {"distributors", "integrators"}:
+            continue
+        vendor = _channel_row(data, "manufacturers", fact["vendor"])
+        if vendor is None:
+            continue
+        if non_vendor_reason(vendor["name"]):
+            continue
+        row = _channel_row(data, section, fact["name"], fact.get("aliases", []), create=True)
+        if row is None:
+            continue
+        source = {**fact["source"], "scope_provenance": "claim-specific"}
+        if fact["scope"] == "ES + PT":
+            source["scope"] = "IBERIA"
+        stats["channel_relation_bindings"] += _channel_attach(
+            row, "vendor_relations", vendor["name"], source, .9)
+        stats["channel_relation_bindings"] += _channel_attach(
+            vendor, section, row["name"], source, .9)
+        if not (row.get("fields") or {}).get("scope", {}).get("value"):
+            _channel_attach(row, "scope", fact["scope"], source, .9)
+    return stats
 
 
 def apply_verified_research(data: dict[str, Any]) -> dict[str, int]:
