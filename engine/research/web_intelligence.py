@@ -23,6 +23,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 from ..enrichment import merge_field
+from ..verified_research import _channel_attach
 from ..knowledge_provenance import typed_evidence_sufficient, accrediting_evidence
 from ..model import canonical
 from ..vendor_labels import plausible_vendor_name
@@ -2392,6 +2393,38 @@ def run(
                         })
                 if not items:
                     stats["candidate_fields_rejected"] += 1
+                    continue
+                if (field_id == "revenue"
+                        and target["section"] in {"distributors", "integrators"}
+                        and (old_field or {}).get("value") not in (None, "", [], {})
+                        and not isinstance(old_field.get("value"), list)):
+                    # Preserve scalar claim identity; never overwrite a previously
+                    # supported period or attach its source to a new amount.
+                    changed = set()
+                    main_changed = set()
+                    added = 0
+                    for item in items:
+                        value = item.get("value")
+                        destination = ("revenue" if str(value).strip() == str(old_field["value"]).strip()
+                                       else "revenue_observations")
+                        prior = _field_values(row["fields"].get(destination))
+                        for ev in item.get("evidence") or []:
+                            if _channel_attach(row, "revenue", value, ev, candidate.confidence):
+                                changed.add(destination)
+                                if destination == "revenue":
+                                    main_changed.add(canonical(value))
+                        added += len(_field_values(row["fields"].get(destination)) - prior)
+                    if changed:
+                        accepted_here += len(changed)
+                        stats["accepted_evidences"] += len(changed)
+                        stats["fields_enriched"] += len(changed)
+                        stats["values_added"] += added
+                        family_stats["accepted_evidence"] += len(changed)
+                        if from_history:
+                            stats["historical_lead_evidences_accepted"] += len(changed)
+                        if main_changed:
+                            accepted_by_field[field_id] += 1
+                            accepted_values_by_field[field_id].update(main_changed)
                     continue
                 evidence = [
                     ev
