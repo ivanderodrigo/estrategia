@@ -618,6 +618,9 @@ def _filter_entity_seeds(
         if (
             binding in {"entity-owned", "relationship-source"}
             or str(seed.source_type or "").startswith("search-discovery:")
+            # The registry is explicitly entity-bound in seeds_for. A sector
+            # ranking need not mention the company in its URL to be visited.
+            or seed.source_type == "iberian-channel-discovery-lead"
         ):
             output.append(seed)
     return output
