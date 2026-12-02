@@ -45,40 +45,94 @@ export function consoleButton(route,labels){
 export function openLab(route,labels,trigger){
  const profiles=labProfiles(route),dialog=document.createElement('dialog');
  dialog.className='sim-lab movie';dialog.setAttribute('aria-labelledby','lab-title');
- dialog.innerHTML='<header><strong id="lab-title"></strong><button aria-label="Cerrar reproducción">Cerrar</button></header><main><h3></h3><p>Terminal grabado en laboratorio local · Consola de gestión recreada con datos ficticios</p><label>Escena <select></select></label><div class="screens"><section><h4 class="operator"></h4><pre></pre></section><section class="vendor-screen"><h4></h4><small></small><h3 class="status"></h3><p class="decision"></p><p class="location"></p></section></div><footer><button class="play"></button><label>Tiempo <input type="range" min="0" max="24" step="0.1" value="0"></label><output></output><button class="again">Repetir</button></footer></main>';
+ dialog.innerHTML='<header><strong id="lab-title"></strong><button aria-label="Cerrar reproducción">Cerrar</button></header><main><h3></h3><p>Terminal grabado en laboratorio local · Consola de gestión recreada con datos ficticios</p><label>Escena <select></select></label><div class="screens"><section><h4 class="operator"></h4><pre></pre></section><section class="vendor-screen"><h4></h4><small></small><h3 class="status"></h3><p class="decision"></p><p class="location"></p></section></div><footer><div class="movie-controls" role="group" aria-label="Controles de reproducción"><button type="button" class="play" aria-label="Reproducir">▶ Play</button><button type="button" class="pause" aria-label="Pausar">⏸ Pause</button><button type="button" class="stop" aria-label="Detener y volver al inicio">⏹ Stop</button></div><label>Tiempo <input type="range" min="0" max="24" step="0.1" value="0" aria-label="Posición de reproducción"></label><output></output><span class="movie-state" role="status"></span></footer></main>';
  const find=s=>dialog.querySelector(s),menu=find('select'),log=find('pre'),slider=find('input');
  find('#lab-title').textContent=route.product;find('main>h3').textContent=route.scenario.name;
  find('.vendor-screen h4').textContent=route.product;find('.location').textContent='Punto de control · '+labels;
- if(profiles.threat)menu.add(new Option('Incidente de seguridad','threat'));
- menu.add(new Option('Error de configuración','config'));
- let elapsed=0,playing=true,last=performance.now(),frame,previous='';
+ const validTrace=trace=>Array.isArray(trace)&&trace.length===4&&trace.every(item=>typeof item?.cmd==='string');
+ const traces={
+  config:route.anchors.map(anchor=>recordings[anchor]).find(validTrace),
+  threat:recordings[route.product+'/'+route.scenario.id]
+ };
+ const access=['private','denied','portfolio-41','saas','directory'].includes(route.scenario.id);
+ if(validTrace(traces.threat)&&access&&Array.isArray(recordings.access)&&recordings.access.length===2){
+  traces.threat=[...traces.threat];traces.threat[0]=recordings.access[0];traces.threat[3]=recordings.access[1];
+ }
+ if(profiles.threat&&validTrace(traces.threat))menu.add(new Option('Incidente de seguridad','threat'));
+ if(profiles.config&&validTrace(traces.config))menu.add(new Option('Error de configuración','config'));
+ const duration=24,play=find('.play'),pause=find('.pause'),stop=find('.stop'),stateLabel=find('.movie-state'),output=find('output');
+ let elapsed=0,state='stopped',last=0,frame=null,previous='';
+ function controls(){
+  const available=menu.options.length>0;
+  play.disabled=!available||state==='playing';
+  pause.disabled=state!=='playing';
+  stop.disabled=!available||(state==='stopped'&&elapsed===0);
+  slider.disabled=!available;
+  slider.value=String(elapsed);output.textContent=Math.floor(elapsed)+' / '+duration+' s';
+  const label=!available?'Recreación no disponible':({stopped:'Listo · pulsa Play',playing:'En reproducción',paused:'En pausa',ended:'Finalizado · pulsa Play para repetir'})[state];
+  if(stateLabel.textContent!==label)stateLabel.textContent=label;
+ }
  function paint(){
-  const threat=menu.value==='threat',i=Math.min(3,Math.floor(elapsed/6));
-  const trace=threat?[...recordings[route.product+'/'+route.scenario.id]]:recordings[route.anchors[0]];
-  const access=threat&&['private','denied','portfolio-41','saas','directory'].includes(route.scenario.id);
-  if(access){trace[0]=recordings.access[0];trace[3]=recordings.access[1];}
+  controls();
+  const threat=menu.value==='threat',trace=traces[menu.value],profile=profiles[menu.value];
+  if(!validTrace(trace)||!profile){
+   log.textContent='No hay una grabación disponible para este recorrido.';
+   find('.operator').textContent='Terminal';
+   find('.status').textContent='Sin grabación';find('.decision').textContent='';find('.vendor-screen small').textContent='';
+   return;
+  }
+  if(state==='stopped'&&elapsed===0){
+   previous='';
+   log.textContent='Pulsa Play para iniciar la recreación.';
+   find('.operator').textContent='Terminal · preparado';
+   find('.vendor-screen small').textContent='LAB-042 · 0 / 4';
+   find('.status').textContent='Preparado';find('.decision').textContent='La escena está detenida al inicio.';
+   return;
+  }
+  const i=Math.min(3,Math.floor(elapsed/6));
   const typed=Math.floor(Math.min(1,(elapsed-i*6)/2)*trace[i].cmd.length);
   const label=threat?['Actividad observada','Correlación','Respuesta','Verificación']:['Cambio del empleado','Diferencia detectada','Corrección','Configuración verificada'];
   const signature=[menu.value,i,typed].join('/');
-  if(previous!==signature){
-   previous=signature;
-   find('.operator').textContent=access&&i===0?'Terminal · cliente sin autorización':threat?'Terminal · revisión de evidencias':i===0?'Terminal · empleado':'Terminal · operaciones';
-   log.textContent=trace.slice(0,i+1).map((cmd,j)=>{
-    const done=j<i||typed===cmd.cmd.length;
-    return '$ '+(done?cmd.cmd:cmd.cmd.slice(0,typed)+'▍')+(done?'\n'+(cmd.output||'[salida 0 · sin texto]'):'');
-   }).join('\n\n');log.scrollTop=log.scrollHeight;
-   find('.vendor-screen small').textContent='LAB-042 · '+(i+1)+' / 4';
-   find('.status').textContent=label[i];find('.decision').textContent=profiles[menu.value][i];
-  }
-  slider.value=String(elapsed);find('output').textContent=Math.floor(elapsed)+' / 24 s';
-  find('.play').textContent=playing?'Pausar':elapsed>=24?'Volver a ver':'Continuar';
+  if(previous===signature)return;
+  previous=signature;
+  find('.operator').textContent=threat&&access&&i===0?'Terminal · cliente sin autorización':threat?'Terminal · revisión de evidencias':i===0?'Terminal · empleado':'Terminal · operaciones';
+  log.textContent=trace.slice(0,i+1).map((cmd,j)=>{
+   const done=j<i||typed===cmd.cmd.length;
+   return '$ '+(done?cmd.cmd:cmd.cmd.slice(0,typed)+'▍')+(done?'\n'+(cmd.output||'[salida 0 · sin texto]'):'');
+  }).join('\n\n');log.scrollTop=log.scrollHeight;
+  find('.vendor-screen small').textContent='LAB-042 · '+(i+1)+' / 4';
+  find('.status').textContent=label[i];find('.decision').textContent=profile[i];
  }
- function tick(now){if(playing){elapsed=Math.min(24,elapsed+(now-last)/1000);if(elapsed===24)playing=false;}last=now;paint();if(playing)frame=requestAnimationFrame(tick);}
- function start(){cancelAnimationFrame(frame);playing=true;last=performance.now();paint();frame=requestAnimationFrame(tick);}
- function restart(){elapsed=0;previous='';start();}
- menu.onchange=restart;find('.again').onclick=restart;
- find('.play').onclick=()=>{if(playing){playing=false;cancelAnimationFrame(frame);paint();}else{if(elapsed>=24)elapsed=0;start();}};
- slider.oninput=()=>{elapsed=Number(slider.value);last=performance.now();paint();};
- find('header button').onclick=()=>dialog.close();dialog.onclose=()=>{playing=false;cancelAnimationFrame(frame);dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});};
- document.body.append(dialog);dialog.showModal();restart();
+ function cancel(){if(frame!==null){cancelAnimationFrame(frame);frame=null;}}
+ function tick(now){
+  frame=null;
+  if(state!=='playing')return;
+  elapsed=Math.min(duration,elapsed+Math.max(0,now-last)/1000);last=now;
+  if(elapsed>=duration)state='ended';
+  paint();
+  if(state==='playing')frame=requestAnimationFrame(tick);
+ }
+ function start(){
+  if(!menu.options.length||state==='playing')return;
+  cancel();
+  if(elapsed>=duration){elapsed=0;previous='';}
+  state='playing';last=performance.now();paint();frame=requestAnimationFrame(tick);
+ }
+ function halt(){
+  if(state!=='playing')return;
+  cancel();state='paused';paint();
+ }
+ function reset(){
+  cancel();elapsed=0;previous='';state='stopped';paint();
+ }
+ menu.onchange=reset;play.onclick=start;pause.onclick=halt;stop.onclick=reset;
+ slider.oninput=()=>{
+  elapsed=Math.max(0,Math.min(duration,Number(slider.value)));last=performance.now();
+  if(elapsed>=duration){cancel();state='ended';}
+  else if(state!=='playing')state=elapsed===0?'stopped':'paused';
+  paint();
+ };
+ find('header button').onclick=()=>dialog.close();
+ dialog.onclose=()=>{cancel();state='stopped';dialog.remove();if(trigger?.isConnected)trigger.focus({preventScroll:true});};
+ document.body.append(dialog);dialog.showModal();reset();if(!play.disabled)play.focus({preventScroll:true});
 }
