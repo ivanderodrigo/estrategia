@@ -1,101 +1,68 @@
 {
-  "generated_at": "2026-12-02T16:08:01.495862+00:00",
-  "snapshot_generated_at": "2026-12-01T11:33:05.777055+00:00",
-  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46922048371",
+  "generated_at": "2026-12-02T16:48:24.631923+00:00",
+  "snapshot_generated_at": "2026-12-02T16:33:06.296283+00:00",
+  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46928078233",
   "status": "REVIEW_QUEUE_NOT_FACT_ACCREDITATION",
   "scope": "Independent claim/source binding audit and live source review",
-  "live_unique_urls": 2606,
+  "live_unique_urls": null,
   "source_content_semantically_verified": false,
-  "total_live_review_candidates": 21542,
-  "live_sample_reviewed": 21542,
-  "live_sample_hosts": 330,
-  "live_sampling_policy": "complete-current-reference-inventory",
-  "live_content_accessible": 12716,
+  "total_live_review_candidates": 22204,
+  "live_sample_reviewed": 200,
+  "live_sample_hosts": 179,
+  "live_sampling_policy": "rotating-section-host-round-robin-v1",
+  "live_content_accessible": 181,
   "live_collection_health": "PARTIAL_CONTENT",
   "live_review_statuses": {
-    "http_403": 207,
-    "page_does_not_mention_value": 4579,
-    "page_mentions_entity_and_value_needs_semantic_review": 4967,
-    "page_mentions_value_only": 3170,
-    "document_format_requires_review": 125,
-    "fetch_error_ReadTimeout": 393,
-    "fetch_error_ConnectTimeout": 20,
-    "http_202_insufficient_content": 7957,
-    "redirect_requires_review": 71,
-    "http_404": 27,
-    "http_410": 1,
-    "http_200_insufficient_content": 8,
-    "http_406": 1,
-    "http_429": 15,
-    "fetch_error_SSLError": 1
+    "page_mentions_value_only": 51,
+    "document_format_requires_review": 3,
+    "page_does_not_mention_value": 56,
+    "http_403": 4,
+    "page_mentions_entity_and_value_needs_semantic_review": 74,
+    "redirect_requires_review": 3,
+    "fetch_error_ReadTimeout": 6,
+    "http_404": 2,
+    "http_406": 1
   },
   "live_claim_review": {
     "by_section": {
-      "architectures": {
-        "reviewed": 41,
-        "content_readable": 31,
-        "value_absent": 21,
-        "value_only": 6,
-        "joint_mention_unverified": 4,
-        "unreadable_or_blocked": 10,
-        "broken_url_references": 0
-      },
-      "clients_private": {
-        "reviewed": 334,
-        "content_readable": 328,
-        "value_absent": 110,
-        "value_only": 4,
-        "joint_mention_unverified": 214,
-        "unreadable_or_blocked": 6,
-        "broken_url_references": 0
-      },
       "clients_public": {
-        "reviewed": 9694,
-        "content_readable": 1882,
-        "value_absent": 1613,
-        "value_only": 183,
-        "joint_mention_unverified": 86,
-        "unreadable_or_blocked": 7812,
+        "reviewed": 14,
+        "content_readable": 11,
+        "value_absent": 10,
+        "value_only": 1,
+        "joint_mention_unverified": 0,
+        "unreadable_or_blocked": 3,
         "broken_url_references": 0
       },
       "distributors": {
-        "reviewed": 4896,
-        "content_readable": 4514,
-        "value_absent": 1018,
-        "value_only": 1176,
-        "joint_mention_unverified": 2320,
-        "unreadable_or_blocked": 382,
-        "broken_url_references": 22
+        "reviewed": 74,
+        "content_readable": 66,
+        "value_absent": 27,
+        "value_only": 5,
+        "joint_mention_unverified": 34,
+        "unreadable_or_blocked": 8,
+        "broken_url_references": 2
       },
       "integrators": {
-        "reviewed": 4439,
-        "content_readable": 4211,
-        "value_absent": 1462,
-        "value_only": 1381,
-        "joint_mention_unverified": 1368,
-        "unreadable_or_blocked": 228,
+        "reviewed": 91,
+        "content_readable": 86,
+        "value_absent": 15,
+        "value_only": 42,
+        "joint_mention_unverified": 29,
+        "unreadable_or_blocked": 5,
         "broken_url_references": 0
       },
       "manufacturers": {
-        "reviewed": 1672,
-        "content_readable": 1352,
-        "value_absent": 260,
-        "value_only": 118,
-        "joint_mention_unverified": 974,
-        "unreadable_or_blocked": 320,
-        "broken_url_references": 6
-      },
-      "trends": {
-        "reviewed": 466,
-        "content_readable": 398,
-        "value_absent": 95,
-        "value_only": 302,
-        "joint_mention_unverified": 1,
-        "unreadable_or_blocked": 68,
+        "reviewed": 21,
+        "content_readable": 18,
+        "value_absent": 4,
+        "value_only": 3,
+        "joint_mention_unverified": 11,
+        "unreadable_or_blocked": 3,
         "broken_url_references": 0
       }
     },
-    "broken_unique_urls": 5,
+    "broken_unique_urls": 2,
     "review_examples": [
       {
         "section": "distributors",
@@ -107,130 +74,74 @@
       },
       {
         "section": "distributors",
-        "entity": "Infortisa",
-        "field": "services",
-        "value": "Soporte",
-        "url": "https://www.infortisa.com/producto/rivacase-va1090-powerbank-20000mah-turbo-pd-100w100326135504/",
-        "review_status": "http_410"
-      },
-      {
-        "section": "manufacturers",
-        "entity": "Ping Identity",
-        "field": "competitors",
-        "value": "Microsoft Entra",
-        "url": "https://www.pingidentity.com/de/lp/ciam-landscape.html",
+        "entity": "Wifidom",
+        "field": "differential_capabilities",
+        "value": "Servicios profesionales",
+        "url": "https://www.wifidom.com/soluciones/ciberseguridad/secure-networking/",
         "review_status": "http_404"
       },
       {
-        "section": "architectures",
-        "entity": "Agentic Automation",
-        "field": "context",
-        "value": "Automatización de procesos y trabajo digital combinando RPA, agentes, orquestación, gobierno y plataformas de IA.",
-        "url": "https://www.uipath.com/platform/agentic-automation",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "architectures",
-        "entity": "Identity Security",
-        "field": "analyst_basis",
-        "value": "NIST SP 800-207: guía formal de arquitectura Zero Trust",
-        "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "clients_private",
-        "entity": "Acciona Energía",
-        "field": "technology_domains",
-        "value": "AI / Data",
-        "url": "https://www.bolsasymercados.es/es/sobre-bme/empleo/empleados.html",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "clients_private",
-        "entity": "Altri",
-        "field": "identified_vendors",
-        "value": "Portugués",
-        "url": "https://altri.pt/es/noticias/afocelca-inaugura-un-nuevo-centro-de-coordinacion-operacional",
+        "section": "clients_public",
+        "entity": "Autoridade Nacional de Segurança Rodoviária",
+        "field": "technology_signals",
+        "value": "Networking",
+        "url": "https://www.rjmultinacionalhome.com/blog/noticias-2",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "clients_public",
-        "entity": "Aena. Consejo de Administración",
+        "entity": "Alcaldía del Ayuntamiento de Santa Lucía de Tirajana",
+        "field": "technology_signals",
+        "value": "AI / Data",
+        "url": "https://www.santander.com/es/nuestro-compromiso/educacion-empleabilidad-y-emprendimiento/emprendimiento",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "distributors",
+        "entity": "Wifidom",
+        "field": "marketplace",
+        "value": "Sí",
+        "url": "https://aws.amazon.com/es/what-is/cybersecurity/",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "distributors",
+        "entity": "Dualinfor Hito Innovation",
+        "field": "training",
+        "value": "Sí",
+        "url": "https://dualinfor.pt/",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "integrators",
+        "entity": "SEIDOR",
         "field": "technology_domains",
-        "value": "AI / Data",
-        "url": "https://www.aena.es/es/corporativa/innovacion/noticias.html",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "clients_public",
-        "entity": "Agencia Digital de Andalucía",
-        "field": "hiring_signals",
-        "value": "DevOps / Platform",
-        "url": "https://www.innovaciondigital360.com/about-network/",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "distributors",
-        "entity": "Aicox Soluciones",
-        "field": "logistics",
-        "value": "Sí",
-        "url": "https://www.also.com/ec/cms5/en_6000/6000/",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "distributors",
-        "entity": "Aicox Soluciones",
-        "field": "specializations",
-        "value": "Telecom",
-        "url": "https://www.exclusive-networks.com/es/ecosistema/partners",
+        "value": "Cybersecurity",
+        "url": "https://es.linkedin.com/company/seidor",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "integrators",
-        "entity": "3Hold Technologies",
-        "field": "capabilities",
-        "value": "AI / Data",
-        "url": "https://aws.amazon.com/es/blogs/apn/",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "integrators",
-        "entity": "3Hold Technologies",
-        "field": "managed_services",
-        "value": "Sí",
-        "url": "https://www.econocom.es/infraestructura/",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "manufacturers",
-        "entity": "1Password",
+        "entity": "Orange Cyberdefense",
         "field": "capabilities",
         "value": "Identity & Access",
-        "url": "https://1password.com/platform",
+        "url": "https://jobs.orangecyberdefense.com/",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "manufacturers",
-        "entity": "1Password",
+        "entity": "Cloudflare",
+        "field": "subcategories",
+        "value": "SASE / Zero Trust",
+        "url": "https://developers.cloudflare.com/reference-architecture/architectures/sase/",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "manufacturers",
+        "entity": "Claroty",
         "field": "capabilities",
-        "value": "Password Management",
-        "url": "https://1password.com/developers/secrets-management",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "trends",
-        "entity": "AI-Native Networking / AIOps",
-        "field": "sources",
-        "value": "Forrester: Networking vendors are finally starting to build platforms",
-        "url": "https://www.forrester.com/blogs/networking-vendors-are-finally-starting-to-build-platforms-not-just-dashboards/",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "trends",
-        "entity": "AI-Native Networking / AIOps",
-        "field": "sources",
-        "value": "Forrester: Predictions 2026: Infrastructure & Operations",
-        "url": "https://www.forrester.com/blogs/predictions-2026-prepare-for-ai-security-and-integrated-network-infrastructure-and-operations/",
+        "value": "Networking",
+        "url": "https://es.claroty.com/",
         "review_status": "page_does_not_mention_value"
       }
     ],
@@ -239,25 +150,25 @@
   },
   "by_section": {
     "manufacturers": {
-      "claims": 796,
+      "claims": 826,
       "references_bound_text_unconfirmed": 358,
-      "bound_text_unconfirmed": 295,
-      "references_metadata_text_support": 501,
-      "metadata_text_support": 501
+      "bound_text_unconfirmed": 288,
+      "references_metadata_text_support": 538,
+      "metadata_text_support": 538
     },
     "distributors": {
-      "claims": 1460,
-      "references_metadata_text_support": 1107,
-      "metadata_text_support": 1107,
-      "references_bound_text_unconfirmed": 429,
-      "bound_text_unconfirmed": 353
+      "claims": 1500,
+      "references_metadata_text_support": 1132,
+      "metadata_text_support": 1132,
+      "references_bound_text_unconfirmed": 444,
+      "bound_text_unconfirmed": 368
     },
     "integrators": {
-      "claims": 1858,
-      "references_metadata_text_support": 1227,
-      "metadata_text_support": 1227,
-      "references_bound_text_unconfirmed": 766,
-      "bound_text_unconfirmed": 631
+      "claims": 1911,
+      "references_metadata_text_support": 1282,
+      "metadata_text_support": 1282,
+      "references_bound_text_unconfirmed": 779,
+      "bound_text_unconfirmed": 629
     },
     "clients_public": {
       "claims": 8463,
@@ -324,10 +235,10 @@
       "runs_in_api_sample": 15
     },
     "Westcon Source Verification": {
-      "last_scheduled_at": "2026-12-01T09:21:27Z",
+      "last_scheduled_at": "2026-12-02T16:04:23Z",
       "last_status": "completed",
       "last_conclusion": "success",
-      "last_run_id": 46615637806,
+      "last_run_id": 46922048371,
       "recent_failures_in_sample": 0,
       "runs_in_api_sample": 20
     }
