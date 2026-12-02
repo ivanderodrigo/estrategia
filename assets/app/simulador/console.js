@@ -1,3 +1,4 @@
+import {recordings} from './recordings.js';
 // Each exercise supplies an observation, an interpretation, a response and a check.
 const configuration=[
  ['ap branchap switch access core dc radius','El puesto de prueba no alcanza el segmento corporativo.','El perfil de acceso asigna la VLAN de invitados al puesto corporativo.','Restaurar el perfil de segmento aprobado para el puesto de prueba.','El puesto alcanza su servicio y el invitado sigue separado.'],
@@ -37,32 +38,47 @@ export function labProfiles(route){
  return {config:config?.slice(1),threat:threat?.slice(1)};
 }
 export function consoleButton(route,labels){
- const button=document.createElement('button');button.textContent='Abrir consola de simulación';button.className='launch-lab';
+ const button=document.createElement('button');button.textContent='▶ Ver recreación';button.className='launch-lab';
  button.onclick=()=>openLab(route,labels,button);
  return button;
 }
 export function openLab(route,labels,trigger){
- const profiles=labProfiles(route),commands=['show event','show diagnosis','apply response','verify'];
- const dialog=document.createElement('dialog');dialog.className='sim-lab';dialog.setAttribute('aria-labelledby','lab-title');
- dialog.innerHTML='<header><strong id="lab-title"></strong><button type="button" aria-label="Cerrar consola">Cerrar</button></header><main><p class="lab-case"></p><p>CLI didáctica del Atlas · Datos y comandos simulados</p><label>Ejercicio <select></select></label><pre role="log" aria-live="polite"></pre><form><label>atlas › <input autocomplete="off" spellcheck="false" aria-label="Comando simulado"></label><button>Ejecutar</button></form><footer><button class="next"></button><button class="reset">Reiniciar</button></footer></main>';
- const find=s=>dialog.querySelector(s),menu=find('select'),log=find('pre'),input=find('input'),next=find('.next');
- find('strong').textContent=route.product;find('.lab-case').textContent=route.scenario.name+' · '+labels;
+ const profiles=labProfiles(route),dialog=document.createElement('dialog');
+ dialog.className='sim-lab movie';dialog.setAttribute('aria-labelledby','lab-title');
+ dialog.innerHTML='<header><strong id="lab-title"></strong><button aria-label="Cerrar reproducción">Cerrar</button></header><main><h3></h3><p>Terminal grabado en laboratorio local · Consola de gestión recreada con datos ficticios</p><label>Escena <select></select></label><div class="screens"><section><h4 class="operator"></h4><pre></pre></section><section class="vendor-screen"><h4></h4><small></small><h3 class="status"></h3><p class="decision"></p><p class="location"></p></section></div><footer><button class="play"></button><label>Tiempo <input type="range" min="0" max="24" step="0.1" value="0"></label><output></output><button class="again">Repetir</button></footer></main>';
+ const find=s=>dialog.querySelector(s),menu=find('select'),log=find('pre'),slider=find('input');
+ find('#lab-title').textContent=route.product;find('main>h3').textContent=route.scenario.name;
+ find('.vendor-screen h4').textContent=route.product;find('.location').textContent='Punto de control · '+labels;
  if(profiles.threat)menu.add(new Option('Incidente de seguridad','threat'));
  menu.add(new Option('Error de configuración','config'));
- let position;
- function reset(){position=0;const phase=route.scenario.phases.find(p=>p.path.some(id=>route.anchors.includes(id)));log.textContent='Fase de referencia: '+phase.name+' · '+phase.protocol+'\nRecorrido previsto: '+phase.detail+'\nPunto de observación: '+labels+'\nFunción: '+route.role+'\n\nEscribe help o avanza con el comando sugerido.';update();}
- function update(){next.disabled=position===commands.length;next.textContent=next.disabled?'Ejercicio completado':'Ejecutar '+commands[position];log.scrollTop=log.scrollHeight;}
- function run(raw){
-  const cmd=raw.trim().toLowerCase();if(!cmd)return;
-  let result;
-  if(cmd==='help')result=commands.join(' → ')+' · reset';
-  else if(cmd==='reset'){reset();return;}
-  else if(cmd===commands[position]){result=profiles[menu.value][position++];}
-  else result=position===commands.length?'Ejercicio completado. Usa reset para repetir.':'Siguiente paso: '+commands[position];
-  log.textContent+='\n\natlas › '+raw+'\n'+result;update();
+ let elapsed=0,playing=true,last=performance.now(),frame,previous='';
+ function paint(){
+  const threat=menu.value==='threat',i=Math.min(3,Math.floor(elapsed/6));
+  const trace=threat?[...recordings[route.product+'/'+route.scenario.id]]:recordings[route.anchors[0]];
+  const access=threat&&['private','denied','portfolio-41','saas','directory'].includes(route.scenario.id);
+  if(access){trace[0]=recordings.access[0];trace[3]=recordings.access[1];}
+  const typed=Math.floor(Math.min(1,(elapsed-i*6)/2)*trace[i].cmd.length);
+  const label=threat?['Actividad observada','Correlación','Respuesta','Verificación']:['Cambio del empleado','Diferencia detectada','Corrección','Configuración verificada'];
+  const signature=[menu.value,i,typed].join('/');
+  if(previous!==signature){
+   previous=signature;
+   find('.operator').textContent=access&&i===0?'Terminal · cliente sin autorización':threat?'Terminal · revisión de evidencias':i===0?'Terminal · empleado':'Terminal · operaciones';
+   log.textContent=trace.slice(0,i+1).map((cmd,j)=>{
+    const done=j<i||typed===cmd.cmd.length;
+    return '$ '+(done?cmd.cmd:cmd.cmd.slice(0,typed)+'▍')+(done?'\n'+(cmd.output||'[salida 0 · sin texto]'):'');
+   }).join('\n\n');log.scrollTop=log.scrollHeight;
+   find('.vendor-screen small').textContent='LAB-042 · '+(i+1)+' / 4';
+   find('.status').textContent=label[i];find('.decision').textContent=profiles[menu.value][i];
+  }
+  slider.value=String(elapsed);find('output').textContent=Math.floor(elapsed)+' / 24 s';
+  find('.play').textContent=playing?'Pausar':elapsed>=24?'Volver a ver':'Continuar';
  }
- find('form').onsubmit=e=>{e.preventDefault();run(input.value);input.value='';};
- next.onclick=()=>run(commands[position]);menu.onchange=reset;find('.reset').onclick=reset;
- find('header button').onclick=()=>dialog.close();dialog.onclose=()=>{dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});};
- document.body.append(dialog);reset();dialog.showModal();
+ function tick(now){if(playing){elapsed=Math.min(24,elapsed+(now-last)/1000);if(elapsed===24)playing=false;}last=now;paint();if(playing)frame=requestAnimationFrame(tick);}
+ function start(){cancelAnimationFrame(frame);playing=true;last=performance.now();paint();frame=requestAnimationFrame(tick);}
+ function restart(){elapsed=0;previous='';start();}
+ menu.onchange=restart;find('.again').onclick=restart;
+ find('.play').onclick=()=>{if(playing){playing=false;cancelAnimationFrame(frame);paint();}else{if(elapsed>=24)elapsed=0;start();}};
+ slider.oninput=()=>{elapsed=Number(slider.value);last=performance.now();paint();};
+ find('header button').onclick=()=>dialog.close();dialog.onclose=()=>{playing=false;cancelAnimationFrame(frame);dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});};
+ document.body.append(dialog);dialog.showModal();restart();
 }
