@@ -46,6 +46,7 @@ jobs:
         run: |
           if ! python -m engine.pipeline; then
             python -c "import json; p='data/current/knowledge_preservation_failure.json'; d=json.load(open(p)); print('PRESERVATION MISSING:', json.dumps(d.get('missing',{}), ensure_ascii=False, indent=2))"
+            python -c "import json,pathlib; p=pathlib.Path('data/current/preservation_claim_trace.json'); d=json.loads(p.read_text()) if p.exists() else {}; print('EXACT CLAIM LOSSES:', json.dumps([{k:c.get(k) for k in ('section','entity','field','value','list','accepted_evidence_count')} for c in d.get('before_claims',[])],ensure_ascii=False)); print('AFTER:',json.dumps(d.get('after_same_field',[]),ensure_ascii=False))"
             exit 1
           fi
           python scripts/validate.py
@@ -80,3 +81,15 @@ jobs:
           node tests/distributor_linecard_audit_v65.js
       - name: Filter builder and exact-subset report
         run: node tests/filter_builder_v410.js
+
+      - name: Retain exact failed reconstruction diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: canonical-rebuild-failure
+          path: |
+            data/current/knowledge_preservation_failure.json
+            data/current/preservation_claim_trace.json
+            data/current/quality_failure.json
+          if-no-files-found: ignore
+          retention-days: 14

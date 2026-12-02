@@ -74,6 +74,10 @@ def _channel_attach(row, field_id, value, source, confidence):
     fields = row.setdefault("fields", {})
     old = fields.get(field_id) or {}
     previous = old.get("value")
+    if (field_id == "revenue" and previous not in (None, "", [], {})
+            and not isinstance(previous, list)
+            and str(previous).strip() != str(value).strip()):
+        return _channel_attach(row, "revenue_observations", value, source, confidence)
     values = previous if isinstance(previous, list) else (
         [previous] if previous not in (None, "", [], {}) else [])
     exact = next((v for v in values if canonical(v) == canonical(value)), value)
@@ -90,7 +94,9 @@ def _channel_attach(row, field_id, value, source, confidence):
            for e in existing):
         return False
     # Revenue is a period-qualified observation, not a timeless scalar.
-    new_value = exact if field_id == "scope" and not isinstance(previous, list) else [exact]
+    keep_scalar = (field_id == "scope" or
+                   (field_id == "revenue" and previous not in (None, "", [], {})))
+    new_value = exact if keep_scalar and not isinstance(previous, list) else [exact]
     spec = {"value": new_value, "evidence": [ev], "confidence": confidence,
             "claim_type": "fact", "assertion_status": "CONFIRMADO",
             "items": [{"value": exact, "evidence": [ev], "confidence": confidence,

@@ -103,3 +103,15 @@ jobs:
           done
           echo "Main kept changing: failed closed after three fresh builds"
           exit 1
+
+      - name: Retain failed integration diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-rebuild-failure
+          path: |
+            data/current/knowledge_preservation_failure.json
+            data/current/preservation_claim_trace.json
+            data/current/quality_failure.json
+          if-no-files-found: ignore
+          retention-days: 14

@@ -692,6 +692,7 @@
     if(col?.id==='linecard_remainder'||col?.ui_remainder_of_linecard)return linecardRemainderField(row);
     if(col?.id==='mapped_competitor_vendors')return window.WestconBusiness?.verifiedCompetitionFor(row,state.data?.manufacturers||[])||null;
     const base=col?.virtual?virtualField(row,col):(row?.fields?.[col?.id]||null);
+    if(col?.id==='revenue_observations')return strictRevenueField(base,col);
     return col?.id==='revenue'?strictRevenueField(base,col):base;
   }
   function filterAccessor(row,fieldId,column){if(fieldId==='entity')return row?.name||'';const col=column||{id:fieldId};return fieldFor(row,col)?.value;}
