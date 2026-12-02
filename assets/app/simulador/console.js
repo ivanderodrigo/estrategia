@@ -53,6 +53,56 @@ function responseType(route,threat){
  if(id==='ddos')return 'MITIGACIÓN';
  return 'APLICACIÓN DE POLÍTICA';
 }
+// Concrete, fictional evidence cards. Values are examples, not native vendor fields.
+const securityEvidence={
+ 'dlp':['Archivo: nominas-demo.csv · clasificación: restringido','Destino: drive.lab.test · transferencia de muestra','Regla DLP: datos restringidos → destino externo','BLOCK · transferencia no completada'],
+ 'maildlp':['Adjunto: clientes-demo.csv · destinatario: externo@lab.test','Clasificación: restringido · canal: SMTP','Política saliente: retener mensaje restringido','HELD · entrega externa no realizada'],
+ 'mailfilter':['Mensaje: factura-demo.eml · adjunto: muestra inerte','Veredicto de prueba: adjunto sospechoso','Política de correo: retener para revisión','HELD · buzón de destino sin entrega'],
+ 'portfolio-18':['Nombre visible: Dirección · dominio: externo.lab.test','Señal: identidad visible y origen externo','Regla de suplantación: retener muestra','HELD · mensaje retenido en el ejercicio'],
+ 'endpoint':['Equipo: LAPTOP-LAB-07 · proceso: muestra inerte','Detección: comportamiento sospechoso simulado','Respuesta autorizada: contención del equipo','CONTAINED · canal de gestión disponible'],
+ 'portfolio-26':['Equipo: LAPTOP-LAB-07 · USB: DEMO-USB-02','Operación: escritura de archivo ficticio','Device Control: almacenamiento no autorizado','DENIED · escritura no completada'],
+ 'public':['Origen: CLIENTE-LAB · URL: app.lab.test','Regla de prueba: solicitud HTTP anómala','Política WAF: prevención activada','BLOCK · petición de muestra ausente en origen'],
+ 'api':['Recurso: api.lab.test/pedidos · solicitud de muestra','Coincidencia: regla HTTP de prueba','Política WAF: prevención activada','BLOCK · microservicio sin la petición de muestra'],
+ 'private':['Identidad: invitado-lab · aplicación: ERP','Grupo asignado: no autorizado','Política de aplicación: acceso denegado','DENIED · sesión privada no emitida'],
+ 'saas':['Identidad: usuario-lab-no-asignado · aplicación: SaaS','Contexto: identidad fuera del alcance autorizado','Política de acceso: denegar','DENIED · acceso no concedido'],
+ 'directory':['Identidad: usuario-lab-no-asignado · aplicación: ERP','Resultado de evaluación: no asignado','Política federada: denegar sesión','DENIED · sesión federada no emitida'],
+ 'denied':['Dispositivo: MOBILE-LAB-03 · solicitud: ERP','Postura: no conforme','Evaluar requisito de cumplimiento','DENIED por ZTNA integrado, si exige cumplimiento'],
+ 'nac':['Dispositivo: CLIENT-LAB-09 · SSID: CORP-LAB','802.1X: autenticación no autorizada','Decisión RADIUS: rechazo','ACCESS-REJECT · sin acceso corporativo'],
+ 'portfolio-0':['Puesto: PC-LAB-07 · dominio: restricted.lab.test','Regla DNS: destino de muestra restringido','Acción DNS: bloqueo configurado','BLOCK · no hay dirección utilizable'],
+ 'portfolio-4':['Usuario: REMOTE-LAB-01 · dominio: restricted.lab.test','Gateway DNS: coincidencia con regla de prueba','Acción DNS: bloqueo configurado','BLOCK · resolución restringida'],
+ 'portfolio-21':['Cuenta: invitado-lab · recurso: ERP','Gateway: usuario fuera del grupo autorizado','Regla de acceso: denegar','DENIED · sin sesión al recurso'],
+ 'portfolio-41':['Cuenta: usuario-lab · contexto: riesgo elevado simulado','Evaluación de sesión: riesgo alto','Política: verificación adicional requerida','CHALLENGE · acceso no concedido sin verificación'],
+ 'portfolio-8':['Cuenta: baja-lab · sesión: SESSION-042','Estado de identidad: desactivada','Acción: revocación de sesión de identidad','REVOKED · comprobar sesiones locales por separado'],
+ 'rbi':['Sitio: unsafe.lab.test · contenido: muestra inerte','Política: navegación aislada','Ejecución: navegador remoto','ISOLATED · código del sitio fuera del navegador local'],
+ 'portfolio-45':['Enlace: unsafe.lab.test · origen: correo de prueba','Política: enlace sujeto a aislamiento','Ejecución: sesión de navegador remoto','ISOLATED · contenido web procesado fuera del navegador local'],
+ 'ndr':['Entidad: APP-LAB-01 · comunicación interna de prueba','Señal: comportamiento fuera de línea base','Respuesta: detección y envío al SOC','ALERT · contención pendiente de control integrado'],
+ 'portfolio-15':['Entidad: APP-LAB-01 · detecciones relacionadas','Contexto: comportamiento anómalo simulado','Acción: priorizar investigación de entidad','INVESTIGATE · caso asignado al SOC'],
+ 'ddos':['Servicio: WEB-LAB-01 · tráfico de saturación ficticio','Volumen: superior al umbral de prueba','Mitigación: filtrar tráfico dirigido al servicio','MITIGATED · sonda legítima responde'],
+ 'apiobserve':['Endpoint: /pedidos · transacción de muestra','Observación: actividad anómala asociada a API','Acción: registrar hallazgo y contexto','OBSERVED · no implica bloqueo'],
+ 'portfolio-44':['API: clientes · campo: dato_sensible_demo','Hallazgo: campo ficticio expuesto','Acción: escalar al propietario de API','EXPOSURE FOUND · requiere corrección o control externo'],
+ 'keys':['Identidad: workload-lab-guest · clave: ERP-DEMO','Permiso de clave: no autorizado','Decisión: denegar operación criptográfica','DENIED · operación no concedida'],
+ 'secrets':['Trabajo: pipeline-lab-guest · objeto: DEPLOY-DEMO','Permiso de bóveda: no autorizado','Decisión: denegar acceso a credencial','DENIED · secreto no entregado'],
+ 'wifi/firewall':['Origen: GUEST-LAB · destino: ERP-LAB','Regla: origen fuera de zona autorizada','Acción del firewall: denegar sesión','DENIED · ERP sin sesión no autorizada'],
+ 'otflow/firewall':['Origen: OFFICE-LAB · destino: OT-LAB','Regla: flujo fuera del permiso industrial','Acción del firewall: denegar cruce de zonas','DENIED · telemetría legítima conservada'],
+ 'backupflow/firewall':['Origen: CLIENT-LAB · destino: BACKUP-LAB','Regla: origen no es agente autorizado','Acción del firewall: denegar salida','DENIED · agente legítimo conserva permiso']
+};
+const configEvidence={
+ 'wifi/ap':['SSID: CORP-LAB · perfil: incorrecto','Cliente: autenticación no completada','Perfil WLAN: restaurar aprobado','Cliente: asociado y autenticado'],
+ 'wifi/firewall':['Regla: ERP-LAB · destino: incorrecto','Sesión legítima: denegada','Regla: restaurar destino aprobado','Sesión legítima: permitida'],
+ 'wifi/dns':['erp.lab.test → dirección obsoleta','Respuesta DNS: destino anterior','Registro: restaurar dirección vigente','Resolución: destino vigente'],
+ 'guest/branchap':['SSID: GUEST-LAB · perfil: corporativo (error)','Segmento asignado: incorrecto','Perfil: invitados','Alcance de invitados verificado'],
+ 'dhcp/dns':['Ámbito: SEDE-LAB · puerta de enlace: incorrecta','Concesión: parámetros incoherentes','Opciones DHCP: restaurar ámbito aprobado','Concesión: parámetros correctos'],
+ 'dhcp/switch':['VLAN: CORP-LAB · relay: destino incorrecto','DHCP: Offer ausente','Relay: servidor aprobado','DHCP: Offer / Ack'],
+ 'portfolio-5':['Excepción TLS: alcance excesivo','Inspección: fuera de alcance previsto','Excepción: destino aprobado únicamente','Sesiones restantes: política normal'],
+ 'portfolio-6':['Elemento: VM-ERP-LAB · eliminación accidental','Estado: eliminación temporal','Operación: recuperar dentro de retención','Elemento recuperado; punto disponible'],
+ 'portfolio-39':['Pull request: LAB-042 · revisión de código','Quality gate: FAILED','Corrección: nueva evaluación del cambio','Quality gate: PASSED; protección del repositorio requerida'],
+ 'portfolio-33':['Flujo: VOICE-LAB · clase: ordinaria (error)','Métrica: retardo superior al objetivo','Política de colas: clasificación de voz','Retardo dentro del objetivo de prueba'],
+ 'backupflow/backup':['Volumen: ERP-LAB · plan: asignación incorrecta','Punto de recuperación: ausente','Asignación: volumen aprobado','Punto de recuperación: disponible'],
+ 'balance':['Pool: WEB-LAB · monitor: puerto incorrecto','Miembro: marcado no disponible','Monitor: puerto aprobado','Miembro: disponible'],
+ 'portfolio-12':['Virtual server: APP-LAB · certificado: nombre incorrecto','TLS: nombre de servidor no coincide','Perfil: certificado aprobado','TLS: comprobación correcta'],
+ 'denied/mdm':['Dispositivo: MOBILE-LAB-03 · perfil incorrecto','Cumplimiento: no conforme','Perfil: restaurar y sincronizar','Cumplimiento: conforme'],
+ 'nac/ap':['SSID: CORP-LAB · perfil 802.1X incorrecto','EAP: autenticación no completada','Perfil: método aprobado','Decisión RADIUS aplicada']
+};
 const labCommands={
  'portfolio-0':'nslookup restricted.lab.test','portfolio-4':'nslookup restricted.lab.test',
  'wifi':'curl -I https://erp.lab.test','private':'curl -I https://erp.lab.test',
@@ -73,12 +123,13 @@ export function buildScenes(route){
  const diagnostic=labCommands[id];
  const frames=(threat)=>{
   const [action,signal,response,result]=threat?attack:[mistake,symptom,repair,verified];
+  const evidence=(threat?securityEvidence:configEvidence);const values=evidence[key]||evidence[id]||[target,signal,response,result];
   return [
    {actor:threat?'Atacante / origen de riesgo':'Empleado / administrador',action,console:'Estado inicial',event:'La política o servicio se encuentra en el punto de intervención indicado.',status:'PREPARADO'},
    {actor:threat?'Origen de la actividad / usuario afectado':'Usuario / servicio afectado',action:signal,command:diagnostic,console:threat?'Señal recibida':'Incidencia observada',event:signal,status:threat?'EVENTO OBSERVADO':'INCIDENCIA'},
    {actor:threat?'Control de seguridad / analista':'Operaciones / responsable',action:threat?'La actividad de prueba alcanza el punto de control o se observa en él.':'El responsable revisa la diferencia y aplica el cambio autorizado.',console:responseType(route,threat),event:response,status:responseType(route,threat)},
    {actor:'Verificación independiente',action:result,command:diagnostic,console:'Resultado del ejercicio',event:result,status:threat?'RESULTADO SIMULADO':'SERVICIO VERIFICADO'}
-  ];
+  ].map((item,i)=>({...item,evidence:values[i]}));
  };
  const scenes={config:{target,title:'Error de configuración · '+target,frames:frames(false)}};
  if(attack)scenes.threat={target,title:'Incidente de seguridad · '+target,frames:frames(true)};
@@ -93,7 +144,7 @@ export function consoleButton(route,labels){
 export function openLab(route,labels,trigger){
  const scenes=buildScenes(route),dialog=document.createElement('dialog');
  dialog.className='sim-lab movie';dialog.setAttribute('aria-labelledby','lab-title');
- dialog.innerHTML='<header><strong id="lab-title"></strong><button type="button" aria-label="Cerrar reproducción">Cerrar</button></header><main><h3></h3><p>Recreación didáctica con datos ficticios · No es una captura de la consola real ni ejecuta comandos.</p><label>Escena <select></select></label><p class="movie-target"></p><div class="movie-timeline" aria-label="Fases de la recreación"></div><div class="screens"><section><small>ACCIÓN Y CONSECUENCIA</small><h4 class="operator"></h4><pre></pre><p class="actor-note"></p></section><section class="vendor-screen"><small>CONTROL DEL FABRICANTE · VISTA CONCEPTUAL</small><h4></h4><span class="movie-status"></span><h3 class="status"></h3><p class="decision"></p><p class="product-role"></p><p class="location"></p><a class="movie-source" target="_blank" rel="noopener noreferrer">Documentación del producto</a></section></div><footer><div class="movie-controls" role="group" aria-label="Controles de reproducción"><button type="button" class="play" aria-label="Reproducir">▶ Play</button><button type="button" class="pause" aria-label="Pausar">⏸ Pause</button><button type="button" class="stop" aria-label="Detener y volver al inicio">⏹ Stop</button></div><label>Tiempo <input type="range" min="0" max="32" step="0.1" value="0" aria-label="Posición de reproducción"></label><output></output><span class="movie-state" role="status"></span></footer></main>';
+ dialog.innerHTML='<header><strong id="lab-title"></strong><button type="button" aria-label="Cerrar reproducción">Cerrar</button></header><main><h3></h3><p>Recreación didáctica con datos ficticios · No es una captura de la consola real ni ejecuta comandos.</p><label>Escena <select></select></label><p class="movie-target"></p><div class="movie-timeline" aria-label="Fases de la recreación"></div><div class="screens"><section><small>ACCIÓN Y CONSECUENCIA</small><h4 class="operator"></h4><pre></pre><p class="actor-note"></p></section><section class="vendor-screen"><small>CONTROL DEL FABRICANTE · VISTA CONCEPTUAL</small><h4></h4><span class="movie-status"></span><h3 class="status"></h3><p class="decision"></p><div class="movie-event"><small>REGISTRO ILUSTRATIVO DEL EJERCICIO</small><code></code></div><p class="product-role"></p><p class="location"></p><a class="movie-source" target="_blank" rel="noopener noreferrer">Documentación del producto</a></section></div><footer><div class="movie-controls" role="group" aria-label="Controles de reproducción"><button type="button" class="play" aria-label="Reproducir">▶ Play</button><button type="button" class="pause" aria-label="Pausar">⏸ Pause</button><button type="button" class="stop" aria-label="Detener y volver al inicio">⏹ Stop</button></div><label>Tiempo <input type="range" min="0" max="32" step="0.1" value="0" aria-label="Posición de reproducción"></label><output></output><span class="movie-state" role="status"></span></footer></main>';
  const find=s=>dialog.querySelector(s),menu=find('select'),log=find('pre'),slider=find('input');
  find('#lab-title').textContent=route.product;find('main>h3').textContent=route.scenario.name;
  find('.vendor-screen h4').textContent=route.product;
@@ -123,10 +174,10 @@ export function openLab(route,labels,trigger){
   if(idle){
    previous='';find('.operator').textContent='Escena preparada';log.textContent='Pulsa Play para ver la acción inicial y la intervención del producto.';
    find('.actor-note').textContent='';find('.status').textContent='En espera';find('.movie-status').textContent='0 / 4';
-   find('.decision').textContent='El resultado se mostrará al reproducir la escena.';return;
+   find('.decision').textContent='El resultado se mostrará al reproducir la escena.';find('.movie-event code').textContent='Sin eventos todavía';return;
   }
   const step=scene.frames[i],local=elapsed-i*8;
-  const text=step.command?'$ '+step.command+'\n[resultado representado]\n'+step.action:'[ACCIÓN REPRESENTADA]\n'+step.action;
+  const text=(step.command?'$ '+step.command+'\n[resultado representado]\n'+step.action:'[ACCIÓN REPRESENTADA]\n'+step.action)+'\n\n'+step.evidence;
   const count=Math.floor(Math.min(1,local/2.5)*text.length),signature=[menu.value,i,count].join('/');
   if(previous===signature)return;previous=signature;
   find('.operator').textContent=step.actor;
@@ -137,6 +188,7 @@ export function openLab(route,labels,trigger){
   find('.movie-status').textContent=(i+1)+' / 4 · '+step.status;
   find('.status').textContent=step.console;
   find('.decision').textContent=step.event;
+  find('.movie-event code').textContent=step.evidence;
  }
  function cancel(){if(frame!==null){cancelAnimationFrame(frame);frame=null;}}
  function tick(now){frame=null;if(state!=='playing')return;elapsed=Math.min(duration,elapsed+Math.max(0,now-last)/1000);last=now;if(elapsed>=duration)state='ended';paint();if(state==='playing')frame=requestAnimationFrame(tick);}
