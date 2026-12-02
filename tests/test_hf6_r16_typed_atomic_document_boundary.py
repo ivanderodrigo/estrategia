@@ -33,15 +33,11 @@ def root() -> Path:
 
 
 def manufacturers():
-    return json.loads(
-        (
-            root()
-            / "data"
-            / "current"
-            / "intelligence_store"
-            / "02-manufacturers.part-0000.json"
-        ).read_text(encoding="utf-8")
-    )
+    folder = root() / "data/current/intelligence_store"
+    return [
+        row for part in sorted(folder.glob("02-manufacturers.part-*.json"))
+        for row in json.loads(part.read_text(encoding="utf-8"))
+    ]
 
 
 def item_for(field, value):
