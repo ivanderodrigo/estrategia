@@ -38,7 +38,7 @@ if (!js.includes('data-view="${esc(view)}" data-col-toggle="${esc(c.id)}"')) thr
 const html = fs.readFileSync('index.html', 'utf8');
 if (!/assets\/app\/intelligence\.js\?v=\d{8}-[a-z0-9-]+["']/.test(html))
   throw new Error('the methodology release must bust the published cache');
-if (!html.includes('assets/app/vendor-hygiene.js?v=20261127-v2'))
+if (!/assets\/app\/vendor-hygiene\.js\?v=\d{8}[a-z0-9-]*["']/.test(html))
   throw new Error('published app does not load vendor hygiene guard');
 if (!js.includes('WestconVendorHygiene.quarantinePublicRows'))
   throw new Error('published data sections bypass browser vendor hygiene');

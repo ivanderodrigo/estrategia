@@ -68,7 +68,7 @@
     if(ev.field!==field||!value||normalize(ev.item_value)!==normalize(value))return false;
     if(/HISTORICAL|ARCHIVE|REPORT_CORROBORATION|RESEARCH_SEED|LEGACY_UNRESOLVED/.test(String(ev.provenance_origin||'').toUpperCase()))return false;
     if(!/^https?:\/\//.test(String(ev.url||'')))return false;
-    return ['source','title','date','description'].every(key=>String(ev[key]||'').trim());
+    return Boolean(String(ev.date||ev.retrieved_at||'').trim())&&['source','title','description'].every(key=>String(ev[key]||'').trim());
   }
   function downgradeUnboundVendorItems(rows){
     let downgraded=0;

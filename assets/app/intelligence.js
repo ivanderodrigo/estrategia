@@ -69,8 +69,39 @@
       window.WestconVendorHygiene.downgradeUnboundVendorItems(state.data[section]);
     }
     state.loadedSections.add(section);
+    if(['manufacturers','integrators'].includes(section)&&state.loadedSections.has('integrators')&&state.loadedSections.has('manufacturers')){
+      indexIntegratorPortfolio();
+    }
     // Accreditation happens on the server before projection. The browser
     // must not ingest, rebind or promote historical candidate claims.
+  }
+  function indexIntegratorPortfolio(){
+    const schema=state.data.schemas.integrators;
+    const fieldId='westcon_portfolio_unscoped';
+    const local=schema.find(col=>col.id==='westcon_overlap');
+    if(!local)return;
+    const other={id:fieldId,label:'Fabricantes Westcon · país sin confirmar',type:'list',clarify:true,
+      help:'Relación documentada del integrador con una marca del portfolio. La fuente no identifica España o Portugal.'};
+    state.data.schemas.integrators=[{...local,label:'Fabricantes Westcon · relación en Iberia'},other,
+      ...schema.filter(col=>col.id!==local.id&&col.id!==fieldId)];
+    const names=new Map(activeManufacturers().map(row=>[norm(row.name),row.name]));
+    const aliases={'amazon web services (aws)':'aws','amazon web services':'aws','f5 networks':'f5','sonarsource':'sonar','cradlepoint':'ericsson cradlepoint'};
+    for(const row of state.data.integrators){
+      const domestic=new Set(supportedListValues(row.fields.westcon_overlap));
+      const matches=new Map();
+      for(const item of row.fields.vendor_relations?.items||[]){
+        const key=norm(item.value),name=names.get(aliases[key]||key);
+        if(!name||domestic.has(name))continue;
+        const proof=(item.evidence||[]).filter(ev=>atomicCurrentProof([ev])&&
+          (!ev.scope||['GLOBAL','EMEA','EU','EUROPE'].includes(String(ev.scope).toUpperCase())));
+        if(!proof.length)continue;
+        const previous=matches.get(name);
+        if(previous)previous.evidence.push(...proof);
+        else matches.set(name,{...item,value:name,evidence:[...proof]});
+      }
+      const items=[...matches.values()].sort((a,b)=>a.value.localeCompare(b.value,'es'));
+      row.fields[fieldId]={value:items.map(item=>item.value),items,evidence:items.flatMap(item=>item.evidence)};
+    }
   }
   async function ensureViewData(view){for(const section of (VIEW_SECTIONS[view]||[])) await ensureSection(section);}
   async function ensureAllData(){for(const section of PUBLIC_SECTIONS) await ensureSection(section);}
@@ -592,7 +623,7 @@
       const elements=value.map((v,i)=>({value:v,index:i,verified:atomicCurrentProof(itemFor(field,v,i).evidence)}))
         .filter(x=>x.verified);
       if(!elements.length)return '';
-      const lim=limit??listLimit(elements.map(x=>x.value),context);
+      const lim=['westcon_overlap','westcon_portfolio_unscoped'].includes(columnId)?elements.length:(limit??listLimit(elements.map(x=>x.value),context));
       const tags=elements.map((x,i)=>'<span class="tag-entry '+(i>=lim?'tag-overflow':'')+'">'+
         tagHtml(field,x.value,x.index)+'</span>').join('');
       const more=elements.length>lim?'<button type="button" class="more-tags" data-more-tags data-label="… +'+(elements.length-lim)+'">… +'+(elements.length-lim)+'</button>':'';
@@ -698,14 +729,14 @@
   function filterAccessor(row,fieldId,column){if(fieldId==='entity')return row?.name||'';const col=column||{id:fieldId};return fieldFor(row,col)?.value;}
   function loadTablePref(view,key,fallback){try{return JSON.parse(localStorage.getItem(`westcon-table-${key}-${view}`)||'null')??fallback}catch(_){return fallback}}
   function hiddenCols(view){
-    if(!state.columnHidden[view]){const schema=state.data?.schemas?.[view]||[],defaults=schema.filter(c=>c.default_visible===false&&!c.essential&&!(c.id==='revenue'&&['integrators','distributors'].includes(view))).map(c=>c.id);state.columnHidden[view]=loadTablePref(view,'hidden',defaults);}
+    if(!state.columnHidden[view])state.columnHidden[view]=loadTablePref(view,'hidden',[]);
     return state.columnHidden[view];
   }
   function widthMap(view){if(!state.columnWidths[view])state.columnWidths[view]=loadTablePref(view,'widths',{});return state.columnWidths[view];}
   function currentColumnWidth(view,col){return Number(widthMap(view)[col]||180);}
   function setColumnWidth(view,col,w,persist=true){widthMap(view)[col]=Math.round(w);document.querySelectorAll(`table[data-view="${view}"] .col-${CSS.escape(col)}`).forEach(el=>{el.style.width=`${Math.round(w)}px`;el.style.minWidth=`${Math.round(w)}px`;});if(persist)localStorage.setItem(`westcon-table-widths-${view}`,JSON.stringify(widthMap(view)));}
   function setColumnVisible(view,col,visible){const spec=(state.data.schemas[view]||[]).find(c=>c.id===col);if(spec?.essential&&!visible)return;let h=hiddenCols(view).filter(x=>x!==col);if(!visible)h.push(col);state.columnHidden[view]=h;localStorage.setItem(`westcon-table-hidden-${view}`,JSON.stringify(h));renderCurrent(view);}
-  function resetTablePrefs(view){delete state.columnOrder[view];delete state.columnHidden[view];delete state.columnWidths[view];delete state.sort[view];['cols','table-hidden','table-widths'].forEach(k=>localStorage.removeItem(k==='cols'?`westcon-cols-${view}`:`westcon-${k}-${view}`));renderCurrent(view);toast('Orden de columnas restaurado');}
+  function resetTablePrefs(view){delete state.columnOrder[view];delete state.columnHidden[view];delete state.columnWidths[view];delete state.sort[view];['cols','table-hidden','table-widths','table-evidence-first'].forEach(k=>localStorage.removeItem(k==='cols'?`westcon-cols-${view}`:`westcon-${k}-${view}`));renderCurrent(view);toast('Orden de columnas restaurado');}
   function headerCell(col, view){
     const sort=state.sort[view], arrow=sort?.col===col.id?(sort.dir===1?' ↑':' ↓'):'',w=currentColumnWidth(view,col.id);
     return `<th draggable="true" data-col="${esc(col.id)}" class="col-${esc(col.id)}" style="width:${w}px;min-width:${w}px" title="Arrastrar para mover · clic para ordenar"><span class="drag-grip">⋮⋮</span><span class="help-wrap"><span>${esc(col.label)}${arrow}</span>${col.clarify?`<button class="help-icon" type="button" aria-label="Aclaración de ${esc(col.label)}">?</button><span class="help-tip">${esc(col.help||'')}</span>`:''}</span><span class="col-resizer" title="Redimensionar" aria-hidden="true"></span></th>`;
@@ -719,7 +750,7 @@
     return n/rows.length;
   }
   function evidenceFirstMode(view){
-    return loadTablePref(view,'evidence-first',true)!==false;
+    return loadTablePref(view,'evidence-first',false)===true;
   }
   function toggleEvidenceFirst(view){
     const next=!evidenceFirstMode(view);
@@ -734,7 +765,7 @@
   }
   function coverageOverview(schema,rows,view){
     const visible=schema.filter(c=>c.hidden!==true&&(c.essential||!hiddenCols(view).includes(c.id)));
-    const prominent=visible.filter(c=>prominentColumn(c,rows,view)).length;
+    const prominent=visible.filter(c=>columnAvailable(c,rows)&&prominentColumn(c,rows,view)).length;
     const snapshot=state.manifest?.meta?.source_coverage?.[view];
     const sourced=Number(snapshot?.sourced),total=Number(snapshot?.claims);
     const sourceSummary=Number.isFinite(sourced)&&Number.isFinite(total)&&total>0
@@ -930,14 +961,14 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
         return area===scope||area==='IBERIA'||area==='ES + PT';
       })})).filter(item=>atomicCurrentProof(item.evidence));
       if(!items.length&&!scopeMatch(row,scope))return [];
-      return [{...row,fields:{...row.fields,westcon_overlap:{...field,items,value:items.map(item=>item.value),evidence:items.flatMap(item=>item.evidence)}}}];
+      return [{...row,fields:{...row.fields,...(row.fields.westcon_portfolio_unscoped?{westcon_portfolio_unscoped:{value:[],items:[],evidence:[]}}:{}),westcon_overlap:{...field,items,value:items.map(item=>item.value),evidence:items.flatMap(item=>item.evidence)}}}];
     });
   }
   function renderIntegrators(){
     const q=norm($('#integratorSearch')?.value), scope=$('#integratorScope')?.value||'all', vendor=$('#integratorVendor')?.value||'all';
     const all=state.data.integrators||[];
     const base=channelRowsInScope(all,scope).filter(r=>{
-      const matches=r.fields?.westcon_overlap?.value||[];
+      const matches=[...supportedListValues(r.fields?.westcon_overlap),...supportedListValues(r.fields?.westcon_portfolio_unscoped)];
       const vendorOk=vendor==='all'||matches.some(name=>norm(name)===norm(vendor));
       return (!q||rowBlob(r).includes(q))&&vendorOk;
     });
