@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "snapshot_generated_at": "2026-12-03T10:18:05.907875+00:00",
+  "snapshot_generated_at": "2026-12-03T23:17:30.013253+00:00",
   "research_started_at": "2026-12-03T05:00:28.165486+00:00",
   "research_finished_at": "2026-12-03T05:09:49.237029+00:00",
   "profile": "daily",
@@ -387,20 +387,20 @@
   "coverage_slo": {
     "target_max_empty_pct": 10.0,
     "status": "breach",
-    "expected_fields": 21539,
-    "populated_fields": 11189,
-    "empty_fields": 10350,
-    "empty_pct": 48.05,
-    "allowed_empty_fields": 2153,
-    "fields_to_research_target": 8197,
-    "open_gap_tasks": 17829,
-    "allowed_open_tasks": 2153,
-    "tasks_to_research_target": 15676,
-    "open_tasks_per_declared_field_pct": 82.78,
-    "distinct_incomplete_entity_fields": 12526,
-    "additional_claim_level_tasks": 5303,
+    "expected_fields": 21563,
+    "populated_fields": 11196,
+    "empty_fields": 10367,
+    "empty_pct": 48.08,
+    "allowed_empty_fields": 2156,
+    "fields_to_research_target": 8211,
+    "open_gap_tasks": 17834,
+    "allowed_open_tasks": 2156,
+    "tasks_to_research_target": 15678,
+    "open_tasks_per_declared_field_pct": 82.71,
+    "distinct_incomplete_entity_fields": 12544,
+    "additional_claim_level_tasks": 5290,
     "claims_awaiting_evidence": 5234,
-    "derived_support_tasks": 4509,
+    "derived_support_tasks": 4497,
     "sections": {
       "architectures": {
         "expected_fields": 72,
@@ -439,22 +439,22 @@
         "open_tasks_per_declared_field_pct": 103.51
       },
       "integrators": {
-        "expected_fields": 3216,
-        "populated_fields": 1567,
-        "empty_fields": 1649,
-        "empty_pct": 51.27,
-        "fields_to_research_target": 1328,
-        "open_gap_tasks": 4663,
-        "open_tasks_per_declared_field_pct": 144.99
+        "expected_fields": 3240,
+        "populated_fields": 1572,
+        "empty_fields": 1668,
+        "empty_pct": 51.48,
+        "fields_to_research_target": 1344,
+        "open_gap_tasks": 4683,
+        "open_tasks_per_declared_field_pct": 144.54
       },
       "manufacturers": {
         "expected_fields": 1209,
-        "populated_fields": 418,
-        "empty_fields": 791,
-        "empty_pct": 65.43,
-        "fields_to_research_target": 671,
-        "open_gap_tasks": 941,
-        "open_tasks_per_declared_field_pct": 77.83
+        "populated_fields": 420,
+        "empty_fields": 789,
+        "empty_pct": 65.26,
+        "fields_to_research_target": 669,
+        "open_gap_tasks": 939,
+        "open_tasks_per_declared_field_pct": 77.67
       },
       "trends": {
         "expected_fields": 180,
@@ -462,8 +462,8 @@
         "empty_fields": 0,
         "empty_pct": 0.0,
         "fields_to_research_target": 0,
-        "open_gap_tasks": 595,
-        "open_tasks_per_declared_field_pct": 330.56
+        "open_gap_tasks": 582,
+        "open_tasks_per_declared_field_pct": 323.33
       }
     },
     "definition": "La tasa usa campos declarados en el esquema canónico: vacío/previsto. El objetivo requiere simultáneamente un máximo del 10 % de campos vacíos y un máximo de 10 tareas abiertas por cada 100 campos declarados; esta segunda tasa es intensidad de deuda, no porcentaje de campos distintos. Los campos con valor pueden seguir sin acreditación; las tareas de verificación y derivación se conservan íntegramente y no se eliminan del backlog."
@@ -12584,108 +12584,108 @@
   "technology_radar": [
     {
       "technology": "SASE / SSE / Zero Trust",
-      "linked_public_sources": 25,
+      "linked_public_sources": 26,
+      "fields_with_public_evidence": 13,
+      "status": "documented"
+    },
+    {
+      "technology": "Cloud Native Security / CNAPP",
+      "linked_public_sources": 18,
       "fields_with_public_evidence": 12,
       "status": "documented"
     },
     {
       "technology": "Identity-first Security / ITDR",
-      "linked_public_sources": 17,
-      "fields_with_public_evidence": 10,
-      "status": "documented"
-    },
-    {
-      "technology": "Cloud Native Security / CNAPP",
-      "linked_public_sources": 16,
-      "fields_with_public_evidence": 10,
+      "linked_public_sources": 18,
+      "fields_with_public_evidence": 12,
       "status": "documented"
     },
     {
       "technology": "Agentic Automation",
-      "linked_public_sources": 14,
-      "fields_with_public_evidence": 10,
-      "status": "documented"
-    },
-    {
-      "technology": "OT / XIoT Security & Resilience",
-      "linked_public_sources": 13,
-      "fields_with_public_evidence": 10,
-      "status": "documented"
-    },
-    {
-      "technology": "Data Security / DSPM / Crypto Agility",
       "linked_public_sources": 16,
-      "fields_with_public_evidence": 9,
+      "fields_with_public_evidence": 12,
       "status": "documented"
     },
     {
       "technology": "AI-Native Networking / AIOps",
-      "linked_public_sources": 14,
-      "fields_with_public_evidence": 9,
+      "linked_public_sources": 16,
+      "fields_with_public_evidence": 12,
       "status": "documented"
     },
     {
-      "technology": "Digital Sovereignty / Sovereign Cloud",
-      "linked_public_sources": 11,
-      "fields_with_public_evidence": 9,
-      "status": "documented"
-    },
-    {
-      "technology": "Secure LAN / Campus-Security Convergence",
-      "linked_public_sources": 7,
-      "fields_with_public_evidence": 9,
+      "technology": "OT / XIoT Security & Resilience",
+      "linked_public_sources": 15,
+      "fields_with_public_evidence": 12,
       "status": "documented"
     },
     {
       "technology": "Observability / Digital Experience",
-      "linked_public_sources": 17,
-      "fields_with_public_evidence": 8,
+      "linked_public_sources": 19,
+      "fields_with_public_evidence": 11,
       "status": "documented"
     },
     {
       "technology": "AI Security & Agent Governance",
-      "linked_public_sources": 14,
-      "fields_with_public_evidence": 8,
+      "linked_public_sources": 16,
+      "fields_with_public_evidence": 11,
       "status": "documented"
     },
     {
       "technology": "SecOps / XDR / MDR / CTEM",
-      "linked_public_sources": 12,
-      "fields_with_public_evidence": 8,
+      "linked_public_sources": 13,
+      "fields_with_public_evidence": 11,
       "status": "documented"
     },
     {
       "technology": "AI-ready Data Center / Fabric / Edge",
-      "linked_public_sources": 10,
-      "fields_with_public_evidence": 8,
+      "linked_public_sources": 12,
+      "fields_with_public_evidence": 11,
+      "status": "documented"
+    },
+    {
+      "technology": "Digital Sovereignty / Sovereign Cloud",
+      "linked_public_sources": 12,
+      "fields_with_public_evidence": 11,
       "status": "documented"
     },
     {
       "technology": "NaaS / Managed Networking",
-      "linked_public_sources": 6,
-      "fields_with_public_evidence": 8,
+      "linked_public_sources": 8,
+      "fields_with_public_evidence": 11,
+      "status": "documented"
+    },
+    {
+      "technology": "Secure LAN / Campus-Security Convergence",
+      "linked_public_sources": 8,
+      "fields_with_public_evidence": 11,
       "status": "documented"
     },
     {
       "technology": "Lifecycle, Support & Professional Services",
-      "linked_public_sources": 5,
-      "fields_with_public_evidence": 7,
+      "linked_public_sources": 7,
+      "fields_with_public_evidence": 11,
+      "status": "documented"
+    },
+    {
+      "technology": "Data Security / DSPM / Crypto Agility",
+      "linked_public_sources": 17,
+      "fields_with_public_evidence": 10,
       "status": "documented"
     }
   ],
   "backlog": {
-    "total": 17829,
+    "total": 17834,
     "debt_breakdown": {
-      "empty_schema_fields": 8086,
+      "empty_schema_fields": 8103,
       "claims_awaiting_evidence": 5234,
-      "derived_support": 4509,
+      "derived_support": 4497,
       "other_open_debt": 0
     },
     "tiers": {
       "P0": 24,
-      "P1": 483,
-      "P2": 6732,
-      "P3": 10590
+      "P1": 487,
+      "P2": 6739,
+      "P3": 10584
     }
   },
   "disclaimer": "Los resultados de búsqueda, rutas, prioridades y temas vigilados no son hechos acreditados ni previsiones de mercado."

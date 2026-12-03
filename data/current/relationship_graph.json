@@ -1,6 +1,6 @@
 {
   "version": "4.3.0",
-  "generated_at": "2026-12-03T10:18:22.732657+00:00",
+  "generated_at": "2026-12-03T23:17:47.042751+00:00",
   "entities": [
     {
       "id": "clie_257c699509389edc",
@@ -4015,6 +4015,14 @@
       "canonical_name": "T-Systems Spain",
       "entity_type": "integrator",
       "country": "ES + PT",
+      "aliases": [],
+      "historical_names": []
+    },
+    {
+      "id": "inte_480ca424f0670aac",
+      "canonical_name": "TRC",
+      "entity_type": "integrator",
+      "country": "ES",
       "aliases": [],
       "historical_names": []
     },
@@ -40515,6 +40523,27 @@
           "researched_entity": "SATEC",
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "SATEC",
+          "title": "Partners del área de redes",
+          "description": "La ficha de redes de SATEC identifica a F5 y Cisco en el bloque de partners y documenta proyectos en España.",
+          "url": "https://www.satec.es/es/services/networking",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SATEC",
+          "date": "2026-09-01"
         }
       ],
       "source": "Cisco España",
@@ -41096,6 +41125,27 @@
           "freshness_status": "unknown",
           "intelligence_tier": "A2",
           "source_role": "Fuente primaria externa"
+        },
+        {
+          "source": "SIRT",
+          "title": "Socios tecnológicos de SIRT",
+          "description": "Directorio del integrador con fabricantes identificados en el bloque de socios tecnológicos.",
+          "url": "https://www.sirt.com/conectividad/",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Cisco",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SIRT",
+          "date": "2026-09-01"
         }
       ],
       "source": "Cisco España",
@@ -168801,6 +168851,47 @@
       "derived": false
     },
     {
+      "id": "rel_1b4f8a7f59fcaaaf",
+      "entity_a_id": "inte_524b4763304aff1e",
+      "entity_a": "HIBERUS",
+      "relation": "partners_with",
+      "entity_b_id": "manu_8c804d7d1311b1fa",
+      "entity_b": "Palo Alto Networks",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "HIBERUS",
+          "title": "Partner de Territorio de España de Palo Alto Networks",
+          "description": "Hiberus anuncia el reconocimiento a su actividad de integración en España.",
+          "url": "https://www.hiberus.com/noticias/premio-partner-territorio-palo-alto-xchange-espana-2026",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-case",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Palo Alto Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "HIBERUS",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "HIBERUS",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
       "id": "rel_5ff6252c5a2ea319",
       "entity_a_id": "inte_297fcb852563c675",
       "entity_a": "HPE",
@@ -172445,6 +172536,416 @@
       "derived": false
     },
     {
+      "id": "rel_7a69a12658d3873f",
+      "entity_a_id": "inte_504a8cd5ecf2349e",
+      "entity_a": "SATEC",
+      "relation": "partners_with",
+      "entity_b_id": "manu_547cd2ba3a17b483",
+      "entity_b": "F5",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "SATEC",
+          "title": "Partners del área de redes",
+          "description": "La ficha de redes de SATEC identifica a F5 y Cisco en el bloque de partners y documenta proyectos en España.",
+          "url": "https://www.satec.es/es/services/networking",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "F5",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SATEC",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "SATEC",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_41c1391ba6946862",
+      "entity_a_id": "inte_77135f79dcfbfd3e",
+      "entity_a": "SIRT",
+      "relation": "partners_with",
+      "entity_b_id": "manu_55357933a7310d2d",
+      "entity_b": "AWS",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "SIRT",
+          "title": "Socios tecnológicos de SIRT",
+          "description": "Directorio del integrador con fabricantes identificados en el bloque de socios tecnológicos.",
+          "url": "https://www.sirt.com/conectividad/",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "AWS",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SIRT",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "SIRT",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_63481a6430405cf5",
+      "entity_a_id": "inte_77135f79dcfbfd3e",
+      "entity_a": "SIRT",
+      "relation": "partners_with",
+      "entity_b_id": "manu_462931d6630238fd",
+      "entity_b": "Claroty",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "SIRT",
+          "title": "Socios tecnológicos de SIRT",
+          "description": "Directorio del integrador con fabricantes identificados en el bloque de socios tecnológicos.",
+          "url": "https://www.sirt.com/conectividad/",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Claroty",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SIRT",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "SIRT",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_572e7ccfcbbc76f2",
+      "entity_a_id": "inte_77135f79dcfbfd3e",
+      "entity_a": "SIRT",
+      "relation": "partners_with",
+      "entity_b_id": "manu_cec06f879afd1765",
+      "entity_b": "CrowdStrike",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "SIRT",
+          "title": "Socios tecnológicos de SIRT",
+          "description": "Directorio del integrador con fabricantes identificados en el bloque de socios tecnológicos.",
+          "url": "https://www.sirt.com/conectividad/",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "CrowdStrike",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SIRT",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "SIRT",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_e595c7d9e2379ab6",
+      "entity_a_id": "inte_77135f79dcfbfd3e",
+      "entity_a": "SIRT",
+      "relation": "partners_with",
+      "entity_b_id": "manu_841ddd1aeb4c6aa8",
+      "entity_b": "EfficientIP",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "SIRT",
+          "title": "Socios tecnológicos de SIRT",
+          "description": "Directorio del integrador con fabricantes identificados en el bloque de socios tecnológicos.",
+          "url": "https://www.sirt.com/conectividad/",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "EfficientIP",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SIRT",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "SIRT",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_fb1c537258a8a69b",
+      "entity_a_id": "inte_77135f79dcfbfd3e",
+      "entity_a": "SIRT",
+      "relation": "partners_with",
+      "entity_b_id": "manu_d90ece3335c6a3e0",
+      "entity_b": "Extreme Networks",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "SIRT",
+          "title": "Socios tecnológicos de SIRT",
+          "description": "Directorio del integrador con fabricantes identificados en el bloque de socios tecnológicos.",
+          "url": "https://www.sirt.com/conectividad/",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Extreme Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SIRT",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "SIRT",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_89c04b7d3f14a1cd",
+      "entity_a_id": "inte_77135f79dcfbfd3e",
+      "entity_a": "SIRT",
+      "relation": "partners_with",
+      "entity_b_id": "manu_9fb714bd727322a2",
+      "entity_b": "Microsoft Azure",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "SIRT",
+          "title": "Socios tecnológicos de SIRT",
+          "description": "Directorio del integrador con fabricantes identificados en el bloque de socios tecnológicos.",
+          "url": "https://www.sirt.com/conectividad/",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Microsoft Azure",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SIRT",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "SIRT",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_41a92e0d0c2b2b3a",
+      "entity_a_id": "inte_77135f79dcfbfd3e",
+      "entity_a": "SIRT",
+      "relation": "partners_with",
+      "entity_b_id": "manu_8c804d7d1311b1fa",
+      "entity_b": "Palo Alto Networks",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "SIRT",
+          "title": "Socios tecnológicos de SIRT",
+          "description": "Directorio del integrador con fabricantes identificados en el bloque de socios tecnológicos.",
+          "url": "https://www.sirt.com/conectividad/",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Palo Alto Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SIRT",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "SIRT",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_ac0b7d74f987809e",
+      "entity_a_id": "inte_77135f79dcfbfd3e",
+      "entity_a": "SIRT",
+      "relation": "partners_with",
+      "entity_b_id": "manu_9ca85dba9e523e0d",
+      "entity_b": "Proofpoint",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "SIRT",
+          "title": "Socios tecnológicos de SIRT",
+          "description": "Directorio del integrador con fabricantes identificados en el bloque de socios tecnológicos.",
+          "url": "https://www.sirt.com/conectividad/",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Proofpoint",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SIRT",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "SIRT",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_5a58cc39f6126dd7",
+      "entity_a_id": "inte_77135f79dcfbfd3e",
+      "entity_a": "SIRT",
+      "relation": "partners_with",
+      "entity_b_id": "manu_b81902f7302152cb",
+      "entity_b": "Check Point",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "SIRT",
+          "title": "Socios tecnológicos de SIRT",
+          "description": "Directorio del integrador con fabricantes identificados en el bloque de socios tecnológicos.",
+          "url": "https://www.sirt.com/conectividad/",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-partner-directory",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Check Point",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "SIRT",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "SIRT",
+      "date": "2026-09-01",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
       "id": "rel_30d16ce2d34b5052",
       "entity_a_id": "inte_3152e8a8a732cf6d",
       "entity_a": "Tata Consultancy Services (TCS)",
@@ -173902,6 +174403,47 @@
       ],
       "source": "Palo Alto Networks",
       "date": "2026-12-02",
+      "confidence": 0.88,
+      "status": "CONFIRMADO",
+      "validity": "current",
+      "derived": false
+    },
+    {
+      "id": "rel_d03d95a86be40c5b",
+      "entity_a_id": "inte_480ca424f0670aac",
+      "entity_a": "TRC",
+      "relation": "partners_with",
+      "entity_b_id": "manu_8c804d7d1311b1fa",
+      "entity_b": "Palo Alto Networks",
+      "countries": [
+        "ES"
+      ],
+      "country": "ES",
+      "evidence": [
+        {
+          "source": "TRC",
+          "title": "TRC presenta el despliegue GNET con Palo Alto Networks en Madrid",
+          "description": "El integrador explica el trabajo de integración de seguridad de red en el caso GNET.",
+          "url": "https://trc.es/trc-redefine-el-modelo-telco-en-palo-alto-ignite-2026-seguridad-inteligente-integrada-de-forma-nativa-en-la-red/",
+          "scope": "ES",
+          "official": true,
+          "source_grade": "A",
+          "source_type": "integrator-own-case",
+          "provenance_origin": "PUBLIC_PRIMARY",
+          "classification": "public",
+          "retrieved_at": "2026-12-03",
+          "freshness_status": "current",
+          "scope_provenance": "claim-specific",
+          "field": "vendor_relations",
+          "item_value": "Palo Alto Networks",
+          "atomic": true,
+          "source_binding": "claim-specific",
+          "researched_entity": "TRC",
+          "date": "2026-09-01"
+        }
+      ],
+      "source": "TRC",
+      "date": "2026-09-01",
       "confidence": 0.88,
       "status": "CONFIRMADO",
       "validity": "current",

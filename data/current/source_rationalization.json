@@ -3,30 +3,30 @@
   "model_revision": "r6-public-plus-current-westcon-first-party",
   "policy": "Hechos externos: fuente pública actual. Hechos propiedad de Westcon sobre portfolio/capacidades: documentación o regla Westcon vigente y atómica. Histórico: pista no acreditativa. Conclusiones internas/derivadas: inputs sustentados + regla trazable.",
   "support_rule": "CURRENT_PUBLIC_OR_CURRENT_WESTCON_OWNED_OR_TRACEABLE_DERIVATION",
-  "targets_total": 24190,
-  "targets_direct_supported": 16711,
+  "targets_total": 24286,
+  "targets_direct_supported": 16819,
   "targets_supported_westcon_only": 141,
-  "targets_supported_public_only": 16369,
+  "targets_supported_public_only": 16477,
   "targets_supported_westcon_and_public": 201,
   "claim_classes": {
-    "EXTERNAL_FACT": 21234,
-    "DERIVED_FACT": 1534,
+    "EXTERNAL_FACT": 21328,
+    "DERIVED_FACT": 1536,
     "INTERNAL_CLASSIFICATION": 1422
   },
-  "support_pending_occurrences": 7479,
-  "support_pending_unique_claims": 7175,
+  "support_pending_occurrences": 7467,
+  "support_pending_unique_claims": 7163,
   "duplicate_pending_occurrences": 304,
   "external_search_required_occurrences": 5234,
   "external_search_required_unique": 5234,
-  "derived_support_required_occurrences": 2245,
-  "derived_support_required_unique": 1941,
+  "derived_support_required_occurrences": 2233,
+  "derived_support_required_unique": 1929,
   "historical_total": 258,
   "historical_supported_westcon": 37,
   "historical_supported_public": 39,
   "historical_supported_westcon_and_public": 99,
   "historical_search_required": 83,
-  "targets_supported": 16711,
-  "targets_search_required": 7479,
+  "targets_supported": 16819,
+  "targets_search_required": 7467,
   "unsupported_targets": [
     {
       "section": "manufacturers",
@@ -56841,6 +56841,20 @@
       "preserve_value": true
     },
     {
+      "section": "integrators",
+      "entity": "TRC",
+      "field": "roles",
+      "level": "item",
+      "value": "Partner / integrador",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "support_basis": "SEARCH_REQUIRED",
+      "expected_gap_kind": "evidence-support",
+      "preserve_value": true
+    },
+    {
       "section": "clients_public",
       "entity": "Dirección Económico-Financiera de ENAIRE",
       "field": "westcon_area",
@@ -98633,22 +98647,6 @@
       "entity": "SecOps / XDR / MDR / CTEM",
       "field": "westcon_vendors",
       "level": "item",
-      "value": "CrowdStrike",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "SecOps / XDR / MDR / CTEM",
-      "field": "westcon_vendors",
-      "level": "item",
       "value": "Palo Alto Networks",
       "claim_class": "DERIVED_FACT",
       "research_mode": "derive-from-supported-inputs",
@@ -99208,22 +99206,6 @@
       "dependency_fields": [],
       "support_basis": "SEARCH_REQUIRED",
       "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Identity-first Security / ITDR",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "Okta",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
       "preserve_value": true
     },
     {
@@ -100087,20 +100069,6 @@
       "entity": "Cloud Native Security / CNAPP",
       "field": "market_players",
       "level": "item",
-      "value": "Palo Alto Networks",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Cloud Native Security / CNAPP",
-      "field": "market_players",
-      "level": "item",
       "value": "F5",
       "claim_class": "EXTERNAL_FACT",
       "research_mode": "public-source-verification",
@@ -100234,22 +100202,6 @@
       "dependency_fields": [],
       "support_basis": "SEARCH_REQUIRED",
       "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Cloud Native Security / CNAPP",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "Palo Alto Networks",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
       "preserve_value": true
     },
     {
@@ -100819,22 +100771,6 @@
       "entity": "AI-Native Networking / AIOps",
       "field": "westcon_vendors",
       "level": "item",
-      "value": "Extreme Networks",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "AI-Native Networking / AIOps",
-      "field": "westcon_vendors",
-      "level": "item",
       "value": "Ciena",
       "claim_class": "DERIVED_FACT",
       "research_mode": "derive-from-supported-inputs",
@@ -101356,22 +101292,6 @@
       "dependency_fields": [],
       "support_basis": "SEARCH_REQUIRED",
       "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Secure LAN / Campus-Security Convergence",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "Cisco",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
       "preserve_value": true
     },
     {
@@ -101924,22 +101844,6 @@
       "field": "westcon_vendors",
       "level": "item",
       "value": "Extreme Networks",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "NaaS / Managed Networking",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "Cisco",
       "claim_class": "DERIVED_FACT",
       "research_mode": "derive-from-supported-inputs",
       "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
@@ -102627,22 +102531,6 @@
       "entity": "AI-ready Data Center / Fabric / Edge",
       "field": "westcon_vendors",
       "level": "item",
-      "value": "Cisco",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "AI-ready Data Center / Fabric / Edge",
-      "field": "westcon_vendors",
-      "level": "item",
       "value": "Ciena",
       "claim_class": "DERIVED_FACT",
       "research_mode": "derive-from-supported-inputs",
@@ -103313,22 +103201,6 @@
       "entity": "Observability / Digital Experience",
       "field": "westcon_vendors",
       "level": "item",
-      "value": "Cisco",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Observability / Digital Experience",
-      "field": "westcon_vendors",
-      "level": "item",
       "value": "Vectra AI",
       "claim_class": "DERIVED_FACT",
       "research_mode": "derive-from-supported-inputs",
@@ -103610,22 +103482,6 @@
       "dependency_fields": [],
       "support_basis": "SEARCH_REQUIRED",
       "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "OT / XIoT Security & Resilience",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "Claroty",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
       "preserve_value": true
     },
     {
@@ -104315,22 +104171,6 @@
       "entity": "Lifecycle, Support & Professional Services",
       "field": "westcon_vendors",
       "level": "item",
-      "value": "Extreme Networks",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Lifecycle, Support & Professional Services",
-      "field": "westcon_vendors",
-      "level": "item",
       "value": "AWS",
       "claim_class": "DERIVED_FACT",
       "research_mode": "derive-from-supported-inputs",
@@ -104834,22 +104674,6 @@
       "dependency_fields": [],
       "support_basis": "SEARCH_REQUIRED",
       "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Digital Sovereignty / Sovereign Cloud",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "AWS",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
       "preserve_value": true
     },
     {
@@ -105382,22 +105206,6 @@
       "dependency_fields": [],
       "support_basis": "SEARCH_REQUIRED",
       "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Agentic Automation",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "UiPath",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
       "preserve_value": true
     },
     {
@@ -175677,6 +175485,20 @@
       "preserve_value": true
     },
     {
+      "section": "integrators",
+      "entity": "TRC",
+      "field": "roles",
+      "level": "item",
+      "value": "Partner / integrador",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "support_basis": "SEARCH_REQUIRED",
+      "expected_gap_kind": "evidence-support",
+      "preserve_value": true
+    },
+    {
       "section": "clients_public",
       "entity": "Dirección Económico-Financiera de ENAIRE",
       "field": "westcon_area",
@@ -212605,22 +212427,6 @@
       "entity": "SecOps / XDR / MDR / CTEM",
       "field": "westcon_vendors",
       "level": "item",
-      "value": "CrowdStrike",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "SecOps / XDR / MDR / CTEM",
-      "field": "westcon_vendors",
-      "level": "item",
       "value": "Palo Alto Networks",
       "claim_class": "DERIVED_FACT",
       "research_mode": "derive-from-supported-inputs",
@@ -213180,22 +212986,6 @@
       "dependency_fields": [],
       "support_basis": "SEARCH_REQUIRED",
       "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Identity-first Security / ITDR",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "Okta",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
       "preserve_value": true
     },
     {
@@ -214059,20 +213849,6 @@
       "entity": "Cloud Native Security / CNAPP",
       "field": "market_players",
       "level": "item",
-      "value": "Palo Alto Networks",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Cloud Native Security / CNAPP",
-      "field": "market_players",
-      "level": "item",
       "value": "F5",
       "claim_class": "EXTERNAL_FACT",
       "research_mode": "public-source-verification",
@@ -214206,22 +213982,6 @@
       "dependency_fields": [],
       "support_basis": "SEARCH_REQUIRED",
       "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Cloud Native Security / CNAPP",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "Palo Alto Networks",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
       "preserve_value": true
     },
     {
@@ -214791,22 +214551,6 @@
       "entity": "AI-Native Networking / AIOps",
       "field": "westcon_vendors",
       "level": "item",
-      "value": "Extreme Networks",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "AI-Native Networking / AIOps",
-      "field": "westcon_vendors",
-      "level": "item",
       "value": "Ciena",
       "claim_class": "DERIVED_FACT",
       "research_mode": "derive-from-supported-inputs",
@@ -215328,22 +215072,6 @@
       "dependency_fields": [],
       "support_basis": "SEARCH_REQUIRED",
       "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Secure LAN / Campus-Security Convergence",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "Cisco",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
       "preserve_value": true
     },
     {
@@ -215896,22 +215624,6 @@
       "field": "westcon_vendors",
       "level": "item",
       "value": "Extreme Networks",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "NaaS / Managed Networking",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "Cisco",
       "claim_class": "DERIVED_FACT",
       "research_mode": "derive-from-supported-inputs",
       "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
@@ -216599,22 +216311,6 @@
       "entity": "AI-ready Data Center / Fabric / Edge",
       "field": "westcon_vendors",
       "level": "item",
-      "value": "Cisco",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "AI-ready Data Center / Fabric / Edge",
-      "field": "westcon_vendors",
-      "level": "item",
       "value": "Ciena",
       "claim_class": "DERIVED_FACT",
       "research_mode": "derive-from-supported-inputs",
@@ -217285,22 +216981,6 @@
       "entity": "Observability / Digital Experience",
       "field": "westcon_vendors",
       "level": "item",
-      "value": "Cisco",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Observability / Digital Experience",
-      "field": "westcon_vendors",
-      "level": "item",
       "value": "Vectra AI",
       "claim_class": "DERIVED_FACT",
       "research_mode": "derive-from-supported-inputs",
@@ -217582,22 +217262,6 @@
       "dependency_fields": [],
       "support_basis": "SEARCH_REQUIRED",
       "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "OT / XIoT Security & Resilience",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "Claroty",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
       "preserve_value": true
     },
     {
@@ -218287,22 +217951,6 @@
       "entity": "Lifecycle, Support & Professional Services",
       "field": "westcon_vendors",
       "level": "item",
-      "value": "Extreme Networks",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Lifecycle, Support & Professional Services",
-      "field": "westcon_vendors",
-      "level": "item",
       "value": "AWS",
       "claim_class": "DERIVED_FACT",
       "research_mode": "derive-from-supported-inputs",
@@ -218806,22 +218454,6 @@
       "dependency_fields": [],
       "support_basis": "SEARCH_REQUIRED",
       "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Digital Sovereignty / Sovereign Cloud",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "AWS",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
       "preserve_value": true
     },
     {
@@ -219354,22 +218986,6 @@
       "dependency_fields": [],
       "support_basis": "SEARCH_REQUIRED",
       "expected_gap_kind": "evidence-support",
-      "preserve_value": true
-    },
-    {
-      "section": "trends",
-      "entity": "Agentic Automation",
-      "field": "westcon_vendors",
-      "level": "item",
-      "value": "UiPath",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported trend/vendor evidence ∩ supported Westcon portfolio",
-      "dependency_fields": [
-        "market_players"
-      ],
-      "support_basis": "SEARCH_REQUIRED",
-      "expected_gap_kind": "derivation-support",
       "preserve_value": true
     },
     {
