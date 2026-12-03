@@ -61,6 +61,10 @@ def publish():
                       for s,patterns in compiled.items()}
                 if "ENCAMINA" in tags.get("integrators",[]) and "ENCAMINA" not in title:
                     tags["integrators"].remove("ENCAMINA")
+                for names in tags.values():
+                    for ambiguous in ("Telefónica","NOS"):
+                        if ambiguous in names and ambiguous not in title:
+                            names.remove(ambiguous)
                 tags={s:n for s,n in tags.items() if n}
                 if not tags:
                     archive.pop(url,None)

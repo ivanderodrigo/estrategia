@@ -239,7 +239,7 @@ function technicalNews(article){
  const headline=normalize(article?.title||'');
  if(!headline)return false;
  return classifyNeed(headline).fit ||
-  /\b(inteligencia artificial|ia generativa|agentic ai|machine learning|deep learning|llms?|gpu|inferencia de ia|ciber\.?gal|5g industrial|5g empresarial|software libre|open source|infraestructura digital|transformacion digital|digital workplace|observabilidad|sre|automatizacion de redes|automacao de redes|data governance|gobierno del dato|centro de datos|zero trust|cloud computing|ciberseguridad|seguridad informatica)\b/i.test(headline);
+  /\b(inteligencia artificial|ia generativa|agentic ai|machine learning|deep learning|llms?|gpu|inferencia de ia|ciber\.?gal|5g|movistar5g|esim|comunicaciones de emergencias|euro digital|tecnologia geoespacial|contadores de agua|voz inteligente|ia|5g industrial|5g empresarial|software libre|open source|infraestructura digital|transformacion digital|digital workplace|observabilidad|sre|automatizacion de redes|automacao de redes|data governance|gobierno del dato|centro de datos|zero trust|cloud computing|ciberseguridad|seguridad informatica)\b/i.test(headline);
 }
 // Each link uses the headline of an already source-accredited publication.
 // Architecture-name broad words like "security" or "experience" never count.
