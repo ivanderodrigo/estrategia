@@ -159,6 +159,24 @@ def apply_iberian_channel_sources(data: dict[str, Any]) -> dict[str, int]:
 def apply_reviewed_section_facts(data):
     from .research.portfolio_notices import apply_notices
     apply_notices(data, read_json("config/current/portfolio_notices.json", []))
+    for catalogue in read_json("config/current/reviewed_catalogues.json", []):
+        row = _channel_row(data,"distributors",catalogue["name"])
+        if row is None:
+            continue
+        official = catalogue.get("official",False)
+        source = {"source":row["name"] if official else "IT Channel Portugal",
+                  "title":row["name"]+" · catálogo de distribuição em Portugal",
+                  "url":catalogue["url"], "scope":"PT", "scope_provenance":"claim-specific",
+                  "retrieved_at":"2026-12-03","official":official,"classification":"public",
+                  "source_grade":"A" if official else "B","source_type":"regional-channel-directory",
+                  "provenance_origin":"PUBLIC_PRIMARY" if official else "PUBLIC_SECONDARY",
+                  "freshness_status":"current"}
+        for brand in catalogue["brands"]:
+            _channel_attach(row,"vendor_relations",brand,source,.9 if official else .78)
+            vendor = _channel_row(data,"manufacturers",brand)
+            if vendor and vendor["fields"].get("westcon_portugal",{}).get("value") is True:
+                _channel_attach(row,"westcon_overlap",brand,source,.9 if official else .78)
+                _channel_attach(vendor,"distributors",row["name"],source,.9 if official else .78)
     registry = read_json("config/current/reviewed_section_facts.json", {})
     by_name = {(section, canonical(row["name"])): row for section in
                ("manufacturers", "trends", "architectures", "clients_private")
