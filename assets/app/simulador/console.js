@@ -1,4 +1,4 @@
-import {art,artLabel,threatKind} from './cyber-art.js';
+import {art,artLabel,threatKind} from './cyber-art.js?v=20261203f';
 import {caseScripts} from './case-scripts.js';
 
 // The left panel is a dramatization, not an executable attack tutorial.
@@ -260,7 +260,7 @@ export function openLab(route,labels,trigger,mode){
  }
  function cancel(){if(frame!==null){cancelAnimationFrame(frame);frame=null;}}
  function tick(now){frame=null;if(state!=='playing')return;elapsed=Math.min(duration,elapsed+Math.max(0,now-last)/1000);last=now;if(elapsed>=duration)state='ended';paint();if(state==='playing')frame=requestAnimationFrame(tick);}
- function start(){if(!menu.options.length||state==='playing')return;cancel();if(elapsed>=duration){elapsed=0;previous='';}state='playing';last=performance.now();paint();frame=requestAnimationFrame(tick);}
+ function start(){if(!menu.options.length||state==='playing')return;cancel();if(elapsed>=duration){elapsed=0;previous='';}state='playing';last=performance.now();paint();find('.screens').scrollIntoView({block:'nearest',behavior:'instant'});frame=requestAnimationFrame(tick);}
  function halt(){if(state!=='playing')return;cancel();state='paused';paint();}
  function reset(){cancel();elapsed=0;previous='';state='stopped';paint();}
  menu.onchange=reset;play.onclick=start;pause.onclick=halt;stop.onclick=reset;
