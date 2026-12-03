@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "snapshot_generated_at": "2026-12-03T05:13:52.691462+00:00",
+  "snapshot_generated_at": "2026-12-03T09:42:43.634083+00:00",
   "research_started_at": "2026-12-03T05:00:28.165486+00:00",
   "research_finished_at": "2026-12-03T05:09:49.237029+00:00",
   "profile": "daily",
@@ -387,20 +387,20 @@
   "coverage_slo": {
     "target_max_empty_pct": 10.0,
     "status": "breach",
-    "expected_fields": 19714,
-    "populated_fields": 10368,
-    "empty_fields": 9346,
-    "empty_pct": 47.41,
-    "allowed_empty_fields": 1971,
-    "fields_to_research_target": 7375,
-    "open_gap_tasks": 16697,
-    "allowed_open_tasks": 1971,
-    "tasks_to_research_target": 14726,
-    "open_tasks_per_declared_field_pct": 84.7,
-    "distinct_incomplete_entity_fields": 11452,
-    "additional_claim_level_tasks": 5245,
+    "expected_fields": 21539,
+    "populated_fields": 11105,
+    "empty_fields": 10434,
+    "empty_pct": 48.44,
+    "allowed_empty_fields": 2153,
+    "fields_to_research_target": 8281,
+    "open_gap_tasks": 17784,
+    "allowed_open_tasks": 2153,
+    "tasks_to_research_target": 15631,
+    "open_tasks_per_declared_field_pct": 82.57,
+    "distinct_incomplete_entity_fields": 12540,
+    "additional_claim_level_tasks": 5244,
     "claims_awaiting_evidence": 5234,
-    "derived_support_tasks": 4090,
+    "derived_support_tasks": 4454,
     "sections": {
       "architectures": {
         "expected_fields": 72,
@@ -413,30 +413,30 @@
       },
       "clients_private": {
         "expected_fields": 1071,
-        "populated_fields": 479,
-        "empty_fields": 592,
-        "empty_pct": 55.28,
-        "fields_to_research_target": 485,
-        "open_gap_tasks": 1592,
-        "open_tasks_per_declared_field_pct": 148.65
+        "populated_fields": 502,
+        "empty_fields": 569,
+        "empty_pct": 53.13,
+        "fields_to_research_target": 462,
+        "open_gap_tasks": 1568,
+        "open_tasks_per_declared_field_pct": 146.41
       },
       "clients_public": {
-        "expected_fields": 12400,
-        "populated_fields": 6888,
-        "empty_fields": 5512,
-        "empty_pct": 44.45,
-        "fields_to_research_target": 4272,
-        "open_gap_tasks": 6954,
-        "open_tasks_per_declared_field_pct": 56.08
+        "expected_fields": 14225,
+        "populated_fields": 7537,
+        "empty_fields": 6688,
+        "empty_pct": 47.02,
+        "fields_to_research_target": 5266,
+        "open_gap_tasks": 8130,
+        "open_tasks_per_declared_field_pct": 57.15
       },
       "distributors": {
         "expected_fields": 1566,
-        "populated_fields": 810,
-        "empty_fields": 756,
-        "empty_pct": 48.28,
-        "fields_to_research_target": 600,
-        "open_gap_tasks": 1650,
-        "open_tasks_per_declared_field_pct": 105.36
+        "populated_fields": 830,
+        "empty_fields": 736,
+        "empty_pct": 47.0,
+        "fields_to_research_target": 580,
+        "open_gap_tasks": 1630,
+        "open_tasks_per_declared_field_pct": 104.09
       },
       "integrators": {
         "expected_fields": 3216,
@@ -449,12 +449,12 @@
       },
       "manufacturers": {
         "expected_fields": 1209,
-        "populated_fields": 372,
-        "empty_fields": 837,
-        "empty_pct": 69.23,
-        "fields_to_research_target": 717,
-        "open_gap_tasks": 987,
-        "open_tasks_per_declared_field_pct": 81.64
+        "populated_fields": 417,
+        "empty_fields": 792,
+        "empty_pct": 65.51,
+        "fields_to_research_target": 672,
+        "open_gap_tasks": 942,
+        "open_tasks_per_declared_field_pct": 77.92
       },
       "trends": {
         "expected_fields": 180,
@@ -12268,66 +12268,6 @@
       "historical_source_to_revalidate": ""
     },
     {
-      "section": "distributors",
-      "entity": "EET Portugal",
-      "field": "vendor_relations",
-      "country_context": "PT",
-      "tier": "P1",
-      "status": "not-found",
-      "attempts": 2,
-      "preferred_families": [
-        "partners",
-        "cases",
-        "careers",
-        "official"
-      ],
-      "source_types": [
-        "vendor partner locator",
-        "entity line card / alliances",
-        "official case study",
-        "careers"
-      ],
-      "query_example": "\"EET Portugal\" partner locator vendors",
-      "site_query_examples": [
-        "\"EET Portugal\" partner site:channelpartner.es",
-        "\"EET Portugal\" alianza site:itchannel.pt",
-        "\"EET Portugal\" parceiro site:revistasic.es",
-        "\"EET Portugal\" partner site:incibe.es"
-      ],
-      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
-      "historical_source_to_revalidate": ""
-    },
-    {
-      "section": "distributors",
-      "entity": "Lidera Networks",
-      "field": "vendor_relations",
-      "country_context": "PT",
-      "tier": "P1",
-      "status": "not-found",
-      "attempts": 2,
-      "preferred_families": [
-        "partners",
-        "cases",
-        "careers",
-        "official"
-      ],
-      "source_types": [
-        "vendor partner locator",
-        "entity line card / alliances",
-        "official case study",
-        "careers"
-      ],
-      "query_example": "\"Lidera Networks\" partner locator vendors",
-      "site_query_examples": [
-        "\"Lidera Networks\" partner site:channelpartner.es",
-        "\"Lidera Networks\" alianza site:itchannel.pt",
-        "\"Lidera Networks\" parceiro site:revistasic.es",
-        "\"Lidera Networks\" partner site:incibe.es"
-      ],
-      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
-      "historical_source_to_revalidate": ""
-    },
-    {
       "section": "clients_private",
       "entity": "Telefónica",
       "field": "technology_signals",
@@ -12354,36 +12294,6 @@
         "\"Telefónica\" cybersecurity networking cloud site:revistasic.es"
       ],
       "source_rationale": "Tecnologías y plataformas se validan mejor en páginas técnicas y casos de uso explícitos.",
-      "historical_source_to_revalidate": ""
-    },
-    {
-      "section": "distributors",
-      "entity": "Lidera Networks",
-      "field": "westcon_overlap",
-      "country_context": "PT",
-      "tier": "P1",
-      "status": "not-found",
-      "attempts": 2,
-      "preferred_families": [
-        "partners",
-        "cases",
-        "careers",
-        "official"
-      ],
-      "source_types": [
-        "vendor partner locator",
-        "entity line card / alliances",
-        "official case study",
-        "careers"
-      ],
-      "query_example": "\"Lidera Networks\" partner locator vendors",
-      "site_query_examples": [
-        "\"Lidera Networks\" partner site:channelpartner.es",
-        "\"Lidera Networks\" portfolio site:itchannel.pt",
-        "\"Lidera Networks\" fabricante site:revistasic.es",
-        "\"Lidera Networks\" partner site:incibe.es"
-      ],
-      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
       "historical_source_to_revalidate": ""
     },
     {
@@ -12581,113 +12491,201 @@
       ],
       "source_rationale": "Capacidades y servicios deben provenir de catálogos o páginas de solución de la propia entidad.",
       "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "TD SYNNEX",
+      "field": "differential_capabilities",
+      "country_context": "ES + PT",
+      "tier": "P1",
+      "status": "insufficient-support",
+      "attempts": 7,
+      "preferred_families": [
+        "services",
+        "cases",
+        "official"
+      ],
+      "source_types": [
+        "service catalogue",
+        "solution page",
+        "case study"
+      ],
+      "query_example": "\"TD SYNNEX\" \"Marketplace cloud / StreamOne\"",
+      "site_query_examples": [
+        "\"TD SYNNEX\" cybersecurity networking cloud site:channelpartner.es",
+        "\"TD SYNNEX\" cybersecurity networking cloud site:itchannel.pt",
+        "\"TD SYNNEX\" cybersecurity networking cloud site:revistasic.es",
+        "\"TD SYNNEX\" cybersecurity networking cloud site:incibe.es"
+      ],
+      "source_rationale": "Capacidades y servicios deben provenir de catálogos o páginas de solución de la propia entidad.",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Wifidom",
+      "field": "westcon_overlap",
+      "country_context": "ES",
+      "tier": "P1",
+      "status": "not-found",
+      "attempts": 3,
+      "preferred_families": [
+        "partners",
+        "cases",
+        "careers",
+        "official"
+      ],
+      "source_types": [
+        "vendor partner locator",
+        "entity line card / alliances",
+        "official case study",
+        "careers"
+      ],
+      "query_example": "\"Wifidom\" partner locator vendors",
+      "site_query_examples": [
+        "\"Wifidom\" partner site:channelpartner.es",
+        "\"Wifidom\" portfolio site:itchannel.pt",
+        "\"Wifidom\" fabricante site:revistasic.es",
+        "\"Wifidom\" partner site:incibe.es"
+      ],
+      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
+      "historical_source_to_revalidate": ""
+    },
+    {
+      "section": "distributors",
+      "entity": "Infinigate",
+      "field": "competitor_vendor_overlap",
+      "country_context": "ES + PT",
+      "tier": "P1",
+      "status": "not-found",
+      "attempts": 4,
+      "preferred_families": [
+        "partners",
+        "cases",
+        "careers",
+        "official"
+      ],
+      "source_types": [
+        "vendor partner locator",
+        "entity line card / alliances",
+        "official case study",
+        "careers"
+      ],
+      "query_example": "\"Infinigate\" partner locator vendors",
+      "site_query_examples": [
+        "\"Infinigate\" portfolio site:channelpartner.es",
+        "\"Infinigate\" vendor site:itchannel.pt",
+        "\"Infinigate\" fabricante site:revistasic.es",
+        "\"Infinigate\" portfolio site:incibe.es"
+      ],
+      "source_rationale": "Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.",
+      "historical_source_to_revalidate": "https://www.infinigate.com/es/about/"
     }
   ],
   "technology_radar": [
     {
       "technology": "SASE / SSE / Zero Trust",
       "linked_public_sources": 25,
-      "fields_with_public_evidence": 10,
+      "fields_with_public_evidence": 12,
       "status": "documented"
     },
     {
       "technology": "Identity-first Security / ITDR",
-      "linked_public_sources": 16,
-      "fields_with_public_evidence": 8,
+      "linked_public_sources": 17,
+      "fields_with_public_evidence": 10,
       "status": "documented"
     },
     {
       "technology": "Cloud Native Security / CNAPP",
-      "linked_public_sources": 15,
-      "fields_with_public_evidence": 8,
+      "linked_public_sources": 16,
+      "fields_with_public_evidence": 10,
       "status": "documented"
     },
     {
       "technology": "Agentic Automation",
-      "linked_public_sources": 13,
-      "fields_with_public_evidence": 8,
+      "linked_public_sources": 14,
+      "fields_with_public_evidence": 10,
       "status": "documented"
     },
     {
       "technology": "OT / XIoT Security & Resilience",
+      "linked_public_sources": 13,
+      "fields_with_public_evidence": 10,
+      "status": "documented"
+    },
+    {
+      "technology": "Data Security / DSPM / Crypto Agility",
+      "linked_public_sources": 16,
+      "fields_with_public_evidence": 9,
+      "status": "documented"
+    },
+    {
+      "technology": "AI-Native Networking / AIOps",
+      "linked_public_sources": 14,
+      "fields_with_public_evidence": 9,
+      "status": "documented"
+    },
+    {
+      "technology": "Digital Sovereignty / Sovereign Cloud",
+      "linked_public_sources": 11,
+      "fields_with_public_evidence": 9,
+      "status": "documented"
+    },
+    {
+      "technology": "Secure LAN / Campus-Security Convergence",
+      "linked_public_sources": 7,
+      "fields_with_public_evidence": 9,
+      "status": "documented"
+    },
+    {
+      "technology": "Observability / Digital Experience",
+      "linked_public_sources": 17,
+      "fields_with_public_evidence": 8,
+      "status": "documented"
+    },
+    {
+      "technology": "AI Security & Agent Governance",
+      "linked_public_sources": 14,
+      "fields_with_public_evidence": 8,
+      "status": "documented"
+    },
+    {
+      "technology": "SecOps / XDR / MDR / CTEM",
       "linked_public_sources": 12,
       "fields_with_public_evidence": 8,
       "status": "documented"
     },
     {
-      "technology": "Data Security / DSPM / Crypto Agility",
-      "linked_public_sources": 15,
-      "fields_with_public_evidence": 7,
-      "status": "documented"
-    },
-    {
-      "technology": "AI-Native Networking / AIOps",
-      "linked_public_sources": 13,
-      "fields_with_public_evidence": 7,
-      "status": "documented"
-    },
-    {
-      "technology": "Digital Sovereignty / Sovereign Cloud",
-      "linked_public_sources": 10,
-      "fields_with_public_evidence": 7,
-      "status": "documented"
-    },
-    {
-      "technology": "Secure LAN / Campus-Security Convergence",
-      "linked_public_sources": 6,
-      "fields_with_public_evidence": 7,
-      "status": "documented"
-    },
-    {
-      "technology": "Observability / Digital Experience",
-      "linked_public_sources": 16,
-      "fields_with_public_evidence": 6,
-      "status": "documented"
-    },
-    {
-      "technology": "AI Security & Agent Governance",
-      "linked_public_sources": 13,
-      "fields_with_public_evidence": 6,
-      "status": "documented"
-    },
-    {
-      "technology": "SecOps / XDR / MDR / CTEM",
-      "linked_public_sources": 11,
-      "fields_with_public_evidence": 6,
-      "status": "documented"
-    },
-    {
       "technology": "AI-ready Data Center / Fabric / Edge",
-      "linked_public_sources": 9,
-      "fields_with_public_evidence": 6,
+      "linked_public_sources": 10,
+      "fields_with_public_evidence": 8,
       "status": "documented"
     },
     {
       "technology": "NaaS / Managed Networking",
-      "linked_public_sources": 5,
-      "fields_with_public_evidence": 6,
+      "linked_public_sources": 6,
+      "fields_with_public_evidence": 8,
       "status": "documented"
     },
     {
       "technology": "Lifecycle, Support & Professional Services",
-      "linked_public_sources": 4,
-      "fields_with_public_evidence": 5,
+      "linked_public_sources": 5,
+      "fields_with_public_evidence": 7,
       "status": "documented"
     }
   ],
   "backlog": {
-    "total": 16697,
+    "total": 17784,
     "debt_breakdown": {
-      "empty_schema_fields": 7373,
+      "empty_schema_fields": 8096,
       "claims_awaiting_evidence": 5234,
-      "derived_support": 4090,
+      "derived_support": 4454,
       "other_open_debt": 0
     },
     "tiers": {
       "P0": 24,
-      "P1": 413,
-      "P2": 6402,
-      "P3": 9858
+      "P1": 483,
+      "P2": 6613,
+      "P3": 10664
     }
   },
   "disclaimer": "Los resultados de búsqueda, rutas, prioridades y temas vigilados no son hechos acreditados ni previsiones de mercado."

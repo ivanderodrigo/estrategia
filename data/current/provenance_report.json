@@ -9,8 +9,8 @@
       "WESTCON_FIRST_PARTY_CURRENT": 223,
       "RESEARCH_SEED": 190,
       "LEGACY_UNRESOLVED": 173,
-      "PUBLIC_PRIMARY": 43120,
-      "PUBLIC_SECONDARY": 11994,
+      "PUBLIC_PRIMARY": 44406,
+      "PUBLIC_SECONDARY": 12679,
       "PUBLIC_ANALYST": 616
     },
     "legacy_unresolved_fields": 0,
@@ -58,30 +58,30 @@
     "model_revision": "r6-public-plus-current-westcon-first-party",
     "policy": "Hechos externos: fuente pública actual. Hechos propiedad de Westcon sobre portfolio/capacidades: documentación o regla Westcon vigente y atómica. Histórico: pista no acreditativa. Conclusiones internas/derivadas: inputs sustentados + regla trazable.",
     "support_rule": "CURRENT_PUBLIC_OR_CURRENT_WESTCON_OWNED_OR_TRACEABLE_DERIVATION",
-    "targets_total": 22863,
-    "targets_direct_supported": 15512,
+    "targets_total": 24023,
+    "targets_direct_supported": 16673,
     "targets_supported_westcon_only": 141,
-    "targets_supported_public_only": 15170,
+    "targets_supported_public_only": 16331,
     "targets_supported_westcon_and_public": 201,
     "claim_classes": {
-      "EXTERNAL_FACT": 20049,
+      "EXTERNAL_FACT": 21209,
       "DERIVED_FACT": 1534,
       "INTERNAL_CLASSIFICATION": 1280
     },
-    "support_pending_occurrences": 7351,
-    "support_pending_unique_claims": 7109,
+    "support_pending_occurrences": 7350,
+    "support_pending_unique_claims": 7108,
     "duplicate_pending_occurrences": 242,
     "external_search_required_occurrences": 5234,
     "external_search_required_unique": 5234,
-    "derived_support_required_occurrences": 2117,
-    "derived_support_required_unique": 1875,
+    "derived_support_required_occurrences": 2116,
+    "derived_support_required_unique": 1874,
     "historical_total": 258,
     "historical_supported_westcon": 37,
     "historical_supported_public": 39,
     "historical_supported_westcon_and_public": 99,
     "historical_search_required": 83,
-    "targets_supported": 15512,
-    "targets_search_required": 7351,
+    "targets_supported": 16673,
+    "targets_search_required": 7350,
     "unsupported_targets": [
       {
         "section": "manufacturers",
@@ -89910,22 +89910,6 @@
         "claim_class": "DERIVED_FACT",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "client signals/needs ∩ supported Westcon portfolio/capabilities",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_private",
-        "entity": "Banco Santander",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Cloud",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
         "dependency_fields": [
           "technology_signals"
         ],
@@ -202826,22 +202810,6 @@
         "claim_class": "DERIVED_FACT",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "client signals/needs ∩ supported Westcon portfolio/capabilities",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_private",
-        "entity": "Banco Santander",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Cloud",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
         "dependency_fields": [
           "technology_signals"
         ],
