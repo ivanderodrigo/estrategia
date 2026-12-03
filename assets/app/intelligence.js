@@ -18,7 +18,7 @@
   const isCurrentWestcon=row=>row?.fields?.westcon_spain?.value===true || row?.fields?.westcon_portugal?.value===true;
   const activeManufacturers=()=> (state.data?.manufacturers||[]).filter(isCurrentWestcon);
   const PUBLIC_SECTIONS=['manufacturers','distributors','integrators','clients_public','clients_private','trends','architectures'];
-  const VIEW_SECTIONS={fabricantes:['manufacturers','integrators'],mayoristas:['distributors','manufacturers'],integradores:['integrators','manufacturers'],clientes:['manufacturers','clients_public','clients_private'],tendencias:['trends','manufacturers'],arquitecturas:['architectures','trends']};
+  const VIEW_SECTIONS={fabricantes:['manufacturers','integrators','distributors'],mayoristas:['distributors','manufacturers'],integradores:['integrators','manufacturers'],clientes:['manufacturers','clients_public','clients_private'],tendencias:['trends','manufacturers'],arquitecturas:['architectures','trends']};
   const CRITERIA_VIEW_SECTIONS={fabricantes:['manufacturers'],mayoristas:['distributors'],integradores:['integrators'],clientes:['clients_public','clients_private'],tendencias:['trends'],arquitecturas:['architectures']};
   const CRITERIA_SECTION_LABELS={manufacturers:'Fabricantes',distributors:'Mayoristas',integrators:'Integradores',clients_public:'Clientes públicos',clients_private:'Clientes privados',trends:'Tendencias',architectures:'Arquitecturas'};
   const RESEARCH_CRITERIA_PLAYBOOKS={
@@ -56,8 +56,9 @@
     return out;
   }
   const compactTables={
-    manufacturers:[['domain','Categoría'],['capabilities','Capacidades'],['products_platforms','Productos o plataformas'],['channel_integrators','Integradores'],['annual_sales','Facturación']],
+    manufacturers:[['domain','Categoría'],['capabilities','Capacidades'],['products_platforms','Productos o plataformas'],['channel_integrators','Integradores'],['channel_distributors','Mayoristas'],['annual_sales','Facturación']],
     distributors:[['distributor_overlap','Fabricantes coincidentes con Westcon'],['linecard_remainder','Resto del catálogo documentado'],['annual_sales','Facturación'],['channel_capabilities','Capacidades']],
+    integrators:[['westcon_overlap','Fabricantes del portfolio Westcon'],['linecard_remainder','Otros fabricantes'],['channel_capabilities','Capacidades'],['annual_sales','Facturación']],
     clients_public:[['notice_id','Expediente'],['estimated_amount','Importe'],['milestone_date','Fecha'],['request_or_need','Necesidad'],['portfolio_mentioned','Fabricantes coincidentes con Westcon']],
     clients_private:[['public_projects','Proyecto anunciado'],['project_amount','Importe del proyecto'],['project_date','Fecha del anuncio o hito'],['evidenced_needs','Necesidad'],['portfolio_mentioned','Fabricantes coincidentes con Westcon']]
   };
@@ -119,6 +120,20 @@
       indexIntegratorPortfolio();
       indexManufacturerIntegrators();
     }
+    if(['distributors','manufacturers'].includes(section)&&state.loadedSections.has('distributors')&&state.loadedSections.has('manufacturers')){
+      const reverse=new Map();
+      for(const row of state.data.distributors){
+        for(const item of distributorOverlap(row).items){
+          const [name,territory]=item.value.split(' · ');
+          if(!reverse.has(name))reverse.set(name,[]);
+          reverse.get(name).push({...item,value:territory?row.name+' · '+territory:row.name});
+        }
+      }
+      for(const vendor of activeManufacturers()){
+        const items=reverse.get(vendor.name)||[];
+        vendor.fields.channel_distributors=combineSourcedFields([vendor.fields.distributors,{items,value:items.map(it=>it.value)}]);
+      }
+    }
     // Accreditation happens on the server before projection. The browser
     // must not ingest, rebind or promote historical candidate claims.
   }
@@ -127,10 +142,6 @@
     const fieldId='westcon_portfolio_unscoped';
     const local=schema.find(col=>col.id==='westcon_overlap');
     if(!local)return;
-    const other={id:fieldId,label:'Fabricantes Westcon · país sin confirmar',type:'list',clarify:true,
-      help:'Relación documentada del integrador con una marca del portfolio. La fuente no identifica España o Portugal.'};
-    state.data.schemas.integrators=[{...local,label:'Fabricantes Westcon · relación en Iberia'},other,
-      ...schema.filter(col=>col.id!==local.id&&col.id!==fieldId)];
     const names=new Map(activeManufacturers().map(row=>[norm(row.name),row.name]));
     const aliases={'amazon web services (aws)':'aws','amazon web services':'aws','f5 networks':'f5','sonarsource':'sonar','cradlepoint':'ericsson cradlepoint'};
     for(const row of state.data.integrators){
@@ -287,11 +298,12 @@
     ({fabricantes:renderManufacturers,mayoristas:renderDistributors,integradores:renderIntegrators,clientes:renderClients,tendencias:renderTrends,arquitecturas:renderArchitectures}[state.view]||(()=>{}))();
   }
   async function load(){
-    const [res, runRes, historyRes, newsDatesRes] = await Promise.all([
+    const [res, runRes, historyRes, newsDatesRes, pressRes] = await Promise.all([
       fetch('data/public/manifest.json', {cache:'no-store'}),
       fetch('data/public/last_run.json', {cache:'no-store'}).catch(()=>null),
       fetch('data/public/historical/current/summary.json', {cache:'no-store'}).catch(()=>null),
-      fetch('data/public/news_publication_dates.json', {cache:'no-store'}).catch(()=>null)
+      fetch('data/public/news_publication_dates.json', {cache:'no-store'}).catch(()=>null),
+      fetch('assets/app/section-news.json',{cache:'no-store'}).catch(()=>null)
     ]);
     if(!res.ok) throw new Error(`No se pudo cargar data/public/manifest.json (${res.status})`);
     state.manifest = await res.json();
@@ -300,6 +312,7 @@
     migrateBusinessTablePrefs();
     for(const section of PUBLIC_SECTIONS) state.data[section]=[];
     if(runRes?.ok){ try{ state.lastRun = await runRes.json(); }catch(_){ state.lastRun=null; } }
+    state.press=pressRes?.ok?await pressRes.json().catch(()=>[]):[];
     window.WestconPublicationDates={};
     if(newsDatesRes?.ok){try{window.WestconPublicationDates=(await newsDatesRes.json()).dates||{};}catch(_){}}
     if(historyRes?.ok){ try{state.historicalSummary=await historyRes.json();}catch(_){state.historicalSummary=null;} }
@@ -319,7 +332,6 @@
     $('#integratorVendor')?.addEventListener('change', renderIntegrators);
     $('#distributorSearch')?.addEventListener('input', renderDistributors);
     $('#distributorScope')?.addEventListener('change', renderDistributors);
-    $('#distributorIncludeUnconfirmed')?.addEventListener('change',renderDistributors);
     $('#publicClientSearch')?.addEventListener('input', renderClients);
     $('#publicClientScope')?.addEventListener('change', renderClients);
     $('#publicClientPeriod')?.addEventListener('change', renderClients);
@@ -686,7 +698,7 @@
       const elements=value.map((v,i)=>({value:v,index:i,verified:atomicCurrentProof(itemFor(field,v,i).evidence)}))
         .filter(x=>x.verified);
       if(!elements.length)return '';
-      const lim=['westcon_overlap','westcon_portfolio_unscoped'].includes(columnId)?elements.length:(limit??listLimit(elements.map(x=>x.value),context));
+      const lim=['distributor_overlap','westcon_overlap','westcon_portfolio_unscoped'].includes(columnId)?elements.length:(limit??listLimit(elements.map(x=>x.value),context));
       const tags=elements.map((x,i)=>'<span class="tag-entry '+(i>=lim?'tag-overflow':'')+'">'+
         tagHtml(field,x.value,x.index)+'</span>').join('');
       const more=elements.length>lim?'<button type="button" class="more-tags" data-more-tags data-label="… +'+(elements.length-lim)+'">… +'+(elements.length-lim)+'</button>':'';
@@ -762,7 +774,7 @@
   function distributorOverlap(row){
     const local=row.fields?.westcon_overlap;
     const known=new Set((local?.value||[]).map(norm));
-    const extra=catalogueMatches(row).filter(item=>!known.has(norm(item.value))).map(item=>({...item,value:item.value+' · catálogo sin territorio confirmado'}));
+    const extra=(row._channelScope?[]:catalogueMatches(row)).filter(item=>!known.has(norm(item.value))).map(item=>({...item,value:item.value+' · catálogo sin territorio confirmado'}));
     return combineSourcedFields([local,{items:extra,value:extra.map(item=>item.value)}]);
   }
   function linecardRemainderField(row){
@@ -798,6 +810,10 @@
   }
   function fieldFor(row,col){
     if(col?.id==='notice_id'&&row.fields?.contract_reference?.value)return row.fields.contract_reference;
+    if(col?.id==='westcon_overlap'&&row.fields?.westcon_portfolio_unscoped){
+      const extra=(row.fields.westcon_portfolio_unscoped.items||[]).map(it=>({...it,value:it.value+' · país sin confirmar'}));
+      return combineSourcedFields([row.fields.westcon_overlap,{items:extra,value:extra.map(it=>it.value)}]);
+    }
     if(col?.id==='channel_integrators')return row.fields?.channel_integrators||row.fields?.integrators;
     if(col?.id==='annual_sales')return combineSourcedFields(['revenue','revenue_observations'].map(id=>strictRevenueField(row.fields?.[id],{revenue_scope:row.fields?.westcon_spain?'global':undefined})));
     if(col?.id==='distributor_overlap')return distributorOverlap(row);
@@ -981,7 +997,8 @@ const membershipEvidence=['westcon_spain','westcon_portugal'].flatMap(fieldId=>{
 });
 const identityEvidence=view==='manufacturers'
   ?membershipEvidence.sort((a,b)=>Number(Boolean(b.url))-Number(Boolean(a.url)))
-  :(baseIdentityEvidence.length?baseIdentityEvidence:(westconProof.length?westconProof:linkedEvidence));
+  :(view==='distributors'?distributorOverlap(row).evidence:
+      (baseIdentityEvidence.length?baseIdentityEvidence:(westconProof.length?westconProof:linkedEvidence)));
 const identity={value:row.name,evidence:identityEvidence.slice(0,6),confidence:.95,confidence_band:identityEvidence.length?'high':'low',qualifier:view==='manufacturers'&&membershipEvidence.length?'Pertenencia al portfolio Westcon acreditada. No acredita por sí sola el resto de capacidades ni relaciones.':westconProof.length?'Relación documentada con al menos un fabricante Westcon. La confianza no se extiende a relaciones no verificadas.':'',_historical:row._historical?.__identity__||[]};
 const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-id="${esc(row.id||'')}"><td class="name-cell name-col">${traceable(identity,`<div class="entity-name-line"><span class="tag confidence-tag ${identityTone} entity-pill"><span class="tag-label">${esc(row.name)}</span></span></div>`)}</td>${cols.map(col=>{const f=fieldFor(row,col);return `<td data-field="${esc(col.id)}" class="col-${esc(col.id)}" style="width:${currentColumnWidth(view,col.id)}px;min-width:${currentColumnWidth(view,col.id)}px">${f&&hasValue(f.value)?renderValue(f,null,'table',col.id):missingMarkup(col,row)}</td>`}).join('')}</tr>`}).join('')}</tbody></table>`:`<div class="empty-state">${esc(emptyText)}</div>`;
     return `<div class="table-shell">${compactTables[view]?'':columnChooser(schema,view,baseRows)+coverageOverview(schema,baseRows,view)}<div class="table-scroll">${body}</div></div>${analysisPanel(view,schema,baseRows,rows)}`;
@@ -1015,15 +1032,26 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
     const all=section==='clients'
       ?primary.filter(window.WestconBusiness.technicalNews)
       :[...primary,...related].filter((n,i,items)=>items.findIndex(m=>m.vendor===n.vendor&&m.url===n.url)===i);
-    const news=q?all.filter(n=>norm([n.vendor,n.title,n.summary,n.source].join(' ')).includes(q)):all;
+    const press=(state.press||[]).filter(n=>n.tags?.[section]?.length&&/^https:\/\//.test(n.url)).map(n=>({
+      vendor:n.tags[section].join(' · '),url:n.url,title:n.title,summary:'',date:Date.parse(n.date),
+      dateLabel:n.date,publicationDateVerified:true,source:n.source
+    }));
+    const ownerNames=new Set(rows.map(r=>norm(r.name)));
+    const scopedPress=press.filter(n=>{
+      if(section==='clients')return window.WestconBusiness.technicalNews(n);
+      if(section==='integrators'||section==='distributors')return n.vendor.split(' · ').some(name=>ownerNames.has(norm(name)));
+      return true;
+    });
+    const distinct=[...new Map([...scopedPress,...all].map(n=>[n.url,n])).values()].sort((a,b)=>b.date-a.date);
+    const news=q?distinct.filter(n=>norm([n.vendor,n.title,n.summary,n.source].join(' ')).includes(q)):distinct;
     const expanded=Boolean(state.newsExpanded?.[section]);
-    const visible=expanded?news:news.slice(0,18);
+    const visible=expanded?news:news.slice(0,30);
     const fmt=date=>date?new Date(date).toLocaleDateString('es-ES',{year:'numeric',month:'short',day:'numeric'}):'Sin fecha publicada';
     const cards=visible.map(n=>'<article class="manufacturer-news-card"><div class="news-card-meta"><span>'+esc(n.vendor)+'</span>'+(n.publicationDateVerified?'<time datetime="'+esc(n.dateLabel)+'" title="Fecha de publicación indicada por la fuente">Publicado: '+esc(fmt(n.date))+'</time>':'<small title="La fuente no facilita una fecha de publicación verificable">Fecha no indicada</small>')+'</div><h3>'+esc(n.title)+'</h3>'+(n.related?'<small class="news-source-relation">Relacionado por tema · no acredita implantación</small>':'')+'<p>'+esc(n.summary.length>190?n.summary.slice(0,187)+'…':n.summary)+'</p><div class="news-card-foot"><small>'+esc(n.source)+'</small><a href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">Leer publicación ↗</a></div></article>').join('');
     const datedCount=news.filter(n=>n.publicationDateVerified).length;
     node.innerHTML='<div class="news-heading"><div><span class="eyebrow">ACTUALIDAD ACREDITADA</span><h2>'+esc(cfg.title)+'</h2><p>'+esc(cfg.description)+' La búsqueda de noticias es independiente de la tabla.</p><small>Fechas de publicación comprobadas: '+datedCount+' de '+news.length+' · sin fecha acreditada: '+(news.length-datedCount)+'</small></div><strong>'+news.length+(q?' coincidencias':' publicaciones')+'</strong></div>'+
       (visible.length?'<div class="manufacturer-news-grid">'+cards+'</div>':'<p class="news-empty">No hay publicaciones con evidencia específica para esta búsqueda. Los indicios no acreditados no se publican como noticias.</p>')+
-      (news.length>18?'<button class="news-more" data-news-more="'+esc(section)+'" type="button">'+(expanded?'Mostrar menos':'Ver todas las '+news.length+' publicaciones')+'</button>':'');
+      (news.length>30?'<button class="news-more" data-news-more="'+esc(section)+'" type="button">'+(expanded?'Mostrar menos':'Ver todas las '+news.length+' publicaciones')+'</button>':'');
   }
 
   function renderManufacturers(){
@@ -1044,7 +1072,7 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
         return area===scope||area==='IBERIA'||area==='ES + PT';
       })})).filter(item=>atomicCurrentProof(item.evidence));
       if(!items.length&&!scopeMatch(row,scope))return [];
-      return [{...row,fields:{...row.fields,...(row.fields.westcon_portfolio_unscoped?{westcon_portfolio_unscoped:{value:[],items:[],evidence:[]}}:{}),westcon_overlap:{...field,items,value:items.map(item=>item.value),evidence:items.flatMap(item=>item.evidence)}}}];
+      return [{...row,_channelScope:scope,fields:{...row.fields,...(row.fields.westcon_portfolio_unscoped?{westcon_portfolio_unscoped:{value:[],items:[],evidence:[]}}:{}),westcon_overlap:{...field,items,value:items.map(item=>item.value),evidence:items.flatMap(item=>item.evidence)}}}];
     });
   }
   function renderIntegrators(){
@@ -1052,7 +1080,7 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
     const all=state.data.integrators||[];
     const base=channelRowsInScope(all,scope).filter(r=>{
       const matches=[...supportedListValues(r.fields?.westcon_overlap),...supportedListValues(r.fields?.westcon_portfolio_unscoped)];
-      const vendorOk=vendor==='all'||matches.some(name=>norm(name)===norm(vendor));
+      const vendorOk=matches.length>0&&(vendor==='all'||matches.some(name=>norm(name)===norm(vendor)));
       return (!q||rowBlob(r).includes(q))&&vendorOk;
     });
     const rows=applyDynamicFilters('integrators',base,state.data.schemas.integrators);state.headerCriteria.integrators=[q&&`Búsqueda: ${$('#integratorSearch').value}`,scope!=='all'&&`País: ${scope}`,vendor!=='all'&&`Fabricante: ${vendor}`].filter(Boolean).join(' · ')||'Sin filtros de cabecera';
@@ -1063,26 +1091,15 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
   function renderDistributors(){
     const q=norm($('#distributorSearch')?.value),scope=$('#distributorScope')?.value||'all';
     const all=state.data.distributors||[];
-    const manufacturers=activeManufacturers();
-    const context=window.WestconBusiness?.distributorContext;
-    const classified=all.map(row=>({row,decision:context?context(row,manufacturers):{relevant:false,reasons:[]}}));
-    state.distributorReasons=new Map(classified.map(x=>[String(x.row.id||x.row.name),x.decision.reasons?.join(' · ')||'Vínculo competitivo por acreditar']));
-    const documented=x=>x.decision.relevant||compactTables.distributors.some(([id])=>hasValue(fieldFor(x.row,{id})?.value));
-    const relevant=classified.filter(documented).map(x=>x.row);
-    const archived=classified.filter(x=>!documented(x));
-    const showUnconfirmed=Boolean($('#distributorIncludeUnconfirmed')?.checked);
-    const visiblePool=showUnconfirmed?all:relevant;
-    const base=channelRowsInScope(visiblePool,scope).filter(r=>!q||rowBlob(r).includes(q));
+    const relevant=channelRowsInScope(all,scope).filter(row=>distributorOverlap(row).items.length>0);
+    const base=relevant.filter(row=>!q||rowBlob(row).includes(q));
     const rows=applyDynamicFilters('distributors',base,state.data.schemas.distributors);
-    state.headerCriteria.distributors=[!showUnconfirmed&&'Solo contexto acreditado',q&&('Búsqueda: '+$('#distributorSearch').value),scope!=='all'&&('País: '+scope)].filter(Boolean).join(' · ')||'Sin filtros';
-    $('#distributorTable').innerHTML=tableHtml(rows,state.data.schemas.distributors,
-      'No hay mayoristas con relación competitiva acreditada para estos filtros. Activa el archivo para revisar candidatos.', 'distributors',base);
+    state.headerCriteria.distributors=['Fabricante compartido con fuente',q&&('Búsqueda: '+q),scope!=='all'&&('País: '+scope)].filter(Boolean).join(' · ');
+    $('#distributorTable').innerHTML=tableHtml(rows,state.data.schemas.distributors,'No hay coincidencias documentadas para estos filtros.','distributors',base);
     const notice=$('#distributorFocusStatus');
-    if(notice)notice.textContent=relevant.length+' mayoristas con contexto acreditado · '+archived.length+
-      ' candidatos sin datos acreditados en los campos de la tabla.'+
-      (showUnconfirmed?' Archivo visible para investigación.':' Conservados para búsquedas posteriores, sin borrado de evidencias.');
+    if(notice)notice.textContent='Cada mayorista comparte al menos un fabricante con el portfolio. Pulsa una marca para ver la fuente.';
     renderEntityNews('distributors',relevant);
-    setCount('#distributorCount',rows.length,visiblePool.length,'mayoristas'+(showUnconfirmed?' (incluido archivo)':' relevantes'));
+    setCount('#distributorCount',rows.length,relevant.length,'mayoristas con fabricantes coincidentes');
   }
   function publicTenderCurrent(row){
     const f=row?.fields||{},status=norm(f.procurement_stage?.value||'');
@@ -1200,11 +1217,134 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
       _historical:direct.length?direct:contextual};
   }
 
+  const topicExercises=[
+  [
+    "AI Security",
+    "Revisar qué herramientas puede invocar un agente que tramita solicitudes internas.",
+    "Porcentaje de acciones sensibles con autorización y registro."
+  ],
+  [
+    "SASE",
+    "Comparar el acceso de una sede y un teletrabajador a la misma aplicación SaaS.",
+    "Latencia de acceso y porcentaje de sesiones sujetas a la política prevista."
+  ],
+  [
+    "Zero Trust",
+    "Probar el acceso al ERP desde un dispositivo gestionado y otro sin registrar.",
+    "Decisiones correctas de acceso por combinación de usuario, equipo y recurso."
+  ],
+  [
+    "SecOps",
+    "Seguir una alerta desde la primera señal hasta la contención por el equipo de operaciones.",
+    "Minutos desde detección hasta contención y porcentaje de alertas investigables."
+  ],
+  [
+    "Modern SOC",
+    "Seguir un incidente simulado desde la detección en el endpoint hasta el cierre en el SOC.",
+    "Tiempo hasta contención y disponibilidad de la cronología de evidencias."
+  ],
+  [
+    "Identity",
+    "Revocar una identidad de prueba y comprobar su acceso posterior a aplicaciones federadas.",
+    "Minutos hasta revocación efectiva y sesiones residuales por aplicación."
+  ],
+  [
+    "Data Security",
+    "Inventariar claves y certificados de una aplicación y ensayar la sustitución de un algoritmo.",
+    "Porcentaje de dependencias criptográficas inventariadas con responsable."
+  ],
+  [
+    "Cloud Native",
+    "Seguir una configuración expuesta desde la imagen desplegada hasta el responsable del servicio.",
+    "Tiempo de corrección y cargas evaluadas frente al inventario."
+  ],
+  [
+    "AI-Native",
+    "Relacionar una degradación de Wi-Fi con el cambio de configuración que la precedió.",
+    "Tiempo hasta identificar la causa frente a la investigación manual."
+  ],
+  [
+    "Network Platform",
+    "Reconstruir una incidencia de campus con telemetría y cambios de configuración.",
+    "Tiempo de diagnóstico y proporción de dispositivos con telemetría."
+  ],
+  [
+    "Secure LAN",
+    "Conectar un equipo invitado y verificar qué segmentos alcanza desde cable y Wi-Fi.",
+    "Porcentaje de pruebas de aislamiento superadas en ambos medios."
+  ],
+  [
+    "Secure Campus",
+    "Asignar una política a una identidad y comprobarla al moverse entre acceso cableado e inalámbrico.",
+    "Porcentaje de transiciones que mantienen la segmentación prevista."
+  ],
+  [
+    "NaaS",
+    "Dar de alta una sede piloto y seguir el pedido hasta la aceptación del servicio.",
+    "Plazo de provisión y porcentaje de pedidos aceptados al primer intento."
+  ],
+  [
+    "AI-ready",
+    "Comparar la red de almacenamiento y la de cómputo durante un trabajo distribuido.",
+    "Tiempo de ejecución del trabajo y utilización de los enlaces bajo carga."
+  ],
+  [
+    "Observability",
+    "Seguir una petición lenta desde la aplicación hasta el servicio que introduce la espera.",
+    "Porcentaje de peticiones con traza completa y tiempo de diagnóstico."
+  ],
+  [
+    "OT /",
+    "Inventariar activos de una celda con el responsable de planta y revisar su segmentación.",
+    "Cobertura del inventario y cruces de zona autorizados y registrados."
+  ],
+  [
+    "Lifecycle",
+    "Revisar con un partner las fechas de soporte y renovación de un parque instalado.",
+    "Equipos sin contrato vigente y renovaciones con responsable asignado."
+  ],
+  [
+    "Digital Sovereignty",
+    "Contrastar los requisitos de residencia, operación y control de claves en dos propuestas de nube.",
+    "Requisitos con prueba contractual o técnica sobre el total evaluado."
+  ],
+  [
+    "Agentic Automation",
+    "Ensayar un proceso con aprobación humana antes de que el agente modifique un registro.",
+    "Porcentaje de cambios con aprobación trazable y tasa de reversión."
+  ]
+];
+  function comparisonCard(row,cols,context){
+    const architecture=context==='architecture';
+    const first=architecture?'reference_context':'reference_observation';
+    const second=architecture?'reference_principle':'reference_detail';
+    const exercise=topicExercises.find(([prefix])=>row.name.startsWith(prefix));
+    const links=new Map();
+    for(const key of [first,second]){
+      const f=row.fields?.[key];
+      for(const ev of [...(f?.evidence||[]),...(f?.items||[]).flatMap(it=>it.evidence||[])]){
+        if(atomicCurrentProof([ev])&&/^https:\/\//.test(ev.url))links.set(ev.url,ev.source||new URL(ev.url).hostname);
+      }
+    }
+    const block=(label,content)=>`<section class="card-evidence-group topic-comparison-row"><h4>${esc(label)}</h4>${content}</section>`;
+    const detail=cols.filter(c=>![first,second].includes(c.id)).map(c=>cardField(c,fieldFor(row,c),context)).filter(Boolean).join('');
+    const principle=renderValue(row.fields?.[second],null,context,second);
+    const evidence=renderValue(row.fields?.[first],null,context,first);
+    const more=detail?`<details open><summary>Datos y encajes documentados</summary>${detail}</details>`:'';
+    const sources=[...links].map(([url,name])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`).join(' · ');
+    return `<article class="intel-card ${architecture?'':'trend-card'}"><div class="card-title">${traceable(identityWithHistoricalContext(row,context),`<h3>${esc(row.name)}</h3>`)}</div>`+
+      block(architecture?'Diseño de referencia':'Señal documentada',evidence)+
+      block(architecture?'Componentes y criterios':'Indicadores y contexto',principle+more)+
+      block('Caso propuesto para preventa',esc(exercise?.[1]||'Seleccionar un caso de cliente y contrastarlo con el diseño documentado.'))+
+      block('Cómo medir la prueba',esc(exercise?.[2]||'Registrar los criterios de aceptación superados en la prueba.'))+
+      block('Fuentes de referencia',sources)+'</article>';
+  }
   function cardGrid(rows, schema, forceAll=false, context='card'){
     // Feed-only fields (notably Publications and novedades) belong to the
     // dedicated sourced news feed, not to per-topic factual cards.
     const chosen=forceAll?schema:activeColumns(schema,rows,'cards');
     const cols=chosen.filter(c=>!c.feed_only&&c.id!=='recent_signals');
+    if(context==='architecture'||context==='trend')return rows.map(row=>comparisonCard(row,cols,context)).join('');
     const cardClass=context==='trend'?'intel-card trend-card':'intel-card';
     return rows.map(row=>`<article class="${cardClass}"><div class="eyebrow">INTELIGENCIA TRAZABLE</div><div class="card-title">${traceable(identityWithHistoricalContext(row,context),`<h3>${esc(row.name)}</h3>`)}</div>${cols.map(c=>{const rendered=cardField(c,fieldFor(row,c),context);return rendered?`<div class="card-evidence-group">${rendered}</div>`:'';}).join('')}</article>`).join('');
   }

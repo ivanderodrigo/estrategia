@@ -94,15 +94,15 @@ for (const token of ['function atomicCurrentProof(', 'function pendingTagHtml(',
   if (!js.includes(token)) throw new Error('business-evidence UI regression: '+token);
 }
 if (js.includes('unverified-clues')) throw new Error('legacy disclosure remains instead of uniform tags');
-if (!['manufacturerNews','integratorNews','clientNews','distributorNews','trendNews','architectureNews','manufacturerNewsSearch','integratorNewsSearch','clientNewsSearch','distributorNewsSearch','trendNewsSearch','architectureNewsSearch','distributorIncludeUnconfirmed','procurementDownloadCsv'].every(id => html.includes('id="'+id+'"'))) throw new Error('v6.1 news or procurement downloads missing');
+if (!['manufacturerNews','integratorNews','clientNews','distributorNews','trendNews','architectureNews','manufacturerNewsSearch','integratorNewsSearch','clientNewsSearch','distributorNewsSearch','trendNewsSearch','architectureNewsSearch','procurementDownloadCsv'].every(id => html.includes('id="'+id+'"'))) throw new Error('v6.1 news or procurement downloads missing');
 
 for(const label of [
  "CATEGORICAL_FIELDS=new Set(['domain'",
  "CATEGORICAL_FIELDS.has(columnId)",
  "renderValue(f,null,'table',col.id)",
  "renderEntityNews('distributors',relevant)",
- "distributorIncludeUnconfirmed",
- "context(row,manufacturers)",
+ "distributorOverlap(row).items.length>0",
+ "matches.length>0",
 ]){
  if(!js.includes(label))throw new Error('v6.3 business curation/category badge regression: '+label);
 }

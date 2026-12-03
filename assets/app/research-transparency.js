@@ -52,6 +52,21 @@
     return `<div class="rto-metrics">${cards.map(([name,value])=>
       `<div><b>${esc(value)}</b><span>${esc(name)}</span></div>`).join('')}</div>`;
   }
+  let lessonArea='distributors';
+  function methodLesson(){
+    const yields=report.section_source_yield||{},keys=Object.keys(yields);
+    if(!keys.length)return '';
+    const area=keys.includes(lessonArea)?lessonArea:keys[0],y=yields[area];
+    const query=(report.executed_query_log||[]).find(q=>q.section===area&&q.query);
+    const total=y.urls_attempted||0, relevant=y.pages_relevant||0, unavailable=y.pages_unavailable||0;
+    const steps=[[total,'Intentos de acceso'],[relevant,'Páginas pertinentes'],[y.accepted_evidences||0,'Evidencias aceptadas']];
+    return `<section class="rto-lesson"><h3>Cómo pasa una búsqueda a la ficha</h3><label>Explorar los resultados de <select id="rtoLessonArea">${keys.map(k=>`<option value="${esc(k)}" ${k===area?'selected':''}>${esc(sectionNames[k]||k)}</option>`).join('')}</select></label>
+    ${query?`<p>Consulta registrada para <strong>${esc(query.entity)}</strong></p><code>${esc(query.query)}</code>`:''}
+    <ol class="rto-steps">${steps.map(([n,t])=>`<li><strong>${fmt(n)}</strong><span>${t}</span></li>`).join('')}</ol>
+    <p>${fmt(unavailable)} intentos encontraron una fuente inaccesible. Una página pertinente puede aportar varias evidencias si documenta varios datos concretos.</p>
+    <details><summary>Ejemplo de decisión sobre un mayorista</summary><p>La ficha portuguesa de V-Valley identifica a Cloudflare entre sus marcas de distribución directa. El observatorio cruza esa marca con el portfolio en Portugal y muestra la coincidencia en Mayoristas. La URL queda asociada al par V-Valley–Cloudflare y al país.</p><a href="https://www.itchannel.pt/directorio/distribuidores/v-valley-advanced-solutions-portugal" target="_blank" rel="noopener noreferrer">Abrir el catálogo que acredita esta relación</a></details>
+    <small>${report.section_yield_is_sample_only?'Cifras de la muestra de actividad conservada.':'Cifras del ciclo publicado.'}</small></section>`;
+  }
   function researchCharts() {
     function figure(title, note, rows) {
       if (!rows.length) return '';
@@ -239,7 +254,7 @@
     host.innerHTML=`<div class="rto-header"><div><span class="cc-eyebrow">03 / CRITERIOS Y CONSULTAS TRAZABLES</span><h2 id="researchObservatoryTitle">Fuentes, términos y búsquedas reales</h2>
       <p>Dominios configurados, consultas exactas del último ciclo, resultados por fuente y reglas para aceptar una evidencia.</p></div>
       <span class="rto-date">Último informe: ${esc(String(report.snapshot_generated_at||'sin fecha').slice(0,16).replace('T',' '))} UTC</span></div>
-      ${metrics()}${researchCharts()}<nav class="rto-tabs" aria-label="Herramientas de investigación">${tabs.map(([id,label])=>
+      ${metrics()}${methodLesson()}${researchCharts()}<nav class="rto-tabs" aria-label="Herramientas de investigación">${tabs.map(([id,label])=>
         `<button type="button" data-rto-tab="${id}" aria-pressed="${tab===id}">${esc(label)}</button>`).join('')}</nav>
       <div class="rto-content" id="rtoContent">${({strategy,trace:queryLog,campaign:campaignSources,priorities:priorityList,radar,alerts})[tab]()}</div>
       <p class="rto-disclaimer">Los registros de búsqueda son actividad del motor; las fichas públicas solo incluyen afirmaciones verificadas para el campo concreto.</p>`;
@@ -281,7 +296,7 @@
       if(live){const temp=document.createElement('div');temp.innerHTML=priorityList();live.innerHTML=temp.querySelector('.rto-list')?.innerHTML||'';}
     }
   });
-  host.addEventListener('change',event=>{if(event.target.id==='rtoSection'){section=event.target.value;render();}});
+  host.addEventListener('change',event=>{if(event.target.id==='rtoLessonArea'){lessonArea=event.target.value;render();host.querySelector('#rtoLessonArea')?.focus();return;}if(event.target.id==='rtoSection'){section=event.target.value;render();}});
   fetch('data/public/research_transparency.json',{cache:'no-store'}).then(response=>{
     if(!response.ok)throw Error(`HTTP ${response.status}`);
     return response.json();
