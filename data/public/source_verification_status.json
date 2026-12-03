@@ -1,148 +1,92 @@
 {
-  "generated_at": "2026-12-03T20:36:14.990267+00:00",
-  "snapshot_generated_at": "2026-12-03T10:18:05.907875+00:00",
-  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/47196881951",
+  "generated_at": "2026-12-03T23:27:14.938885+00:00",
+  "snapshot_generated_at": "2026-12-03T23:17:30.013253+00:00",
+  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/47226623425",
   "status": "REVIEW_QUEUE_NOT_FACT_ACCREDITATION",
   "scope": "Independent claim/source binding audit and live source review",
-  "live_unique_urls": 2912,
+  "live_unique_urls": null,
   "source_content_semantically_verified": false,
-  "total_live_review_candidates": 23777,
-  "live_sample_reviewed": 23777,
-  "live_sample_hosts": 349,
-  "live_sampling_policy": "complete-current-reference-inventory",
-  "live_content_accessible": 14197,
+  "total_live_review_candidates": 23916,
+  "live_sample_reviewed": 200,
+  "live_sample_hosts": 188,
+  "live_sampling_policy": "rotating-section-host-round-robin-v1",
+  "live_content_accessible": 185,
   "live_collection_health": "PARTIAL_CONTENT",
   "live_review_statuses": {
-    "http_403": 207,
-    "page_does_not_mention_value": 4750,
-    "page_mentions_entity_and_value_needs_semantic_review": 5790,
-    "page_mentions_value_only": 3657,
-    "document_format_requires_review": 170,
-    "redirect_requires_review": 82,
-    "fetch_error_ReadTimeout": 354,
-    "http_202_insufficient_content": 8698,
-    "http_502": 13,
-    "fetch_error_ConnectTimeout": 20,
-    "http_404": 27,
-    "http_410": 1,
-    "http_406": 1,
-    "fetch_error_SSLError": 1,
-    "http_200_insufficient_content": 6
+    "page_does_not_mention_value": 112,
+    "http_403": 3,
+    "page_mentions_value_only": 14,
+    "redirect_requires_review": 4,
+    "document_format_requires_review": 3,
+    "page_mentions_entity_and_value_needs_semantic_review": 59,
+    "http_202_insufficient_content": 1,
+    "http_500": 1,
+    "fetch_error_ReadTimeout": 2,
+    "http_404": 1
   },
   "live_claim_review": {
     "by_section": {
       "architectures": {
-        "reviewed": 65,
-        "content_readable": 47,
-        "value_absent": 37,
-        "value_only": 6,
-        "joint_mention_unverified": 4,
-        "unreadable_or_blocked": 18,
+        "reviewed": 11,
+        "content_readable": 8,
+        "value_absent": 6,
+        "value_only": 2,
+        "joint_mention_unverified": 0,
+        "unreadable_or_blocked": 3,
         "broken_url_references": 0
       },
       "clients_private": {
-        "reviewed": 377,
-        "content_readable": 370,
-        "value_absent": 148,
-        "value_only": 4,
-        "joint_mention_unverified": 218,
-        "unreadable_or_blocked": 7,
+        "reviewed": 46,
+        "content_readable": 44,
+        "value_absent": 22,
+        "value_only": 2,
+        "joint_mention_unverified": 20,
+        "unreadable_or_blocked": 2,
         "broken_url_references": 0
       },
       "clients_public": {
-        "reviewed": 10481,
-        "content_readable": 1871,
-        "value_absent": 1619,
-        "value_only": 176,
-        "joint_mention_unverified": 76,
-        "unreadable_or_blocked": 8610,
+        "reviewed": 82,
+        "content_readable": 76,
+        "value_absent": 62,
+        "value_only": 8,
+        "joint_mention_unverified": 6,
+        "unreadable_or_blocked": 6,
         "broken_url_references": 0
       },
       "distributors": {
-        "reviewed": 5363,
-        "content_readable": 5036,
-        "value_absent": 1053,
-        "value_only": 1298,
-        "joint_mention_unverified": 2685,
-        "unreadable_or_blocked": 327,
-        "broken_url_references": 22
-      },
-      "integrators": {
-        "reviewed": 4857,
-        "content_readable": 4623,
-        "value_absent": 1483,
-        "value_only": 1670,
-        "joint_mention_unverified": 1470,
-        "unreadable_or_blocked": 234,
-        "broken_url_references": 0
-      },
-      "manufacturers": {
-        "reviewed": 2136,
-        "content_readable": 1820,
-        "value_absent": 297,
-        "value_only": 187,
-        "joint_mention_unverified": 1336,
-        "unreadable_or_blocked": 316,
-        "broken_url_references": 6
-      },
-      "trends": {
-        "reviewed": 498,
-        "content_readable": 430,
-        "value_absent": 113,
-        "value_only": 316,
-        "joint_mention_unverified": 1,
-        "unreadable_or_blocked": 68,
-        "broken_url_references": 0
+        "reviewed": 61,
+        "content_readable": 57,
+        "value_absent": 22,
+        "value_only": 2,
+        "joint_mention_unverified": 33,
+        "unreadable_or_blocked": 4,
+        "broken_url_references": 1
       }
     },
-    "broken_unique_urls": 5,
+    "broken_unique_urls": 1,
     "review_examples": [
       {
         "section": "distributors",
         "entity": "Aicox Soluciones",
-        "field": "logistics",
+        "field": "training",
         "value": "Sí",
         "url": "https://www.citrix.com/downloads/workspace-app/workspace-app-for-windows-long-term-service-release/workspace-app-for-windows-LTSR-Latest.html",
         "review_status": "http_404"
       },
       {
-        "section": "distributors",
-        "entity": "Infortisa",
-        "field": "services",
-        "value": "Soporte",
-        "url": "https://www.infortisa.com/producto/rivacase-va1090-powerbank-20000mah-turbo-pd-100w100326135504/",
-        "review_status": "http_410"
-      },
-      {
-        "section": "manufacturers",
-        "entity": "Ping Identity",
-        "field": "competitors",
-        "value": "Microsoft Entra",
-        "url": "https://www.pingidentity.com/de/lp/ciam-landscape.html",
-        "review_status": "http_404"
-      },
-      {
         "section": "architectures",
-        "entity": "Agentic Automation",
-        "field": "context",
-        "value": "Automatización de procesos y trabajo digital combinando RPA, agentes, orquestación, gobierno y plataformas de IA.",
-        "url": "https://www.uipath.com/platform/agentic-automation",
+        "entity": "Modern SOC / SecOps",
+        "field": "principles",
+        "value": "Datos de seguridad, investigación y respuesta coordinada en Falcon Next-Gen SIEM.",
+        "url": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "architectures",
-        "entity": "Agentic Automation",
-        "field": "reference_context",
-        "value": "UiPath documenta la coordinación de agentes, robots y personas en procesos de negocio.",
-        "url": "https://docs.uipath.com/maestro/automation-cloud/latest/user-guide/overview",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "clients_private",
-        "entity": "Acciona Energía",
-        "field": "technology_domains",
-        "value": "AI / Data",
-        "url": "https://www.bolsasymercados.es/es/sobre-bme/empleo/empleados.html",
+        "entity": "AI-ready Data Center & Edge",
+        "field": "reference_principle",
+        "value": "Distinguir la red de interconexión de los sistemas de IA de la red de acceso frontal.",
+        "url": "https://www.delloro.com/newsroom/ai-back-end-networks-switch-sales-surpass-front-end-networks-for-the-first-time-in-2q2026/",
         "review_status": "page_does_not_mention_value"
       },
       {
@@ -154,83 +98,43 @@
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "clients_public",
-        "entity": "Aena. Consejo de Administración",
-        "field": "technology_domains",
-        "value": "AI / Data",
-        "url": "https://www.aena.es/es/corporativa/innovacion/noticias.html",
+        "section": "clients_private",
+        "entity": "Amadeus IT Group",
+        "field": "evidenced_needs",
+        "value": "Migrar sistemas a la nube y desarrollar servicios para el sector de viajes.",
+        "url": "https://amadeus.com/en/newsroom/press-releases/amadeus-accelerates-strategic-partnership-microsoft",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "clients_public",
-        "entity": "Agencia Catalana de Turismo",
-        "field": "technology_domains",
+        "entity": "Agencia para la Modernización Tecnológica de Galicia",
+        "field": "technology_signals",
+        "value": "Cybersecurity",
+        "url": "https://amtega.xunta.gal/es/noticia/la-agencia-para-la-modernizacion-tecnologica-ofrece-formacion-en-ciberseguridad-para-una",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "clients_public",
+        "entity": "Agencia para la Modernización Tecnológica de Galicia",
+        "field": "technology_signals",
         "value": "Networking",
-        "url": "https://www.spain.info/es/",
+        "url": "https://blogs.eltiempo.com/el-tiempo-del-cine/2019/09/13/100-peliculas-imperdibles-del-cine-colombiano/",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "distributors",
-        "entity": "Aicox Soluciones",
-        "field": "logistics",
+        "entity": "TD SYNNEX",
+        "field": "training",
         "value": "Sí",
-        "url": "https://www.also.com/ec/cms5/en_6000/6000/",
+        "url": "https://academy.tdsynnex.com/",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "distributors",
-        "entity": "Aicox Soluciones",
-        "field": "specializations",
-        "value": "Telecom",
-        "url": "https://www.exclusive-networks.com/es/ecosistema/partners",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "integrators",
-        "entity": "3Hold Technologies",
-        "field": "capabilities",
-        "value": "AI / Data",
-        "url": "https://aws.amazon.com/es/blogs/apn/",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "integrators",
-        "entity": "3Hold Technologies",
-        "field": "managed_services",
+        "entity": "Wifidom",
+        "field": "training",
         "value": "Sí",
-        "url": "https://www.econocom.es/infraestructura/",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "manufacturers",
-        "entity": "1Password",
-        "field": "capabilities",
-        "value": "Identity & Access",
-        "url": "https://1password.com/platform",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "manufacturers",
-        "entity": "1Password",
-        "field": "capabilities",
-        "value": "Password Management",
-        "url": "https://1password.com/developers/secrets-management",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "trends",
-        "entity": "Agentic Automation",
-        "field": "reference_detail",
-        "value": "Usar una capa de orquestación para coordinar participantes y tareas del proceso.",
-        "url": "https://docs.uipath.com/maestro/automation-cloud/latest/user-guide/overview",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "trends",
-        "entity": "AI-Native Networking / AIOps",
-        "field": "reference_detail",
-        "value": "Coordinar políticas centralizadas, control de acceso basado en identidad y PKI en la nube.",
-        "url": "https://www.extremenetworks.com/platform-one",
+        "url": "https://aws.amazon.com/es/what-is/cybersecurity/",
         "review_status": "page_does_not_mention_value"
       }
     ],
@@ -239,11 +143,11 @@
   },
   "by_section": {
     "manufacturers": {
-      "claims": 885,
-      "references_bound_text_unconfirmed": 381,
-      "bound_text_unconfirmed": 302,
-      "references_metadata_text_support": 583,
-      "metadata_text_support": 583
+      "claims": 898,
+      "references_bound_text_unconfirmed": 392,
+      "bound_text_unconfirmed": 313,
+      "references_metadata_text_support": 585,
+      "metadata_text_support": 585
     },
     "distributors": {
       "claims": 1765,
@@ -253,11 +157,11 @@
       "bound_text_unconfirmed": 633
     },
     "integrators": {
-      "claims": 1934,
+      "claims": 1961,
       "references_metadata_text_support": 1295,
       "metadata_text_support": 1295,
-      "references_bound_text_unconfirmed": 795,
-      "bound_text_unconfirmed": 639
+      "references_bound_text_unconfirmed": 822,
+      "bound_text_unconfirmed": 666
     },
     "clients_public": {
       "claims": 9223,
@@ -276,18 +180,18 @@
       "bound_text_unconfirmed": 45
     },
     "trends": {
-      "claims": 262,
+      "claims": 308,
+      "references_metadata_text_support": 220,
+      "metadata_text_support": 220,
       "references_bound_text_unconfirmed": 139,
-      "references_metadata_text_support": 170,
-      "metadata_text_support": 170,
-      "bound_text_unconfirmed": 92
+      "bound_text_unconfirmed": 88
     },
     "architectures": {
-      "claims": 61,
-      "references_bound_text_unconfirmed": 23,
+      "claims": 91,
+      "references_bound_text_unconfirmed": 25,
       "bound_text_unconfirmed": 22,
-      "references_metadata_text_support": 39,
-      "metadata_text_support": 39
+      "references_metadata_text_support": 69,
+      "metadata_text_support": 69
     }
   },
   "scheduled_workflows": {
@@ -300,10 +204,10 @@
       "runs_in_api_sample": 20
     },
     "Westcon Intelligence Weekly": {
-      "last_scheduled_at": "2026-12-01T11:04:37Z",
+      "last_scheduled_at": "2026-12-03T21:41:31Z",
       "last_status": "completed",
-      "last_conclusion": "success",
-      "last_run_id": 46632899501,
+      "last_conclusion": "failure",
+      "last_run_id": 47209324887,
       "recent_failures_in_sample": 15,
       "runs_in_api_sample": 20
     },
@@ -325,8 +229,8 @@
     },
     "Westcon Source Verification": {
       "last_scheduled_at": "2026-12-03T20:31:37Z",
-      "last_status": "in_progress",
-      "last_conclusion": "NOT_OBSERVED",
+      "last_status": "completed",
+      "last_conclusion": "success",
       "last_run_id": 47196881951,
       "recent_failures_in_sample": 0,
       "runs_in_api_sample": 20
