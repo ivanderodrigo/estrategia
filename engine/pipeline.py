@@ -218,8 +218,8 @@ def run() -> dict[str, Any]:
     derive_overlap_fields(data)
     derive_secondary_views(data)
     normalize_fields(data)
-    _sync_source_catalog(data)
     apply_reviewed_section_facts(data)
+    _sync_source_catalog(data)
     # Buyer-master ledger: a durable organisation fact serves its TED notices,
     # but tender-specific claims remain bound to their individual notice ID.
     buyer_master = reuse_organization_facts(data)

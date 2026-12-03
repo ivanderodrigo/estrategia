@@ -9,6 +9,7 @@ import requests
 import re
 
 from ..enrichment import merge_field
+from .portfolio_notices import select_notice, apply_notices
 from ..model import canonical, stable_id
 from ..settings import RESEARCH_POLICY
 
@@ -178,6 +179,10 @@ def upsert_notices(data: dict[str, Any], notices: list[dict[str, Any]]) -> int:
     }
     added = 0
     for raw_notice in notices:
+        named = select_notice(raw_notice, data.get("manufacturers", []))
+        if named:
+            added += apply_notices(data, [named])
+            continue
         parsed = parse_notice(raw_notice)
         if not parsed:
             continue
@@ -216,7 +221,8 @@ def fetch_notices(session: requests.Session, *, lookback_days: int, timeout_s: i
             "publication-number", "publication-date", "notice-title", "title-proc", "buyer-name",
             "organisation-country-buyer", "classification-cpv", "estimated-value-proc",
             "estimated-value-cur-proc", "total-value", "total-value-cur",
-            "deadline-receipt-tender-date-lot",
+            "deadline-receipt-tender-date-lot", "description-proc", "title-lot", "description-lot",
+            "notice-type", "internal-identifier-proc",
         ],
         "limit": min(250, max(1, limit)),
         "scope": "ACTIVE",
@@ -229,7 +235,22 @@ def fetch_notices(session: requests.Session, *, lookback_days: int, timeout_s: i
     response.raise_for_status()
     body = response.json()
     notices = body.get("notices") or []
+    # Reserve part of the structured budget for notices naming channel brands.
+    # An unavailable secondary search must preserve the baseline TED results.
+    targeted = dict(payload)
+    targeted["query"] = (f"publication-date >= {since} AND organisation-country-buyer IN (ESP PRT) AND ("
+                         + " OR ".join(f'FT ~ "{brand}"' for brand in ("Cisco","Palo Alto","CrowdStrike","Extreme Networks",
+                           "Zscaler","Infoblox","EfficientIP","Check Point","Proofpoint","F5 Networks","Cloudflare"))
+                         + ") SORT BY publication-date DESC")
+    targeted["limit"] = max(1,payload["limit"] // 2)
+    try:
+        extra = session.post(TED_SEARCH_URL,json=targeted,timeout=timeout_s)
+        extra.raise_for_status()
+        notices = [*extra.json().get("notices", []), *notices]
+    except (requests.RequestException, ValueError):
+        pass
+    notices = list({n["publication-number"]:n for n in notices if isinstance(n,dict) and n.get("publication-number")}.values())
     return [
         notice for notice in notices
         if isinstance(notice, dict) and notice_is_relevant(notice)
-    ]
+    ][:payload["limit"]]

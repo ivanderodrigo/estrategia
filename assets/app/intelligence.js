@@ -57,7 +57,7 @@
   }
   const compactTables={
     manufacturers:[['domain','Categoría'],['capabilities','Capacidades'],['products_platforms','Productos o plataformas'],['channel_integrators','Integradores'],['annual_sales','Facturación']],
-    distributors:[['westcon_overlap','Fabricantes coincidentes con Westcon'],['linecard_remainder','Resto del catálogo documentado'],['annual_sales','Facturación'],['channel_capabilities','Capacidades']],
+    distributors:[['distributor_overlap','Fabricantes coincidentes con Westcon'],['linecard_remainder','Resto del catálogo documentado'],['annual_sales','Facturación'],['channel_capabilities','Capacidades']],
     clients_public:[['notice_id','Expediente'],['estimated_amount','Importe'],['milestone_date','Fecha'],['request_or_need','Necesidad'],['portfolio_mentioned','Fabricantes coincidentes con Westcon']],
     clients_private:[['public_projects','Proyecto anunciado'],['project_amount','Importe del proyecto'],['project_date','Fecha del anuncio o hito'],['evidenced_needs','Necesidad'],['portfolio_mentioned','Fabricantes coincidentes con Westcon']]
   };
@@ -749,13 +749,27 @@
     }
     return null;
   }
+  function catalogueMatches(row){
+    const names=new Map(activeManufacturers().map(v=>[norm(v.name),v.name]));
+    const aliases={'amazon web services':'aws','amazon web services (aws)':'aws','f5 networks':'f5','sonarsource':'sonar','cradlepoint':'ericsson cradlepoint'};
+    const matches=[];
+    for(const item of row.fields?.vendor_relations?.items||[]){
+      const key=norm(item.value),name=names.get(aliases[key]||key);
+      if(name&&atomicCurrentProof(item.evidence))matches.push({...item,raw:item.value,value:name});
+    }
+    return matches;
+  }
+  function distributorOverlap(row){
+    const local=row.fields?.westcon_overlap;
+    const known=new Set((local?.value||[]).map(norm));
+    const extra=catalogueMatches(row).filter(item=>!known.has(norm(item.value))).map(item=>({...item,value:item.value+' · catálogo sin territorio confirmado'}));
+    return combineSourcedFields([local,{items:extra,value:extra.map(item=>item.value)}]);
+  }
   function linecardRemainderField(row){
     const base=row?.fields?.vendor_relations;if(!base)return null;
     const raw=Array.isArray(base.value)?base.value:(hasValue(base.value)?[base.value]:[]);
-    const excluded=new Set([
-      ...((row?.fields?.westcon_overlap?.value)||[]),
-
-    ].map(v=>norm(typeof v==='object'?JSON.stringify(v):v)));
+    const excluded=new Set((row.fields?.westcon_overlap?.value||[]).map(norm));
+    for(const item of catalogueMatches(row))excluded.add(norm(item.raw));
     const value=raw.filter(v=>!excluded.has(norm(typeof v==='object'?JSON.stringify(v):v)));
     const wanted=new Set(value.map(v=>norm(typeof v==='object'?JSON.stringify(v):v)));
     const items=(base.items||[]).filter(it=>wanted.has(norm(typeof it?.value==='object'?JSON.stringify(it.value):it?.value)));
@@ -783,8 +797,10 @@
     return {...field,value:isList?kept:(kept[0]??''),items};
   }
   function fieldFor(row,col){
+    if(col?.id==='notice_id'&&row.fields?.contract_reference?.value)return row.fields.contract_reference;
     if(col?.id==='channel_integrators')return row.fields?.channel_integrators||row.fields?.integrators;
     if(col?.id==='annual_sales')return combineSourcedFields(['revenue','revenue_observations'].map(id=>strictRevenueField(row.fields?.[id],{revenue_scope:row.fields?.westcon_spain?'global':undefined})));
+    if(col?.id==='distributor_overlap')return distributorOverlap(row);
     if(col?.id==='channel_capabilities')return combineSourcedFields(['capabilities','differential_capabilities','services','specializations'].map(id=>row.fields?.[id]));
     if(col?.id==='portfolio_mentioned')return clientPortfolioField(row);
     if(col?.id==='linecard_remainder'||col?.ui_remainder_of_linecard)return linecardRemainderField(row);
@@ -1051,8 +1067,9 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
     const context=window.WestconBusiness?.distributorContext;
     const classified=all.map(row=>({row,decision:context?context(row,manufacturers):{relevant:false,reasons:[]}}));
     state.distributorReasons=new Map(classified.map(x=>[String(x.row.id||x.row.name),x.decision.reasons?.join(' · ')||'Vínculo competitivo por acreditar']));
-    const relevant=classified.filter(x=>x.decision.relevant).map(x=>x.row);
-    const archived=classified.filter(x=>!x.decision.relevant);
+    const documented=x=>x.decision.relevant||compactTables.distributors.some(([id])=>hasValue(fieldFor(x.row,{id})?.value));
+    const relevant=classified.filter(documented).map(x=>x.row);
+    const archived=classified.filter(x=>!documented(x));
     const showUnconfirmed=Boolean($('#distributorIncludeUnconfirmed')?.checked);
     const visiblePool=showUnconfirmed?all:relevant;
     const base=channelRowsInScope(visiblePool,scope).filter(r=>!q||rowBlob(r).includes(q));
@@ -1062,7 +1079,7 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
       'No hay mayoristas con relación competitiva acreditada para estos filtros. Activa el archivo para revisar candidatos.', 'distributors',base);
     const notice=$('#distributorFocusStatus');
     if(notice)notice.textContent=relevant.length+' mayoristas con contexto acreditado · '+archived.length+
-      ' candidatos fuera del análisis principal por no tener relación competitiva documentada.'+
+      ' candidatos sin datos acreditados en los campos de la tabla.'+
       (showUnconfirmed?' Archivo visible para investigación.':' Conservados para búsquedas posteriores, sin borrado de evidencias.');
     renderEntityNews('distributors',relevant);
     setCount('#distributorCount',rows.length,visiblePool.length,'mayoristas'+(showUnconfirmed?' (incluido archivo)':' relevantes'));
@@ -1083,14 +1100,14 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
     const privateQ=norm($('#privateClientSearch')?.value), privateScope=$('#privateClientScope')?.value||'all';
     const publicAll=state.data.clients_public||[];
     const privateAll=state.data.clients_private||[];
-    const archive=$('#publicClientPeriod')?.value==='closed';
-    const periodRows=publicAll.filter(r=>publicTenderCurrent(r)!==archive);
-    const publicPortfolioAll=periodRows.filter(r=>Boolean(window.WestconBusiness?.classifyNotice(r).fit));
+    const period=$('#publicClientPeriod')?.value||'all',archive=period==='closed';
+    const periodRows=publicAll.filter(r=>period==='all'||publicTenderCurrent(r)!==archive);
+    const publicPortfolioAll=periodRows.filter(r=>(clientPortfolioField(r).items.length>0||Boolean(window.WestconBusiness?.classifyNotice(r).fit)));
     state.archivedProcurementCount=publicAll.filter(r=>!publicTenderCurrent(r)).length;
     const publicBase=publicPortfolioAll.filter(r=>(!publicQ||rowBlob(r).includes(publicQ))&&scopeMatch(r,publicScope));
     const privateBase=privateAll.filter(r=>(!privateQ||rowBlob(r).includes(privateQ))&&scopeMatch(r,privateScope));
     const publicRows=applyDynamicFilters('clients_public',publicBase,state.data.schemas.clients_public),privateRows=applyDynamicFilters('clients_private',privateBase,state.data.schemas.clients_private);
-    state.downloadableNotices=publicRows;state.headerCriteria.clients_public=[archive?'Histórico de expedientes':'Vigentes o sin fecha de cierre',publicQ&&`Búsqueda: ${$('#publicClientSearch').value}`,publicScope!=='all'&&`País: ${publicScope}`].filter(Boolean).join(' · ')||'Sin filtros de cabecera';state.headerCriteria.clients_private=[privateQ&&`Búsqueda: ${$('#privateClientSearch').value}`,privateScope!=='all'&&`País: ${privateScope}`].filter(Boolean).join(' · ')||'Sin filtros de cabecera';
+    state.downloadableNotices=publicRows;state.headerCriteria.clients_public=[period==='all'?'Todos los expedientes':archive?'Histórico de expedientes':'Vigentes o sin fecha de cierre',publicQ&&`Búsqueda: ${$('#publicClientSearch').value}`,publicScope!=='all'&&`País: ${publicScope}`].filter(Boolean).join(' · ')||'Sin filtros de cabecera';state.headerCriteria.clients_private=[privateQ&&`Búsqueda: ${$('#privateClientSearch').value}`,privateScope!=='all'&&`País: ${privateScope}`].filter(Boolean).join(' · ')||'Sin filtros de cabecera';
     $('#publicClientTable').innerHTML=tableHtml(publicRows,state.data.schemas.clients_public,'No hay oportunidades públicas con esos filtros.','clients_public',publicBase);
     const publicMap=new Map(publicRows.map(row=>[String(row.id),row]));
     $('#publicClientTable').querySelectorAll('tr[data-section="clients_public"]').forEach(tr=>{
@@ -1104,7 +1121,7 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
     });
     $('#privateClientTable').innerHTML=tableHtml(privateRows,state.data.schemas.clients_private,'No hay grandes cuentas privadas con esos filtros.','clients_private',privateBase);
     const status=$('#procurementFilterStatus');if(status)status.textContent=(periodRows.length-publicPortfolioAll.length)+' expedientes del período seleccionado sin encaje tecnológico acreditado. '+publicRows.length+' expedientes disponibles para descargar.';
-    setCount('#publicClientCount',publicRows.length,publicPortfolioAll.length,archive?'expedientes históricos con encaje de portfolio':'oportunidades públicas con encaje de portfolio');
+    setCount('#publicClientCount',publicRows.length,publicPortfolioAll.length,period==='all'?'expedientes con encaje de portfolio':archive?'expedientes históricos con encaje de portfolio':'oportunidades públicas con encaje de portfolio');
     setCount('#privateClientCount',privateRows.length,privateAll.length,'grandes cuentas privadas');
     renderEntityNews("clients",[...publicAll,...privateAll]);
     setCount('#clientCount',publicRows.length+privateRows.length,publicPortfolioAll.length+privateAll.length,'clientes / oportunidades relevantes');

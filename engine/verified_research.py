@@ -157,6 +157,8 @@ def apply_iberian_channel_sources(data: dict[str, Any]) -> dict[str, int]:
 
 
 def apply_reviewed_section_facts(data):
+    from .research.portfolio_notices import apply_notices
+    apply_notices(data, read_json("config/current/portfolio_notices.json", []))
     registry = read_json("config/current/reviewed_section_facts.json", {})
     by_name = {(section, canonical(row["name"])): row for section in
                ("manufacturers", "trends", "architectures", "clients_private")
