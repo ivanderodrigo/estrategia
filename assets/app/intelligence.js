@@ -998,7 +998,7 @@ const clientProof=client?Object.values(row.fields||{}).flatMap(f=>f.evidence||[]
 const rawProof=view==='manufacturers'?membershipEvidence:view==='distributors'?distributorOverlap(row).evidence:
   client?clientProof:(baseIdentityEvidence.length?baseIdentityEvidence:(westconProof.length?westconProof:linkedEvidence));
 const identityEvidence=[...new Map(rawProof.filter(ev=>atomicCurrentProof([ev])).map(ev=>[ev.url||ev.statement_id,ev])).values()].slice(0,6);
-const score=identityEvidence.some(ev=>ev.official||ev.source_grade==='A'||ev.statement_id)?.92:.73;
+const score=identityEvidence.some(ev=>ev.official||ev.source_grade==='A'||ev.statement_id) ? .92 : .73;
 const identityTone=atomicCurrentProof(identityEvidence)?(score>=.8?'high':'medium'):'neutral';
 const identity={value:row.name,evidence:identityEvidence,confidence:score,confidence_band:identityTone,_historical:row._historical?.__identity__||[]};
 const label=`<div class="entity-name-line"><span class="tag confidence-tag ${identityTone} entity-pill"><span class="tag-label">${esc(row.name)}</span></span></div>`;
@@ -1221,21 +1221,30 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
 
   function topicRows(row,cols,context){
     const architecture=context==='architecture';
-    const extra=architecture?{context:['reference_context'],principles:['reference_principle'],layers:['reviewed_layers']}:
-      {observed:['reference_observation'],buyer_priorities:[],evolution:['reference_detail']};
-    const required=new Set(architecture?['context','analyst_basis','principles','layers','vendors']:
-      ['observed','trend_market_metrics','drivers','market_players','sources']);
+    const rows=architecture?{
+      context:['reference_context'],analyst_basis:[],principles:['reference_principle','limits'],
+      layers:['reviewed_layers'],vendors:[]
+    }:{
+      observed:['reference_observation','domain','iberia_context'],
+      trend_market_metrics:['adjacent_market_metrics'],drivers:['buyer_priorities'],
+      market_players:['westcon_vendors'],evolution:['reference_detail','horizon'],sources:[]
+    };
+    const labels=new Map(cols.map(col=>[col.id,col.label]));
     const sections=[];
     for(const col of cols){
-      const ids=[col.id,...(extra[col.id]||[])];
-      let html=ids.map(id=>{const f=row.fields?.[id];return hasValue(f?.value)?renderValue(f,null,context,id):'';}).join('');
+      if(!Object.hasOwn(rows,col.id))continue;
+      let html=[col.id,...rows[col.id]].map(id=>{
+        const field=row.fields?.[id];
+        if(!hasValue(field?.value))return '';
+        const value=renderValue(field,null,context,id);
+        return id!==col.id&&labels.has(id)&&value?`<div><strong>${esc(labels.get(id))}</strong>${value}</div>`:value;
+      }).join('');
       if(!html&&(col.id==='analyst_basis'||col.id==='sources')){
         const reference=row.fields?.[architecture?'reference_context':'reference_observation'];
         const sources=new Map((reference?.evidence||[]).filter(ev=>atomicCurrentProof([ev])&&/^https:\/\//.test(ev.url)).map(ev=>[ev.url,ev.source]));
         html=[...sources].map(([url,label])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label||new URL(url).hostname)}</a>`).join(' · ');
       }
-      if(!html&&!required.has(col.id))continue;
-      sections.push(`<section class="card-field card-evidence-group" data-topic-field="${esc(col.id)}"><label>${esc(col.label)}</label><div>${html||'<span class="no-proof">Sin dato documentado</span>'}</div></section>`);
+      sections.push(`<section class="card-field card-evidence-group${col.id==='layers'?' architecture-layers-field':''}" data-topic-field="${esc(col.id)}"><label>${esc(col.label)}</label><div>${html||'<span class="no-proof">Sin dato documentado</span>'}</div></section>`);
     }
     return `<article class="intel-card ${architecture?'':'trend-card'}"><div class="card-title">${traceable(identityWithHistoricalContext(row,context),`<h3>${esc(row.name)}</h3>`)}</div>${sections.join('')}</article>`;
   }
