@@ -1,64 +1,56 @@
 {
-  "generated_at": "2026-12-03T05:22:53.740613+00:00",
-  "snapshot_generated_at": "2026-12-03T05:13:52.691462+00:00",
-  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/47041584629",
+  "generated_at": "2026-12-03T09:51:53.635174+00:00",
+  "snapshot_generated_at": "2026-12-03T09:42:43.634083+00:00",
+  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/47079396657",
   "status": "REVIEW_QUEUE_NOT_FACT_ACCREDITATION",
   "scope": "Independent claim/source binding audit and live source review",
   "live_unique_urls": null,
   "source_content_semantically_verified": false,
-  "total_live_review_candidates": 22501,
+  "total_live_review_candidates": 23764,
   "live_sample_reviewed": 200,
-  "live_sample_hosts": 178,
+  "live_sample_hosts": 177,
   "live_sampling_policy": "rotating-section-host-round-robin-v1",
-  "live_content_accessible": 185,
+  "live_content_accessible": 180,
   "live_collection_health": "PARTIAL_CONTENT",
   "live_review_statuses": {
-    "page_does_not_mention_value": 65,
-    "http_403": 3,
-    "page_mentions_entity_and_value_needs_semantic_review": 75,
+    "page_mentions_entity_and_value_needs_semantic_review": 78,
+    "page_does_not_mention_value": 55,
     "redirect_requires_review": 3,
-    "fetch_error_ReadTimeout": 4,
+    "http_403": 5,
+    "fetch_error_ReadTimeout": 5,
     "http_404": 2,
-    "page_mentions_value_only": 45,
+    "page_mentions_value_only": 47,
     "http_406": 1,
-    "document_format_requires_review": 2
+    "document_format_requires_review": 3,
+    "fetch_error_SSLError": 1
   },
   "live_claim_review": {
     "by_section": {
-      "clients_public": {
-        "reviewed": 13,
-        "content_readable": 12,
-        "value_absent": 12,
-        "value_only": 0,
-        "joint_mention_unverified": 0,
-        "unreadable_or_blocked": 1,
-        "broken_url_references": 0
-      },
       "distributors": {
-        "reviewed": 74,
-        "content_readable": 68,
-        "value_absent": 26,
+        "reviewed": 67,
+        "content_readable": 60,
+        "value_absent": 23,
         "value_only": 5,
-        "joint_mention_unverified": 37,
-        "unreadable_or_blocked": 6,
+        "joint_mention_unverified": 32,
+        "unreadable_or_blocked": 7,
         "broken_url_references": 2
       },
       "integrators": {
         "reviewed": 91,
         "content_readable": 87,
-        "value_absent": 23,
+        "value_absent": 24,
         "value_only": 37,
-        "joint_mention_unverified": 27,
+        "joint_mention_unverified": 26,
         "unreadable_or_blocked": 4,
         "broken_url_references": 0
       },
       "manufacturers": {
-        "reviewed": 22,
-        "content_readable": 18,
-        "value_absent": 4,
-        "value_only": 3,
-        "joint_mention_unverified": 11,
-        "unreadable_or_blocked": 4,
+        "reviewed": 42,
+        "content_readable": 33,
+        "value_absent": 8,
+        "value_only": 5,
+        "joint_mention_unverified": 20,
+        "unreadable_or_blocked": 9,
         "broken_url_references": 0
       }
     },
@@ -81,35 +73,19 @@
         "review_status": "http_404"
       },
       {
-        "section": "clients_public",
-        "entity": "Ajuntament de Reus",
-        "field": "westcon_area",
-        "value": "Networking",
-        "url": "https://www.reus.cat/",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "clients_public",
-        "entity": "Autoridade Nacional de Segurança Rodoviária",
-        "field": "technology_signals",
-        "value": "Networking",
-        "url": "https://www.rjmultinacionalhome.com/blog/noticias-2/politicas-de-privacidad-1",
+        "section": "distributors",
+        "entity": "Dualinfor Hito Innovation",
+        "field": "training",
+        "value": "Sí",
+        "url": "https://dualinfor.pt/",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "distributors",
-        "entity": "TD SYNNEX",
-        "field": "training",
-        "value": "Sí",
-        "url": "https://academy.tdsynnex.com/",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "distributors",
-        "entity": "Wifidom",
-        "field": "training",
-        "value": "Sí",
-        "url": "https://aws.amazon.com/es/what-is/cybersecurity/",
+        "entity": "Visiotech Security",
+        "field": "job_profiles",
+        "value": "Delegado Comercial",
+        "url": "https://empleo.visiotechsecurity.com/jobs",
         "review_status": "page_does_not_mention_value"
       },
       {
@@ -131,17 +107,17 @@
       {
         "section": "manufacturers",
         "entity": "Cloudflare",
-        "field": "use_cases",
-        "value": "Acceso seguro a aplicaciones privadas",
+        "field": "subcategories",
+        "value": "SASE / Zero Trust",
         "url": "https://developers.cloudflare.com/reference-architecture/architectures/sase/",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "manufacturers",
-        "entity": "Sonar",
-        "field": "subcategories",
-        "value": "SAST y análisis de código",
-        "url": "https://docs.sonarsource.com/sonarqube-server/advanced-security/introduction",
+        "entity": "Anomali",
+        "field": "products_platforms",
+        "value": "Anomali ThreatStream",
+        "url": "https://docs.anomali.com/Content/Getting%20Started%20with%20ThreatStream/access_optic.htm",
         "review_status": "page_does_not_mention_value"
       }
     ],
@@ -150,55 +126,55 @@
   },
   "by_section": {
     "manufacturers": {
-      "claims": 826,
-      "references_bound_text_unconfirmed": 358,
-      "bound_text_unconfirmed": 285,
-      "references_metadata_text_support": 541,
-      "metadata_text_support": 541
+      "claims": 885,
+      "references_bound_text_unconfirmed": 381,
+      "bound_text_unconfirmed": 302,
+      "references_metadata_text_support": 583,
+      "metadata_text_support": 583
     },
     "distributors": {
-      "claims": 1500,
+      "claims": 1765,
       "references_metadata_text_support": 1132,
       "metadata_text_support": 1132,
-      "references_bound_text_unconfirmed": 444,
-      "bound_text_unconfirmed": 368
+      "references_bound_text_unconfirmed": 760,
+      "bound_text_unconfirmed": 633
     },
     "integrators": {
-      "claims": 1932,
+      "claims": 1934,
       "references_metadata_text_support": 1295,
       "metadata_text_support": 1295,
-      "references_bound_text_unconfirmed": 789,
-      "bound_text_unconfirmed": 637
+      "references_bound_text_unconfirmed": 795,
+      "bound_text_unconfirmed": 639
     },
     "clients_public": {
-      "claims": 8463,
+      "claims": 9210,
       "references_generic_not_atomic": 3852,
-      "generic_not_atomic": 3852,
-      "references_metadata_text_support": 3045,
-      "metadata_text_support": 3045,
-      "references_bound_text_unconfirmed": 1581,
-      "bound_text_unconfirmed": 1566
+      "generic_not_atomic": 3838,
+      "references_metadata_text_support": 3058,
+      "metadata_text_support": 3058,
+      "references_bound_text_unconfirmed": 2332,
+      "bound_text_unconfirmed": 2314
     },
     "clients_private": {
-      "claims": 171,
-      "references_metadata_text_support": 126,
-      "metadata_text_support": 126,
+      "claims": 214,
+      "references_metadata_text_support": 169,
+      "metadata_text_support": 169,
       "references_bound_text_unconfirmed": 51,
       "bound_text_unconfirmed": 45
     },
     "trends": {
-      "claims": 231,
+      "claims": 262,
+      "references_metadata_text_support": 170,
       "references_bound_text_unconfirmed": 139,
-      "references_metadata_text_support": 139,
-      "metadata_text_support": 139,
+      "metadata_text_support": 170,
       "bound_text_unconfirmed": 92
     },
     "architectures": {
-      "claims": 37,
+      "claims": 61,
       "references_bound_text_unconfirmed": 23,
       "bound_text_unconfirmed": 22,
-      "references_metadata_text_support": 15,
-      "metadata_text_support": 15
+      "references_metadata_text_support": 39,
+      "metadata_text_support": 39
     }
   },
   "scheduled_workflows": {
