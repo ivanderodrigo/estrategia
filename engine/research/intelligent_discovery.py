@@ -135,6 +135,16 @@ def intelligent_discovery_queries(
             peer_rows.append((len(overlap), other))
     peer_rows.sort(key=lambda item: (-item[0], item[1].casefold()))
 
+    if "revenue" in targets and section in {"manufacturers", "distributors"}:
+        add(f'"{entity}" ("full year financial results" OR "informe anual" OR "relatório e contas")')
+        add(f'"{entity}" (facturación OR faturação) (España OR Portugal) ejercicio')
+    if section == "manufacturers" and "integrators" in targets:
+        country = ("España", "Portugal")[rotation % 2]
+        add(f'"{entity}" ("partner locator" OR "find a partner" OR "partner directory") {country}')
+    if section == "manufacturers" and "products_platforms" in targets:
+        for host in _entity_official_hosts(row)[:1]:
+            add(f'site:{host} (products OR plataformas OR datasheet) "{entity}"')
+
     if section == "manufacturers" and "competitors" in targets:
         if peer_rows:
             candidates = [name for _, name in peer_rows]

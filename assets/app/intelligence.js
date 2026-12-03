@@ -18,7 +18,7 @@
   const isCurrentWestcon=row=>row?.fields?.westcon_spain?.value===true || row?.fields?.westcon_portugal?.value===true;
   const activeManufacturers=()=> (state.data?.manufacturers||[]).filter(isCurrentWestcon);
   const PUBLIC_SECTIONS=['manufacturers','distributors','integrators','clients_public','clients_private','trends','architectures'];
-  const VIEW_SECTIONS={fabricantes:['manufacturers'],mayoristas:['distributors','manufacturers'],integradores:['integrators','manufacturers'],clientes:['clients_public','clients_private'],tendencias:['trends','manufacturers'],arquitecturas:['architectures','trends']};
+  const VIEW_SECTIONS={fabricantes:['manufacturers','integrators'],mayoristas:['distributors','manufacturers'],integradores:['integrators','manufacturers'],clientes:['manufacturers','clients_public','clients_private'],tendencias:['trends','manufacturers'],arquitecturas:['architectures','trends']};
   const CRITERIA_VIEW_SECTIONS={fabricantes:['manufacturers'],mayoristas:['distributors'],integradores:['integrators'],clientes:['clients_public','clients_private'],tendencias:['trends'],arquitecturas:['architectures']};
   const CRITERIA_SECTION_LABELS={manufacturers:'Fabricantes',distributors:'Mayoristas',integrators:'Integradores',clients_public:'Clientes públicos',clients_private:'Clientes privados',trends:'Tendencias',architectures:'Arquitecturas'};
   const RESEARCH_CRITERIA_PLAYBOOKS={
@@ -55,6 +55,52 @@
     }
     return out;
   }
+  const compactTables={
+    manufacturers:[['domain','Categoría'],['capabilities','Capacidades'],['products_platforms','Productos o plataformas'],['channel_integrators','Integradores'],['annual_sales','Facturación']],
+    distributors:[['westcon_overlap','Fabricantes coincidentes con Westcon'],['linecard_remainder','Resto del catálogo documentado'],['annual_sales','Facturación'],['channel_capabilities','Capacidades']],
+    clients_public:[['notice_id','Expediente'],['estimated_amount','Importe'],['milestone_date','Fecha'],['request_or_need','Necesidad'],['portfolio_mentioned','Fabricantes coincidentes con Westcon']],
+    clients_private:[['public_projects','Proyecto anunciado'],['project_amount','Importe del proyecto'],['project_date','Fecha del anuncio o hito'],['evidenced_needs','Necesidad'],['portfolio_mentioned','Fabricantes coincidentes con Westcon']]
+  };
+  function configureSectionSchemas(schemas){
+    for(const [section,columns] of Object.entries(compactTables)){
+      const originals=schemas[section]||[];
+      schemas[section]=columns.map(([id,label])=>({...originals.find(col=>col.id===id),id,label,
+        virtual:false,hidden:false,essential:true,show_when_empty:true,default_visible:true}));
+    }
+    for(const [section,fields] of Object.entries({
+      trends:[['reference_observation','Señal documentada'],['reference_detail','Dato o criterio de seguimiento']],
+      architectures:[['reference_context','Diseño de referencia'],['reference_principle','Componentes y criterio de diseño']]
+    })){
+      schemas[section]=[...fields.map(([id,label])=>({id,label})),...(schemas[section]||[]).filter(col=>!fields.some(([id])=>id===col.id))];
+    }
+  }
+  function combineSourcedFields(fields){
+    const indexed=new Map();
+    for(const field of fields){
+      const values=Array.isArray(field?.value)?field.value:[field?.value];
+      for(const value of values){
+        if(!hasValue(value))continue;
+        const item=itemFor(field,value,0);
+        const evidence=Array.isArray(field.value)?item.evidence:field.evidence;
+        if(!atomicCurrentProof(evidence))continue;
+        const key=norm(value);
+        if(!indexed.has(key))indexed.set(key,{...item,value,evidence:[...evidence]});
+      }
+    }
+    const items=[...indexed.values()];
+    return {value:items.map(item=>item.value),items,evidence:items.flatMap(item=>item.evidence)};
+  }
+  function clientPortfolioField(row){
+    const source=row.fields?.identified_vendors;
+    const aliases={'amazon web services (aws)':'aws','amazon web services':'aws','f5 networks':'f5','cradlepoint':'ericsson cradlepoint','sonarsource':'sonar'};
+    const area=row.fields?.scope?.value;
+    const active=new Map(activeManufacturers().filter(v=>area==='ES'?v.fields.westcon_spain?.value===true:area==='PT'?v.fields.westcon_portugal?.value===true:true).map(v=>[norm(v.name),v.name]));
+    const items=(source?.items||[]).filter(it=>atomicCurrentProof(it.evidence)).flatMap(it=>{
+      const key=norm(it.value),name=active.get(aliases[key]||key);
+      return name?[{...it,value:name}]:[];
+    });
+    return combineSourcedFields([{value:items.map(it=>it.value),items}]);
+  }
   async function ensureSection(section){
     if(state.loadedSections.has(section)) return;
     const info=state.manifest?.sections?.[section]; if(!info) throw new Error(`Sección pública no disponible: ${section}`);
@@ -71,6 +117,7 @@
     state.loadedSections.add(section);
     if(['manufacturers','integrators'].includes(section)&&state.loadedSections.has('integrators')&&state.loadedSections.has('manufacturers')){
       indexIntegratorPortfolio();
+      indexManufacturerIntegrators();
     }
     // Accreditation happens on the server before projection. The browser
     // must not ingest, rebind or promote historical candidate claims.
@@ -101,6 +148,21 @@
       }
       const items=[...matches.values()].sort((a,b)=>a.value.localeCompare(b.value,'es'));
       row.fields[fieldId]={value:items.map(item=>item.value),items,evidence:items.flatMap(item=>item.evidence)};
+    }
+  }
+  function indexManufacturerIntegrators(){
+    const reverse=new Map();
+    for(const row of state.data.integrators){
+      for(const item of row.fields.westcon_overlap?.items||[]){
+        if(!atomicCurrentProof(item.evidence))continue;
+        const items=reverse.get(item.value)||[];
+        items.push({...item,value:row.name});
+        reverse.set(item.value,items);
+      }
+    }
+    for(const vendor of activeManufacturers()){
+      const items=reverse.get(vendor.name)||[];
+      vendor.fields.channel_integrators=combineSourcedFields([vendor.fields.integrators,{items,value:items.map(it=>it.value)}]);
     }
   }
   async function ensureViewData(view){for(const section of (VIEW_SECTIONS[view]||[])) await ensureSection(section);}
@@ -234,6 +296,7 @@
     if(!res.ok) throw new Error(`No se pudo cargar data/public/manifest.json (${res.status})`);
     state.manifest = await res.json();
     state.data={meta:state.manifest.meta||{},schemas:state.manifest.schemas||{},source_catalog:state.manifest.source_catalog||{}};
+    configureSectionSchemas(state.data.schemas);
     migrateBusinessTablePrefs();
     for(const section of PUBLIC_SECTIONS) state.data[section]=[];
     if(runRes?.ok){ try{ state.lastRun = await runRes.json(); }catch(_){ state.lastRun=null; } }
@@ -691,7 +754,7 @@
     const raw=Array.isArray(base.value)?base.value:(hasValue(base.value)?[base.value]:[]);
     const excluded=new Set([
       ...((row?.fields?.westcon_overlap?.value)||[]),
-      ...((row?.fields?.competitor_vendor_overlap?.value)||[])
+
     ].map(v=>norm(typeof v==='object'?JSON.stringify(v):v)));
     const value=raw.filter(v=>!excluded.has(norm(typeof v==='object'?JSON.stringify(v):v)));
     const wanted=new Set(value.map(v=>norm(typeof v==='object'?JSON.stringify(v):v)));
@@ -720,6 +783,10 @@
     return {...field,value:isList?kept:(kept[0]??''),items};
   }
   function fieldFor(row,col){
+    if(col?.id==='channel_integrators')return row.fields?.channel_integrators||row.fields?.integrators;
+    if(col?.id==='annual_sales')return combineSourcedFields(['revenue','revenue_observations'].map(id=>strictRevenueField(row.fields?.[id],{revenue_scope:row.fields?.westcon_spain?'global':undefined})));
+    if(col?.id==='channel_capabilities')return combineSourcedFields(['capabilities','differential_capabilities','services','specializations'].map(id=>row.fields?.[id]));
+    if(col?.id==='portfolio_mentioned')return clientPortfolioField(row);
     if(col?.id==='linecard_remainder'||col?.ui_remainder_of_linecard)return linecardRemainderField(row);
     if(col?.id==='mapped_competitor_vendors')return window.WestconBusiness?.verifiedCompetitionFor(row,state.data?.manufacturers||[])||null;
     const base=col?.virtual?virtualField(row,col):(row?.fields?.[col?.id]||null);
@@ -759,7 +826,7 @@
   }
   function prominentColumn(col,rows,view){
     if(evidenceFirstMode(view)&&['distributors','integrators'].includes(view)){
-      return ['scope','westcon_overlap','revenue'].includes(col.id);
+      return col.essential||['scope','westcon_overlap','revenue'].includes(col.id);
     }
     return !evidenceFirstMode(view)||col.essential||fieldCoverage(col,rows)>=.30;
   }
@@ -776,7 +843,7 @@
   function activeColumns(schema, rows, view){
     let cols=schema.filter(col=>col.hidden!==true&&(col.essential||!hiddenCols(view).includes(col.id))&&(col.show_when_empty===true||rows.some(row=>hasValue(fieldFor(row,col)?.value)))&&prominentColumn(col,rows,view));
     const order=state.columnOrder[view]||JSON.parse(localStorage.getItem(`westcon-cols-${view}`)||'null');
-    if(order){state.columnOrder[view]=order; cols.sort((a,b)=>{let ai=order.indexOf(a.id),bi=order.indexOf(b.id);if(ai<0)ai=999;if(bi<0)bi=999;return ai-bi;});}
+    if(order&&!compactTables[view]){state.columnOrder[view]=order; cols.sort((a,b)=>{let ai=order.indexOf(a.id),bi=order.indexOf(b.id);if(ai<0)ai=999;if(bi<0)bi=999;return ai-bi;});}
     return cols;
   }
   function columnAvailable(col,rows){return col?.show_when_empty===true||rows.some(row=>hasValue(fieldFor(row,col)?.value));}
@@ -901,7 +968,7 @@ const identityEvidence=view==='manufacturers'
   :(baseIdentityEvidence.length?baseIdentityEvidence:(westconProof.length?westconProof:linkedEvidence));
 const identity={value:row.name,evidence:identityEvidence.slice(0,6),confidence:.95,confidence_band:identityEvidence.length?'high':'low',qualifier:view==='manufacturers'&&membershipEvidence.length?'Pertenencia al portfolio Westcon acreditada. No acredita por sí sola el resto de capacidades ni relaciones.':westconProof.length?'Relación documentada con al menos un fabricante Westcon. La confianza no se extiende a relaciones no verificadas.':'',_historical:row._historical?.__identity__||[]};
 const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-id="${esc(row.id||'')}"><td class="name-cell name-col">${traceable(identity,`<div class="entity-name-line"><span class="tag confidence-tag ${identityTone} entity-pill"><span class="tag-label">${esc(row.name)}</span></span></div>`)}</td>${cols.map(col=>{const f=fieldFor(row,col);return `<td data-field="${esc(col.id)}" class="col-${esc(col.id)}" style="width:${currentColumnWidth(view,col.id)}px;min-width:${currentColumnWidth(view,col.id)}px">${f&&hasValue(f.value)?renderValue(f,null,'table',col.id):missingMarkup(col,row)}</td>`}).join('')}</tr>`}).join('')}</tbody></table>`:`<div class="empty-state">${esc(emptyText)}</div>`;
-    return `<div class="table-shell">${columnChooser(schema,view,baseRows)}${coverageOverview(schema,baseRows,view)}<div class="table-scroll">${body}</div></div>${analysisPanel(view,schema,baseRows,rows)}`;
+    return `<div class="table-shell">${compactTables[view]?'':columnChooser(schema,view,baseRows)+coverageOverview(schema,baseRows,view)}<div class="table-scroll">${body}</div></div>${analysisPanel(view,schema,baseRows,rows)}`;
   }
   function scopeMatch(row, scope){
     if(scope==='all') return true;
@@ -1167,13 +1234,14 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
   function renderTrendAnalytics(rows){
     const life=$('#trendLifecycleChart'),map=$('#vendorTrendMap');if(!life||!map)return;
     const usable=rows.filter(r=>r.analytics&&Number.isFinite(Number(r.analytics.maturity)));
-    if(!usable.length){life.innerHTML='';map.innerHTML='';return;}
+    if(!usable.length)life.innerHTML='';
     const nodes=usable.map((r,i)=>{const a=r.analytics||{},p=trendLoopPoint(a),sz=26+Math.round((+a.buyer_urgency||50)/12),stage=stageKey(a.maturity);return `<button class="trend-loop-node stage-${stage}" data-trend-index="${i+1}" style="left:${p.x}px;top:${p.y}px;width:${sz}px;height:${sz}px" title="${esc(r.name)} · fase ${esc(stageLabel(a.maturity))} · madurez ${a.maturity}% · momentum ${a.momentum}% · urgencia ${a.buyer_urgency}%"><b>${i+1}</b></button>`}).join('');
     const legend=usable.map((r,i)=>{const a=r.analytics||{},stage=stageKey(a.maturity);return `<button class="trend-legend-item" data-trend-index="${i+1}"><span class="trend-index">${i+1}</span><span class="trend-legend-name">${esc(r.name)}</span><span class="trend-stage stage-${stage}">${esc(stageLabel(a.maturity))}</span><span class="trend-legend-metrics"><span title="Momentum: velocidad de avance observada"><b>M</b> ${Math.round(+a.momentum||0)}</span><span title="Urgencia: presión de compra/adopción observada"><b>U</b> ${Math.round(+a.buyer_urgency||0)}</span></span></button>`}).join('');
     const howTo=`<div class="chart-howto"><div><b>Posición</b><span>Indica la fase de madurez. Se avanza por el recorrido desde Emergente hasta Consolidación.</span></div><div><b>Momentum (M)</b><span>Velocidad con la que crecen señales, oferta, inversión y conversación de mercado.</span></div><div><b>Tamaño / Urgencia (U)</b><span>Cuanto mayor es el nodo, mayor presión de compra o adopción observada.</span></div></div>`;
     const stages=`<div class="stage-guide"><div class="emerging"><b>Emergente</b><span>Señales tempranas; casos y oferta todavía fragmentados.</span></div><div class="accelerating"><b>Aceleración</b><span>Crece la demanda y se multiplican productos, proyectos y mensajes de mercado.</span></div><div class="scaling"><b>Escala</b><span>Adopción comercial activa; se consolidan categorías, arquitecturas y compras.</span></div><div class="consolidating"><b>Consolidación</b><span>Mercado más maduro; el valor se desplaza a integración, eficiencia y renovación.</span></div></div>`;
-    life.innerHTML=`<div class="chart-title"><div><span>WESTCON TREND LOOP</span><h3>¿En qué fase está cada tendencia y con qué velocidad avanza?</h3><p>Vista de ciclo de vida propia de Westcon. Sirve para comparar madurez, velocidad y urgencia sin convertirlas en una instrucción de actuación.</p></div></div>${howTo}${stages}<div class="trend-loop-layout"><div class="trend-loop-canvas"><svg viewBox="0 0 490 270" aria-hidden="true"><defs><linearGradient id="trendLoopGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#12c7c0"/><stop offset="46%" stop-color="#3195bb"/><stop offset="76%" stop-color="#f09e0d"/><stop offset="100%" stop-color="#e5007d"/></linearGradient></defs><path class="loop-track-shadow" d="M45 188 C28 95 98 25 210 33 C338 42 456 105 440 189 C426 257 319 253 253 213 C190 175 139 150 99 173 C62 194 80 231 134 235"/><path class="loop-track" d="M45 188 C28 95 98 25 210 33 C338 42 456 105 440 189 C426 257 319 253 253 213 C190 175 139 150 99 173 C62 194 80 231 134 235"/><text x="37" y="211">EMERGENTE</text><text x="125" y="48">ACELERACIÓN</text><text x="321" y="64">ESCALA</text><text x="354" y="232">CONSOLIDACIÓN</text></svg>${nodes}</div><div class="trend-loop-legend">${legend}</div></div>`;
+    if(usable.length)life.innerHTML=`<div class="chart-title"><div><span>WESTCON TREND LOOP</span><h3>¿En qué fase está cada tendencia y con qué velocidad avanza?</h3><p>Vista de ciclo de vida propia de Westcon. Sirve para comparar madurez, velocidad y urgencia sin convertirlas en una instrucción de actuación.</p></div></div>${howTo}${stages}<div class="trend-loop-layout"><div class="trend-loop-canvas"><svg viewBox="0 0 490 270" aria-hidden="true"><defs><linearGradient id="trendLoopGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#12c7c0"/><stop offset="46%" stop-color="#3195bb"/><stop offset="76%" stop-color="#f09e0d"/><stop offset="100%" stop-color="#e5007d"/></linearGradient></defs><path class="loop-track-shadow" d="M45 188 C28 95 98 25 210 33 C338 42 456 105 440 189 C426 257 319 253 253 213 C190 175 139 150 99 173 C62 194 80 231 134 235"/><path class="loop-track" d="M45 188 C28 95 98 25 210 33 C338 42 456 105 440 189 C426 257 319 253 253 213 C190 175 139 150 99 173 C62 194 80 231 134 235"/><text x="37" y="211">EMERGENTE</text><text x="125" y="48">ACELERACIÓN</text><text x="321" y="64">ESCALA</text><text x="354" y="232">CONSOLIDACIÓN</text></svg>${nodes}</div><div class="trend-loop-legend">${legend}</div></div>`;
     const actors=trendActorData(26),maxT=Math.max(1,...actors.map(a=>a.trends.size)),maxE=Math.max(1,...actors.map(a=>a.evidence));
+    if(!actors.length){map.innerHTML='';return;}
     const points=actors.map((a,i)=>{const x=8+84*(a.trends.size/maxT),y=91-80*(a.evidence/maxE),cls=a.portfolio?'westcon':'external';return `<button class="actor-point ${cls}" data-actor-index="${i+1}" style="left:${x}%;top:${y}%" title="${esc(a.name)} · ${a.trends.size} tendencias · ${a.evidence} evidencias"><b>${i+1}</b></button>`}).join('');
     const actorLegend=actors.map((a,i)=>`<button class="actor-legend-item" data-actor-index="${i+1}"><span class="actor-index ${a.portfolio?'westcon':'external'}">${i+1}</span><span class="actor-name">${esc(a.name)}</span><span class="actor-meta">${a.trends.size} tendencias · ${a.evidence} evid.</span></button>`).join('');
     const actorHowTo=`<div class="chart-howto"><div><b>Eje horizontal</b><span>Cuántas tendencias del radar contienen evidencia trazable de ese fabricante.</span></div><div><b>Eje vertical</b><span>Cuántas evidencias trazables sustentan su presencia en esas tendencias.</span></div><div><b>Color</b><span>Azul = portfolio Westcon. Blanco/rosa = otros fabricantes observados.</span></div></div>`;
@@ -1182,7 +1250,7 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
 
   function renderArchitectures(){
     const q=norm($('#architectureSearch')?.value), all=state.data.architectures||[], rows=all.filter(r=>!q||rowBlob(r).includes(q));
-    $('#architectureGrid').innerHTML=cardGrid(rows.map(r=>({...r,_section:'architectures'})),state.data.schemas.architectures)||'<div class="empty-state">No hay arquitecturas con ese filtro.</div>';
+    $('#architectureGrid').innerHTML=cardGrid(rows.map(r=>({...r,_section:'architectures'})),state.data.schemas.architectures,true,'architecture')||'<div class="empty-state">No hay arquitecturas con ese filtro.</div>';
     renderSectionCoverage('architectures','#architectureCoverageAudit');
     setCount('#architectureCount',rows.length,all.length,'arquitecturas');
     renderEntityNews('architectures',all);

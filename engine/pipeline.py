@@ -46,7 +46,7 @@ from .procurement_lifecycle import tender_lifecycle_report
 from .historical_publication import publish_historical_trails
 from .historical_claim_audit import audit_historical_claims
 from .westcon_current_evidence import apply_westcon_current_evidence
-from .verified_research import apply_verified_research, apply_iberian_channel_sources
+from .verified_research import apply_verified_research, apply_iberian_channel_sources, apply_reviewed_section_facts
 from .quality import audit
 from .preservation import (
     audit as audit_preservation,
@@ -219,6 +219,7 @@ def run() -> dict[str, Any]:
     derive_secondary_views(data)
     normalize_fields(data)
     _sync_source_catalog(data)
+    apply_reviewed_section_facts(data)
     # Buyer-master ledger: a durable organisation fact serves its TED notices,
     # but tender-specific claims remain bound to their individual notice ID.
     buyer_master = reuse_organization_facts(data)

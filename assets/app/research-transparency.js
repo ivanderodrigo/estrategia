@@ -52,6 +52,28 @@
     return `<div class="rto-metrics">${cards.map(([name,value])=>
       `<div><b>${esc(value)}</b><span>${esc(name)}</span></div>`).join('')}</div>`;
   }
+  function researchCharts() {
+    function figure(title, note, rows) {
+      if (!rows.length) return '';
+      const maximum = Math.max(1,...rows.map(row=>row.count));
+      return `<figure class="rto-figure"><figcaption><strong>${esc(title)}</strong><small>${esc(note)}</small></figcaption>${rows.map(row=>{
+        const label = row.filter ? `<button type="button" data-chart-field="${esc(row.filter)}">${esc(row.label)}</button>` : esc(row.label);
+        return `<div class="rto-bar-row"><span>${label}</span><div aria-hidden="true"><i style="width:${100*row.count/maximum}%"></i></div><b>${fmt(row.count)}${row.total==null?'':' / '+fmt(row.total)}</b></div>`;
+      }).join('')}</figure>`;
+    }
+    const areas=report.planned_sections||{}, processed=report.processed_sections||{};
+    const fields=new Map();
+    for(const entry of report.executed_query_log||[]){
+      for(const field of new Set(entry.fields||[]))fields.set(field,(fields.get(field)||0)+1);
+    }
+    const areaName=key=>sectionNames[key]||key;
+    return '<div class="rto-figures">'+[
+      figure('Cobertura por área','Longitud de barra por entidades procesadas. Las cifras indican procesadas / planificadas.',Object.entries(areas).map(([k,total])=>({label:areaName(k),count:processed[k]||0,total}))),
+      figure('Evidencias aceptadas por área',report.section_yield_is_sample_only?'Muestra de intentos conservados.':'Evidencias aceptadas en el ciclo.',Object.entries(report.section_source_yield||{}).map(([k,y])=>({label:areaName(k),count:y.accepted_evidences||0}))),
+      figure('Qué campos se buscaron','Ocho campos más frecuentes del registro disponible. Pulsa un campo para leer sus consultas. Una consulta puede cubrir varios campos.',[...fields].sort((a,b)=>b[1]-a[1]).slice(0,8).map(([field,count])=>({label:field,filter:field,count}))),
+      figure('Dominios más consultados','Intentos de acceso por dominio en el desglose publicado.',[...(report.top_source_hosts||[])].sort((a,b)=>b.attempts-a.attempts).slice(0,8).map(y=>({label:y.host,count:y.attempts||0})))
+    ].join('')+'</div>';
+  }
   function sectionTable() {
     const planned = report.planned_sections || {}, processed = report.processed_sections || {}, yieldBySection = report.section_source_yield || {};
     const keys = [...new Set([...Object.keys(planned),...Object.keys(processed),...Object.keys(yieldBySection)])];
@@ -217,13 +239,14 @@
     host.innerHTML=`<div class="rto-header"><div><span class="cc-eyebrow">03 / CRITERIOS Y CONSULTAS TRAZABLES</span><h2 id="researchObservatoryTitle">Fuentes, términos y búsquedas reales</h2>
       <p>Dominios configurados, consultas exactas del último ciclo, resultados por fuente y reglas para aceptar una evidencia.</p></div>
       <span class="rto-date">Último informe: ${esc(String(report.snapshot_generated_at||'sin fecha').slice(0,16).replace('T',' '))} UTC</span></div>
-      ${metrics()}<nav class="rto-tabs" aria-label="Herramientas de investigación">${tabs.map(([id,label])=>
+      ${metrics()}${researchCharts()}<nav class="rto-tabs" aria-label="Herramientas de investigación">${tabs.map(([id,label])=>
         `<button type="button" data-rto-tab="${id}" aria-pressed="${tab===id}">${esc(label)}</button>`).join('')}</nav>
       <div class="rto-content" id="rtoContent">${({strategy,trace:queryLog,campaign:campaignSources,priorities:priorityList,radar,alerts})[tab]()}</div>
       <p class="rto-disclaimer">Los registros de búsqueda son actividad del motor; las fichas públicas solo incluyen afirmaciones verificadas para el campo concreto.</p>`;
   }
   host.addEventListener('click', event => {
     const button=event.target.closest('button');if(!button)return;
+    if(button.dataset.chartField){logFilter=button.dataset.chartField;tab='trace';render();host.querySelector('#rtoLogSearch')?.focus();return;}
     if(button.dataset.rtoTab){tab=button.dataset.rtoTab;render();return;}
     if(button.dataset.rtoView){document.querySelector(`#tabs [data-view="${button.dataset.rtoView}"]`)?.click();return;}
     if(button.hasAttribute('data-rto-log-export')){

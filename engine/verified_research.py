@@ -156,6 +156,26 @@ def apply_iberian_channel_sources(data: dict[str, Any]) -> dict[str, int]:
     return stats
 
 
+def apply_reviewed_section_facts(data):
+    registry = read_json("config/current/reviewed_section_facts.json", {})
+    by_name = {(section, canonical(row["name"])): row for section in
+               ("manufacturers", "trends", "architectures", "clients_private")
+               for row in data.get(section, [])}
+    for record in registry.get("records", []):
+        row = by_name.get((record["section"], canonical(record["name"])))
+        if row is None:
+            continue
+        for field, claims in record["fields"].items():
+            for value in claims:
+                source = {"source": record["source"], "url": record["url"],
+                          "title": f'{record["source"]} · {value}', "description": value,
+                          "retrieved_at": registry["reviewed_on"], "official": True,
+                          "provenance_origin": "PUBLIC_PRIMARY", "source_grade": "A",
+                          "source_type": "reviewed-primary-document", "classification": "public",
+                          "freshness_status": "current", "scope": "GLOBAL"}
+                _channel_attach(row, field, value, source, .9)
+
+
 def apply_verified_research(data: dict[str, Any]) -> dict[str, int]:
     registry = read_json("config/current/verified_research_20261113.json", {})
     stats = {"manufacturer_values_added": 0, "trend_values_added": 0,
