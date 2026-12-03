@@ -91,7 +91,7 @@
     return {value:items.map(item=>item.value),items,evidence:items.flatMap(item=>item.evidence)};
   }
   function clientPortfolioField(row){
-    const source=row.fields?.identified_vendors;
+    const source=hasValue(row.fields?.public_projects?.value)?row.fields?.project_vendors:row.fields?.identified_vendors;
     const aliases={'amazon web services (aws)':'aws','amazon web services':'aws','f5 networks':'f5','cradlepoint':'ericsson cradlepoint','sonarsource':'sonar'};
     const area=row.fields?.scope?.value;
     const active=new Map(activeManufacturers().filter(v=>area==='ES'?v.fields.westcon_spain?.value===true:area==='PT'?v.fields.westcon_portugal?.value===true:true).map(v=>[norm(v.name),v.name]));
