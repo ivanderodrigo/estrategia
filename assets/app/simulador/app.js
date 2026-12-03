@@ -1,5 +1,6 @@
-import {consoleButton,openLab,buildScenes} from './console.js?v=20261203d';
+import {consoleButton,openLab,buildScenes} from './console.js?v=20261203e';
 import {threatKind,artLabel,emblem,art} from './cyber-art.js';
+import {createExplorer,uiIcon} from './explorer.js';
 import {button,timeline,offsets as phaseOffsets,at,tc,glyph} from './hud.js';
 import {createSession} from './sessions.js';
 import {createCamera} from './camera.js';
@@ -146,7 +147,7 @@ async function start(){
  }
  function renderPicker(){
   const picker=$('routePicker'),focused=document.activeElement?.dataset.pickerId;
-  picker.replaceChildren();
+  const key=JSON.stringify([flow.value,region.value,[...assigned.get(flow.value)||[]]]);if(picker.dataset.key===key)return;picker.dataset.key=key;picker.replaceChildren();
   if(!flow.value){
    picker.append(element('p','Selecciona un caso arriba para ver qué fabricantes intervienen.'));
    return;
@@ -159,7 +160,7 @@ async function start(){
    btn.dataset.pickerId=offer.id;
    const mark=element('span','','mark'),img=element('img');img.src=offer.brand.logo;img.alt='';mark.append(img);
    const detail=element('span','','pick-detail');
-   detail.append(element('strong',offer.brand.name),element('small',anchorLabels(route)));
+   detail.append(element('strong',offer.brand.name),element('small',route.product),element('small',anchorLabels(route)));
    btn.append(mark,detail,element('span',added?'✓ Añadido':'+ Añadir','pick-action'));
    btn.setAttribute('aria-pressed',String(added));
    btn.setAttribute('aria-label',(added?'Retirar':'Añadir')+' logo de '+offer.brand.name+' en '+anchorLabels(route));
@@ -184,21 +185,29 @@ async function start(){
  for(const s of [...scenarios].sort((a,b)=>a.name.localeCompare(b.name,'es')))flow.add(new Option(s.name,s.id));
  $('findCase').onclick=()=>openCaseFinder();
  $('quickHelp').onclick=()=>{const d=document.createElement('dialog');d.className='quick-dialog';d.innerHTML='<header><strong>Empieza en tres pasos</strong><button type="button">Cerrar</button></header><main><p><b>1. Elige un caso.</b> Usa Buscar o el selector de casos de uso.</p><p><b>2. Añade soluciones.</b> Selecciona fabricantes compatibles o arrastra sus logos al tapiz.</p><p><b>3. Simula.</b> Pulsa Play para el recorrido normal. Elige Attack o Failure y un producto para abrir su laboratorio.</p><p>Selecciona cualquier fase para saltar a ella. Usa la mano y el zoom para explorar. Cada pestaña tiene su propio estado.</p></main>';d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();};
- function openCaseFinder(){const d=document.createElement('dialog');d.className='quick-dialog case-finder';d.innerHTML='<header><strong>Buscar caso de uso</strong><button type="button">Cerrar</button></header><div class="finder-input"><input type="search" placeholder="Ej. Zero Trust, Wi-Fi, DLP, ransomware…" aria-label="Buscar caso"></div><main><div class="finder-list"></div></main>';const input=d.querySelector('input'),list=d.querySelector('.finder-list');const normalize=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();function paint(){const q=normalize(input.value);const matches=scenarios.filter(s=>normalize([s.name,s.id,...s.phases.map(p=>p.name+' '+p.protocol+' '+p.detail)].join(' ')).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'es'));list.replaceChildren(...matches.map(s=>{const b=element('button','','finder-case');b.innerHTML='<span class="finder-icon">'+art('flow')+'</span><span class="finder-copy"><strong></strong><small></small></span><span aria-hidden="true">›</span>';b.querySelector('strong').textContent=s.name;const candidates=[...offers.values()].filter(available).map(o=>binding(o.id,s.id)).filter(Boolean);b.querySelector('small').textContent=s.phases.length+' fases · '+candidates.length+' soluciones compatibles'+(candidates.some(r=>buildScenes(r).threat)?' · Attack disponible':'');b.onclick=()=>{flow.value=s.id;flow.onchange();d.close();bringScene();};return b;}));if(!matches.length)list.append(element('p','Sin resultados. Prueba otro término.'));}input.oninput=paint;d.querySelector('header button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();paint();input.focus();}
+ function openCaseFinder(){const d=document.createElement('dialog');d.className='quick-dialog case-finder';d.innerHTML='<header><strong>Buscar caso de uso</strong><button type="button">Cerrar</button></header><div class="finder-input"><input type="search" placeholder="Ej. Zero Trust, Wi-Fi, DLP, ransomware…" aria-label="Buscar caso"></div><main><div class="finder-list"></div></main>';const input=d.querySelector('input'),list=d.querySelector('.finder-list');const normalize=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();function paint(){const q=normalize(input.value);const matches=scenarios.filter(s=>normalize([s.name,s.id,...s.phases.map(p=>p.name+' '+p.protocol+' '+p.detail)].join(' ')).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'es'));list.replaceChildren(...matches.map(s=>{const b=element('button','','finder-case');b.innerHTML='<span class="finder-icon">'+art('flow')+'</span><span class="finder-copy"><strong></strong><small></small></span><span aria-hidden="true">›</span>';b.querySelector('strong').textContent=s.name;const candidates=[...offers.values()].filter(available).map(o=>binding(o.id,s.id)).filter(Boolean);b.querySelector('small').textContent=s.phases.length+' fases · '+candidates.length+' soluciones compatibles'+(candidates.some(r=>buildScenes(r).threat)?' · Attack disponible':'');b.onclick=()=>{flow.value=s.id;flow.onchange();d.close();showExplorer('solutions',false);bringScene();};return b;}));if(!matches.length)list.append(element('p','Sin resultados. Prueba otro término.'));}input.oninput=paint;d.querySelector('header button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();paint();input.focus();}
  for(const z of zones)zone.add(new Option(z.name,z.id));
  const panel=map.closest('.panel'),catalogPanel=$('sideCatalog'),head=panel.querySelector('.scene-head');
+ const explorer=createExplorer({scenarios,offers,available,binding,buildScenes,flow,chooseCase:sid=>{flow.value=sid;flow.onchange();showExplorer('solutions',false);bringScene();}});
+ function showExplorer(tab,open=true){explorer.show(tab);if(open&&(innerWidth<=950||panel.classList.contains('expanded-scene')))toggleCatalog(true);}
+ function setInspector(open){$('inspectorDock').hidden=!open;$('toggleInspector').setAttribute('aria-pressed',String(open));panel.classList.toggle('has-inspector',open);}
+ $('toggleInspector').onclick=()=>setInspector($('inspectorDock').hidden);$('closeInspector').onclick=()=>{setInspector(false);$('toggleInspector').focus();};
+ $('startExplore').onclick=()=>{showExplorer('cases');$('caseQuery').focus({preventScroll:true});};
+ $('addSolutions').onclick=()=>{showExplorer(flow.value?'solutions':'cases');if(!flow.value)$('caseQuery').focus({preventScroll:true});};
+ for(const [id,key,label] of [['findCase','search','Buscar caso'],['openCatalog','layers','Explorar'],['toggleInspector','info','Detalles'],['expandScene','expand','Presentar'],['addSolutions','plus','Añadir soluciones'],['emptyScene','trash','Limpiar'],['startExplore','arrow','Explorar casos de uso']]){const b=$(id);b.innerHTML=uiIcon(key)+'<span></span>';b.querySelector('span').textContent=label;}
+ $('quickHelp').title='Ayuda rápida';
  function toggleCatalog(open){
   catalogPanel.classList.toggle('catalog-open',open);
   $('openCatalog').setAttribute('aria-expanded',String(open));
  }
- $('openCatalog').onclick=()=>{toggleCatalog(!catalogPanel.classList.contains('catalog-open'));if(catalogPanel.classList.contains('catalog-open'))$('query').focus({preventScroll:true});};
+ $('openCatalog').onclick=()=>{toggleCatalog(!catalogPanel.classList.contains('catalog-open'));if(catalogPanel.classList.contains('catalog-open'))explorer.focus();};
  $('closeCatalog').onclick=()=>{toggleCatalog(false);$('openCatalog').focus();};
  function expand(on){
   panel.classList.toggle('expanded-scene',on);document.body.classList.toggle('scene-mode',on);
-  $('expandScene').setAttribute('aria-pressed',String(on));$('expandScene').textContent=on?'Reducir':'Ampliar';
+  $('expandScene').setAttribute('aria-pressed',String(on));$('expandScene').innerHTML=uiIcon(on?'collapse':'expand')+'<span>'+(on?'Salir':'Presentar')+'</span>';if(on)setInspector(false);toggleCatalog(false);
  }
  $('expandScene').onclick=()=>expand(!panel.classList.contains('expanded-scene'));
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(catalogPanel.classList.contains('catalog-open'))toggleCatalog(false);else expand(false);}});
+ document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'){if(catalogPanel.classList.contains('catalog-open'))toggleCatalog(false);else if(!$('inspectorDock').hidden)setInspector(false);else expand(false);}if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();showExplorer('cases');$('caseQuery').focus();}});
  const camera=createCamera(map,{hand:$('hand'),closer:$('closer'),farther:$('farther'),percentage:$('percentage')});
  function zoom(force=false){
   const z=zones.find(z=>z.id===zone.value);
@@ -230,7 +239,7 @@ async function start(){
   const scenario=scenarios.find(s=>s.id===flow.value);
   stage.replaceChildren();
   scenario?.phases.forEach((p,i)=>stage.add(new Option((i+1)+' · '+p.name,String(i))));
-  stage.value=String(phaseIndex);persist();catalog();render();if(e?.isTrusted)bringScene();
+  stage.value=String(phaseIndex);persist();catalog();render();if(e?.isTrusted){showExplorer(flow.value?'solutions':'cases',false);bringScene();}
  };
  function offsets(){return phaseOffsets(scenarios.find(s=>s.id===flow.value)?.phases||[]);}
  function cancelClock(){if(phaseTimer!==null){cancelAnimationFrame(phaseTimer);phaseTimer=null;}}
@@ -260,7 +269,7 @@ async function start(){
  function modeCaption(){return simMode==='flow'?'LIVE TOPOLOGY / '+p.protocol:(simMode==='threat'?'THREAT LAB / ':'FAILURE LAB / ')+(r?.product||'CONTROL');}}
  const snapshot=()=>({region:region.value,routeOffers:Object.fromEntries([...assigned].map(([sid,ids])=>[sid,[...ids]])),route:flow.value,phaseIndex,composition:[...sceneCases].map(([sid,c])=>({sid,index:sid===flow.value?phaseIndex:c.index})),layers:[...layers],placements:Object.fromEntries([...placements].map(([id,set])=>[id,[...set]])),running});
  const persist=()=>{const state=snapshot();try{sessionStorage.setItem(storeKey,JSON.stringify(state));}catch{}session.publish(state);};
- const showContext=()=>{if(ctx.getBoundingClientRect().bottom>innerHeight||ctx.getBoundingClientRect().top<0)ctx.scrollIntoView({block:'nearest'});};
+ const showContext=()=>{setInspector(true);if(innerWidth<=1150)$('inspectorDock').scrollIntoView({block:'nearest'});};
  function select(id,scroll=true,anchor=null){
   if(!offers.has(id)||!available(offers.get(id)))return;
   if(!anchor)anchor=placements.get(id)?.values().next().value??offers.get(id).nodes.find(n=>!zone.value||nodes.find(x=>x.id===n).zone===zone.value)??offers.get(id).nodes[0];
@@ -446,6 +455,7 @@ async function start(){
   traffic.setAttribute('aria-pressed',String(running));
   running&&!reducedMotion?map.unpauseAnimations():map.pauseAnimations();
   const active=flow.value?new Set(routeEntries().map(e=>e.offer.id)):layers;
+  explorer.refresh();$('welcome').hidden=!!scenario||sceneCases.size>0||layers.size>0;$('selectionSummary').textContent=sceneCases.size?sceneCases.size+' '+(sceneCases.size===1?'caso':'casos')+' · '+pinned().length+' soluciones añadidas':layers.size?layers.size+' soluciones añadidas':'Selecciona un caso para empezar';
   const count=map.querySelectorAll('.vendor-badge').length;
   $('activeCount').textContent=count+(count===1?' logo en el tapiz':' logos en el tapiz');
   const list=$('activeList');list.replaceChildren();
@@ -482,7 +492,7 @@ async function start(){
     }
     line.append(remove);ctx.append(line);
    }
-   if(!routeEntries().length)ctx.append(element('p','Elige un fabricante en «Añade logos al recorrido» para ver aquí su función y su documentación.'));
+   if(!routeEntries().length)ctx.append(element('p','Pulsa «Añadir soluciones» para ver aquí la intervención y documentación de cada fabricante.'));
    const choices=element('div','','nodeoffers');
    for(const o of offers.values()){
     const c=binding(o.id,flow.value);
@@ -513,7 +523,7 @@ async function start(){
    actions.append(remove,source);ctx.append(actions);
   }else if(node){
    ctx.append(element('div','INSPECTOR DE NODO','eyebrow'),element('h3',nodes.find(n=>n.id===node).label),element('p','Soluciones aplicables a este punto del escenario.'));
-   const box=element('div','','nodeoffers');for(const o of offers.values()){if(!available(o)||!o.nodes.includes(node))continue;const b=element('button',o.family.name+' · '+o.brand.name);b.onclick=()=>{expanded=o.id;catalog();render();$('catalog').scrollIntoView({block:'nearest'});};box.append(b);}ctx.append(box);
+   const box=element('div','','nodeoffers');for(const o of offers.values()){if(!available(o)||!o.nodes.includes(node))continue;const b=element('button',o.family.name+' · '+o.brand.name);b.onclick=()=>{expanded=o.id;catalog();render();showExplorer('portfolio');$('catalog').scrollIntoView({block:'nearest'});};box.append(b);}ctx.append(box);
   }else ctx.append(element('div','INSPECTOR','eyebrow'),element('h3','Activa una solución'),element('p','Abre un fabricante y elige su caso de uso. Puedes pulsar el caso o arrastrarlo al tapiz para situar sus logos en el recorrido.'));
  }
  function clearPins(all){
