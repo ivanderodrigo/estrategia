@@ -1,63 +1,65 @@
 {
-  "generated_at": "2026-12-02T16:48:24.631923+00:00",
-  "snapshot_generated_at": "2026-12-02T16:33:06.296283+00:00",
-  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46928078233",
+  "generated_at": "2026-12-03T03:34:19.750524+00:00",
+  "snapshot_generated_at": "2026-12-03T03:24:51.047740+00:00",
+  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/47028096252",
   "status": "REVIEW_QUEUE_NOT_FACT_ACCREDITATION",
   "scope": "Independent claim/source binding audit and live source review",
   "live_unique_urls": null,
   "source_content_semantically_verified": false,
-  "total_live_review_candidates": 22204,
+  "total_live_review_candidates": 22468,
   "live_sample_reviewed": 200,
-  "live_sample_hosts": 179,
+  "live_sample_hosts": 178,
   "live_sampling_policy": "rotating-section-host-round-robin-v1",
-  "live_content_accessible": 181,
+  "live_content_accessible": 186,
   "live_collection_health": "PARTIAL_CONTENT",
   "live_review_statuses": {
-    "page_mentions_value_only": 51,
-    "document_format_requires_review": 3,
-    "page_does_not_mention_value": 56,
-    "http_403": 4,
-    "page_mentions_entity_and_value_needs_semantic_review": 74,
+    "page_does_not_mention_value": 65,
+    "http_403": 2,
+    "page_mentions_entity_and_value_needs_semantic_review": 76,
     "redirect_requires_review": 3,
-    "fetch_error_ReadTimeout": 6,
+    "http_200_insufficient_content": 1,
+    "fetch_error_ReadTimeout": 1,
+    "http_202_insufficient_content": 1,
     "http_404": 2,
-    "http_406": 1
+    "page_mentions_value_only": 45,
+    "http_406": 1,
+    "document_format_requires_review": 3
   },
   "live_claim_review": {
     "by_section": {
       "clients_public": {
-        "reviewed": 14,
-        "content_readable": 11,
-        "value_absent": 10,
-        "value_only": 1,
+        "reviewed": 13,
+        "content_readable": 12,
+        "value_absent": 12,
+        "value_only": 0,
         "joint_mention_unverified": 0,
-        "unreadable_or_blocked": 3,
+        "unreadable_or_blocked": 1,
         "broken_url_references": 0
       },
       "distributors": {
         "reviewed": 74,
-        "content_readable": 66,
-        "value_absent": 27,
+        "content_readable": 67,
+        "value_absent": 25,
         "value_only": 5,
-        "joint_mention_unverified": 34,
-        "unreadable_or_blocked": 8,
+        "joint_mention_unverified": 37,
+        "unreadable_or_blocked": 7,
         "broken_url_references": 2
       },
       "integrators": {
         "reviewed": 91,
-        "content_readable": 86,
-        "value_absent": 15,
-        "value_only": 42,
-        "joint_mention_unverified": 29,
-        "unreadable_or_blocked": 5,
+        "content_readable": 88,
+        "value_absent": 24,
+        "value_only": 37,
+        "joint_mention_unverified": 27,
+        "unreadable_or_blocked": 3,
         "broken_url_references": 0
       },
       "manufacturers": {
-        "reviewed": 21,
-        "content_readable": 18,
+        "reviewed": 22,
+        "content_readable": 19,
         "value_absent": 4,
         "value_only": 3,
-        "joint_mention_unverified": 11,
+        "joint_mention_unverified": 12,
         "unreadable_or_blocked": 3,
         "broken_url_references": 0
       }
@@ -67,7 +69,7 @@
       {
         "section": "distributors",
         "entity": "Aicox Soluciones",
-        "field": "logistics",
+        "field": "training",
         "value": "Sí",
         "url": "https://www.citrix.com/downloads/workspace-app/workspace-app-for-windows-long-term-service-release/workspace-app-for-windows-LTSR-Latest.html",
         "review_status": "http_404"
@@ -75,73 +77,73 @@
       {
         "section": "distributors",
         "entity": "Wifidom",
-        "field": "differential_capabilities",
-        "value": "Servicios profesionales",
+        "field": "services",
+        "value": "Formación",
         "url": "https://www.wifidom.com/soluciones/ciberseguridad/secure-networking/",
         "review_status": "http_404"
+      },
+      {
+        "section": "clients_public",
+        "entity": "Ajuntament de Reus",
+        "field": "westcon_area",
+        "value": "Networking",
+        "url": "https://www.reus.cat/",
+        "review_status": "page_does_not_mention_value"
       },
       {
         "section": "clients_public",
         "entity": "Autoridade Nacional de Segurança Rodoviária",
         "field": "technology_signals",
         "value": "Networking",
-        "url": "https://www.rjmultinacionalhome.com/blog/noticias-2",
+        "url": "https://www.rjmultinacionalhome.com/blog/noticias-2/politicas-de-privacidad-1",
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "clients_public",
-        "entity": "Alcaldía del Ayuntamiento de Santa Lucía de Tirajana",
-        "field": "technology_signals",
-        "value": "AI / Data",
-        "url": "https://www.santander.com/es/nuestro-compromiso/educacion-empleabilidad-y-emprendimiento/emprendimiento",
+        "section": "distributors",
+        "entity": "TD SYNNEX",
+        "field": "training",
+        "value": "Sí",
+        "url": "https://academy.tdsynnex.com/",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "distributors",
         "entity": "Wifidom",
-        "field": "marketplace",
+        "field": "training",
         "value": "Sí",
         "url": "https://aws.amazon.com/es/what-is/cybersecurity/",
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "distributors",
-        "entity": "Dualinfor Hito Innovation",
-        "field": "training",
+        "section": "integrators",
+        "entity": "SIRT",
+        "field": "managed_services",
         "value": "Sí",
-        "url": "https://dualinfor.pt/",
+        "url": "https://aws.amazon.com/es/blogs/apn/",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "integrators",
-        "entity": "SEIDOR",
-        "field": "technology_domains",
-        "value": "Cybersecurity",
-        "url": "https://es.linkedin.com/company/seidor",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "integrators",
-        "entity": "Orange Cyberdefense",
+        "entity": "acens / Telefónica Tech",
         "field": "capabilities",
-        "value": "Identity & Access",
-        "url": "https://jobs.orangecyberdefense.com/",
+        "value": "Data Center",
+        "url": "https://certesnetworks.com/partners/",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "manufacturers",
         "entity": "Cloudflare",
-        "field": "subcategories",
-        "value": "SASE / Zero Trust",
+        "field": "use_cases",
+        "value": "Acceso seguro a aplicaciones privadas",
         "url": "https://developers.cloudflare.com/reference-architecture/architectures/sase/",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "manufacturers",
-        "entity": "Claroty",
-        "field": "capabilities",
-        "value": "Networking",
-        "url": "https://es.claroty.com/",
+        "entity": "Sonar",
+        "field": "subcategories",
+        "value": "SAST y análisis de código",
+        "url": "https://docs.sonarsource.com/sonarqube-server/advanced-security/introduction",
         "review_status": "page_does_not_mention_value"
       }
     ],
@@ -152,9 +154,9 @@
     "manufacturers": {
       "claims": 826,
       "references_bound_text_unconfirmed": 358,
-      "bound_text_unconfirmed": 288,
-      "references_metadata_text_support": 538,
-      "metadata_text_support": 538
+      "bound_text_unconfirmed": 285,
+      "references_metadata_text_support": 541,
+      "metadata_text_support": 541
     },
     "distributors": {
       "claims": 1500,
@@ -165,10 +167,10 @@
     },
     "integrators": {
       "claims": 1911,
-      "references_metadata_text_support": 1282,
-      "metadata_text_support": 1282,
+      "references_metadata_text_support": 1284,
+      "metadata_text_support": 1284,
       "references_bound_text_unconfirmed": 779,
-      "bound_text_unconfirmed": 629
+      "bound_text_unconfirmed": 627
     },
     "clients_public": {
       "claims": 8463,
@@ -227,12 +229,12 @@
       "runs_in_api_sample": 4
     },
     "Historical Source Diligence": {
-      "last_scheduled_at": "2026-12-01T21:53:57Z",
+      "last_scheduled_at": "2026-12-03T03:01:10Z",
       "last_status": "completed",
       "last_conclusion": "success",
-      "last_run_id": 46753924142,
+      "last_run_id": 47024356037,
       "recent_failures_in_sample": 0,
-      "runs_in_api_sample": 15
+      "runs_in_api_sample": 16
     },
     "Westcon Source Verification": {
       "last_scheduled_at": "2026-12-02T16:04:23Z",
