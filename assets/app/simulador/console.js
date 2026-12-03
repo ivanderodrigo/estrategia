@@ -214,10 +214,9 @@ export function openLab(route,labels,trigger,mode){
  if(scenes.threat&&(!mode||mode==='threat'))menu.add(new Option('Attack Simulation','threat'));
  if(scenes.config&&(!mode||mode==='config'))menu.add(new Option('Failure Simulation','config'));
  if(mode&&scenes[mode]){menu.value=mode;menu.closest('label').hidden=true;}
- const phases=['1 · Acción','2 · Señal / impacto','3 · Respuesta','4 · Verificación'];
- phases.forEach(label=>{const el=document.createElement('span');el.textContent=label;find('.movie-timeline').append(el);});
+ const phases=['Acción','Señal / impacto','Respuesta','Verificación'];phases.forEach((label,i)=>{const el=document.createElement('button');el.type='button';el.className='movie-phase';el.textContent=String(i+1).padStart(2,'0')+' · '+label;el.onclick=()=>{slider.value=String(i*8);slider.oninput();};find('.movie-timeline').append(el);});
  const duration=32,play=find('.play'),pause=find('.pause'),stop=find('.stop'),stateLabel=find('.movie-state'),output=find('output');
- let elapsed=0,state='stopped',last=0,frame=null,previous='';
+ let elapsed=0,state='stopped',last=0,frame=null,previous='',lastEvent='';
  function controls(){
   const available=menu.options.length>0;
   play.disabled=!available||state==='playing';pause.disabled=state!=='playing';
@@ -231,8 +230,8 @@ export function openLab(route,labels,trigger,mode){
   if(!scene){log.textContent='No hay un guion verificado para este recorrido.';return;}
   find('.movie-target').textContent='Objeto de prueba · '+scene.target;dialog.classList.toggle('attack-lab',menu.value==='threat');find('.actor-channel').textContent=menu.value==='threat'?'THREAT ACTOR / TERMINAL':'OPERATIONS / TERMINAL';find('.protect-target').textContent=scene.target;find('.protect-kind').textContent=responseType(route,menu.value==='threat');
   const idle=state==='stopped'&&elapsed===0,i=Math.min(3,Math.floor(elapsed/8));
-  Array.from(find('.movie-timeline').children).forEach((el,j)=>{el.classList.toggle('current',!idle&&i===j);el.classList.toggle('complete',!idle&&j<i);});
-  find('.protect-count').textContent=idle?'0/4':(i+1)+'/4';
+  Array.from(find('.movie-timeline').children).forEach((el,j)=>{el.classList.toggle('current',!idle&&i===j);el.classList.toggle('complete',!idle&&(j<i||state==='ended'));});
+  find('.protect-count').textContent=idle?'0/4':(i+1)+'/4';const sig=[menu.value,i,state].join('/');if(sig!==lastEvent){lastEvent=sig;document.dispatchEvent(new CustomEvent('atlas:lab-phase',{detail:{caseId:route.scenario.id,routeId:route.offerId,mode:menu.value,phase:idle?-1:i,state,event:idle?'Laboratorio preparado':scene.frames[i].event}}));}find('.movie-timeline').style.setProperty('--progress',elapsed/duration*100+'%');
   if(idle){
    previous='';find('.operator').textContent='Escena preparada';log.textContent='Pulsa Play para ver la acción inicial y la intervención del producto.';
    find('.actor-note').textContent='';find('.status').textContent='En espera';find('.movie-status').textContent='0 / 4';
@@ -262,6 +261,6 @@ export function openLab(route,labels,trigger,mode){
  menu.onchange=reset;play.onclick=start;pause.onclick=halt;stop.onclick=reset;
  slider.oninput=()=>{elapsed=Math.max(0,Math.min(duration,Number(slider.value)));last=performance.now();if(elapsed>=duration){cancel();state='ended';}else if(state!=='playing')state=elapsed===0?'stopped':'paused';paint();};
  find('header button').onclick=()=>dialog.close();
- dialog.onclose=()=>{cancel();state='stopped';dialog.remove();if(trigger?.isConnected)trigger.focus({preventScroll:true});};
+ dialog.onclose=()=>{cancel();state='stopped';dialog.remove();document.dispatchEvent(new Event('atlas:lab-close'));if(trigger?.isConnected)trigger.focus({preventScroll:true});};
  document.body.append(dialog);dialog.showModal();reset();if(!play.disabled)play.focus({preventScroll:true});
 }

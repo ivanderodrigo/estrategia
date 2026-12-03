@@ -40,7 +40,7 @@ export const zones = [
  {id:'voice-zone',name:'Voz y atención al cliente',tone:'cyan',items:[
  ['pstn','Red telefónica','globe'],['sbc','SBC de borde','router'],['pbx','Centralita IP','rack'],
  ['ivr','IVR','app'],['queue','Cola de atención','app'],['agent','Puesto de agente','phone']]}
-].map((z,i)=>({...z,x:12+(i%3)*384,y:10+Math.floor(i/3)*326}));
+].map(z=>{const layout={'campus':[0,0],'edge':[1,0],'dc-zone':[2,0],'cloud-zone':[3,0],'branch-zone':[0,1],'remote':[1,1],'trust':[2,1],'continuity':[3,1],'voice-zone':[0,2],'security-services':[1,2],'ops':[2,2],'resilience':[3,2],'delivery':[2,3]};const [col,row]=layout[z.id];return {...z,x:12+col*384,y:10+row*326};});
 export const nodes=zones.flatMap(z=>z.items.map(([id,label,type],i)=>({
  id,label,type,tone:z.tone,zone:z.id,x:z.x+62+i%3*122,y:z.y+95+Math.floor(i/3)*125
 })));
@@ -56,4 +56,4 @@ for(const s of scenarios)for(const {path} of s.phases)path.slice(1).forEach((b,i
 for(const pair of infrastructure)add(...pair.split(' '));
 export const edges=[...links.values()];
 
-export const mapView='0 0 1166 '+(Math.ceil(zones.length/3)*326+6);
+export const mapView='0 0 1550 1310';

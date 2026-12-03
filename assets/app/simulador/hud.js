@@ -1,0 +1,12 @@
+const paths={flow:'M2 12h4l3-7 5 14 3-7h5',threat:'M12 2v5m0 10v5M2 12h5m10 0h5M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z',config:'M12 3 2 20h20L12 3Zm0 6v5m0 3v1',play:'M8 4 20 12 8 20Z',pause:'M8 5v14m8-14v14',stop:'M6 6h12v12H6Z',prev:'M6 5v14m13-14L9 12l10 7Z',next:'M18 5v14M5 5l10 7-10 7Z',identity:'M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z M9 12l2 2 4-5',data:'M5 5h14v14H5Z M8 9h8m-8 4h8m-8 4h4',management:'M4 7h16M4 12h16M4 17h16M9 4v6m6-1v6m-5-1v6',telemetry:'M3 19V5m0 14h18M6 15l4-5 4 2 5-7',check:'m5 12 4 4L19 6',shield:'M12 2 4 5v7c0 5 4 8 8 10 4-2 8-5 8-10V5Z M8 12l3 3 5-6'};
+export function glyph(n){return paths[n]||paths.flow;}
+export function icon(n){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph(n)+'"/></svg>';}
+export function button(b,n,label){b.innerHTML=icon(n)+(label?'<span></span>':'');if(label)b.querySelector('span').textContent=label;b.setAttribute('aria-label',label||b.getAttribute('aria-label')||n);}
+export function offsets(phases){const a=[0];for(const p of phases)a.push(a.at(-1)+Math.max(5,p.path.length*.8+1));return a;}
+export function at(a,t){let i=0;while(i<a.length-2&&t>=a[i+1])i++;return i;}
+export function tc(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
+export function timeline(el,phases,index,select,done=false){
+ const key=JSON.stringify(phases.map(p=>[p.name,p.protocol,p.plane]));
+ if(el.dataset.key!==key){el.dataset.key=key;el.replaceChildren(...phases.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='phase-card';const g=/identidad/i.test(p.plane)?'identity':/gestión/i.test(p.plane)?'management':/telemetr/i.test(p.plane)?'telemetry':'data';b.innerHTML='<span class="phase-num"></span><span class="phase-symbol">'+icon(g)+'</span><span class="phase-copy"><strong></strong><small></small></span><span class="phase-tick">'+icon('check')+'</span>';b.querySelector('.phase-num').textContent=String(i+1).padStart(2,'0');b.querySelector('strong').textContent=p.name;b.querySelector('small').textContent=p.protocol||p.plane||'';b.title=p.detail||p.name;b.onclick=()=>select(i);return b;}));}
+ [...el.children].forEach((b,i)=>{b.classList.toggle('is-active',i===index&&!done);b.classList.toggle('is-done',i<index||done);b.setAttribute('aria-current',i===index?'step':'false');});
+}
