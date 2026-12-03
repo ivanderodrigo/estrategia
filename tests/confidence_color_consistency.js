@@ -32,6 +32,6 @@ assert(js.includes("score>=.8?'high':score>=.6?'medium':'low'"),
   'Field and entity badge thresholds must be consistent');
 assert(!js.includes("score>=.65?'high':'medium'"),
   'Legacy 65 percent green threshold must not reappear');
-assert(js.includes("const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified'"),
+assert(js.includes("const identityTone=atomicCurrentProof(identityEvidence)?(score>=.8?'high':'medium'):'neutral'"),
   'Entity identity may be green only when it has valid evidence');
 console.log('CONFIDENCE_COLOR_CONSISTENCY PASS');

@@ -59,10 +59,12 @@
     const area=keys.includes(lessonArea)?lessonArea:keys[0],y=yields[area];
     const query=(report.executed_query_log||[]).find(q=>q.section===area&&q.query);
     const total=y.urls_attempted||0, relevant=y.pages_relevant||0, unavailable=y.pages_unavailable||0;
+    const counts=[[relevant,'Pertinentes','#087582'],[unavailable,'Inaccesibles','#9f4f22'],[Math.max(0,total-relevant-unavailable),'Otros intentos','#8799a6']];
+    const distribution=total?`<figure class="method-yield"><figcaption>Qué ocurrió con los accesos en ${esc(sectionNames[area]||area)}</figcaption><div class="method-track" aria-hidden="true">${counts.map(([n,,color])=>`<i style="width:${100*n/total}%;background:${color}"></i>`).join('')}</div><ul>${counts.map(([n,label,color])=>`<li><i style="background:${color}"></i>${label}: ${fmt(n)} (${fmt(Math.round(n*100/total))} %)</li>`).join('')}</ul></figure>`:'';
     const steps=[[total,'Intentos de acceso'],[relevant,'Páginas pertinentes'],[y.accepted_evidences||0,'Evidencias aceptadas']];
     return `<section class="rto-lesson"><h3>Cómo pasa una búsqueda a la ficha</h3><label>Explorar los resultados de <select id="rtoLessonArea">${keys.map(k=>`<option value="${esc(k)}" ${k===area?'selected':''}>${esc(sectionNames[k]||k)}</option>`).join('')}</select></label>
     ${query?`<p>Consulta registrada para <strong>${esc(query.entity)}</strong></p><code>${esc(query.query)}</code>`:''}
-    <ol class="rto-steps">${steps.map(([n,t])=>`<li><strong>${fmt(n)}</strong><span>${t}</span></li>`).join('')}</ol>
+    ${distribution}<ol class="rto-steps">${steps.map(([n,t])=>`<li><strong>${fmt(n)}</strong><span>${t}</span></li>`).join('')}</ol>
     <p>${fmt(unavailable)} intentos encontraron una fuente inaccesible. Una página pertinente puede aportar varias evidencias si documenta varios datos concretos.</p>
     <details><summary>Ejemplo de decisión sobre un mayorista</summary><p>La ficha portuguesa de V-Valley identifica a Cloudflare entre sus marcas de distribución directa. El observatorio cruza esa marca con el portfolio en Portugal y muestra la coincidencia en Mayoristas. La URL queda asociada al par V-Valley–Cloudflare y al país.</p><a href="https://www.itchannel.pt/directorio/distribuidores/v-valley-advanced-solutions-portugal" target="_blank" rel="noopener noreferrer">Abrir el catálogo que acredita esta relación</a></details>
     <small>${report.section_yield_is_sample_only?'Cifras de la muestra de actividad conservada.':'Cifras del ciclo publicado.'}</small></section>`;
@@ -85,6 +87,7 @@
     return '<div class="rto-figures">'+[
       figure('Cobertura por área','Longitud de barra por entidades procesadas. Las cifras indican procesadas / planificadas.',Object.entries(areas).map(([k,total])=>({label:areaName(k),count:processed[k]||0,total}))),
       figure('Evidencias aceptadas por área',report.section_yield_is_sample_only?'Muestra de intentos conservados.':'Evidencias aceptadas en el ciclo.',Object.entries(report.section_source_yield||{}).map(([k,y])=>({label:areaName(k),count:y.accepted_evidences||0}))),
+      figure('Consultas sin resultados por buscador','La barra cuenta búsquedas vacías. La cifra a la derecha indica búsquedas vacías / intentos del proveedor. Una respuesta vacía no genera una página candidata.',Object.entries(report.search_provider_health||{}).map(([label,p])=>({label,count:p.empty_total||0,total:p.attempts||0}))),
       figure('Qué campos se buscaron','Ocho campos más frecuentes del registro disponible. Pulsa un campo para leer sus consultas. Una consulta puede cubrir varios campos.',[...fields].sort((a,b)=>b[1]-a[1]).slice(0,8).map(([field,count])=>({label:field,filter:field,count}))),
       figure('Dominios más consultados','Intentos de acceso por dominio en el desglose publicado.',[...(report.top_source_hosts||[])].sort((a,b)=>b.attempts-a.attempts).slice(0,8).map(y=>({label:y.host,count:y.attempts||0})))
     ].join('')+'</div>';

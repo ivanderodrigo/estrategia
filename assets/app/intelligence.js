@@ -57,10 +57,10 @@
   }
   const compactTables={
     manufacturers:[['domain','Categoría'],['capabilities','Capacidades'],['products_platforms','Productos o plataformas'],['channel_integrators','Integradores'],['channel_distributors','Mayoristas'],['annual_sales','Facturación']],
-    distributors:[['distributor_overlap','Fabricantes coincidentes con Westcon'],['linecard_remainder','Resto del catálogo documentado'],['annual_sales','Facturación'],['channel_capabilities','Capacidades']],
+    distributors:[['distributor_overlap','Fabricantes coincidentes con Westcon'],['linecard_remainder','Resto del catálogo documentado'],['channel_capabilities','Capacidades'],['annual_sales','Facturación']],
     integrators:[['westcon_overlap','Fabricantes del portfolio Westcon'],['linecard_remainder','Otros fabricantes'],['channel_capabilities','Capacidades'],['annual_sales','Facturación']],
-    clients_public:[['notice_id','Expediente'],['estimated_amount','Importe'],['milestone_date','Fecha'],['request_or_need','Necesidad'],['portfolio_mentioned','Fabricantes coincidentes con Westcon']],
-    clients_private:[['public_projects','Proyecto anunciado'],['project_amount','Importe del proyecto'],['project_date','Fecha del anuncio o hito'],['evidenced_needs','Necesidad'],['portfolio_mentioned','Fabricantes coincidentes con Westcon']]
+    clients_public:[['notice_id','Expediente'],['request_or_need','Necesidad'],['estimated_amount','Importe'],['milestone_date','Fecha'],['portfolio_mentioned','Fabricantes coincidentes con Westcon']],
+    clients_private:[['public_projects','Proyecto anunciado'],['evidenced_needs','Necesidad'],['project_amount','Importe del proyecto'],['project_date','Fecha del anuncio o hito'],['portfolio_mentioned','Fabricantes coincidentes con Westcon']]
   };
   function configureSectionSchemas(schemas){
     for(const [section,columns] of Object.entries(compactTables)){
@@ -68,12 +68,7 @@
       schemas[section]=columns.map(([id,label])=>({...originals.find(col=>col.id===id),id,label,
         virtual:false,hidden:false,essential:true,show_when_empty:true,default_visible:true}));
     }
-    for(const [section,fields] of Object.entries({
-      trends:[['reference_observation','Señal documentada'],['reference_detail','Dato o criterio de seguimiento']],
-      architectures:[['reference_context','Diseño de referencia'],['reference_principle','Componentes y criterio de diseño']]
-    })){
-      schemas[section]=[...fields.map(([id,label])=>({id,label})),...(schemas[section]||[]).filter(col=>!fields.some(([id])=>id===col.id))];
-    }
+
   }
   function combineSourcedFields(fields){
     const indexed=new Map();
@@ -995,12 +990,19 @@ const membershipEvidence=['westcon_spain','westcon_portugal'].flatMap(fieldId=>{
   return [...(field.evidence||[]),...(field.items||[]).filter(item=>item.value===true).flatMap(item=>item.evidence||[])]
     .filter(ev=>ev.field===fieldId&&ev.item_value===true&&atomicCurrentProof([ev])&&(!ev.researched_entity||norm(ev.researched_entity)===norm(row.name)));
 });
-const identityEvidence=view==='manufacturers'
-  ?membershipEvidence.sort((a,b)=>Number(Boolean(b.url))-Number(Boolean(a.url)))
-  :(view==='distributors'?distributorOverlap(row).evidence:
-      (baseIdentityEvidence.length?baseIdentityEvidence:(westconProof.length?westconProof:linkedEvidence)));
-const identity={value:row.name,evidence:identityEvidence.slice(0,6),confidence:.95,confidence_band:identityEvidence.length?'high':'low',qualifier:view==='manufacturers'&&membershipEvidence.length?'Pertenencia al portfolio Westcon acreditada. No acredita por sí sola el resto de capacidades ni relaciones.':westconProof.length?'Relación documentada con al menos un fabricante Westcon. La confianza no se extiende a relaciones no verificadas.':'',_historical:row._historical?.__identity__||[]};
-const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-id="${esc(row.id||'')}"><td class="name-cell name-col">${traceable(identity,`<div class="entity-name-line"><span class="tag confidence-tag ${identityTone} entity-pill"><span class="tag-label">${esc(row.name)}</span></span></div>`)}</td>${cols.map(col=>{const f=fieldFor(row,col);return `<td data-field="${esc(col.id)}" class="col-${esc(col.id)}" style="width:${currentColumnWidth(view,col.id)}px;min-width:${currentColumnWidth(view,col.id)}px">${f&&hasValue(f.value)?renderValue(f,null,'table',col.id):missingMarkup(col,row)}</td>`}).join('')}</tr>`}).join('')}</tbody></table>`:`<div class="empty-state">${esc(emptyText)}</div>`;
+const client=view==='clients_public'||view==='clients_private';
+const notice=row.fields?.notice_id?.value;
+const clientProof=client?Object.values(row.fields||{}).flatMap(f=>f.evidence||[]).filter(ev=>atomicCurrentProof([ev])&&
+  (view==='clients_public'?typeof notice==='string'&&ev.url==='https://ted.europa.eu/en/notice/-/detail/'+notice:
+    norm(ev.researched_entity)===norm(row.name))):[];
+const rawProof=view==='manufacturers'?membershipEvidence:view==='distributors'?distributorOverlap(row).evidence:
+  client?clientProof:(baseIdentityEvidence.length?baseIdentityEvidence:(westconProof.length?westconProof:linkedEvidence));
+const identityEvidence=[...new Map(rawProof.filter(ev=>atomicCurrentProof([ev])).map(ev=>[ev.url||ev.statement_id,ev])).values()].slice(0,6);
+const score=identityEvidence.some(ev=>ev.official||ev.source_grade==='A'||ev.statement_id)?.92:.73;
+const identityTone=atomicCurrentProof(identityEvidence)?(score>=.8?'high':'medium'):'neutral';
+const identity={value:row.name,evidence:identityEvidence,confidence:score,confidence_band:identityTone,_historical:row._historical?.__identity__||[]};
+const label=`<div class="entity-name-line"><span class="tag confidence-tag ${identityTone} entity-pill"><span class="tag-label">${esc(row.name)}</span></span></div>`;
+return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-id="${esc(row.id||'')}"><td class="name-cell name-col">${identityEvidence.length?traceable(identity,label):label}</td>${cols.map(col=>{const f=fieldFor(row,col);return `<td data-field="${esc(col.id)}" class="col-${esc(col.id)}" style="width:${currentColumnWidth(view,col.id)}px;min-width:${currentColumnWidth(view,col.id)}px">${f&&hasValue(f.value)?renderValue(f,null,'table',col.id):missingMarkup(col,row)}</td>`}).join('')}</tr>`}).join('')}</tbody></table>`:`<div class="empty-state">${esc(emptyText)}</div>`;
     return `<div class="table-shell">${compactTables[view]?'':columnChooser(schema,view,baseRows)+coverageOverview(schema,baseRows,view)}<div class="table-scroll">${body}</div></div>${analysisPanel(view,schema,baseRows,rows)}`;
   }
   function scopeMatch(row, scope){
@@ -1217,134 +1219,32 @@ const identityTone=atomicCurrentProof(identityEvidence)?'high':'unverified';retu
       _historical:direct.length?direct:contextual};
   }
 
-  const topicExercises=[
-  [
-    "AI Security",
-    "Revisar qué herramientas puede invocar un agente que tramita solicitudes internas.",
-    "Porcentaje de acciones sensibles con autorización y registro."
-  ],
-  [
-    "SASE",
-    "Comparar el acceso de una sede y un teletrabajador a la misma aplicación SaaS.",
-    "Latencia de acceso y porcentaje de sesiones sujetas a la política prevista."
-  ],
-  [
-    "Zero Trust",
-    "Probar el acceso al ERP desde un dispositivo gestionado y otro sin registrar.",
-    "Decisiones correctas de acceso por combinación de usuario, equipo y recurso."
-  ],
-  [
-    "SecOps",
-    "Seguir una alerta desde la primera señal hasta la contención por el equipo de operaciones.",
-    "Minutos desde detección hasta contención y porcentaje de alertas investigables."
-  ],
-  [
-    "Modern SOC",
-    "Seguir un incidente simulado desde la detección en el endpoint hasta el cierre en el SOC.",
-    "Tiempo hasta contención y disponibilidad de la cronología de evidencias."
-  ],
-  [
-    "Identity",
-    "Revocar una identidad de prueba y comprobar su acceso posterior a aplicaciones federadas.",
-    "Minutos hasta revocación efectiva y sesiones residuales por aplicación."
-  ],
-  [
-    "Data Security",
-    "Inventariar claves y certificados de una aplicación y ensayar la sustitución de un algoritmo.",
-    "Porcentaje de dependencias criptográficas inventariadas con responsable."
-  ],
-  [
-    "Cloud Native",
-    "Seguir una configuración expuesta desde la imagen desplegada hasta el responsable del servicio.",
-    "Tiempo de corrección y cargas evaluadas frente al inventario."
-  ],
-  [
-    "AI-Native",
-    "Relacionar una degradación de Wi-Fi con el cambio de configuración que la precedió.",
-    "Tiempo hasta identificar la causa frente a la investigación manual."
-  ],
-  [
-    "Network Platform",
-    "Reconstruir una incidencia de campus con telemetría y cambios de configuración.",
-    "Tiempo de diagnóstico y proporción de dispositivos con telemetría."
-  ],
-  [
-    "Secure LAN",
-    "Conectar un equipo invitado y verificar qué segmentos alcanza desde cable y Wi-Fi.",
-    "Porcentaje de pruebas de aislamiento superadas en ambos medios."
-  ],
-  [
-    "Secure Campus",
-    "Asignar una política a una identidad y comprobarla al moverse entre acceso cableado e inalámbrico.",
-    "Porcentaje de transiciones que mantienen la segmentación prevista."
-  ],
-  [
-    "NaaS",
-    "Dar de alta una sede piloto y seguir el pedido hasta la aceptación del servicio.",
-    "Plazo de provisión y porcentaje de pedidos aceptados al primer intento."
-  ],
-  [
-    "AI-ready",
-    "Comparar la red de almacenamiento y la de cómputo durante un trabajo distribuido.",
-    "Tiempo de ejecución del trabajo y utilización de los enlaces bajo carga."
-  ],
-  [
-    "Observability",
-    "Seguir una petición lenta desde la aplicación hasta el servicio que introduce la espera.",
-    "Porcentaje de peticiones con traza completa y tiempo de diagnóstico."
-  ],
-  [
-    "OT /",
-    "Inventariar activos de una celda con el responsable de planta y revisar su segmentación.",
-    "Cobertura del inventario y cruces de zona autorizados y registrados."
-  ],
-  [
-    "Lifecycle",
-    "Revisar con un partner las fechas de soporte y renovación de un parque instalado.",
-    "Equipos sin contrato vigente y renovaciones con responsable asignado."
-  ],
-  [
-    "Digital Sovereignty",
-    "Contrastar los requisitos de residencia, operación y control de claves en dos propuestas de nube.",
-    "Requisitos con prueba contractual o técnica sobre el total evaluado."
-  ],
-  [
-    "Agentic Automation",
-    "Ensayar un proceso con aprobación humana antes de que el agente modifique un registro.",
-    "Porcentaje de cambios con aprobación trazable y tasa de reversión."
-  ]
-];
-  function comparisonCard(row,cols,context){
+  function topicRows(row,cols,context){
     const architecture=context==='architecture';
-    const first=architecture?'reference_context':'reference_observation';
-    const second=architecture?'reference_principle':'reference_detail';
-    const exercise=topicExercises.find(([prefix])=>row.name.startsWith(prefix));
-    const links=new Map();
-    for(const key of [first,second]){
-      const f=row.fields?.[key];
-      for(const ev of [...(f?.evidence||[]),...(f?.items||[]).flatMap(it=>it.evidence||[])]){
-        if(atomicCurrentProof([ev])&&/^https:\/\//.test(ev.url))links.set(ev.url,ev.source||new URL(ev.url).hostname);
+    const extra=architecture?{context:['reference_context'],principles:['reference_principle'],layers:['reviewed_layers']}:
+      {observed:['reference_observation'],buyer_priorities:[],evolution:['reference_detail']};
+    const required=new Set(architecture?['context','analyst_basis','principles','layers','vendors']:
+      ['observed','trend_market_metrics','drivers','market_players','sources']);
+    const sections=[];
+    for(const col of cols){
+      const ids=[col.id,...(extra[col.id]||[])];
+      let html=ids.map(id=>{const f=row.fields?.[id];return hasValue(f?.value)?renderValue(f,null,context,id):'';}).join('');
+      if(!html&&(col.id==='analyst_basis'||col.id==='sources')){
+        const reference=row.fields?.[architecture?'reference_context':'reference_observation'];
+        const sources=new Map((reference?.evidence||[]).filter(ev=>atomicCurrentProof([ev])&&/^https:\/\//.test(ev.url)).map(ev=>[ev.url,ev.source]));
+        html=[...sources].map(([url,label])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label||new URL(url).hostname)}</a>`).join(' · ');
       }
+      if(!html&&!required.has(col.id))continue;
+      sections.push(`<section class="card-field card-evidence-group" data-topic-field="${esc(col.id)}"><label>${esc(col.label)}</label><div>${html||'<span class="no-proof">Sin dato documentado</span>'}</div></section>`);
     }
-    const block=(label,content)=>`<section class="card-evidence-group topic-comparison-row"><h4>${esc(label)}</h4>${content}</section>`;
-    const detail=cols.filter(c=>![first,second].includes(c.id)).map(c=>cardField(c,fieldFor(row,c),context)).filter(Boolean).join('');
-    const principle=renderValue(row.fields?.[second],null,context,second);
-    const evidence=renderValue(row.fields?.[first],null,context,first);
-    const more=detail?`<details open><summary>Datos y encajes documentados</summary>${detail}</details>`:'';
-    const sources=[...links].map(([url,name])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`).join(' · ');
-    return `<article class="intel-card ${architecture?'':'trend-card'}"><div class="card-title">${traceable(identityWithHistoricalContext(row,context),`<h3>${esc(row.name)}</h3>`)}</div>`+
-      block(architecture?'Diseño de referencia':'Señal documentada',evidence)+
-      block(architecture?'Componentes y criterios':'Indicadores y contexto',principle+more)+
-      block('Caso propuesto para preventa',esc(exercise?.[1]||'Seleccionar un caso de cliente y contrastarlo con el diseño documentado.'))+
-      block('Cómo medir la prueba',esc(exercise?.[2]||'Registrar los criterios de aceptación superados en la prueba.'))+
-      block('Fuentes de referencia',sources)+'</article>';
+    return `<article class="intel-card ${architecture?'':'trend-card'}"><div class="card-title">${traceable(identityWithHistoricalContext(row,context),`<h3>${esc(row.name)}</h3>`)}</div>${sections.join('')}</article>`;
   }
   function cardGrid(rows, schema, forceAll=false, context='card'){
     // Feed-only fields (notably Publications and novedades) belong to the
     // dedicated sourced news feed, not to per-topic factual cards.
     const chosen=forceAll?schema:activeColumns(schema,rows,'cards');
     const cols=chosen.filter(c=>!c.feed_only&&c.id!=='recent_signals');
-    if(context==='architecture'||context==='trend')return rows.map(row=>comparisonCard(row,cols,context)).join('');
+    if(context==='architecture'||context==='trend')return rows.map(row=>topicRows(row,cols,context)).join('');
     const cardClass=context==='trend'?'intel-card trend-card':'intel-card';
     return rows.map(row=>`<article class="${cardClass}"><div class="eyebrow">INTELIGENCIA TRAZABLE</div><div class="card-title">${traceable(identityWithHistoricalContext(row,context),`<h3>${esc(row.name)}</h3>`)}</div>${cols.map(c=>{const rendered=cardField(c,fieldFor(row,c),context);return rendered?`<div class="card-evidence-group">${rendered}</div>`:'';}).join('')}</article>`).join('');
   }

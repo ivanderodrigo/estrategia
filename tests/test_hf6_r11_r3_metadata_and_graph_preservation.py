@@ -159,7 +159,16 @@ class HF6R11R3MetadataAndGraphPreservation(unittest.TestCase):
                 continue
             found.add(key)
             if _relationship_is_hard_protected(rel):
-                still_hard.append(key)
+                # The Portuguese directory later documented this specific pair.
+                # Remove that proof and the old, unrelated sources must still fail.
+                remaining = [ev for ev in rel.get("evidence", [])
+                             if not (key == ("lidera networks", "distributes", "ivanti")
+                                     and ev.get("url") == "https://www.itchannel.pt/directorio/distribuidores/lidera-networks"
+                                     and ev.get("scope") == "PT" and ev.get("atomic") is True
+                                     and canonical(ev.get("researched_entity")) == key[0]
+                                     and canonical(ev.get("item_value")) == key[2])]
+                if _relationship_is_hard_protected(dict(rel, evidence=remaining)):
+                    still_hard.append(key)
         # HF6-R19: these are known legacy false edges. Their disappearance is a
         # successful cleanup outcome, not a regression. If any remain present, the
         # assertions above still require every one of them to be non-hard-protected.

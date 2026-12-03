@@ -37,6 +37,7 @@ on:
       - 'engine/buyer_master.py'
       - 'engine/research/planner.py'
       - 'engine/pipeline.py'
+      - 'tests/test_hf6_r11_r3_metadata_and_graph_preservation.py'
   schedule:
     - cron: "17 5 * * 1-5"
   workflow_dispatch:

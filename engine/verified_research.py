@@ -193,6 +193,8 @@ def apply_reviewed_section_facts(data):
                           "provenance_origin": "PUBLIC_PRIMARY", "source_grade": "A",
                           "source_type": "reviewed-primary-document", "classification": "public",
                           "freshness_status": "current", "scope": "GLOBAL"}
+                if field == "vendors" and record["section"] == "architectures" and "reviewed_layers" in record["fields"]:
+                    source["verification_method"] = "documented-product-capability-in-named-layer"
                 _channel_attach(row, field, value, source, .9)
 
 

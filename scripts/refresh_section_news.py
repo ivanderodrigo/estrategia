@@ -32,7 +32,7 @@ def norm(text):
 def publish():
     rules = {}
     for section in SECTIONS:
-        rows=json.loads((ROOT / f"data/public/sections/{section}.json").read_text())["rows"]
+        rows=json.loads((ROOT / f"data/public/sections/{section}.json").read_text(encoding='utf-8'))["rows"]
         display="clients" if section=="clients_private" else section
         rules[display]={r["name"]:[r["name"],*ALIASES.get(r["name"],[])] for r in rows
                         if section!="manufacturers" or any(r["fields"].get(k,{}).get("value") is True
@@ -40,7 +40,7 @@ def publish():
     rules.update(trends=TOPICS,architectures=TOPICS)
     compiled={s:[(label,re.compile(r"(?<!\w)(?:"+"|".join(re.escape(norm(v)) for v in variants)+r")(?!\w)"))
                  for label,variants in mapping.items()] for s,mapping in rules.items()}
-    archive={r["url"]:r for r in json.loads(OUT.read_text())} if OUT.exists() else {}
+    archive={r["url"]:r for r in json.loads(OUT.read_text(encoding='utf-8'))} if OUT.exists() else {}
     def fetch(args):
         host,page=args
         try:
@@ -71,7 +71,7 @@ def publish():
                     continue
                 archive[url]=dict(url=url,title=title,date=date+"Z",source=PUBLISHERS[host],tags=tags)
     news=sorted(archive.values(),key=lambda x:x["date"],reverse=True)[:1500]
-    OUT.write_text(json.dumps(news,ensure_ascii=False,indent=1)+"\n")
+    OUT.write_text(json.dumps(news,ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
     print({s:sum(s in x["tags"] for x in news) for s in rules})
 if __name__=="__main__":
     publish()
