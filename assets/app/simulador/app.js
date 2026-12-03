@@ -225,7 +225,8 @@ async function start(){
   scenario?.phases.forEach((p,i)=>stage.add(new Option((i+1)+' · '+p.name,String(i))));
   stage.value=String(phaseIndex);persist();catalog();render();if(e?.isTrusted)bringScene();
  };
- function setMode(mode){simMode=mode;autoAdvance=false;running=false;render();}
+ function setMode(mode){simMode=mode;autoAdvance=false;running=false;render();persist();}
+ document.addEventListener('atlas:lab-open',()=>{if(running||autoAdvance){autoAdvance=false;running=false;render();persist();}});
  $('modeFlow').onclick=()=>setMode('flow');
  $('modeAttack').onclick=()=>setMode('threat');
  $('modeFailure').onclick=()=>setMode('config');
@@ -413,7 +414,7 @@ async function start(){
   const current=offers.get(selected),ids=phase?routeNodes:new Set(node?[node]:[...layers].flatMap(id=>offers.get(id).nodes));
   clearTimeout(phaseTimer);
   if(!phase)autoAdvance=false;
-  stageBar.hidden=!phase;
+  stageBar.hidden=!phase;traffic.hidden=!!phase;
   if(phase){
    updateSimBar(scenario);
    $('playPhases').disabled=autoAdvance;$('pausePhases').disabled=!running;$('stopPhases').disabled=!running&&!phaseIndex;

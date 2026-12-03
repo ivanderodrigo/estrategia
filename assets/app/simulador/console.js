@@ -138,11 +138,74 @@ export function buildScenes(route){
 // Kept as public helper for any callers that only need scene availability.
 export function labProfiles(route){return buildScenes(route);}
 export function consoleButton(route,labels){const group=document.createElement('div');group.className='lab-links';const scenes=buildScenes(route);for(const [mode,label] of [['threat','Attack Simulation'],['config','Failure Simulation']])if(scenes[mode]){const button=document.createElement('button');button.type='button';button.textContent='▶ '+label;button.className='launch-lab';button.onclick=()=>openLab(route,labels,button,mode);group.append(button);}return group;}
+// Console modules reflect the intervention point; labels are conceptual, not vendor UI claims.
+const protectLayouts={
+ sse:['ACCESS SECURITY','Identity & posture','Policy evaluation','Session decision'],
+ ztna:['PRIVATE ACCESS','App entitlement','Device posture','Access decision'],
+ idp:['IDENTITY CONTROL','User assignment','Authentication','Session decision'],
+ firewall:['NETWORK SECURITY','Source / destination','Security rule','Traffic decision'],
+ waf:['APPLICATION SECURITY','HTTP request','WAF policy','Origin delivery'],
+ adc:['APPLICATION DELIVERY','Virtual service','Pool / TLS profile','Service health'],
+ apianalysis:['API SECURITY','API inventory','Observed exposure','Investigation'],
+ laptop:['ENDPOINT SECURITY','Host / device','Detection or device policy','Response'],
+ mdm:['DEVICE MANAGEMENT','Device inventory','Compliance profile','Compliance state'],
+ browser:['BROWSER ISOLATION','Web session','Isolation policy','Remote rendering'],
+ mail:['EMAIL SECURITY','Message / attachment','Mail policy','Delivery decision'],
+ dns:['DNS / DDI','DNS or DHCP object','Resolution / address policy','Client result'],
+ radius:['NETWORK ACCESS','Client identity','RADIUS policy','Access profile'],
+ ap:['WIRELESS ASSURANCE','SSID / client','WLAN profile','Association state'],
+ branchap:['WIRELESS ASSURANCE','Guest SSID','Access profile','Segmentation state'],
+ switch:['CAMPUS FABRIC','Port / VLAN','Switch profile','Connectivity'],
+ core:['CAMPUS FABRIC','Segment / route','Forwarding profile','Connectivity'],
+ access:['CAMPUS ACCESS','Endpoint / port','Access profile','Connectivity'],
+ dc:['DATA CENTER FABRIC','Application segment','Forwarding policy','Reachability'],
+ sdwan:['SD-WAN ASSURANCE','Application / site','Path selection','Service experience'],
+ cell:['CELLULAR EDGE','WAN link','Failover profile','Link availability'],
+ wan:['IP TRANSPORT','Service / class','Route / queue policy','Transport health'],
+ dci:['DCI TRANSPORT','Optical or logical link','Service profile','Link state'],
+ enc1:['CRYPTO SEGMENTATION','Protected flow','Cryptographic domain','Protection state'],
+ enc2:['CRYPTO SEGMENTATION','Protected flow','Cryptographic domain','Protection state'],
+ kms:['KEY SECURITY','Workload / key','Key permission','Crypto operation'],
+ vault:['SECRETS MANAGEMENT','Service identity','Vault permission','Secret access'],
+ sensor:['NETWORK DETECTION','Observed entity','Behavioral evidence','Investigation'],
+ asset:['ASSET SECURITY','Industrial asset','Inventory context','Risk review'],
+ intel:['THREAT INTELLIGENCE','Indicator','Intel context','Analyst decision'],
+ mdr:['MANAGED RESPONSE','Incident','Investigation','Escalation'],
+ soc:['SECURITY OPERATIONS','Event source','Correlation','SOC review'],
+ probe:['SERVICE ASSURANCE','Synthetic test','Observed metric','Service validation'],
+ scrub:['DDoS MITIGATION','Protected service','Traffic profile','Mitigation'],
+ monitor:['TRAFFIC MONITOR','Service / prefix','Volume signal','Mitigation state'],
+ policy:['POLICY MANAGEMENT','Policy object','Review / approval','Change validation'],
+ pipeline:['CODE QUALITY','Code change','Quality gate','Review status'],
+ backup:['DATA PROTECTION','Protected resource','Recovery policy','Restore status'],
+ workload:['CLOUD WORKLOAD','Deployment','Desired state','Workload status'],
+ vpc:['CLOUD NETWORK','Network / subnet','Route association','Reachability'],
+ ft:['FAULT TOLERANCE','Hardware module','Redundancy state','Service continuity'],
+ standby:['FAULT TOLERANCE','Hardware module','Redundancy state','Service continuity'],
+ paths:['EXPOSURE MANAGEMENT','Critical asset','Modeled exposure','Remediation priority'],
+ bas:['CONTROL VALIDATION','Security control','Expected result','Evaluation evidence'],
+ portal:['GUEST ACCESS','Portal / visitor','Registration profile','Session state'],
+ sbc:['SESSION BORDER CONTROL','SIP session','Routing rule','Call destination'],
+ pbx:['CONTACT CENTER','Incoming call','Queue / IVR','Agent assignment'],
+ queue:['CONTACT CENTER','Contact request','Queue policy','Service outcome'],
+ ivr:['CONTACT CENTER','Contact request','Queue policy','Service outcome'],
+ agent:['CONTACT CENTER','Contact request','Queue policy','Service outcome'],
+ orchestrator:['AUTOMATION CONTROL','Job / queue item','Execution policy','Job result'],
+ robot:['AUTOMATION CONTROL','Job / queue item','Execution policy','Job result']
+};
+function protectLayout(route){
+ if(route.scenario.id==='dlp'||route.scenario.id==='maildlp')return ['DATA LOSS PREVENTION','Document & destination','Classification / DLP rule','Transfer decision'];
+ if(route.scenario.id==='portfolio-26')return ['DEVICE CONTROL','Endpoint / USB','Peripheral policy','Write decision'];
+ if(route.scenario.id==='endpoint')return ['ENDPOINT RESPONSE','Endpoint detection','Containment action','Connection state'];
+ return protectLayouts[route.anchors[0]]||['SERVICE CONTROL','Managed object','Policy / diagnosis','Result'];
+}
 export function openLab(route,labels,trigger,mode){
+ document.dispatchEvent(new Event('atlas:lab-open'));
  const scenes=buildScenes(route),dialog=document.createElement('dialog');
  dialog.className='sim-lab movie';dialog.setAttribute('aria-labelledby','lab-title');
- dialog.innerHTML='<header><strong id="lab-title"></strong><button type="button" aria-label="Cerrar reproducción">Cerrar</button></header><main><h3></h3><p>Recreación didáctica con datos ficticios · No es una captura de la consola real ni ejecuta comandos.</p><label>Escena <select></select></label><p class="movie-target"></p><div class="movie-timeline" aria-label="Fases de la recreación"></div><div class="screens"><section class="actor-panel"><div class="actor-top"><svg class="actor-avatar" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 61 10 34Q13 7 32 4Q51 7 54 34L60 61Z" fill="#243b4c" stroke="#698798"/><path d="M17 33Q17 15 32 13Q47 15 47 33L42 47H22Z" fill="#071016"/><path d="M22 30h8m4 0h8M27 40h10" stroke="#78f3cb" stroke-width="2" stroke-linecap="round"/></svg><div><small class="actor-channel">ACTOR / TERMINAL</small><h4 class="operator"></h4></div></div><div class="terminal-chrome"><i></i><i></i><i></i><span>lab-shell · read only</span></div><pre></pre><p class="actor-note"></p></section><section class="vendor-screen"><div class="protect-header"><div class="protect-brand"><img class="protect-logo" alt=""><div><small>PROTECT / LAB CONSOLE</small><h4></h4></div></div><span class="protect-live">● SIM</span></div><div class="protect-nav"><span>Overview</span><span class="selected">Events</span><span>Policies</span></div><div class="protect-metrics"><div><small>FASE</small><b class="protect-count">0/4</b></div><div><small>CONTROL</small><b class="protect-kind">—</b></div><div><small>OBJETO</small><b class="protect-target">—</b></div></div><span class="movie-status"></span><h3 class="status"></h3><p class="decision"></p><div class="movie-event"><small>REGISTRO ILUSTRATIVO DEL EJERCICIO</small><code></code></div><p class="product-role"></p><p class="location"></p><a class="movie-source" target="_blank" rel="noopener noreferrer">Documentación del producto</a></section></div><footer><div class="movie-controls" role="group" aria-label="Controles de reproducción"><button type="button" class="play" aria-label="Reproducir">▶ Play</button><button type="button" class="pause" aria-label="Pausar">⏸ Pause</button><button type="button" class="stop" aria-label="Detener y volver al inicio">⏹ Stop</button></div><label>Tiempo <input type="range" min="0" max="32" step="0.1" value="0" aria-label="Posición de reproducción"></label><output></output><span class="movie-state" role="status"></span></footer></main>';
+ dialog.innerHTML='<header><strong id="lab-title"></strong><button type="button" aria-label="Cerrar reproducción">Cerrar</button></header><main><h3></h3><p>Recreación didáctica con datos ficticios · No es una captura de la consola real ni ejecuta comandos.</p><label>Escena <select></select></label><p class="movie-target"></p><div class="movie-timeline" aria-label="Fases de la recreación"></div><div class="screens"><section class="actor-panel"><div class="actor-top"><svg class="actor-avatar" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 61 10 34Q13 7 32 4Q51 7 54 34L60 61Z" fill="#243b4c" stroke="#698798"/><path d="M17 33Q17 15 32 13Q47 15 47 33L42 47H22Z" fill="#071016"/><path d="M22 30h8m4 0h8M27 40h10" stroke="#78f3cb" stroke-width="2" stroke-linecap="round"/></svg><div><small class="actor-channel">ACTOR / TERMINAL</small><h4 class="operator"></h4></div></div><div class="terminal-chrome"><i></i><i></i><i></i><span>lab-shell · read only</span></div><pre></pre><p class="actor-note"></p></section><section class="vendor-screen"><div class="protect-header"><div class="protect-brand"><img class="protect-logo" alt=""><div><small>PROTECT / LAB CONSOLE</small><h4></h4></div></div><span class="protect-live">● SIM</span></div><div class="protect-nav"><span class="protect-module"></span><span class="selected">Live events</span></div><div class="protect-metrics"><div><small>FASE</small><b class="protect-count">0/4</b></div><div><small>CONTROL</small><b class="protect-kind">—</b></div><div><small>OBJETO</small><b class="protect-target">—</b></div></div><span class="movie-status"></span><h3 class="status"></h3><p class="decision"></p><div class="movie-event"><small>REGISTRO ILUSTRATIVO DEL EJERCICIO</small><code></code></div><div class="protect-events"><table><thead><tr><th>CONTROL STAGE</th><th>EVENT / RESULT</th></tr></thead><tbody></tbody></table></div><p class="product-role"></p><p class="location"></p><a class="movie-source" target="_blank" rel="noopener noreferrer">Documentación del producto</a></section></div><footer><div class="movie-controls" role="group" aria-label="Controles de reproducción"><button type="button" class="play" aria-label="Reproducir">▶ Play</button><button type="button" class="pause" aria-label="Pausar">⏸ Pause</button><button type="button" class="stop" aria-label="Detener y volver al inicio">⏹ Stop</button></div><label>Tiempo <input type="range" min="0" max="32" step="0.1" value="0" aria-label="Posición de reproducción"></label><output></output><span class="movie-state" role="status"></span></footer></main>';
  const find=s=>dialog.querySelector(s),menu=find('select'),log=find('pre'),slider=find('input');
+ const layout=protectLayout(route);find('.protect-module').textContent=layout[0];
  find('#lab-title').textContent=route.product;find('main>h3').textContent=route.scenario.name;
  find('.vendor-screen h4').textContent=route.product;const logo=find('.protect-logo');if(route.brand?.logo){logo.src=route.brand.logo;logo.alt=route.brand.name||'';logo.onerror=()=>{logo.hidden=true;};}else logo.hidden=true;
  find('.location').textContent='Punto de intervención · '+labels;
@@ -173,7 +236,7 @@ export function openLab(route,labels,trigger,mode){
   if(idle){
    previous='';find('.operator').textContent='Escena preparada';log.textContent='Pulsa Play para ver la acción inicial y la intervención del producto.';
    find('.actor-note').textContent='';find('.status').textContent='En espera';find('.movie-status').textContent='0 / 4';
-   find('.decision').textContent='El resultado se mostrará al reproducir la escena.';find('.movie-event code').textContent='Sin eventos todavía';return;
+   find('.decision').textContent='El resultado se mostrará al reproducir la escena.';find('.movie-event code').textContent='Sin eventos todavía';find('.protect-events tbody').replaceChildren();delete dialog.dataset.phase;return;
   }
   const step=scene.frames[i],local=elapsed-i*8;
   const command=step.command||("printf '%s\\n' '"+step.evidence.replace(/'/g,"’")+"'");
@@ -189,6 +252,7 @@ export function openLab(route,labels,trigger,mode){
   find('.status').textContent=step.console;
   find('.decision').textContent=step.event;
   find('.movie-event code').textContent=step.evidence;
+  const tbody=find('.protect-events tbody');if(tbody.dataset.stage!==menu.value+'/'+i||!tbody.children.length){tbody.dataset.stage=menu.value+'/'+i;tbody.replaceChildren(...scene.frames.slice(0,i+1).map((f,j)=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=['Initial event',...layout.slice(1)][j];td.textContent=f.evidence;tr.append(th,td);return tr;}));}
  }
  function cancel(){if(frame!==null){cancelAnimationFrame(frame);frame=null;}}
  function tick(now){frame=null;if(state!=='playing')return;elapsed=Math.min(duration,elapsed+Math.max(0,now-last)/1000);last=now;if(elapsed>=duration)state='ended';paint();if(state==='playing')frame=requestAnimationFrame(tick);}
