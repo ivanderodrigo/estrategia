@@ -333,3 +333,7 @@ body>header{height:42px;padding:0 12px}
 .scene-head #workspaceCount:focus-visible,.workspace-popover button:focus-visible{outline:2px solid #8bf5d4}
 @media(max-width:850px){.workspace-selection>summary{font-size:.63rem;padding:4px 5px}.scene-head #changeScenario,.scene-head #quickSolutions,.scene-head #resetWorkspace{font-size:.65rem;padding:4px 5px}.workspace-meta{font-size:.56rem}}
 @media(max-width:570px){.scene-head{height:40px;gap:3px}.scene-head #changeScenario,.scene-head #quickSolutions,.scene-head #resetWorkspace{font-size:.6rem;padding:3px 4px;min-width:0}.workspace-selection>summary{font-size:.58rem;padding:3px 4px;max-width:75px;overflow:hidden;text-overflow:ellipsis}.workspace-selection>summary:after{display:none}.workspace-popover{position:fixed;top:90px;left:8px;right:8px;width:auto}.workspace-title strong{font-size:.67rem}.workspace-meta{display:none}}
+
+/* More explicit removal targets without consuming canvas height. */
+.workspace-popover .unpin-name{font-size:.68rem;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.workspace-selection.is-combined>summary{border-color:#b9a2ff;color:#e0d5ff}.workspace-popover .case-remove{min-height:33px}.workspace-popover #removeCurrent{border-color:#825c60}.workspace-popover #globalStrip:empty{display:none}
+@media(max-width:570px){.workspace-title strong{white-space:nowrap}.workspace-selection>summary{max-width:86px}.workspace-meta{display:block;font-size:.52rem}.workspace-title{min-width:50px}}
