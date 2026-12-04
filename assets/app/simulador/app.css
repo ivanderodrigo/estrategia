@@ -337,3 +337,20 @@ body>header{height:42px;padding:0 12px}
 /* More explicit removal targets without consuming canvas height. */
 .workspace-popover .unpin-name{font-size:.68rem;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.workspace-selection.is-combined>summary{border-color:#b9a2ff;color:#e0d5ff}.workspace-popover .case-remove{min-height:33px}.workspace-popover #removeCurrent{border-color:#825c60}.workspace-popover #globalStrip:empty{display:none}
 @media(max-width:570px){.workspace-title strong{white-space:nowrap}.workspace-selection>summary{max-width:86px}.workspace-meta{display:block;font-size:.52rem}.workspace-title{min-width:50px}}
+
+/* Readable phase narration, overlay only: no extra structural rows. */
+#sceneViewport .scene-story{max-width:min(620px,calc(100% - 105px));width:max-content;bottom:9px;left:10px;padding:10px 12px;gap:10px;background:linear-gradient(120deg,#102d40f2,#0b2031ed);border-left:3px solid var(--accent);box-shadow:0 6px 26px #0007;align-items:flex-start}
+#sceneViewport .scene-story #storyArt{width:44px;flex:0 0 44px}
+#sceneViewport .story-copy{display:grid;gap:3px;min-width:0}
+#sceneViewport .story-copy small{font-size:.67rem;letter-spacing:.08em}
+#sceneViewport .story-copy strong{font-size:clamp(.94rem,1.3vw,1.15rem);line-height:1.2;color:#edfaff}
+#sceneViewport .story-copy p{display:block;font-size:clamp(.78rem,1vw,.94rem);line-height:1.45;color:#d4e5ef;overflow:visible;max-height:110px;overflow-y:auto}
+#sceneViewport .scene-story.story-collapsed .story-copy p{display:none}
+#sceneViewport .scene-story #storyToggle{min-width:27px;height:27px;font-size:1rem;padding:0;flex:none;color:#b9dbe6}
+#sceneViewport .scene-story.story-arrival{animation:phase-arrival 1.7s ease-out}
+@keyframes phase-arrival{0%{box-shadow:0 0 0 2px var(--accent),0 0 26px color-mix(in srgb,var(--accent) 45%,transparent)}45%{box-shadow:0 0 0 1px var(--accent),0 0 12px color-mix(in srgb,var(--accent) 20%,transparent)}100%{box-shadow:0 6px 26px #0007}}
+.movie .terminal-action{padding:10px 12px;background:#172b3b;border-left:3px solid var(--lab-accent);font-size:.9rem;line-height:1.45;color:#f0f8fc;min-height:42px}
+.movie .terminal-action:empty{display:none}.movie .actor-panel pre{font-size:clamp(.75rem,1.04vw,.94rem);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;min-height:190px;height:230px;color:#a6f6d2}
+.movie .actor-note{font-size:.8rem;line-height:1.4;color:#c1d5df}.movie .decision{font-size:1.02rem;line-height:1.45}.movie .movie-phase.current{box-shadow:inset 0 -3px 0 var(--lab-accent)}
+@media(max-width:720px){#sceneViewport .scene-story{max-width:calc(100% - 14px);left:7px;bottom:6px;padding:7px;gap:6px}#sceneViewport .scene-story #storyArt{width:32px;flex:0 0 32px}#sceneViewport .story-copy strong{font-size:.91rem}#sceneViewport .story-copy p{font-size:.76rem;max-height:74px}#sceneViewport .scene-story #storyToggle{min-width:24px;height:24px}.movie .terminal-action{font-size:.8rem}.movie .actor-panel pre{min-height:130px;height:160px}}
+@media(prefers-reduced-motion:reduce){#sceneViewport .scene-story.story-arrival{animation:none}}

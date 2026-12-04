@@ -1,5 +1,6 @@
 import {art,artLabel,threatKind} from './cyber-art.js?v=20261203f';
 import {caseScripts} from './case-scripts.js';
+import {transcript} from './lab-technical.js?v=20261204p';
 
 // The left panel is a dramatization, not an executable attack tutorial.
 // The right panel uses the product's documented role, not a purported native UI.
@@ -104,15 +105,6 @@ const configEvidence={
  'denied/mdm':['Dispositivo: MOBILE-LAB-03 · perfil incorrecto','Cumplimiento: no conforme','Perfil: restaurar y sincronizar','Cumplimiento: conforme'],
  'nac/ap':['SSID: CORP-LAB · perfil 802.1X incorrecto','EAP: autenticación no completada','Perfil: método aprobado','Decisión RADIUS aplicada']
 };
-const labCommands={
- 'portfolio-0':'nslookup restricted.lab.test','portfolio-4':'nslookup restricted.lab.test',
- 'wifi':'curl -I https://erp.lab.test','private':'curl -I https://erp.lab.test',
- 'saas':'curl -I https://saas.lab.test','portfolio-21':'curl -I https://erp.lab.test',
- 'denied':'curl -I https://erp.lab.test','dr':'nslookup erp.lab.test',
- 'portfolio-12':'curl -I https://app.lab.test','balance':'curl -I https://app.lab.test',
- 'public':'curl -I https://app.lab.test','api':'curl -I https://api.lab.test',
- 'hybrid':'curl -I https://erp.lab.test','latency':'curl -I https://erp.lab.test'
-};
 export function buildScenes(route){
  const id=route.scenario.id,row=caseScripts[id],key=id+'/'+route.anchors[0];
  if(!row)return {};
@@ -121,16 +113,15 @@ export function buildScenes(route){
  // Generic DCI transport is not necessarily the device providing encryption.
  if(id==='encrypted'&&route.anchors[0]==='dci')attack=null;
  const [target,mistake,symptom,repair,verified]=config;
- const diagnostic=labCommands[id];
  const frames=(threat)=>{
   const [action,signal,response,result]=threat?attack:[mistake,symptom,repair,verified];
   const evidence=(threat?securityEvidence:configEvidence);const values=evidence[key]||evidence[id]||[target,signal,response,result];
-  return [
+  return transcript(route,threat,[
    {actor:threat?'Atacante / origen de riesgo':'Empleado / administrador',action,console:'Estado inicial',event:'La política o servicio se encuentra en el punto de intervención indicado.',status:'PREPARADO'},
-   {actor:threat?'Origen de la actividad / usuario afectado':'Usuario / servicio afectado',action:signal,command:diagnostic,console:threat?'Señal recibida':'Incidencia observada',event:signal,status:threat?'EVENTO OBSERVADO':'INCIDENCIA'},
-   {actor:threat?'Control de seguridad / analista':'Operaciones / responsable',action:threat?'La actividad de prueba alcanza el punto de control o se observa en él.':'El responsable revisa la diferencia y aplica el cambio autorizado.',console:responseType(route,threat),event:response,status:responseType(route,threat)},
-   {actor:'Verificación independiente',action:result,command:diagnostic,console:'Resultado del ejercicio',event:result,status:threat?'RESULTADO SIMULADO':'SERVICIO VERIFICADO'}
-  ].map((item,i)=>({...item,evidence:values[i]}));
+   {actor:threat?'Origen de la actividad / usuario afectado':'Usuario / servicio afectado',action:signal,console:threat?'Señal recibida':'Incidencia observada',event:signal,status:threat?'EVENTO OBSERVADO':'INCIDENCIA'},
+   {actor:threat?'Control de seguridad / analista':'Operaciones / responsable',action:response,console:responseType(route,threat),event:response,status:responseType(route,threat)},
+   {actor:'Verificación independiente',action:result,console:'Resultado del ejercicio',event:result,status:threat?'RESULTADO SIMULADO':'SERVICIO VERIFICADO'}
+  ].map((item,i)=>({...item,evidence:values[i]})));
  };
  const scenes={config:{target,title:'Error de configuración · '+target,frames:frames(false)}};
  if(attack)scenes.threat={target,title:'Incidente de seguridad · '+target,frames:frames(true)};
@@ -204,7 +195,7 @@ export function openLab(route,labels,trigger,mode){
  document.dispatchEvent(new Event('atlas:lab-open'));
  const scenes=buildScenes(route),dialog=document.createElement('dialog');
  dialog.className='sim-lab movie';dialog.setAttribute('aria-labelledby','lab-title');
- dialog.innerHTML='<header class="lab-header"><div><small>WESTCON SOLUTION LAB / SIMULATION</small><strong id="lab-title"></strong></div><button type="button" aria-label="Cerrar reproducción">✕ Cerrar</button></header><main><h3></h3><p>Recreación didáctica con datos ficticios · No es una captura de la consola real ni ejecuta comandos.</p><label>Escena <select></select></label><p class="movie-target"></p><div class="movie-timeline" aria-label="Fases de la recreación"></div><div class="screens"><section class="actor-panel"><div class="actor-top"><div class="actor-portrait"></div><div><small class="actor-channel">ACTOR / TERMINAL</small><h4 class="operator"></h4></div></div><div class="incident-emblem"><div class="incident-art"></div><div><small>SIMULATED SCENARIO</small><strong class="incident-type"></strong><p class="incident-target"></p></div></div><div class="terminal-chrome"><i></i><i></i><i></i><span>lab-shell · read only</span></div><pre></pre><p class="actor-note"></p></section><section class="vendor-screen"><div class="protect-header"><div class="protect-brand"><img class="protect-logo" alt=""><div><small>PROTECT / LAB CONSOLE</small><h4></h4></div></div><span class="protect-live">● SIM</span></div><div class="protect-nav"><span class="protect-module"></span><span class="selected">Live events</span></div><div class="protect-metrics"><div><small>FASE</small><b class="protect-count">0/4</b></div><div><small>CONTROL</small><b class="protect-kind">—</b></div><div><small>OBJETO</small><b class="protect-target">—</b></div></div><span class="movie-status"></span><h3 class="status"></h3><p class="decision"></p><div class="movie-event"><small>REGISTRO ILUSTRATIVO DEL EJERCICIO</small><code></code></div><div class="protect-events"><table><thead><tr><th>CONTROL STAGE</th><th>EVENT / RESULT</th></tr></thead><tbody></tbody></table></div><p class="product-role"></p><p class="location"></p><a class="movie-source" target="_blank" rel="noopener noreferrer">Documentación del producto</a></section></div><footer><div class="movie-controls" role="group" aria-label="Controles de reproducción"><button type="button" class="play" aria-label="Reproducir">▶ Play</button><button type="button" class="pause" aria-label="Pausar">⏸ Pause</button><button type="button" class="stop" aria-label="Detener y volver al inicio">⏹ Stop</button></div><label>Tiempo <input type="range" min="0" max="32" step="0.1" value="0" aria-label="Posición de reproducción"></label><output></output><span class="movie-state" role="status"></span></footer></main>';
+ dialog.innerHTML='<header class="lab-header"><div><small>WESTCON SOLUTION LAB / SIMULATION</small><strong id="lab-title"></strong></div><button type="button" aria-label="Cerrar reproducción">✕ Cerrar</button></header><main><h3></h3><p>Recreación didáctica con datos ficticios · No es una captura de la consola real ni ejecuta comandos.</p><label>Escena <select></select></label><p class="movie-target"></p><div class="movie-timeline" aria-label="Fases de la recreación"></div><div class="screens"><section class="actor-panel"><div class="actor-top"><div class="actor-portrait"></div><div><small class="actor-channel">ACTOR / TERMINAL</small><h4 class="operator"></h4></div></div><div class="incident-emblem"><div class="incident-art"></div><div><small>SIMULATED SCENARIO</small><strong class="incident-type"></strong><p class="incident-target"></p></div></div><div class="terminal-chrome"><i></i><i></i><i></i><span>TRANSCRIPT / OFFLINE LAB</span></div><div class="terminal-action" aria-live="polite"></div><pre></pre><p class="actor-note"></p></section><section class="vendor-screen"><div class="protect-header"><div class="protect-brand"><img class="protect-logo" alt=""><div><small>PROTECT / LAB CONSOLE</small><h4></h4></div></div><span class="protect-live">● SIM</span></div><div class="protect-nav"><span class="protect-module"></span><span class="selected">Live events</span></div><div class="protect-metrics"><div><small>FASE</small><b class="protect-count">0/4</b></div><div><small>CONTROL</small><b class="protect-kind">—</b></div><div><small>OBJETO</small><b class="protect-target">—</b></div></div><span class="movie-status"></span><h3 class="status"></h3><p class="decision"></p><div class="movie-event"><small>REGISTRO ILUSTRATIVO DEL EJERCICIO</small><code></code></div><div class="protect-events"><table><thead><tr><th>CONTROL STAGE</th><th>EVENT / RESULT</th></tr></thead><tbody></tbody></table></div><p class="product-role"></p><p class="location"></p><a class="movie-source" target="_blank" rel="noopener noreferrer">Documentación del producto</a></section></div><footer><div class="movie-controls" role="group" aria-label="Controles de reproducción"><button type="button" class="play" aria-label="Reproducir">▶ Play</button><button type="button" class="pause" aria-label="Pausar">⏸ Pause</button><button type="button" class="stop" aria-label="Detener y volver al inicio">⏹ Stop</button></div><label>Tiempo <input type="range" min="0" max="48" step="0.1" value="0" aria-label="Posición de reproducción"></label><output></output><span class="movie-state" role="status"></span></footer></main>';
  const find=s=>dialog.querySelector(s),menu=find('select'),log=find('pre'),slider=find('input');
  // The player is a permanent grid row, outside the scrolling content.
  const player=find('footer');dialog.insertBefore(player,find('main'));player.classList.add('lab-player');
@@ -218,8 +209,8 @@ export function openLab(route,labels,trigger,mode){
  if(scenes.threat&&(!mode||mode==='threat'))menu.add(new Option('Attack Simulation','threat'));
  if(scenes.config&&(!mode||mode==='config'))menu.add(new Option('Failure Simulation','config'));
  if(mode&&scenes[mode]){menu.value=mode;menu.closest('label').hidden=true;}
- const phases=['Acción','Señal / impacto','Respuesta','Verificación'];phases.forEach((label,i)=>{const el=document.createElement('button');el.type='button';el.className='movie-phase';el.textContent=String(i+1).padStart(2,'0')+' · '+label;el.onclick=()=>{cancel();state='paused';elapsed=i*8;last=performance.now();paint();};find('.movie-timeline').append(el);});
- const duration=32,play=find('.play'),pause=find('.pause'),stop=find('.stop'),stateLabel=find('.movie-state'),output=find('output');
+ const phases=['Acción','Señal / impacto','Respuesta','Verificación'];phases.forEach((label,i)=>{const el=document.createElement('button');el.type='button';el.className='movie-phase';el.textContent=String(i+1).padStart(2,'0')+' · '+label;el.onclick=()=>{cancel();state='paused';elapsed=i*12;last=performance.now();paint();};find('.movie-timeline').append(el);});
+ const duration=48,play=find('.play'),pause=find('.pause'),stop=find('.stop'),stateLabel=find('.movie-state'),output=find('output');
  let elapsed=0,state='stopped',last=0,frame=null,previous='',lastEvent='';
  function controls(){
   const available=menu.options.length>0;
@@ -234,24 +225,28 @@ export function openLab(route,labels,trigger,mode){
   if(!scene){log.textContent='No hay un guion verificado para este recorrido.';return;}
   const kind=threatKind(route.scenario.id,menu.value);if(dialog.dataset.artKind!==kind){dialog.dataset.artKind=kind;find('.actor-portrait').innerHTML=art(menu.value==='threat'?'hacker':'operator','portrait');find('.incident-art').innerHTML=art(kind);find('.incident-type').textContent=artLabel(kind);find('.incident-target').textContent=scene.target;}
   find('.movie-target').textContent='Objeto de prueba · '+scene.target;dialog.classList.toggle('attack-lab',menu.value==='threat');find('.actor-channel').textContent=menu.value==='threat'?'THREAT ACTOR / TERMINAL':'OPERATIONS / TERMINAL';find('.protect-target').textContent=scene.target;find('.protect-kind').textContent=responseType(route,menu.value==='threat');
-  const idle=state==='stopped'&&elapsed===0,i=Math.min(3,Math.floor(elapsed/8));
+  const idle=state==='stopped'&&elapsed===0,i=Math.min(3,Math.floor(elapsed/12));
   Array.from(find('.movie-timeline').children).forEach((el,j)=>{el.classList.toggle('current',!idle&&i===j);el.classList.toggle('complete',!idle&&(j<i||state==='ended'));});
   find('.protect-count').textContent=idle?'0/4':(i+1)+'/4';const sig=[menu.value,i,state].join('/');if(sig!==lastEvent){lastEvent=sig;document.dispatchEvent(new CustomEvent('atlas:lab-phase',{detail:{caseId:route.scenario.id,routeId:route.offerId,mode:menu.value,phase:idle?-1:i,state,event:idle?'Laboratorio preparado':scene.frames[i].event}}));}find('.movie-timeline').style.setProperty('--progress',elapsed/duration*100+'%');
   if(idle){
    previous='';find('.operator').textContent='Escena preparada';log.textContent='Pulsa Play para ver la acción inicial y la intervención del producto.';
-   find('.actor-note').textContent='';find('.status').textContent='En espera';find('.movie-status').textContent='0 / 4';
+   find('.actor-note').textContent='';find('.terminal-action').textContent='';find('.status').textContent='En espera';find('.movie-status').textContent='0 / 4';
    find('.decision').textContent='El resultado se mostrará al reproducir la escena.';find('.movie-event code').textContent='Sin eventos todavía';find('.protect-events tbody').replaceChildren();delete dialog.dataset.phase;return;
   }
-  const step=scene.frames[i],local=elapsed-i*8;
-  const command=step.command||("printf '%s\\n' '"+step.evidence.replace(/'/g,"’")+"'");
-  const text=(menu.value==='threat'&&i===0?'actor@isolated-lab:~$ ':'operator@isolated-lab:~$ ')+command+'\n[resultado ilustrativo]\n'+step.evidence+'\n\n'+step.action;
-  const count=Math.floor(Math.min(1,local/2.5)*text.length),signature=[menu.value,i,count].join('/');
+  const step=scene.frames[i],local=elapsed-i*12;
+  const prompt=step.channel+'@isolated-lab:~$ ';
+  const command=prompt+step.command;
+  const output='\n[registro / salida ilustrativa]\n'+step.output;
+  const text=command+'\n'+output;
+  const count=Math.floor(Math.min(1,local/1.6)*command.length);
+  const outputCount=Math.floor(Math.min(1,Math.max(0,local-1.6)/1.8)*output.length);
+  const signature=[menu.value,i,count,outputCount].join('/');
   if(previous===signature)return;previous=signature;
   find('.operator').textContent=step.actor;
-  const earlier=scene.frames.slice(0,i).map((s,j)=>'['+(j+1)+'] '+s.actor+' · '+s.action).join('\n\n');
-  log.textContent=(earlier?earlier+'\n\n':'')+'['+(i+1)+'] '+text.slice(0,count)+(count<text.length?'▍':'');
+  find('.terminal-action').textContent=step.action;
+  log.textContent=command.slice(0,count)+(count<command.length?'▍':'\n'+output.slice(0,outputCount)+(outputCount<output.length?'▍':''));
   log.scrollTop=log.scrollHeight;
-  find('.actor-note').textContent=step.command?'Comando real de diagnóstico sobre un dominio ficticio; no se ejecuta.':'Comando local de representación de datos ficticios; no ejecuta la acción ofensiva ni modifica equipos.';
+  find('.actor-note').textContent=step.explanation+' · '+step.format+' · No se ejecutan comandos.';
   find('.movie-status').textContent=(i+1)+' / 4 · '+step.status;dialog.dataset.phase=String(i);
   find('.status').textContent=step.console;
   find('.decision').textContent=step.event;
