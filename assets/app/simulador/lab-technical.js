@@ -29,10 +29,550 @@ export function technicalProfile(route){
  const kind=explicit[key]||Object.keys(profiles).find(k=>profiles[k].ids.includes(id))||byAnchor[anchor]||'workflow';
  return {kind,...profiles[kind],id,anchor};
 }
+const configChanges={
+ "portfolio-0": [
+  "dns_policy",
+  "corporate-filter",
+  "unfiltered"
+ ],
+ "portfolio-4": [
+  "dns_group",
+  "remote-filtered",
+  "remote-unassigned"
+ ],
+ "portfolio-1": [
+  "key_version",
+  "erp-v3",
+  "erp-v1"
+ ],
+ "portfolio-2": [
+  "site_id",
+  "site-a",
+  "site-b"
+ ],
+ "portfolio-3": [
+  "retry_guard",
+  "check-order-state",
+  "retry-without-check"
+ ],
+ "portfolio-5": [
+  "tls_exception_scope",
+  "erp.lab.test",
+  "all-demo-destinations"
+ ],
+ "portfolio-6": [
+  "protected_item",
+  "VM-ERP-LAB",
+  "deleted-demo-item"
+ ],
+ "portfolio-7": [
+  "restore_point",
+  "erp-lab-approved",
+  "other-demo-copy"
+ ],
+ "portfolio-8": [
+  "revoke_sessions",
+  true,
+  false
+ ],
+ "portfolio-12": [
+  "certificate_subject",
+  "app.lab.test",
+  "other.lab.test"
+ ],
+ "portfolio-13": [
+  "asset_class",
+  "industrial-plc",
+  "office-device"
+ ],
+ "portfolio-14": [
+  "exception_status",
+  "reviewed",
+  "expired-unreviewed"
+ ],
+ "portfolio-15": [
+  "incident_entity",
+  "APP-LAB-01",
+  "APP-LAB-02"
+ ],
+ "portfolio-18": [
+  "sender_exception",
+  "approved-demo-sender",
+  "all-demo-senders"
+ ],
+ "portfolio-19": [
+  "sip_trunk",
+  "trunk-sales",
+  "trunk-test"
+ ],
+ "portfolio-20": [
+  "vpn_selector",
+  "site-lab-approved",
+  "site-lab-other"
+ ],
+ "portfolio-21": [
+  "access_group",
+  "erp-authorized",
+  "guest-demo"
+ ],
+ "portfolio-22": [
+  "wlan_profile",
+  "corp-approved",
+  "guest-profile"
+ ],
+ "portfolio-26": [
+  "peripheral_profile",
+  "approved-peripherals",
+  "other-demo-profile"
+ ],
+ "portfolio-29": [
+  "verification_required",
+  true,
+  false
+ ],
+ "portfolio-30": [
+  "incident_segment",
+  "client-wifi",
+  "wan"
+ ],
+ "portfolio-31": [
+  "crypto_domain",
+  "finance-demo",
+  "other-demo-domain"
+ ],
+ "portfolio-32": [
+  "peer_protection_profile",
+  "optical-approved",
+  "optical-incompatible"
+ ],
+ "portfolio-33": [
+  "rtp_class",
+  "voice-priority",
+  "ordinary"
+ ],
+ "portfolio-34": [
+  "preferred_path",
+  "approved-wan",
+  "unverified-wan"
+ ],
+ "portfolio-36": [
+  "assessment_scope",
+  "all-shared-exposures",
+  "single-finding"
+ ],
+ "portfolio-38": [
+  "redundancy_check",
+  "required",
+  "skipped"
+ ],
+ "portfolio-39": [
+  "quality_gate",
+  "passed",
+  "failed"
+ ],
+ "portfolio-40": [
+  "secret_ref",
+  "deploy-demo",
+  "missing-demo-ref"
+ ],
+ "portfolio-41": [
+  "adaptive_policy_group",
+  "sales-demo",
+  "unassigned-demo"
+ ],
+ "portfolio-42": [
+  "private_app_path",
+  "private-tunnel",
+  "direct-internet"
+ ],
+ "portfolio-43": [
+  "retirement_profile",
+  "corporate-retire",
+  "wrong-demo-profile"
+ ],
+ "portfolio-44": [
+  "response_schema",
+  "public-fields",
+  "includes-demo-sensitive-field"
+ ],
+ "portfolio-45": [
+  "isolation_scope",
+  "unsafe.lab.test",
+  "excluded-demo-domain"
+ ],
+ "portfolio-46": [
+  "sharing_circle",
+  "soc-approved",
+  "other-demo-circle"
+ ],
+ "portfolio-47": [
+  "retest_required",
+  true,
+  false
+ ],
+ "portfolio-48": [
+  "callback_destination",
+  "queue-service",
+  "queue-empty"
+ ],
+ "balance": [
+  "health_monitor_port",
+  443,
+  8443
+ ],
+ "maildlp": [
+  "dlp_group",
+  "all-approved-users",
+  "partial-demo-group"
+ ],
+ "token": [
+  "storage_mode",
+  "tokenized",
+  "demo-raw-field"
+ ],
+ "apiobserve": [
+  "telemetry_source",
+  "orders-api",
+  "missing-demo-source"
+ ],
+ "enrich": [
+  "indicator_ref",
+  "indicator-042",
+  "indicator-043"
+ ],
+ "triage": [
+  "evidence_review",
+  "required",
+  "skipped"
+ ],
+ "validate": [
+  "expected_result",
+  "approved-control",
+  "other-demo-result"
+ ],
+ "encrypted": [
+  "peer_profile",
+  "crypto-approved",
+  "crypto-incompatible"
+ ],
+ "fault": [
+  "peer_health_check",
+  "required",
+  "skipped"
+ ],
+ "ddos": [
+  "mitigation_profile",
+  "web-protected",
+  "other-demo-profile"
+ ],
+ "wifi": [
+  "wlan_profile",
+  "corp-approved",
+  "guest-profile"
+ ],
+ "saas": [
+  "policy_group",
+  "saas-authorized",
+  "other-demo-group"
+ ],
+ "private": [
+  "policy_group",
+  "erp-authorized",
+  "other-demo-group"
+ ],
+ "otflow": [
+  "approved_path",
+  "plant-to-dc",
+  "other-demo-path"
+ ],
+ "backupflow": [
+  "backup_destination",
+  "vault-approved",
+  "other-demo-destination"
+ ],
+ "failover": [
+  "backup_path_enabled",
+  true,
+  false
+ ],
+ "public": [
+  "policy_binding",
+  "web-protected",
+  "unassigned-demo"
+ ],
+ "build": [
+  "deployment_environment",
+  "staging-approved",
+  "other-demo-environment"
+ ],
+ "dhcp": [
+  "scope",
+  "site-approved",
+  "site-other"
+ ],
+ "guest": [
+  "guest_segment",
+  "guest-isolated",
+  "corp-profile"
+ ],
+ "voicecall": [
+  "voice_profile",
+  "voice-approved",
+  "data-profile"
+ ],
+ "restore": [
+  "recovery_point",
+  "erp-approved",
+  "other-demo-point"
+ ],
+ "eastwest": [
+  "service_segment",
+  "app-to-db",
+  "other-demo-segment"
+ ],
+ "soclogs": [
+  "log_source",
+  "firewall-demo",
+  "other-demo-source"
+ ],
+ "endpoint": [
+  "response_scope",
+  "all-managed-endpoints",
+  "partial-demo-group"
+ ],
+ "dlp": [
+  "policy_scope",
+  "confidential-demo",
+  "excluded-demo-group"
+ ],
+ "api": [
+  "api_policy_binding",
+  "orders-protected",
+  "unassigned-demo"
+ ],
+ "hybrid": [
+  "private_route",
+  "vpc-approved",
+  "other-demo-route"
+ ],
+ "uem": [
+  "device_profile",
+  "managed-approved",
+  "other-demo-profile"
+ ],
+ "denied": [
+  "compliance_profile",
+  "corporate-approved",
+  "other-demo-profile"
+ ],
+ "nac": [
+  "network_profile",
+  "corp-authenticated",
+  "other-demo-profile"
+ ],
+ "replicate": [
+  "transport_service",
+  "dci-approved",
+  "other-demo-service"
+ ],
+ "dr": [
+  "dns_destination",
+  "erp-recovery",
+  "erp-unavailable"
+ ],
+ "keys": [
+  "key_reference",
+  "erp-demo",
+  "other-demo-key"
+ ],
+ "secrets": [
+  "secret_reference",
+  "deploy-demo",
+  "missing-demo-secret"
+ ],
+ "mailfilter": [
+  "analysis_exception",
+  "approved-demo-sender",
+  "all-demo-senders"
+ ],
+ "rbi": [
+  "isolation_category",
+  "untrusted-demo",
+  "excluded-demo-category"
+ ],
+ "sast": [
+  "quality_gate",
+  "passed",
+  "failed"
+ ],
+ "inventory": [
+  "observation_source",
+  "plant-approved",
+  "missing-demo-source"
+ ],
+ "exposure": [
+  "assessment_scope",
+  "all-critical-assets",
+  "partial-demo-assets"
+ ],
+ "rule": [
+  "rule_scope",
+  "approved-service",
+  "overbroad-demo"
+ ],
+ "rpa": [
+  "input_reference",
+  "order-approved",
+  "other-demo-input"
+ ],
+ "directory": [
+  "application_group",
+  "erp-authorized",
+  "other-demo-group"
+ ],
+ "inbound": [
+  "call_route",
+  "queue-agents",
+  "queue-empty"
+ ],
+ "ndr": [
+  "observed_segment",
+  "app-db-demo",
+  "missing-demo-segment"
+ ],
+ "latency": [
+  "probe_target",
+  "erp.lab.test",
+  "other.lab.test"
+ ],
+ "wifi/ap": [
+  "authentication_profile",
+  "corp-8021x",
+  "guest-demo"
+ ],
+ "wifi/wan": [
+  "service_instance",
+  "corp-wan",
+  "other-demo-instance"
+ ],
+ "wifi/firewall": [
+  "allowed_destination",
+  "erp.lab.test",
+  "other.lab.test"
+ ],
+ "wifi/dns": [
+  "erp_record",
+  "192.0.2.20",
+  "192.0.2.99"
+ ],
+ "guest/branchap": [
+  "ssid_segment",
+  "guest-isolated",
+  "corp-profile"
+ ],
+ "guest/portal": [
+  "registration_profile",
+  "guest-approved",
+  "other-demo-profile"
+ ],
+ "dhcp/switch": [
+  "relay_destination",
+  "192.0.2.10",
+  "192.0.2.99"
+ ],
+ "dhcp/dns": [
+  "default_gateway",
+  "192.0.2.1",
+  "192.0.2.254"
+ ],
+ "voicecall/switch": [
+  "port_profile",
+  "voice-approved",
+  "data-profile"
+ ],
+ "voicecall/wan": [
+  "voice_class",
+  "priority",
+  "ordinary"
+ ],
+ "otflow/firewall": [
+  "allowed_destination",
+  "plant-gateway.lab.test",
+  "other.lab.test"
+ ],
+ "otflow/wan": [
+  "transport_instance",
+  "ot-approved",
+  "other-demo-instance"
+ ],
+ "otflow/sdwan": [
+  "preferred_path",
+  "ot-approved",
+  "other-demo-path"
+ ],
+ "backupflow/firewall": [
+  "allowed_destination",
+  "backup.lab.test",
+  "other.lab.test"
+ ],
+ "backupflow/backup": [
+  "protected_volume",
+  "erp-demo",
+  "other-demo-volume"
+ ],
+ "hybrid/sdwan": [
+  "private_path",
+  "vpc-tunnel",
+  "other-demo-path"
+ ],
+ "hybrid/vpc": [
+  "subnet_association",
+  "erp-private",
+  "other-demo-subnet"
+ ],
+ "inbound/sbc": [
+  "sip_route",
+  "trunk-approved",
+  "other-demo-trunk"
+ ],
+ "inbound/pbx": [
+  "agent_queue",
+  "queue-agents",
+  "queue-empty"
+ ],
+ "encrypted/dci": [
+  "service_instance",
+  "dci-approved",
+  "other-demo-service"
+ ],
+ "denied/mdm": [
+  "compliance_profile",
+  "managed-approved",
+  "other-demo-profile"
+ ],
+ "nac/ap": [
+  "authentication_profile",
+  "corp-8021x",
+  "other-demo-profile"
+ ],
+ "saas/idp": [
+  "application_group",
+  "saas-authorized",
+  "other-demo-group"
+ ],
+ "saas/sse": [
+  "policy_group",
+  "saas-authorized",
+  "other-demo-group"
+ ]
+};
 const fieldNames={dns:'qname,rcode',access:'principal,decision',dlp:'file,classification',mail:'sender,verdict',endpoint:'host,action',api:'path,status',tls:'certificate,validation',wifi:'client,auth_result',dhcp:'client,lease',routing:'source,destination',voice:'call_id,sip_status',backup:'object,recovery_point',crypto:'principal,operation',network:'source,signal',ddos:'traffic_rate,health',browser:'url,isolation',code:'job,gate',resilience:'component,health',workflow:'object,validation'};
 export function transcript(route,threat,frames){
  const p=technicalProfile(route),safe=String(p.id+'-'+p.anchor).replace(/[^a-z0-9_-]/gi,'-'),root='./lab/fixtures/'+safe;
- const policy=root+'/'+p.object+'.json',base=root+'/baseline.json',changed=root+'/changed.json',restored=root+'/restored.json';
+ const change=configChanges[p.id+'/'+p.anchor]||configChanges[p.id]||['profile','approved-demo','other-demo'];
+ const [field,good,bad]=change;const line=v=>'  '+JSON.stringify(field)+': '+JSON.stringify(v);
+ const diff=(from,to,oldValue,newValue)=>['--- '+from,'+++ '+to,'@@ -1,3 +1,3 @@',' {','-'+line(oldValue),'+'+line(newValue),' }'].join('\n');
+ const base=root+'/baseline.json',changed=root+'/changed.json',restored=root+'/restored.json';
  const select=(name)=>"jq -c '."+name+"' "+root+'/events.json';
  const command0=threat?(p.attack||select('initial')):'git diff --no-index '+base+' '+changed;
  const phase0=threat?'Preparación u observación inocua. La acción de riesgo descrita se representa mediante un evento de la grabación.':'Comparación de la configuración aprobada y la modificada por el operador. Los archivos son ejemplos locales, no sintaxis del fabricante.';
@@ -43,7 +583,7 @@ export function transcript(route,threat,frames){
  return frames.map((f,i)=>{
   const channel=threat?(i===0?'actor-lab':i===1?'sensor-lab':i===2?'soc-lab':'validation-lab'):(i===0?'admin-lab':i===1?'client-lab':i===2?'ops-lab':'validation-lab');
   const label=i===0?phase0:i===1?(threat?'Lectura de la señal en el registro ficticio de este incidente.':'Diagnóstico del síntoma en el cliente o servicio de prueba.'):i===2?(threat?'Lectura del registro de respuesta del fabricante o control integrado; no es una CLI nativa.':'Comparación de la corrección autorizada con la configuración errónea.'): 'Comprobación independiente del resultado esperado; salida ilustrativa.';
-  const output=i===0&&!threat?['--- '+base,'+++ '+changed,'- baseline: '+f.evidence,'+ change: '+f.action].join('\n'):i===2&&!threat?['--- '+changed,'+++ '+restored,'- change: '+frames[0].action,'+ restore: '+f.event].join('\n'):i===1&&threat||i===2&&threat||i===0&&threat&&!p.attack?JSON.stringify({scenario:p.id,control:p.anchor,event:f.evidence,status:f.status,fields:fieldNames[p.kind]},null,2):f.evidence;
+  const output=i===0&&!threat?diff(base,changed,good,bad):i===2&&!threat?diff(changed,restored,bad,good):i===1&&threat||i===2&&threat||i===0&&threat&&!p.attack?JSON.stringify({scenario:p.id,control:p.anchor,event:f.evidence,status:f.status,fields:fieldNames[p.kind]},null,2):f.evidence;
   return {...f,command:commands[i],channel,output,explanation:label,format:p.format};
  });
 }

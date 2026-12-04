@@ -1,4 +1,4 @@
-import {consoleButton,openLab,buildScenes} from './console.js?v=20261204p';
+import {consoleButton,openLab,buildScenes} from './console.js?v=20261204q';
 import {threatKind,artLabel,emblem,art} from './cyber-art.js?v=20261203f';
 import {createExplorer,uiIcon} from './explorer.js?v=20261204g';
 import {createVendorExplorer} from './vendor-explorer.js?v=20261204m';

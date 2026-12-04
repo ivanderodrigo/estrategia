@@ -1,6 +1,6 @@
 import {art,artLabel,threatKind} from './cyber-art.js?v=20261203f';
 import {caseScripts} from './case-scripts.js';
-import {transcript} from './lab-technical.js?v=20261204p';
+import {transcript} from './lab-technical.js?v=20261204q';
 
 // The left panel is a dramatization, not an executable attack tutorial.
 // The right panel uses the product's documented role, not a purported native UI.
@@ -237,8 +237,7 @@ export function openLab(route,labels,trigger,mode){
   const prompt=step.channel+'@isolated-lab:~$ ';
   const command=prompt+step.command;
   const output='\n[registro / salida ilustrativa]\n'+step.output;
-  const text=command+'\n'+output;
-  const count=Math.floor(Math.min(1,local/1.6)*command.length);
+    const count=Math.floor(Math.min(1,local/1.6)*command.length);
   const outputCount=Math.floor(Math.min(1,Math.max(0,local-1.6)/1.8)*output.length);
   const signature=[menu.value,i,count,outputCount].join('/');
   if(previous===signature)return;previous=signature;
