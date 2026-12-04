@@ -109,3 +109,27 @@ for(const label of [
 for(const label of ['.categorical-tags .confidence-tag','.distributor-curation-controls']){
  if(!css.includes(label))throw new Error('v6.3 category/curation visual regression: '+label);
 }
+
+// Both technical views must survive the thematic grouping, including future
+// architecture-only entries. A search matching a layer must retain its trend.
+{
+  const assert = require('node:assert/strict');
+  const vm = require('node:vm');
+  const nodes = {'#trendGrid': {}, '#trendSearch': {value: ''}};
+  const sandbox = {window: {}, localStorage: {getItem: () => null},
+    document: {querySelector: selector => nodes[selector]}, URL};
+  const source = js.slice(0, js.indexOf('  load().catch(err =>'));
+  vm.runInNewContext(source + 'window.check={state,renderTrends,privateClientHasContent};})();', sandbox);
+  const api = sandbox.window.check;
+  const row = name => ({name, fields: {}});
+  api.state.data = {schemas: {trends: [], architectures: [], clients_private: [{id:'project_amount'}]},
+    trends: [row('SASE / SSE / Zero Trust')], architectures: [row('SASE / SSE'), row('Zero Trust'), row('Nueva arquitectura')]};
+  api.renderTrends();
+  assert.equal((nodes['#trendGrid'].innerHTML.match(/class="topic-group"/g)||[]).length, 2);
+  assert.equal((nodes['#trendGrid'].innerHTML.match(/class="intel-card/g)||[]).length, 4);
+  nodes['#trendSearch'].value = 'Zero Trust';
+  api.renderTrends();
+  assert.equal((nodes['#trendGrid'].innerHTML.match(/class="intel-card/g)||[]).length, 3);
+  assert.equal(api.privateClientHasContent(row('Solo identidad')), false);
+  assert.equal(api.privateClientHasContent({fields:{project_amount:{value:0,evidence:[]}}}), false);
+}
