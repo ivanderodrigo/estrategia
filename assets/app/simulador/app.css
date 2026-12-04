@@ -178,3 +178,32 @@ body>header{height:60px;padding:0 clamp(12px,2vw,28px);background:#091b2b;border
 .layout aside.catalog-open#sideCatalog{top:138px}.scene-mode .layout aside.catalog-open#sideCatalog{top:82px}.drawer-open #sceneViewport{margin-left:min(352px,30vw)}.canvas-entry{top:15%}
 @media(max-width:720px){.vendor-rail{padding:4px;gap:3px}.rail-label{min-width:76px;padding:4px;min-height:46px}.rail-label span{font-size:.51rem}.rail-label strong{font-size:.66rem}.rail-arrow{min-width:22px;height:34px}.rail-vendor{flex-basis:76px;min-height:46px;padding:4px;gap:2px}.rail-vendor .vendor-logo{height:24px}.vendor-name{font-size:.59rem}.layout aside.catalog-open#sideCatalog{top:112px}.scene-mode .layout aside.catalog-open#sideCatalog{top:105px}.drawer-open #sceneViewport{margin:0}.canvas-entry{top:18%}}
 @media(max-height:600px) and (min-width:721px){.vendor-rail{padding:4px 8px}.rail-vendor{min-height:45px;padding:3px}.rail-label{min-height:45px}.layout aside.catalog-open#sideCatalog{top:100px}}
+
+/* Drawer scrolling: definite viewport height and a single, independently scrollable flex child. */
+.layout aside.catalog-open#sideCatalog {
+ --drawer-top:138px; --drawer-bottom:12px;
+ top:var(--drawer-top); bottom:auto;
+ height:calc(100dvh - var(--drawer-top) - var(--drawer-bottom));
+ max-height:calc(100dvh - var(--drawer-top) - var(--drawer-bottom));
+ min-height:0; align-self:stretch; flex-direction:column;
+ overflow:hidden; overscroll-behavior:contain;
+}
+.scene-mode .layout aside.catalog-open#sideCatalog{--drawer-top:82px;top:var(--drawer-top)}
+#sideCatalog.catalog-open > #closeCatalog,#sideCatalog.catalog-open > .aside-head,#sideCatalog.catalog-open > .drawer-actions{flex:0 0 auto}
+#sideCatalog.catalog-open > :is(#vendorBrowser,#vendorCaseBrowser,#caseBrowser,#solutionBrowser,#portfolioBrowser):not([hidden]){
+ display:block; flex:1 1 0px; height:0; min-height:0; max-height:100%;
+ width:100%; overflow-y:scroll; overflow-x:hidden;
+ overscroll-behavior-y:contain; touch-action:pan-y;
+ -webkit-overflow-scrolling:touch; scrollbar-width:auto;
+ scrollbar-color:#638d9e #0c202e; scrollbar-gutter:stable;
+ padding:0 10px 16px;
+}
+#sideCatalog.catalog-open > :is(#vendorBrowser,#vendorCaseBrowser,#caseBrowser,#solutionBrowser,#portfolioBrowser)[hidden]{display:none!important}
+#sideCatalog.catalog-open .browser-search{position:sticky;top:0;z-index:2;background:#102637}
+#sideCatalog.catalog-open #catalog{max-height:none;overflow:visible}
+#sideCatalog.catalog-open .vendor-grid{min-height:0;align-content:start}
+#sideCatalog.catalog-open .vendor-card{min-width:0}
+#sideCatalog.catalog-open > :is(#vendorBrowser,#vendorCaseBrowser,#caseBrowser,#solutionBrowser,#portfolioBrowser):focus-visible{outline-offset:-2px}
+@media(max-height:600px) and (min-width:721px){.layout aside.catalog-open#sideCatalog{--drawer-top:100px;top:var(--drawer-top)}}
+@media(max-width:720px){.layout aside.catalog-open#sideCatalog{--drawer-top:112px;--drawer-bottom:5px;top:var(--drawer-top)}.scene-mode .layout aside.catalog-open#sideCatalog{--drawer-top:105px;top:var(--drawer-top)}}
+@media(max-height:420px){.layout aside.catalog-open#sideCatalog,.scene-mode .layout aside.catalog-open#sideCatalog{--drawer-top:8px;top:var(--drawer-top)}#sideCatalog.catalog-open .aside-head{padding-block:2px}#sideCatalog.catalog-open .drawer-hint{margin-bottom:4px}}
