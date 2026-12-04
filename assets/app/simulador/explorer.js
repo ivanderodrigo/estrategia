@@ -20,7 +20,7 @@ export function createExplorer({scenarios,offers,available,binding,buildScenes,f
  for(const [id,label] of domains){const b=document.createElement('button');b.type='button';b.dataset.filter=id;b.textContent=label;b.onclick=()=>{filter=id;refresh();};$('caseFilters').append(b);}
  $('caseQuery').oninput=refresh;
  const tabs={cases:['tabCases','caseBrowser'],solutions:['tabSolutions','solutionBrowser'],portfolio:['tabPortfolio','portfolioBrowser']};
- function show(tab){current=tab;for(const [k,[bid,pid]] of Object.entries(tabs)){$(bid).setAttribute('aria-pressed',String(k===tab));$(pid).hidden=k!==tab;}refresh();}
+ function show(tab){current=tab;for(const [k,[bid,pid]] of Object.entries(tabs)){$(bid).setAttribute('aria-pressed',String(k===tab));$(pid).hidden=k!==tab;}refresh();document.dispatchEvent(new CustomEvent('atlas:explorer-tab',{detail:tab}));}
  for(const [k,[bid]] of Object.entries(tabs))$(bid).onclick=()=>show(k);
  return {show,refresh,focus(){if(current==='cases')$('caseQuery').focus({preventScroll:true});else if(current==='portfolio')$('query').focus({preventScroll:true});else $('tabSolutions').focus({preventScroll:true});}};
 }

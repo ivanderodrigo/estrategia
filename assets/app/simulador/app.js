@@ -1,6 +1,6 @@
 import {consoleButton,openLab,buildScenes} from './console.js?v=20261203f';
 import {threatKind,artLabel,emblem,art} from './cyber-art.js?v=20261203f';
-import {createExplorer,uiIcon} from './explorer.js';
+import {createExplorer,uiIcon} from './explorer.js?v=20261204g';
 import {button,timeline,offsets as phaseOffsets,at,tc,glyph} from './hud.js';
 import {createSession} from './sessions.js';
 import {createCamera} from './camera.js';
@@ -121,7 +121,7 @@ async function start(){
    phaseIndex=bestPhase(route);elapsed=offsets()[phaseIndex]||0;packetRevision++;stage.value=String(phaseIndex);autoAdvance=false;running=false;ended=false;cancelClock();
   }
   persist();catalog();render();
-  bringScene();
+  if(!catalogPanel.classList.contains('catalog-open')||drawerTab!=='solutions')bringScene();
   $('placementStatus').textContent='Logo de '+offers.get(id).brand.name+' añadido en '+anchorLabels(binding(id,sid))+'.';
  }
  function anchorLabels(route){return route.anchors.map(id=>nodes.find(n=>n.id===id).label).join(' · ');}
@@ -185,11 +185,19 @@ async function start(){
  for(const s of [...scenarios].sort((a,b)=>a.name.localeCompare(b.name,'es')))flow.add(new Option(s.name,s.id));
  $('findCase').onclick=()=>openCaseFinder();
  $('quickHelp').onclick=()=>{const d=document.createElement('dialog');d.className='quick-dialog';d.innerHTML='<header><strong>Empieza en tres pasos</strong><button type="button">Cerrar</button></header><main><p><b>1. Elige un caso.</b> Usa Buscar o el selector de casos de uso.</p><p><b>2. Añade soluciones.</b> Selecciona fabricantes compatibles o arrastra sus logos al tapiz.</p><p><b>3. Simula.</b> Pulsa Play para el recorrido normal. Elige Attack o Failure y un producto para abrir su laboratorio.</p><p>Selecciona cualquier fase para saltar a ella. Usa la mano y el zoom para explorar. Cada pestaña tiene su propio estado.</p></main>';d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();};
- function openCaseFinder(){const d=document.createElement('dialog');d.className='quick-dialog case-finder';d.innerHTML='<header><strong>Buscar caso de uso</strong><button type="button">Cerrar</button></header><div class="finder-input"><input type="search" placeholder="Ej. Zero Trust, Wi-Fi, DLP, ransomware…" aria-label="Buscar caso"></div><main><div class="finder-list"></div></main>';const input=d.querySelector('input'),list=d.querySelector('.finder-list');const normalize=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();function paint(){const q=normalize(input.value);const matches=scenarios.filter(s=>normalize([s.name,s.id,...s.phases.map(p=>p.name+' '+p.protocol+' '+p.detail)].join(' ')).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'es'));list.replaceChildren(...matches.map(s=>{const b=element('button','','finder-case');b.innerHTML='<span class="finder-icon">'+art('flow')+'</span><span class="finder-copy"><strong></strong><small></small></span><span aria-hidden="true">›</span>';b.querySelector('strong').textContent=s.name;const candidates=[...offers.values()].filter(available).map(o=>binding(o.id,s.id)).filter(Boolean);b.querySelector('small').textContent=s.phases.length+' fases · '+candidates.length+' soluciones compatibles'+(candidates.some(r=>buildScenes(r).threat)?' · Attack disponible':'');b.onclick=()=>{flow.value=s.id;flow.onchange();d.close();showExplorer('solutions',false);bringScene();};return b;}));if(!matches.length)list.append(element('p','Sin resultados. Prueba otro término.'));}input.oninput=paint;d.querySelector('header button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();paint();input.focus();}
+ function openCaseFinder(){const d=document.createElement('dialog');d.className='quick-dialog case-finder';d.innerHTML='<header><strong>Buscar caso de uso</strong><button type="button">Cerrar</button></header><div class="finder-input"><input type="search" placeholder="Ej. Zero Trust, Wi-Fi, DLP, ransomware…" aria-label="Buscar caso"></div><main><div class="finder-list"></div></main>';const input=d.querySelector('input'),list=d.querySelector('.finder-list');const normalize=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();function paint(){const q=normalize(input.value);const matches=scenarios.filter(s=>normalize([s.name,s.id,...s.phases.map(p=>p.name+' '+p.protocol+' '+p.detail)].join(' ')).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'es'));list.replaceChildren(...matches.map(s=>{const b=element('button','','finder-case');b.innerHTML='<span class="finder-icon">'+art('flow')+'</span><span class="finder-copy"><strong></strong><small></small></span><span aria-hidden="true">›</span>';b.querySelector('strong').textContent=s.name;const candidates=[...offers.values()].filter(available).map(o=>binding(o.id,s.id)).filter(Boolean);b.querySelector('small').textContent=s.phases.length+' fases · '+candidates.length+' soluciones compatibles'+(candidates.some(r=>buildScenes(r).threat)?' · Attack disponible':'');b.onclick=()=>{flow.value=s.id;flow.onchange();d.close();setJourney('solutions');showExplorer('solutions');};return b;}));if(!matches.length)list.append(element('p','Sin resultados. Prueba otro término.'));}input.oninput=paint;d.querySelector('header button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();paint();input.focus();}
  for(const z of zones)zone.add(new Option(z.name,z.id));
  const panel=map.closest('.panel'),catalogPanel=$('sideCatalog'),head=panel.querySelector('.scene-head');
- const explorer=createExplorer({scenarios,offers,available,binding,buildScenes,flow,chooseCase:sid=>{flow.value=sid;flow.onchange();showExplorer('solutions',false);bringScene();}});
- function showExplorer(tab,open=true){explorer.show(tab);if(open&&(innerWidth<=950||panel.classList.contains('expanded-scene')))toggleCatalog(true);}
+ let journey=saved.route?'ready':'case',drawerTab='cases';
+ function setJourney(step){journey=step;panel.dataset.journey=step;const action=$('primaryAction');action.textContent=step==='case'?'Elegir escenario →':step==='solutions'?'Elegir soluciones →':simMode==='flow'?'▶ Reproducir':'▶ Abrir laboratorio';action.hidden=step==='ready'&&autoAdvance; $('changeScenario').hidden=!flow.value;}
+ $('primaryAction').onclick=()=>{if(!flow.value){showExplorer('cases');return;}if(journey==='solutions'){showExplorer('solutions');return;}if(simMode==='flow')$('playPhases').click();else $('launchMode').click();};
+ $('changeScenario').onclick=()=>showExplorer('cases');$('chooseOther').onclick=()=>showExplorer('cases');$('continueSim').onclick=()=>{toggleCatalog(false);setJourney('ready');$('chooseMode').focus({preventScroll:true});render();};
+ $('chooseMode').onclick=()=>{const el=$('modeOptions');el.hidden=!el.hidden;$('chooseMode').setAttribute('aria-expanded',String(!el.hidden));};
+ function closeMode(){ $('modeOptions').hidden=true;$('chooseMode').setAttribute('aria-expanded','false'); }
+ const explorer=createExplorer({scenarios,offers,available,binding,buildScenes,flow,chooseCase:sid=>{flow.value=sid;flow.onchange();setJourney('solutions');showExplorer('solutions');}});
+ function showExplorer(tab,open=true){drawerTab=tab;explorer.show(tab);updateDrawer(tab);if(open){$('advanced').open=false;toggleCatalog(true);explorer.focus();}}
+ function updateDrawer(tab){$('drawerStep').textContent=tab==='cases'?'01 / ESCENARIO':tab==='solutions'?'02 / SOLUCIONES':'EXPLORAR PORTFOLIO';$('drawerTitle').textContent=tab==='cases'?'¿Qué quieres simular?':tab==='solutions'?'Elige las soluciones':'Portfolio';$('drawerHint').textContent=tab==='cases'?'Selecciona un caso de uso.':tab==='solutions'?'Añade una o varias soluciones compatibles. También puedes continuar sin fabricante.':'Explora fabricantes y sus casos.';$('drawerActions').hidden=tab!=='solutions';}
+ document.addEventListener('atlas:explorer-tab',e=>{drawerTab=e.detail;updateDrawer(drawerTab);});
  function setInspector(open){$('inspectorDock').hidden=!open;$('toggleInspector').setAttribute('aria-pressed',String(open));panel.classList.toggle('has-inspector',open);}
  $('toggleInspector').onclick=()=>setInspector($('inspectorDock').hidden);$('closeInspector').onclick=()=>{setInspector(false);$('toggleInspector').focus();};
  $('startExplore').onclick=()=>{showExplorer('cases');$('caseQuery').focus({preventScroll:true});};
@@ -197,11 +205,11 @@ async function start(){
  for(const [id,key,label] of [['findCase','search','Buscar caso'],['openCatalog','layers','Explorar'],['toggleInspector','info','Detalles'],['expandScene','expand','Presentar'],['addSolutions','plus','Añadir soluciones'],['emptyScene','trash','Limpiar'],['startExplore','arrow','Explorar casos de uso']]){const b=$(id);b.innerHTML=uiIcon(key)+'<span></span>';b.querySelector('span').textContent=label;}
  $('quickHelp').title='Ayuda rápida';
  function toggleCatalog(open){
-  catalogPanel.classList.toggle('catalog-open',open);
+  catalogPanel.classList.toggle('catalog-open',open);panel.classList.toggle('drawer-open',open);
   $('openCatalog').setAttribute('aria-expanded',String(open));
  }
  $('openCatalog').onclick=()=>{toggleCatalog(!catalogPanel.classList.contains('catalog-open'));if(catalogPanel.classList.contains('catalog-open'))explorer.focus();};
- $('closeCatalog').onclick=()=>{toggleCatalog(false);$('openCatalog').focus();};
+ $('closeCatalog').onclick=()=>{toggleCatalog(false);$('primaryAction').focus({preventScroll:true});};
  function expand(on){
   panel.classList.toggle('expanded-scene',on);document.body.classList.toggle('scene-mode',on);
   $('expandScene').setAttribute('aria-pressed',String(on));$('expandScene').innerHTML=uiIcon(on?'collapse':'expand')+'<span>'+(on?'Salir':'Presentar')+'</span>';if(on)setInspector(false);toggleCatalog(false);
@@ -226,19 +234,18 @@ async function start(){
  }
  zone.onchange=zoom;
  function focusAction({force=true,attention=true}={}){
-  toggleCatalog(false);setInspector(false);$('settings').open=false;if(force){zone.value='';zoom(true);}
-  const viewport=$('sceneViewport');viewport.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});viewport.focus({preventScroll:true});
+  setJourney('ready');$('advanced').open=false;toggleCatalog(false);setInspector(false);$('settings').open=false;if(force){zone.value='';zoom(true);}
+  const viewport=$('sceneViewport');viewport.focus({preventScroll:true});
   if(attention){viewport.classList.remove('action-attention');void viewport.offsetWidth;viewport.classList.add('action-attention');}updateDock();
  }
- function updateDock(){const s=scenarios.find(x=>x.id===flow.value);const r=stageBar.getBoundingClientRect(),v=$('sceneViewport').getBoundingClientRect(),visible=!!s&&simMode==='flow'&&v.bottom>100&&v.top<innerHeight-65&&(r.bottom<120||r.top<0||r.top>innerHeight-70);$('liveDock').hidden=!visible;$('dockTitle').textContent=s?.name||'';$('dockPhase').textContent=s?'Fase '+(phaseIndex+1)+'/'+s.phases.length+' · '+tc(elapsed):'';$('dockPlay').disabled=autoAdvance;$('dockPause').disabled=!running;$('dockStop').disabled=!running&&elapsed===0;}
+ function updateDock(){const s=scenarios.find(x=>x.id===flow.value);const r=stageBar.getBoundingClientRect(),v=$('sceneViewport').getBoundingClientRect(),visible=!!s&&simMode==='flow'&&v.bottom>100&&v.top<innerHeight-65&&(r.bottom<120||r.top<0||r.top>innerHeight-70);$('liveDock').hidden=true;$('dockTitle').textContent=s?.name||'';$('dockPhase').textContent=s?'Fase '+(phaseIndex+1)+'/'+s.phases.length+' · '+tc(elapsed):'';$('dockPlay').disabled=autoAdvance;$('dockPause').disabled=!running;$('dockStop').disabled=!running&&elapsed===0;}
  window.addEventListener('scroll',updateDock,{passive:true,capture:true});window.addEventListener('resize',updateDock,{passive:true});
  for(const [id,g,l] of [['dockPlay','play',''],['dockPause','pause',''],['dockStop','stop','']])button($(id),g,l);
  $('dockPlay').onclick=()=>$('playPhases').click();$('dockPause').onclick=()=>$('pausePhases').click();$('dockStop').onclick=()=>$('stopPhases').click();$('dockFocus').onclick=()=>focusAction();$('focusScene').onclick=()=>focusAction();$('miniFit').onclick=()=>focusAction();$('dockControls').onclick=()=>{stageBar.scrollIntoView({block:'start'});$('playPhases').focus({preventScroll:true});};
  $('guideCase').onclick=()=>{showExplorer('cases');$('caseQuery').focus({preventScroll:true});};$('guideSolution').onclick=()=>$('addSolutions').click();$('guideSim').onclick=()=>{if(!flow.value){$('guideCase').click();return;}if(simMode==='flow')$('playPhases').click();else $('launchMode').click();};$('guideDetails').onclick=()=>showContext();
  function bringScene(){
   toggleCatalog(false);$('settings').open=false;
-  const r=head.getBoundingClientRect();
-  if(r.top<0||r.top>innerHeight*.28)head.scrollIntoView({block:'start'});
+  $('advanced').open=false;
  }
  $('refit').onclick=()=>{zone.value='';zoom(true);bringScene();};
  $('fitCamera').onclick=$('refit').onclick;
@@ -249,14 +256,14 @@ async function start(){
   const scenario=scenarios.find(s=>s.id===flow.value);
   stage.replaceChildren();
   scenario?.phases.forEach((p,i)=>stage.add(new Option((i+1)+' · '+p.name,String(i))));
-  stage.value=String(phaseIndex);persist();catalog();render();if(e?.isTrusted){showExplorer(flow.value?'solutions':'cases',false);bringScene();}
+  stage.value=String(phaseIndex);persist();catalog();render();if(e?.isTrusted){setJourney(flow.value?'solutions':'case');showExplorer(flow.value?'solutions':'cases');}
  };
  function offsets(){return phaseOffsets(scenarios.find(s=>s.id===flow.value)?.phases||[]);}
  function cancelClock(){if(phaseTimer!==null){cancelAnimationFrame(phaseTimer);phaseTimer=null;}}
  function updateClock(){const o=offsets(),total=o.at(-1)||0,seek=$('flowSeek');seek.max=String(total||1);seek.value=String(Math.min(total,elapsed));seek.disabled=!total;seek.style.setProperty('--progress',(total?elapsed/total*100:0)+'%');$('flowClock').textContent=tc(elapsed)+' / '+tc(total);$('simStatus').textContent=simMode!=='flow'?(labEvent?.state==='playing'?'LAB / LIVE':labEvent?.state==='ended'?'LAB / COMPLETE':'LAB / READY'):ended?'COMPLETE':autoAdvance?'LIVE':elapsed?'PAUSED':'READY';canvas.dataset.playing=String(autoAdvance&&running||labEvent?.state==='playing');updateDock();}
  function tick(now){phaseTimer=null;if(!autoAdvance||!running||simMode!=='flow')return;const o=offsets(),total=o.at(-1)||0;elapsed=Math.min(total,elapsed+Math.max(0,now-lastTick)/1000*speed);lastTick=now;const next=at(o,elapsed),changed=next!==phaseIndex;if(changed){phaseIndex=next;stage.value=String(next);packetRevision++;}if(elapsed>=total){autoAdvance=false;running=false;ended=true;render();persist();return;}if(changed){render();persist();}else updateClock();if(autoAdvance&&running&&phaseTimer===null)phaseTimer=requestAnimationFrame(tick);}
  function startClock(){if(phaseTimer===null){lastTick=performance.now();phaseTimer=requestAnimationFrame(tick);}}
- function setMode(mode){cancelClock();simMode=mode;autoAdvance=false;running=false;labEvent=null;render();persist();if(mode!=='flow'){$('labProduct').focus({preventScroll:true});}}
+ function setMode(mode){cancelClock();simMode=mode;autoAdvance=false;running=false;labEvent=null;closeMode();setJourney('ready');render();persist();if(mode!=='flow'){$('labProduct').focus({preventScroll:true});}}
  document.addEventListener('atlas:lab-open',()=>{cancelClock();autoAdvance=false;running=false;render();persist();});
  document.addEventListener('atlas:lab-phase',e=>{const d=e.detail;if(!d||d.caseId!==flow.value)return;labEvent=d;simMode=d.mode;render();});
  document.addEventListener('atlas:lab-close',()=>{labEvent=null;render();});
@@ -264,7 +271,7 @@ async function start(){
  button($('launchMode'),'play','Abrir laboratorio');
  function labChoices(mode){return [...offers.values()].filter(available).map(o=>binding(o.id,flow.value)).filter(Boolean).filter(r=>!!buildScenes(r)[mode]).sort((a,b)=>Number(assigned.get(flow.value)?.has(b.offerId))-Number(assigned.get(flow.value)?.has(a.offerId))||a.product.localeCompare(b.product,'es'));}
  const labPhases=[{name:'Acción',protocol:'Actor',plane:'Gestión'},{name:'Señal / impacto',protocol:'Observación',plane:'Telemetría'},{name:'Respuesta',protocol:'Control',plane:'Control e identidad'},{name:'Verificación',protocol:'Resultado',plane:'Datos'}];
- function updateSimBar(scenario){$('simCaseTitle').textContent=scenario.name;const hasAttack=labChoices('threat').length>0;$('modeAttack').disabled=!hasAttack;$('modeAttack').title=hasAttack?'':'No hay una escena de ataque aplicable';if(simMode==='threat'&&!hasAttack)simMode='flow';for(const [id,mode] of [['modeFlow','flow'],['modeAttack','threat'],['modeFailure','config']])$(id).setAttribute('aria-pressed',String(simMode===mode));const useFlow=simMode==='flow',product=$('labProduct');canvas.dataset.mode=simMode;stageBar.querySelector('.phaseControls').hidden=!useFlow;$('labPicker').hidden=useFlow;$('stageDetail').hidden=false;
+ function updateSimBar(scenario){$('simCaseTitle').textContent=scenario.name;const hasAttack=labChoices('threat').length>0;$('modeAttack').disabled=!hasAttack;$('modeAttack').title=hasAttack?'':'No hay una escena de ataque aplicable';if(simMode==='threat'&&!hasAttack)simMode='flow';for(const [id,mode] of [['modeFlow','flow'],['modeAttack','threat'],['modeFailure','config']])$(id).setAttribute('aria-pressed',String(simMode===mode));const useFlow=simMode==='flow',product=$('labProduct');canvas.dataset.mode=simMode;$('chooseMode').textContent=(useFlow?'Funcionamiento normal':simMode==='threat'?'Simulación de ataque':'Simulación de fallo')+' ▾';stageBar.querySelector('.phaseControls').hidden=!useFlow;$('labPicker').hidden=useFlow;$('stageDetail').hidden=false;
  if(!useFlow){const choices=labChoices(simMode),signature=choices.map(r=>r.offerId+':'+!!assigned.get(flow.value)?.has(r.offerId)).join('|'),old=product.value;if(product.dataset.signature!==signature){product.replaceChildren(...choices.map(r=>new Option(r.brand.name+' · '+r.product+(assigned.get(flow.value)?.has(r.offerId)?' ✓':''),r.offerId)));product.dataset.signature=signature;if(choices.some(r=>r.offerId===old))product.value=old;}if(labEvent?.routeId&&choices.some(r=>r.offerId===labEvent.routeId))product.value=labEvent.routeId;$('launchMode').disabled=!choices.length;$('labHint').textContent=choices.length?'Elige la solución que quieres demostrar.':'No existe una escena aplicable.';timeline($('phaseTimeline'),labPhases,labEvent?.phase??-1,()=>{$('launchMode').click();},labEvent?.state==='ended');}else timeline($('phaseTimeline'),scenario.phases,phaseIndex,i=>seekTo(offsets()[i]),ended);updateClock();}
  $('labProduct').onchange=()=>{labEvent=null;render();};
  $('launchMode').onclick=()=>{const r=binding($('labProduct').value,flow.value);if(r&&buildScenes(r)[simMode])openLab(r,anchorLabels(r),$('launchMode'),simMode);};
@@ -427,7 +434,7 @@ async function start(){
  function render(){
   const scenario=scenarios.find(s=>s.id===flow.value);
   const phase=scenario?.phases[phaseIndex];
-  if(phase)updateSimBar(scenario);for(const [id,on] of [['guideCase',!scenario],['guideSolution',!!scenario&&!assigned.get(flow.value)?.size],['guideSim',!!scenario&&!!assigned.get(flow.value)?.size],['guideDetails',!$('inspectorDock').hidden]])$(id).classList.toggle('guide-active',on);
+  if(!scenario)journey='case';else if(journey==='case')journey='ready';setJourney(journey);$('workspaceTitle').textContent=scenario?.name||'Arquitectura empresarial';if(phase)updateSimBar(scenario);for(const [id,on] of [['guideCase',!scenario],['guideSolution',!!scenario&&!assigned.get(flow.value)?.size],['guideSim',!!scenario&&!!assigned.get(flow.value)?.size],['guideDetails',!$('inspectorDock').hidden]])$(id).classList.toggle('guide-active',on);
   if(scenario&&sceneCases.has(flow.value))sceneCases.get(flow.value).index=phaseIndex;
   const visible=visibleCases();
   const allHops=new Set(scenario?.phases.flatMap(p=>p.path.slice(1).map((b,i)=>edgeKey(p.path[i],b))));
@@ -443,7 +450,7 @@ async function start(){
   if(phase&&simMode!=='flow'){steps.clear();routeNodes.clear();for(const id of binding(labEvent?.routeId||$('labProduct').value,flow.value)?.anchors||[])routeNodes.add(id);}
   const current=offers.get(selected),ids=phase?routeNodes:new Set(node?[node]:[...layers].flatMap(id=>offers.get(id).nodes));
   if(!phase){cancelClock();autoAdvance=false;canvas.dataset.mode='flow';labEvent=null;}
-  stageBar.hidden=!phase;traffic.hidden=!!phase;
+  stageBar.hidden=!phase||journey!=='ready';traffic.hidden=!!phase;
   if(phase){
    $('playPhases').disabled=autoAdvance;$('pausePhases').disabled=!running;$('stopPhases').disabled=!running&&elapsed===0;
    $('flowProgress').textContent=(phaseIndex+1)+' / '+scenario.phases.length;
@@ -559,4 +566,4 @@ async function start(){
  traffic.onclick=()=>{if(flow.value){if(simMode!=='flow')setMode('flow');if(running)$('pausePhases').click();else $('playPhases').click();}else{running=!running;persist();render();}};
  if(scenarios.some(s=>s.id===saved.route)){flow.value=saved.route;flow.onchange();const scenario=scenarios.find(s=>s.id===flow.value);if(scenario?.phases[saved.phaseIndex]){phaseIndex=saved.phaseIndex;elapsed=offsets()[phaseIndex]||0;packetRevision++;stage.value=String(phaseIndex);persist();render();}}else{catalog();render();}
 }
-start().catch(()=>{$('context').textContent='No se ha podido cargar el simulador. Recarga la página para volver a intentarlo.';});
+start().catch(error=>{console.error(error);$('welcome').hidden=false;$('welcome').querySelector('h2').textContent='No se ha podido cargar el simulador';$('welcome').querySelector('p').textContent='Recarga la página para volver a intentarlo.';});
