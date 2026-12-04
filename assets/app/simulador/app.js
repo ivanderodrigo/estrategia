@@ -218,26 +218,27 @@ async function start(){
   $('expandScene').setAttribute('aria-pressed',String(on));$('expandScene').innerHTML=uiIcon(on?'collapse':'expand')+'<span>'+(on?'Salir':'Presentar')+'</span>';if(on)setInspector(false);toggleCatalog(false);
  }
  $('expandScene').onclick=()=>expand(!panel.classList.contains('expanded-scene'));
- document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'){if(catalogPanel.classList.contains('catalog-open'))toggleCatalog(false);else if(!$('inspectorDock').hidden)setInspector(false);else if(!$('modeOptions').hidden)closeMode();else if($('advanced').open)$('advanced').open=false;else expand(false);}if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();showExplorer('cases');$('caseQuery').focus();}});
+ document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'){if(catalogPanel.classList.contains('catalog-open'))toggleCatalog(false);else if(!$('inspectorDock').hidden)setInspector(false);else if(!$('modeOptions').hidden)closeMode();else if(!$('phaseTimeline').hidden)showPhases(false);else if($('advanced').open)$('advanced').open=false;else expand(false);}if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();showExplorer('cases');$('caseQuery').focus();}});
  const camera=createCamera(map,{hand:$('hand'),closer:$('closer'),farther:$('farther'),percentage:$('percentage')});
+ let fitScope='phase';
  function zoom(force=false){
   const z=zones.find(z=>z.id===zone.value);
   const phase=scenarios.find(item=>item.id===flow.value)?.phases[phaseIndex];
   let view=mapView;
   if(z)view=[z.x-5,z.y-5,376,314].join(' ');
   else if(phase&&!zone.value){
-   const activeIds=new Set(visibleCases().flatMap(c=>c.scenario.phases[c.index].path));
-   if(simMode!=='flow')for(const a of binding($('labProduct').value,flow.value)?.anchors||[])activeIds.add(a);
+   const activeIds=new Set(fitScope==='combined'?visibleCases().flatMap(c=>c.scenario.phases[c.index].path):phase.path);
+   if(simMode!=='flow'){activeIds.clear();for(const a of binding($('labProduct').value,flow.value)?.anchors||phase.path)activeIds.add(a);}
    const activeNodes=nodes.filter(n=>activeIds.has(n.id));
-   const xs=activeNodes.map(n=>n.x),ys=activeNodes.map(n=>n.y);
-   const left=Math.min(...xs)-125,top=Math.min(...ys)-95;
-   view=[left,top,Math.max(...xs)+125-left,Math.max(...ys)+110-top].join(' ');
+   if(activeNodes.length){const xs=activeNodes.map(n=>n.x),ys=activeNodes.map(n=>n.y);
+   const left=Math.min(...xs)-92,top=Math.min(...ys)-76;
+   view=[left,top,Math.max(...xs)+92-left,Math.max(...ys)+100-top].join(' ');}
   }
-  camera.fit(view,force===true);
+  camera.fit(view,force===true);$('viewAll').setAttribute('aria-pressed',String(zone.value==='all'));$('fitCombined').hidden=visibleCases().length<2;$('fitCombined').setAttribute('aria-pressed',String(fitScope==='combined'&&!zone.value));
  }
  zone.onchange=zoom;
  function focusAction({force=true,attention=true}={}){
-  setJourney('ready');closeMode();$('advanced').open=false;toggleCatalog(false);setInspector(false);$('settings').open=false;if(force){zone.value='';zoom(true);}
+  setJourney('ready');closeMode();showPhases(false);$('advanced').open=false;toggleCatalog(false);setInspector(false);$('settings').open=false;if(force){fitScope='phase';zone.value='';zoom(true);}
   const viewport=$('sceneViewport');viewport.focus({preventScroll:true});
   if(attention){viewport.classList.remove('action-attention');void viewport.offsetWidth;viewport.classList.add('action-attention');}updateDock();
  }
@@ -250,12 +251,16 @@ async function start(){
   toggleCatalog(false);$('settings').open=false;
   $('advanced').open=false;
  }
- $('refit').onclick=()=>{zone.value='';zoom(true);bringScene();};
+ $('refit').onclick=()=>{fitScope='phase';zone.value='';zoom(true);bringScene();};
+ $('viewAll').onclick=()=>{zone.value=zone.value==='all'?'':'all';fitScope='phase';zoom(true);};$('fitCombined').onclick=()=>{zone.value='';fitScope=fitScope==='combined'?'phase':'combined';zoom(true);};
+ function showPhases(open){$('phaseTimeline').hidden=!open;$('togglePhases').setAttribute('aria-expanded',String(open));$('togglePhases').textContent=open?'Fases ▾':'Fases ▴';}
+ $('togglePhases').onclick=()=>showPhases($('phaseTimeline').hidden);
+ document.addEventListener('pointerdown',e=>{if(!$('phaseTimeline').hidden&&!e.target.closest('#phaseTimeline,#togglePhases'))showPhases(false);});
  $('fitCamera').onclick=$('refit').onclick;
  flow.onchange=e=>{
   addScene(flow.value);
   $('placementStatus').textContent='';
-  cancelClock();autoAdvance=false;ended=false;simMode='flow';labEvent=null;packetRevision++;if(flow.value)running=false;phaseIndex=sceneCases.get(flow.value)?.index??0;elapsed=offsets()[phaseIndex]||0;selected=null;node=null;zone.value='';zoom();
+  cancelClock();autoAdvance=false;ended=false;simMode='flow';labEvent=null;fitScope='phase';showPhases(false);packetRevision++;if(flow.value)running=false;phaseIndex=sceneCases.get(flow.value)?.index??0;elapsed=offsets()[phaseIndex]||0;selected=null;node=null;zone.value='';zoom();
   const scenario=scenarios.find(s=>s.id===flow.value);
   stage.replaceChildren();
   scenario?.phases.forEach((p,i)=>stage.add(new Option((i+1)+' · '+p.name,String(i))));

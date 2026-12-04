@@ -207,3 +207,101 @@ body>header{height:60px;padding:0 clamp(12px,2vw,28px);background:#091b2b;border
 @media(max-height:600px) and (min-width:721px){.layout aside.catalog-open#sideCatalog{--drawer-top:100px;top:var(--drawer-top)}}
 @media(max-width:720px){.layout aside.catalog-open#sideCatalog{--drawer-top:112px;--drawer-bottom:5px;top:var(--drawer-top)}.scene-mode .layout aside.catalog-open#sideCatalog{--drawer-top:105px;top:var(--drawer-top)}}
 @media(max-height:420px){.layout aside.catalog-open#sideCatalog,.scene-mode .layout aside.catalog-open#sideCatalog{--drawer-top:8px;top:var(--drawer-top)}#sideCatalog.catalog-open .aside-head{padding-block:2px}#sideCatalog.catalog-open .drawer-hint{margin-bottom:4px}}
+
+/* Canvas-first final proportions: the map owns all remaining height.
+   Controls do not contribute additional rows inside the SVG viewport. */
+body>header{height:42px;padding:0 12px}
+.brand .brand-symbol{width:29px;height:29px}
+.brand-name b{font-size:.92rem}.brand-name span{font-size:.61rem}
+.header-end{gap:7px}.header-end select,.header-end button{padding:4px 7px;font-size:.72rem;min-height:29px}
+#labMain{padding:5px 6px}
+.work>.panel{height:calc(100dvh - 52px);min-height:320px;grid-template-rows:40px 46px minmax(0,1fr)}
+.scene-head{min-height:0;height:40px;padding:3px 8px;gap:5px}
+.workspace-title small{display:none}.workspace-title strong{font-size:clamp(.78rem,1.3vw,1.02rem)}
+.scene-head>button,.scene-head #primaryAction,.advanced>summary{min-height:31px;height:31px;padding:4px 8px;font-size:.7rem}
+.advanced>summary{min-width:32px}
+.vendor-rail{height:46px;padding:4px 7px;gap:5px}
+.rail-label{min-height:32px;height:36px;min-width:82px;padding:3px 7px;gap:0}
+.rail-label span{display:none}.rail-label strong{font-size:.71rem}
+.rail-arrow{height:32px;min-width:24px}
+.vendor-rail-list{height:38px;align-items:center}
+.rail-vendor{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 94px;min-height:32px;height:36px;padding:3px;gap:0;border-radius:6px}
+.rail-vendor .vendor-logo{height:27px;padding:2px 4px}
+.rail-vendor .vendor-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rail-vendor[aria-pressed=true]{border-color:#9bffe5;box-shadow:0 0 7px #78f3cb55,inset 0 -2px 0 #8bf5d4}
+.lab-workspace,.has-inspector .lab-workspace{height:100%;min-height:0;align-items:stretch}
+#canvas{height:100%;min-height:0;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+#sceneViewport{position:relative;display:block;height:100%;min-height:0;overflow:hidden}
+#sceneViewport #map,.expanded-scene #sceneViewport #map,.map-scroll #map.zoomed{position:absolute;inset:30px 0 34px;width:100%;height:calc(100% - 64px);padding:0;max-height:none;min-height:0;min-width:0}
+#sceneViewport .map-caption{position:absolute;top:7px;left:8px;max-width:calc(100% - 215px);font-size:.57rem;padding:4px 6px;background:#0b2232c9}
+#sceneViewport .camera-tools{position:absolute;top:5px;right:6px;bottom:auto;padding:3px;gap:3px;border-radius:8px;z-index:4}
+#sceneViewport .camera-tools button{min-width:27px;min-height:27px;height:27px;padding:2px 5px;font-size:.82rem}
+#sceneViewport .camera-tools output{font-size:.67rem;min-width:34px}
+#sceneViewport .camera-tools button[hidden]{display:none!important}
+#sceneViewport .camera-tools #viewAll[aria-pressed=true],#sceneViewport .camera-tools #fitCombined[aria-pressed=true]{color:#8bf5d4;border-color:#8bf5d4}
+#sceneViewport .scene-story{position:absolute;left:8px;bottom:5px;max-width:min(500px,80%);min-height:0;display:flex;align-items:center;gap:6px;padding:4px 7px;margin:0;background:#0c2332e6;border:1px solid #547f9270;border-left:2px solid var(--accent);border-radius:8px;z-index:2;backdrop-filter:blur(10px)}
+#sceneViewport .scene-story[hidden]{display:none!important}
+#sceneViewport .scene-story #storyArt{width:28px;flex:0 0 28px}
+#sceneViewport .story-copy{min-width:0;display:flex;gap:6px;align-items:baseline}
+#sceneViewport .story-copy small{white-space:nowrap;font-size:.58rem}
+#sceneViewport .story-copy strong{font-size:.74rem;line-height:1.2;margin:0}
+#sceneViewport .story-copy p{display:none}
+#sceneViewport .scene-story button{min-height:26px;padding:3px 5px;font-size:.65rem}
+#sceneViewport .mini-map{bottom:7px;right:7px;max-width:68px;opacity:.65}
+#sceneViewport .mini-map svg{width:54px;height:40px}
+#sceneViewport .mini-map span{font-size:.53rem}
+#canvas>#stageBar{position:relative;display:grid;grid-template-columns: minmax(125px,200px) auto minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;gap:6px;margin:0;padding:5px 8px;border-top:1px solid #53778b70;box-shadow:none;background:#102838;min-width:0;z-index:5}
+#canvas>#stageBar[hidden]{display:none!important}
+#stageBar .simbar-title{grid-column:2;grid-row:1;display:flex;min-width:0}
+#stageBar .simbar-title .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden}
+#stageBar .sim-status{font-size:.55rem;white-space:nowrap}
+#stageBar .mode-select-row{grid-column:1;grid-row:1;min-width:0}
+#stageBar .mode-select-row #chooseMode{min-height:33px;padding:4px 6px;font-size:.7rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stageBar .phaseControls,#stageBar #labPicker{grid-column:3;grid-row:1;display:flex;min-width:0;flex-wrap:wrap;gap:3px 5px;align-items:center}
+#stageBar .phaseControls[hidden],#stageBar #labPicker[hidden]{display:none!important}
+#stageBar .phaseControls button{min-height:30px!important;height:30px;padding:4px 7px;font-size:.7rem}
+#stageBar .phaseControls button svg{width:15px;height:15px}
+#stageBar #playPhases{min-width:53px}
+#stageBar .phaseControls .phase-select{display:none!important}
+#stageBar .phaseControls .speed-control{display:flex;flex:0 0 auto;gap:3px;font-size:.63rem}
+#stageBar .phaseControls .speed-control select{min-height:28px;padding:3px;font-size:.65rem}
+#stageBar .phaseControls #flowProgress{font-size:.63rem;white-space:nowrap}
+#stageBar .seek-row{flex:1 1 140px;gap:4px;min-width:110px}
+#stageBar .seek-row output{font-size:.61rem}
+#stageBar #labPicker label{flex:1;min-width:0}
+#stageBar #labPicker select{max-width:100%;min-height:31px;font-size:.71rem;padding:4px}
+#stageBar #labPicker #launchMode{min-height:31px;font-size:.72rem;padding:4px 7px}
+#stageBar #labHint{display:none}
+#togglePhases{grid-column:4;grid-row:1;min-height:31px;padding:4px 7px;font-size:.7rem;white-space:nowrap}
+#stageBar #phaseTimeline{position:absolute;left:8px;right:8px;bottom:calc(100% + 6px);display:flex;max-height:100px;overflow:auto;gap:5px;padding:7px;background:#102838f7;border:1px solid #5b8396;border-radius:10px;box-shadow:0 12px 28px #0007;z-index:10;backdrop-filter:blur(12px)}
+#stageBar #phaseTimeline[hidden]{display:none!important}
+#stageBar #phaseTimeline .phase-card{flex:1 0 130px;min-height:46px}
+#stageBar .mode-select-row #modeOptions{z-index:15}
+.panel.expanded-scene{height:100dvh;min-height:0;grid-template-rows:40px 46px minmax(0,1fr)}
+.expanded-scene #canvas>#stageBar{position:relative;top:auto}
+.layout aside.catalog-open#sideCatalog{--drawer-top:95px;top:var(--drawer-top)}
+.scene-mode .layout aside.catalog-open#sideCatalog{--drawer-top:48px;top:var(--drawer-top)}
+@media(max-width:850px){
+ .work>.panel{grid-template-rows:40px 46px minmax(0,1fr)}
+ #canvas>#stageBar{grid-template-columns:minmax(100px,1fr) auto auto;gap:4px;padding:5px}
+ #stageBar .mode-select-row{grid-column:1;grid-row:1}
+ #stageBar .simbar-title{grid-column:2;grid-row:1}
+ #togglePhases{grid-column:3;grid-row:1}
+ #stageBar .phaseControls,#stageBar #labPicker{grid-column:1/-1;grid-row:2}
+ #stageBar .seek-row{flex:1 1 150px}
+ #sceneViewport .mini-map{display:none}
+ .scene-head #changeScenario,.scene-head #quickSolutions{font-size:.65rem;min-height:31px;padding:4px 5px}
+ .scene-head #expandScene{max-width:32px;font-size:0}
+ .rail-vendor{flex-basis:82px}
+}
+@media(max-width:480px){
+ .work>.panel{height:calc(100dvh - 52px);min-height:365px}
+ .brand-name span{display:none}
+ .scene-head .workspace-title strong{font-size:.72rem}
+ #sceneViewport #map,.expanded-scene #sceneViewport #map,.map-scroll #map.zoomed{inset:55px 0 34px;height:calc(100% - 89px)}
+ #sceneViewport .map-caption{top:33px;max-width:calc(100% - 15px)}
+ #sceneViewport .story-copy{display:grid;gap:1px}
+ #stageBar .seek-row{flex-basis:100%}
+ #stageBar .phaseControls .speed-control{margin-left:auto}
+}
+@media(max-height:420px){.layout aside.catalog-open#sideCatalog,.scene-mode .layout aside.catalog-open#sideCatalog{--drawer-top:8px;top:var(--drawer-top)}}
