@@ -179,7 +179,7 @@ def apply_reviewed_section_facts(data):
                 _channel_attach(vendor,"distributors",row["name"],source,.9 if official else .78)
     registry = read_json("config/current/reviewed_section_facts.json", {})
     by_name = {(section, canonical(row["name"])): row for section in
-               ("manufacturers", "trends", "architectures", "clients_private")
+               ("manufacturers", "integrators", "trends", "architectures", "clients_private")
                for row in data.get(section, [])}
     for record in registry.get("records", []):
         row = by_name.get((record["section"], canonical(record["name"])))
@@ -192,7 +192,9 @@ def apply_reviewed_section_facts(data):
                           "retrieved_at": record.get("reviewed_on", registry["reviewed_on"]), "official": True,
                           "provenance_origin": "PUBLIC_PRIMARY", "source_grade": "A",
                           "source_type": "reviewed-primary-document", "classification": "public",
-                          "freshness_status": "current", "scope": "GLOBAL"}
+                          "freshness_status": "current", "scope": record.get("scope", "GLOBAL")}
+                if record.get("scope"):
+                    source["scope_provenance"] = "claim-specific"
                 if field == "vendors" and record["section"] == "architectures" and "reviewed_layers" in record["fields"]:
                     source["verification_method"] = "documented-product-capability-in-named-layer"
                 _channel_attach(row, field, value, source, .9)
