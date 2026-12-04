@@ -189,17 +189,17 @@ async function start(){
  for(const z of zones)zone.add(new Option(z.name,z.id));
  const panel=map.closest('.panel'),catalogPanel=$('sideCatalog'),head=panel.querySelector('.scene-head');
  let journey=saved.route?'ready':'case',drawerTab='cases';
- function setJourney(step){journey=step;panel.dataset.journey=step;const action=$('primaryAction');action.textContent=step==='case'?'Elegir escenario →':step==='solutions'?'Elegir soluciones →':simMode==='flow'?'▶ Reproducir':'▶ Abrir laboratorio';action.hidden=step==='ready'&&autoAdvance; $('changeScenario').hidden=!flow.value;}
+ function setJourney(step){journey=step;panel.dataset.journey=step;const action=$('primaryAction');action.textContent=step==='case'?'Elegir escenario →':step==='solutions'?'Elegir soluciones →':simMode==='flow'?'▶ Reproducir':'▶ Abrir laboratorio';action.hidden=step==='ready'||step==='case'&&!layers.size&&!sceneCases.size; $('changeScenario').hidden=!flow.value;$('quickSolutions').hidden=!flow.value||step!=='ready';stageBar.hidden=!flow.value||step!=='ready';}
  $('primaryAction').onclick=()=>{if(!flow.value){showExplorer('cases');return;}if(journey==='solutions'){showExplorer('solutions');return;}if(simMode==='flow')$('playPhases').click();else $('launchMode').click();};
- $('changeScenario').onclick=()=>showExplorer('cases');$('chooseOther').onclick=()=>showExplorer('cases');$('continueSim').onclick=()=>{toggleCatalog(false);setJourney('ready');$('chooseMode').focus({preventScroll:true});render();};
+ $('changeScenario').onclick=()=>showExplorer('cases');$('quickSolutions').onclick=()=>showExplorer('solutions');$('browsePortfolio').onclick=()=>showExplorer('portfolio');$('chooseOther').onclick=()=>showExplorer('cases');$('continueSim').onclick=()=>{toggleCatalog(false);setJourney('ready');render();$('modeOptions').hidden=false;$('chooseMode').setAttribute('aria-expanded','true');$('chooseMode').focus({preventScroll:true});};
  $('chooseMode').onclick=()=>{const el=$('modeOptions');el.hidden=!el.hidden;$('chooseMode').setAttribute('aria-expanded',String(!el.hidden));};
  function closeMode(){ $('modeOptions').hidden=true;$('chooseMode').setAttribute('aria-expanded','false'); }
  const explorer=createExplorer({scenarios,offers,available,binding,buildScenes,flow,chooseCase:sid=>{flow.value=sid;flow.onchange();setJourney('solutions');showExplorer('solutions');}});
  function showExplorer(tab,open=true){drawerTab=tab;explorer.show(tab);updateDrawer(tab);if(open){$('advanced').open=false;toggleCatalog(true);explorer.focus();}}
  function updateDrawer(tab){$('drawerStep').textContent=tab==='cases'?'01 / ESCENARIO':tab==='solutions'?'02 / SOLUCIONES':'EXPLORAR PORTFOLIO';$('drawerTitle').textContent=tab==='cases'?'¿Qué quieres simular?':tab==='solutions'?'Elige las soluciones':'Portfolio';$('drawerHint').textContent=tab==='cases'?'Selecciona un caso de uso.':tab==='solutions'?'Añade una o varias soluciones compatibles. También puedes continuar sin fabricante.':'Explora fabricantes y sus casos.';$('drawerActions').hidden=tab!=='solutions';}
  document.addEventListener('atlas:explorer-tab',e=>{drawerTab=e.detail;updateDrawer(drawerTab);});
- function setInspector(open){$('inspectorDock').hidden=!open;$('toggleInspector').setAttribute('aria-pressed',String(open));panel.classList.toggle('has-inspector',open);}
- $('toggleInspector').onclick=()=>setInspector($('inspectorDock').hidden);$('closeInspector').onclick=()=>{setInspector(false);$('toggleInspector').focus();};
+ function setInspector(open){if(open){$('advanced').open=false;toggleCatalog(false);}$('inspectorDock').hidden=!open;$('toggleInspector').setAttribute('aria-pressed',String(open));panel.classList.toggle('has-inspector',open);}
+ $('toggleInspector').onclick=()=>setInspector($('inspectorDock').hidden);$('closeInspector').onclick=()=>{setInspector(false);$('sceneViewport').focus({preventScroll:true});};
  $('startExplore').onclick=()=>{showExplorer('cases');$('caseQuery').focus({preventScroll:true});};
  $('addSolutions').onclick=()=>{showExplorer(flow.value?'solutions':'cases');if(!flow.value)$('caseQuery').focus({preventScroll:true});};
  for(const [id,key,label] of [['findCase','search','Buscar caso'],['openCatalog','layers','Explorar'],['toggleInspector','info','Detalles'],['expandScene','expand','Presentar'],['addSolutions','plus','Añadir soluciones'],['emptyScene','trash','Limpiar'],['startExplore','arrow','Explorar casos de uso']]){const b=$(id);b.innerHTML=uiIcon(key)+'<span></span>';b.querySelector('span').textContent=label;}
@@ -208,14 +208,14 @@ async function start(){
   catalogPanel.classList.toggle('catalog-open',open);panel.classList.toggle('drawer-open',open);
   $('openCatalog').setAttribute('aria-expanded',String(open));
  }
- $('openCatalog').onclick=()=>{toggleCatalog(!catalogPanel.classList.contains('catalog-open'));if(catalogPanel.classList.contains('catalog-open'))explorer.focus();};
- $('closeCatalog').onclick=()=>{toggleCatalog(false);$('primaryAction').focus({preventScroll:true});};
+ $('openCatalog').onclick=()=>showExplorer('cases');
+ $('closeCatalog').onclick=()=>{toggleCatalog(false);const target=flow.value?$('changeScenario'):$('startExplore');target.focus({preventScroll:true});};
  function expand(on){
   panel.classList.toggle('expanded-scene',on);document.body.classList.toggle('scene-mode',on);
   $('expandScene').setAttribute('aria-pressed',String(on));$('expandScene').innerHTML=uiIcon(on?'collapse':'expand')+'<span>'+(on?'Salir':'Presentar')+'</span>';if(on)setInspector(false);toggleCatalog(false);
  }
  $('expandScene').onclick=()=>expand(!panel.classList.contains('expanded-scene'));
- document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'){if(catalogPanel.classList.contains('catalog-open'))toggleCatalog(false);else if(!$('inspectorDock').hidden)setInspector(false);else expand(false);}if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();showExplorer('cases');$('caseQuery').focus();}});
+ document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'){if(catalogPanel.classList.contains('catalog-open'))toggleCatalog(false);else if(!$('inspectorDock').hidden)setInspector(false);else if(!$('modeOptions').hidden)closeMode();else if($('advanced').open)$('advanced').open=false;else expand(false);}if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();showExplorer('cases');$('caseQuery').focus();}});
  const camera=createCamera(map,{hand:$('hand'),closer:$('closer'),farther:$('farther'),percentage:$('percentage')});
  function zoom(force=false){
   const z=zones.find(z=>z.id===zone.value);
@@ -234,7 +234,7 @@ async function start(){
  }
  zone.onchange=zoom;
  function focusAction({force=true,attention=true}={}){
-  setJourney('ready');$('advanced').open=false;toggleCatalog(false);setInspector(false);$('settings').open=false;if(force){zone.value='';zoom(true);}
+  setJourney('ready');closeMode();$('advanced').open=false;toggleCatalog(false);setInspector(false);$('settings').open=false;if(force){zone.value='';zoom(true);}
   const viewport=$('sceneViewport');viewport.focus({preventScroll:true});
   if(attention){viewport.classList.remove('action-attention');void viewport.offsetWidth;viewport.classList.add('action-attention');}updateDock();
  }
@@ -290,7 +290,7 @@ async function start(){
  function modeCaption(){return simMode==='flow'?'LIVE TOPOLOGY / '+p.protocol:(simMode==='threat'?'THREAT LAB / ':'FAILURE LAB / ')+(r?.product||'CONTROL');}}
  const snapshot=()=>({region:region.value,routeOffers:Object.fromEntries([...assigned].map(([sid,ids])=>[sid,[...ids]])),route:flow.value,phaseIndex,composition:[...sceneCases].map(([sid,c])=>({sid,index:sid===flow.value?phaseIndex:c.index})),layers:[...layers],placements:Object.fromEntries([...placements].map(([id,set])=>[id,[...set]])),running});
  const persist=()=>{const state=snapshot();try{sessionStorage.setItem(storeKey,JSON.stringify(state));}catch{}session.publish(state);};
- const showContext=()=>{setInspector(true);if(innerWidth<=1150)$('inspectorDock').scrollIntoView({block:'nearest'});};
+ const showContext=()=>{setInspector(true);$('closeInspector').focus({preventScroll:true});};
  function select(id,scroll=true,anchor=null){
   if(!offers.has(id)||!available(offers.get(id)))return;
   if(!anchor)anchor=placements.get(id)?.values().next().value??offers.get(id).nodes.find(n=>!zone.value||nodes.find(x=>x.id===n).zone===zone.value)??offers.get(id).nodes[0];
