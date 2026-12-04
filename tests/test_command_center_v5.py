@@ -10,7 +10,7 @@ class CommandCenterTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="commandCenter"', html)
         self.assertIn('id="homeNav"', html)
-        for domain in ("fabricantes","mayoristas","integradores","clientes","tendencias","arquitecturas"):
+        for domain in ("fabricantes","mayoristas","integradores","clientes","tendencias"):
             self.assertIn('data-cc-go="'+domain+'"', html)
             self.assertIn('data-view="'+domain+'"', html)
             self.assertIn('id="'+domain+'"', html)

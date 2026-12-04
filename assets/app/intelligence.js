@@ -18,8 +18,8 @@
   const isCurrentWestcon=row=>row?.fields?.westcon_spain?.value===true || row?.fields?.westcon_portugal?.value===true;
   const activeManufacturers=()=> (state.data?.manufacturers||[]).filter(isCurrentWestcon);
   const PUBLIC_SECTIONS=['manufacturers','distributors','integrators','clients_public','clients_private','trends','architectures'];
-  const VIEW_SECTIONS={fabricantes:['manufacturers','integrators','distributors'],mayoristas:['distributors','manufacturers'],integradores:['integrators','manufacturers'],clientes:['manufacturers','clients_public','clients_private'],tendencias:['trends','manufacturers'],arquitecturas:['architectures','trends']};
-  const CRITERIA_VIEW_SECTIONS={fabricantes:['manufacturers'],mayoristas:['distributors'],integradores:['integrators'],clientes:['clients_public','clients_private'],tendencias:['trends'],arquitecturas:['architectures']};
+  const VIEW_SECTIONS={fabricantes:['manufacturers','integrators','distributors'],mayoristas:['distributors','manufacturers'],integradores:['integrators','manufacturers'],clientes:['manufacturers','clients_public','clients_private'],tendencias:['trends','architectures','manufacturers']};
+  const CRITERIA_VIEW_SECTIONS={fabricantes:['manufacturers'],mayoristas:['distributors'],integradores:['integrators'],clientes:['clients_public','clients_private'],tendencias:['trends','architectures']};
   const CRITERIA_SECTION_LABELS={manufacturers:'Fabricantes',distributors:'Mayoristas',integrators:'Integradores',clients_public:'Clientes públicos',clients_private:'Clientes privados',trends:'Tendencias',architectures:'Arquitecturas'};
   const RESEARCH_CRITERIA_PLAYBOOKS={
     partners:{families:['partners','cases','careers','official'],sources:['vendor partner locator','entity line card / alliances','official case study','careers'],rationale:'Las relaciones de canal se acreditan mejor en directorios oficiales del fabricante y páginas de alianzas del partner.'},
@@ -97,11 +97,21 @@
     });
     return combineSourcedFields([{value:items.map(it=>it.value),items}]);
   }
+  function privateClientHasContent(row){
+    const meaningful=value=>hasValue(value)&&!/^0+(?:[.,]0+)?$/.test(String(value).trim());
+    return state.data.schemas.clients_private.some(col=>{
+      const field=fieldFor(row,col);
+      if(!hasValue(field?.value))return false;
+      return Array.isArray(field.value)?supportedListValues(field).some(meaningful):
+        meaningful(field.value)&&atomicCurrentProof(field.evidence);
+    });
+  }
   async function ensureSection(section){
     if(state.loadedSections.has(section)) return;
     const info=state.manifest?.sections?.[section]; if(!info) throw new Error(`Sección pública no disponible: ${section}`);
     const res=await fetch(info.file,{cache:'no-store'}); if(!res.ok) throw new Error(`No se pudo cargar ${info.file} (${res.status})`);
     const payload=await res.json(); state.data[section]=hydrateEvidence(payload.rows||[],payload.evidence||{});
+    if(section==='clients_private')state.data.clients_private=state.data.clients_private.filter(privateClientHasContent);
     if((section==='distributors'||section==='integrators')&&window.WestconVendorHygiene){
       vendorHygienePolicyPromise ||= window.WestconVendorHygiene.loadPolicy(fetch);
       const labels=await vendorHygienePolicyPromise;
@@ -252,7 +262,7 @@
       ['source-unavailable','Problemas con fuentes']
     ];
     const rows=statusLabels.filter(([key])=>Number(debt[key]||0)>0).map(([key,label])=>'<tr><td>'+esc(label)+'</td><td>'+esc(count(debt[key]))+'</td></tr>').join('');
-    const nav=[['fabricantes','Fabricantes'],['mayoristas','Mayoristas'],['integradores','Partners e integradores'],['clientes','Clientes y oportunidades'],['tendencias','Tendencias'],['arquitecturas','Arquitecturas']];
+    const nav=[['fabricantes','Fabricantes'],['mayoristas','Mayoristas'],['integradores','Partners e integradores'],['clientes','Clientes y oportunidades'],['tendencias','Tendencias y arquitecturas']];
     el.innerHTML=
       '<div id="commercialDesk"></div><details class="observatorio-audit"><summary>Explorar todas las fichas acreditadas</summary><div id="decisionDesk"></div></details><details class="observatorio-audit"><summary>Estado de los datos y de la investigación</summary><div class="observatorio-ribbon">'+(valid?'Última publicación validada: ':'Última publicación no confirmada: ')+esc(localDateTime(run.finished_at||state.data?.meta?.generated_at||''))+
       ' · Calidad de integridad: '+esc(run.quality_score??'no disponible')+'/100. Esta puntuación NO equivale a cobertura del mercado.</div>'+
@@ -290,7 +300,7 @@
     window.WestconCommercial?.mount($('#commercialDesk'),state.deskRows||[]);
   }
   function renderActiveView(){
-    ({fabricantes:renderManufacturers,mayoristas:renderDistributors,integradores:renderIntegrators,clientes:renderClients,tendencias:renderTrends,arquitecturas:renderArchitectures}[state.view]||(()=>{}))();
+    ({fabricantes:renderManufacturers,mayoristas:renderDistributors,integradores:renderIntegrators,clientes:renderClients,tendencias:renderTrends}[state.view]||(()=>{}))();
   }
   async function load(){
     const [res, runRes, historyRes, newsDatesRes, pressRes] = await Promise.all([
@@ -330,7 +340,7 @@
     $('#publicClientSearch')?.addEventListener('input', renderClients);
     $('#publicClientScope')?.addEventListener('change', renderClients);
     $('#publicClientPeriod')?.addEventListener('change', renderClients);
-    for(const [section,selector] of [['manufacturers','#manufacturerNewsSearch'],['distributors','#distributorNewsSearch'],['integrators','#integratorNewsSearch'],['clients','#clientNewsSearch'],['trends','#trendNewsSearch'],['architectures','#architectureNewsSearch']]){
+    for(const [section,selector] of [['manufacturers','#manufacturerNewsSearch'],['distributors','#distributorNewsSearch'],['integrators','#integratorNewsSearch'],['clients','#clientNewsSearch'],['trends','#trendNewsSearch']]){
       $(selector)?.addEventListener('input',()=>renderEntityNews(section,state.newsRows?.[section]||[]));
     }
     $('#procurementDownloadCsv')?.addEventListener('click',()=>exportProcurement(state.downloadableNotices||[],'csv'));
@@ -338,7 +348,6 @@
     $('#privateClientSearch')?.addEventListener('input', renderClients);
     $('#privateClientScope')?.addEventListener('change', renderClients);
     $('#trendSearch')?.addEventListener('input', renderTrends);
-    $('#architectureSearch')?.addEventListener('input', renderArchitectures);
     $('#dataStatusBtn')?.addEventListener('click', () => { closeUtilityMenu(); openModal('updateModal'); });
     $('#confidenceHelpBtn')?.addEventListener('click', () => { closeUtilityMenu(); openModal('confidenceModal'); });
     $('#btnSources')?.addEventListener('click', () => { closeUtilityMenu(); openModal('sourceModal'); });
@@ -693,7 +702,7 @@
       const elements=value.map((v,i)=>({value:v,index:i,verified:atomicCurrentProof(itemFor(field,v,i).evidence)}))
         .filter(x=>x.verified);
       if(!elements.length)return '';
-      const lim=['distributor_overlap','westcon_overlap','westcon_portfolio_unscoped'].includes(columnId)?elements.length:(limit??listLimit(elements.map(x=>x.value),context));
+      const lim=['distributor_overlap','westcon_overlap','westcon_portfolio_unscoped','products_platforms'].includes(columnId)?elements.length:(limit??listLimit(elements.map(x=>x.value),context));
       const tags=elements.map((x,i)=>'<span class="tag-entry '+(i>=lim?'tag-overflow':'')+'">'+
         tagHtml(field,x.value,x.index)+'</span>').join('');
       const more=elements.length>lim?'<button type="button" class="more-tags" data-more-tags data-label="… +'+(elements.length-lim)+'">… +'+(elements.length-lim)+'</button>':'';
@@ -1017,8 +1026,7 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
     manufacturers:{host:'#manufacturerNews',search:'#manufacturerNewsSearch',title:'Noticias y movimientos de los fabricantes',description:'Publicaciones acreditadas de fabricantes, vinculadas con sus fuentes.'},
     integrators:{host:'#integratorNews',search:'#integratorNewsSearch',title:'Actualidad de integradores y partners',description:'Noticias, proyectos y casos publicados con evidencia de cada entidad.'},
     clients:{host:'#clientNews',search:'#clientNewsSearch',title:'Actualidad tecnológica de clientes',description:'Publicaciones específicas de empresas y entidades públicas con fuentes comprobables; se distinguen de licitaciones y simples señales.'},
-    trends:{host:'#trendNews',search:'#trendNewsSearch',title:'Novedades e informes sobre tendencias',description:'Publicaciones, investigaciones y movimientos acreditados relacionados con las tendencias analizadas.'},
-    architectures:{host:'#architectureNews',search:'#architectureNewsSearch',title:'Novedades sobre arquitecturas',description:'Publicaciones y avances tecnológicos vinculados a arquitecturas y sus componentes.'}
+    trends:{host:'#trendNews',search:'#trendNewsSearch',title:'Noticias de tendencias y arquitecturas',description:'Publicaciones, investigaciones y movimientos acreditados relacionados con las tendencias analizadas.'},
   };
   function renderEntityNews(section,rows){
     const cfg=NEWS_VIEWS[section],node=$(cfg?.host||'');
@@ -1026,18 +1034,18 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
     state.newsRows=state.newsRows||{};
     state.newsRows[section]=rows;
     const q=norm($(cfg.search)?.value||'');
+    const topics=section==='trends';
     const primary=window.WestconBusiness.uniqueNews(rows,section);
-    const related=section==='architectures'
-      ?window.WestconBusiness.relatedArchitectureNews(rows,
-         window.WestconBusiness.uniqueNews(state.data?.trends||[],'trends'))
-      :[];
-    const all=section==='clients'
-      ?primary.filter(window.WestconBusiness.technicalNews)
-      :[...primary,...related].filter((n,i,items)=>items.findIndex(m=>m.vendor===n.vendor&&m.url===n.url)===i);
-    const press=(state.press||[]).filter(n=>n.tags?.[section]?.length&&/^https:\/\//.test(n.url)).map(n=>({
-      vendor:n.tags[section].join(' · '),url:n.url,title:n.title,summary:'',date:Date.parse(n.date),
-      dateLabel:n.date,publicationDateVerified:true,source:n.source
-    }));
+    const architectures=state.data?.architectures||[];
+    const all=topics?[...primary,...window.WestconBusiness.uniqueNews(architectures,'architectures'),
+      ...window.WestconBusiness.relatedArchitectureNews(architectures,primary)]:
+      section==='clients'?primary.filter(window.WestconBusiness.technicalNews):primary;
+    const press=(state.press||[]).flatMap(n=>{
+      const labels=[...new Set([...(n.tags?.[section]||[]),...(topics?n.tags?.architectures||[]:[])])];
+      if(!labels.length||!/^https:\/\//.test(n.url))return [];
+      return [{vendor:labels.join(' · '),url:n.url,title:n.title,summary:'',date:Date.parse(n.date),
+        dateLabel:n.date,publicationDateVerified:true,source:n.source}];
+    });
     const ownerNames=new Set(rows.map(r=>norm(r.name)));
     const scopedPress=press.filter(n=>{
       if(section==='clients')return window.WestconBusiness.technicalNews(n);
@@ -1273,12 +1281,33 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
       '<small>No es una estimación de cuota ni cobertura del mercado. Cada campo debe conservar su prueba individual.</small>';
   }
 
+  const architectureTopics={
+    'AI Security':'AI Security & Agent Governance','SASE / SSE':'SASE / SSE / Zero Trust','Zero Trust':'SASE / SSE / Zero Trust',
+    'Modern SOC / SecOps':'SecOps / XDR / MDR / CTEM','Identity Security':'Identity-first Security / ITDR',
+    'Network Platform / AIOps':'AI-Native Networking / AIOps','Secure Campus / LAN':'Secure LAN / Campus-Security Convergence',
+    'AI-ready Data Center & Edge':'AI-ready Data Center / Fabric / Edge','OT / CPS Security':'OT / XIoT Security & Resilience'
+  };
   function renderTrends(){
-    const q=norm($('#trendSearch')?.value), all=state.data.trends||[], rows=all.filter(r=>!q||rowBlob(r).includes(q));
-    $('#trendGrid').innerHTML=cardGrid(rows,state.data.schemas.trends,true,'trend')||'<div class="empty-state">No hay tendencias con ese filtro.</div>';
+    const trends=state.data.trends||[], architectures=state.data.architectures||[];
+    const groups=new Map(trends.map(row=>[row.name,{trend:row,architectures:[]}]));
+    for(const row of architectures){
+      const name=architectureTopics[row.name]||row.name;
+      if(!groups.has(name))groups.set(name,{architectures:[]});
+      groups.get(name).architectures.push(row);
+    }
+    const query=norm($('#trendSearch')?.value).trim();
+    const visible=[...groups].filter(([name,g])=>!query||norm(name).includes(query)||
+      [g.trend,...g.architectures].some(row=>row&&rowBlob(row).includes(query)));
+    $('#trendGrid').innerHTML=visible.map(([name,g])=>{
+      const market=g.trend?cardGrid([g.trend],state.data.schemas.trends,true,'trend'):'';
+      const design=cardGrid(g.architectures,state.data.schemas.architectures,true,'architecture');
+      return `<section class="topic-group"><h2>${esc(name)}</h2><div class="topic-panes">${market?`<div><h3>Mercado y evolución</h3>${market}</div>`:''}${design?`<div><h3>Arquitectura y fabricantes</h3>${design}</div>`:''}</div></section>`;
+    }).join('')||'<p class="empty-state">No hay temas con ese filtro.</p>';
+    setCount('#trendCount',visible.length,groups.size,'temas');
     renderSectionCoverage('trends','#trendCoverageAudit');
-    setCount('#trendCount',rows.length,all.length,'tendencias'); renderTrendAnalytics(rows);
-    renderEntityNews('trends',all);
+    renderSectionCoverage('architectures','#architectureCoverageAudit');
+    renderTrendAnalytics(visible.flatMap(([,group])=>group.trend?[group.trend]:[]));
+    renderEntityNews('trends',trends);
   }
   function trendActorData(limit=32){
     const actors=new Map(), portfolio=new Set(activeManufacturers().map(x=>norm(x.name)));
@@ -1314,14 +1343,6 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
     map.innerHTML=`<div class="chart-title"><div><span>WESTCON VENDOR ARENA</span><h3>¿Qué fabricantes aparecen de forma más amplia y mejor documentada?</h3><p>Mapa de cobertura temática y evidencia trazable. No representa cuota de mercado, liderazgo comercial ni una clasificación propietaria de Gartner, IDC o Forrester.</p></div><div class="chart-legend"><i class="portfolio-dot"></i> Westcon · <i class="external-dot"></i> otros</div></div>${actorHowTo}<div class="vendor-arena-layout"><div><div class="actor-y">Más evidencia trazable ↑</div><div class="actor-plot actor-plot-clean"><span class="quadrant-label q1">Amplio + documentado</span><span class="quadrant-label q2">Nicho + documentado</span><span class="quadrant-label q3">Nicho + señal limitada</span><span class="quadrant-label q4">Amplio + señal limitada</span>${points}</div><div class="actor-x">Menor amplitud temática ← · → Mayor amplitud temática</div><div class="actor-axis-note"><div><b>Utilidad:</b> identifica actores recurrentes en varias tendencias y separa amplitud de mera cantidad de menciones.</div><div><b>Precaución:</b> una posición alta/derecha significa mayor presencia documentada en este dataset, no «mejor fabricante».</div></div></div><div class="actor-legend-list">${actorLegend}</div></div>`;
   }
 
-  function renderArchitectures(){
-    const q=norm($('#architectureSearch')?.value), all=state.data.architectures||[], rows=all.filter(r=>!q||rowBlob(r).includes(q));
-    $('#architectureGrid').innerHTML=cardGrid(rows.map(r=>({...r,_section:'architectures'})),state.data.schemas.architectures,true,'architecture')||'<div class="empty-state">No hay arquitecturas con ese filtro.</div>';
-    renderSectionCoverage('architectures','#architectureCoverageAudit');
-    setCount('#architectureCount',rows.length,all.length,'arquitecturas');
-    renderEntityNews('architectures',all);
-  }
-
   function localDateTime(value){
     if(!value) return 'Sin fecha';
     try{return new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(value));}catch(_){return String(value);}
@@ -1333,7 +1354,7 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
   }
   function updateProfileLabel(profile){return ({daily:'diaria',deep:'semanal profunda',exhaustive:'mensual exhaustiva',snapshot:'snapshot incluida'})[profile]||profile||'desconocida';}
   function methodAuditLabel(){
-    return 'Detalle de campos y verificaciones disponible en Arquitectura y método → Auditoría técnica.';
+    return 'Detalle de campos y verificaciones disponible en Metodología → Auditoría técnica.';
   }
   function renderUpdateStatus(){
     const run=state.lastRun||{}, meta=state.data?.meta||{}, finished=run.finished_at||meta.generated_at||'', ageHours=finished?Math.max(0,(Date.now()-new Date(finished).getTime())/36e5):9999;
@@ -1343,7 +1364,7 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
     const body=$('#updateStatusBody'); if(!body)return;
     const status=run.status==='published'?'Publicado correctamente':(run.status||'Estado no disponible');
     const counts=[['Fabricantes',run.manufacturers??state.manifest?.counts?.manufacturers??state.data?.manufacturers?.length??0],['Mayoristas',run.distributors??state.manifest?.counts?.distributors??state.data?.distributors?.length??0],['Integradores',run.integrators??state.manifest?.counts?.integrators??state.data?.integrators?.length??0],['Clientes',run.clients??((state.manifest?.counts?.clients_public??state.data?.clients_public?.length??0)+(state.manifest?.counts?.clients_private??state.data?.clients_private?.length??0))],['Tendencias',run.trends??state.manifest?.counts?.trends??state.data?.trends?.length??0],['Arquitecturas',run.architectures??state.manifest?.counts?.architectures??state.data?.architectures?.length??0]];
-    body.innerHTML=`<div class="update-hero"><div class="update-stat primary"><b>${esc(status)}</b><span>Última publicación: ${esc(localDateTime(finished))} · ${esc(ageText(finished))} · ciclo ${esc(updateProfileLabel(run.profile))}</span></div><div class="update-stat"><b>${esc(run.sources??meta.source_count??0)}</b><span>fuentes / familias activas</span></div><div class="update-stat"><b>${esc(run.traceable_fields??'—')}</b><span>campos trazables publicados</span></div></div><div class="update-scope">${counts.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)} entidades publicadas</span></div>`).join('')}</div><p class="update-note">Consulta «Arquitectura y método» para los criterios, las consultas ejecutadas y la programación del motor.</p>`;
+    body.innerHTML=`<div class="update-hero"><div class="update-stat primary"><b>${esc(status)}</b><span>Última publicación: ${esc(localDateTime(finished))} · ${esc(ageText(finished))} · ciclo ${esc(updateProfileLabel(run.profile))}</span></div><div class="update-stat"><b>${esc(run.sources??meta.source_count??0)}</b><span>fuentes / familias activas</span></div><div class="update-stat"><b>${esc(run.traceable_fields??'—')}</b><span>campos trazables publicados</span></div></div><div class="update-scope">${counts.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)} entidades publicadas</span></div>`).join('')}</div><p class="update-note">Consulta «Metodología» para los criterios, las consultas ejecutadas y la programación del motor.</p>`;
     renderScheduledHealth();
   }
 

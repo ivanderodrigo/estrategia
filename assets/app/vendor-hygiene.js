@@ -9,7 +9,7 @@
   const ASSET=/\.(?:svg|png|jpe?g|webp|gif|ico|avif)(?:\?.*)?$/i;
   const ICON=/^(?:(?:icon|logo|image|imagen|banner)[\s_-]+|.+\s+(?:icon|logo))$/i;
   const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
-  const fallbackLabels=['Marketing','Recursos','NOVEDADES','Redes','MSSP','GSI',
+  const fallbackLabels=['Empleo','Prensa','Certificados','Canal de denuncias','Marketing','Recursos','NOVEDADES','Redes','MSSP','GSI',
     'VAR','Partner Portal','Partner Enablement','Privacy Policy','Poland',
     'Pan-EMEA','Infinigate Group','RUCKUS Networks Endorsed'];
 

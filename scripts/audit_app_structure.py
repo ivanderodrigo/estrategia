@@ -59,7 +59,7 @@ def check():
         stats[html]={"ids":len(parser.ids),"local_references":len(parser.refs),
                      "tabs":parser.targets}
         if html=="index.html":
-            expected={"fabricantes","mayoristas","integradores","clientes","tendencias","arquitecturas","metodologia"}
+            expected={"fabricantes","mayoristas","integradores","clientes","tendencias","metodologia"}
             if not expected.issubset(set(parser.targets)):
                 errors.append(f"index.html: missing tabs {sorted(expected-set(parser.targets))}")
             for required in ("commandCenter","ccAudit","ccFreshness","ccDebt"):

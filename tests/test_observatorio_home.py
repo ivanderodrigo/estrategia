@@ -14,7 +14,8 @@ class ObservatorioHomeTest(unittest.TestCase):
         self.assertIn('data-view="integradores"', html)
         self.assertIn('data-view="clientes"', html)
         self.assertIn('data-view="tendencias"', html)
-        self.assertIn('data-view="arquitecturas"', html)
+        self.assertNotIn('data-view="arquitecturas"', html)
+        self.assertIn('Tendencias y arquitecturas</button>', html)
         self.assertIn("lastRun:null, view:'fabricantes'", js)
         self.assertNotIn("observatorio:renderObservatorio", js)
 
