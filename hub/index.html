@@ -42,6 +42,18 @@
   @media(max-width:1000px){.hero{grid-template-columns:1fr;min-height:unset;padding:85px 0 60px}.hero-art{height:410px}.hero-art .orbit.three{width:420px}.hero h1{font-size:clamp(54px,9vw,85px)}.scroll-note{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:680px){.wrap{width:calc(100% - 36px)}header{height:75px}.headnav>a:not(.headcta){display:none}.headcta{font-size:11px;padding:9px 12px}.hero{padding-top:68px}.hero h1{font-size:53px;letter-spacing:-.075em}.hero p{font-size:15px}.hero-art{height:320px}.core{transform:scale(.7) rotate(-12deg)}.orbit{width:350px}.orbit.two{width:240px}.hero-art .orbit.three{width:380px}.float.one{right:-2%;top:4%}.float.two{bottom:4%;left:0}.stats{gap:15px}.stat{display:block}.stat+.stat{padding-left:15px}.stat strong{display:block;font-size:25px}.stat span{font-size:9px}.section{padding:75px 0}.section-intro{display:block}.section-description{margin-top:22px}.toolbar{align-items:stretch}.search{width:100%}.cards{grid-template-columns:1fr}.card-body p{min-height:0}.feature{padding:28px;display:block}.feature .btn{margin-top:22px}footer{display:block}footer div+div{margin-top:15px}}
   @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  /* Compact, application-first layout */
+  .wrap{width:min(1360px,calc(100% - 88px))}
+  header{height:76px}.brand-name{font-size:21px}.brand-name small{font-size:9px}
+  .section{padding:42px 0 46px;min-height:calc(100vh - 163px)}
+  .section-intro{align-items:center;margin-bottom:25px;gap:15px}
+  .section-title{font-size:clamp(30px,3.8vw,46px);margin:0;letter-spacing:-.055em}
+  .section-description{margin:8px 0 0;max-width:none;font-size:14px}
+  .collection-count{font-size:12px;color:#aab3c6;white-space:nowrap}
+  .toolbar{margin-bottom:20px}.cover{height:190px}
+  .card-body{padding:23px}.card-body p{min-height:68px;margin-bottom:20px}
+  footer{padding:22px 0}footer strong{letter-spacing:0}
+  @media(max-width:680px){.wrap{width:calc(100% - 36px)}header{height:68px}.headnav{font-size:11px}.section{padding:30px 0}.section-intro{display:flex;align-items:flex-end}.section-description{margin-top:5px;font-size:12px}.collection-count{font-size:10px}.cover{height:185px}.card-body p{min-height:0}footer{display:flex}footer div+div{margin-top:0}}
   </style>
 </head>
 <body>
@@ -50,35 +62,20 @@
 <header>
   <a class="brand" href="./" aria-label="Westcon Iberia Digital Hub">
     <span class="brandmark"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="11"><circle cx="50" cy="50" r="34" stroke="#ad88e9" stroke-dasharray="24 190" transform="rotate(-85 50 50)"/><circle cx="50" cy="50" r="34" stroke="#7abaf0" stroke-dasharray="24 190" transform="rotate(-42 50 50)"/><circle cx="50" cy="50" r="34" stroke="#79d6c6" stroke-dasharray="24 190" transform="rotate(1 50 50)"/><circle cx="50" cy="50" r="34" stroke="#badc79" stroke-dasharray="24 190" transform="rotate(44 50 50)"/><circle cx="50" cy="50" r="34" stroke="#ffd074" stroke-dasharray="24 190" transform="rotate(87 50 50)"/><circle cx="50" cy="50" r="34" stroke="#f19a87" stroke-dasharray="24 190" transform="rotate(130 50 50)"/><circle cx="50" cy="50" r="34" stroke="#d58bc1" stroke-dasharray="24 190" transform="rotate(173 50 50)"/><circle cx="50" cy="50" r="34" stroke="#a99ff2" stroke-dasharray="24 190" transform="rotate(216 50 50)"/></g></svg></span>
-    <span class="brand-name">westcon <small>IBERIA / DIGITAL HUB</small></span>
+    <span class="brand-name">Westcon <small>IBERIA / DIGITAL HUB</small></span>
   </a>
-  <nav class="headnav" aria-label="Navegación principal"><a href="#coleccion">La colección</a><a href="#evolucion">Ecosistema</a><a class="headcta" href="#coleccion">Explorar herramientas <span aria-hidden="true">↗</span></a></nav>
+  <div class="headnav"><span>España · Portugal</span></div>
 </header>
 <main>
-<section class="hero" aria-labelledby="main-title">
-  <div>
-    <div class="eyebrow">One ecosystem. Infinite possibilities.</div>
-    <h1 id="main-title">La innovación,<br><em>en un solo lugar.</em></h1>
-    <p>Un universo de herramientas creado para explorar, conectar y transformar oportunidades. Inteligencia de mercado, simulación y creatividad al servicio de Westcon Iberia.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="#coleccion">Descubrir aplicaciones <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="#evolucion">Conoce el ecosistema <span aria-hidden="true">↓</span></a></div>
-  </div>
-  <div class="hero-art" aria-hidden="true">
-    <div class="orbit three"></div><div class="orbit"></div><div class="orbit two"></div>
-    <div class="core"><div class="glass back"></div><div class="glass front"><div class="art-top"><span>WESTCON / LABS</span><span class="dots">● ● ●</span></div><div class="art-orb"></div><div class="art-lines"><span></span><span></span><span></span></div></div></div>
-    <div class="float one"><small>CONNECTED ECOSYSTEM</small><strong>ES / PT <span style="color:#83dadb">●</span></strong></div>
-    <div class="float two"><small>THINK • CREATE • EXPLORE</small><strong>Digital experiences ↗</strong></div>
-  </div>
-  <div class="scroll-note"><span></span> SCROLL TO EXPLORE</div>
-</section>
-<div class="stats" aria-label="Resumen del portal"><div class="stat"><strong id="statTotal">03</strong><span>Aplicaciones</span></div><div class="stat"><strong id="statAreas">03</strong><span>Áreas de valor</span></div><div class="stat"><strong>ES / PT</strong><span>Westcon Iberia</span></div></div>
+
 <section class="section" id="coleccion" aria-labelledby="collection-title">
-  <div class="section-intro"><div><div class="eyebrow">The digital collection</div><h2 class="section-title" id="collection-title">Herramientas que<br>abren posibilidades.</h2></div><p class="section-description">Un catálogo curado de experiencias digitales. Accede a la herramienta adecuada en segundos y vuelve cuando quieras: seguiremos ampliando la colección.</p></div>
+  <div class="section-intro"><div><h1 class="section-title" id="collection-title">Aplicaciones</h1><p class="section-description">Herramientas digitales de Westcon Iberia.</p></div><span class="collection-count" id="statTotal" aria-live="polite"></span></div>
   <div class="toolbar"><div id="filters" class="filters" role="group" aria-label="Filtrar por categoría"><button class="filter active" data-filter="Todas" aria-pressed="true">Todas</button></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar herramienta..." aria-label="Buscar aplicaciones" autocomplete="off"></label></div>
   <div id="cards" class="cards" aria-live="polite"><div class="empty">Cargando aplicaciones…</div></div>
 </section>
-<section class="feature" id="evolucion"><div><div class="eyebrow">Always evolving</div><h2>Un ecosistema vivo.<br>Diseñado para crecer.</h2><p>El hub es el punto de entrada a las aplicaciones de Westcon Iberia. Cada nueva herramienta se incorpora al catálogo sin modificar el diseño ni las aplicaciones existentes.</p></div><a class="btn" href="https://github.com/ivanderodrigo/estrategia/edit/main/hub/apps.json" target="_blank" rel="noopener noreferrer">Añadir una aplicación <span aria-hidden="true">↗</span></a></section>
+
 </main>
-<footer><div><strong>WESTCON IBERIA</strong><span> &nbsp; / &nbsp; Digital experiences, thoughtfully connected.</span></div><div><a href="https://github.com/ivanderodrigo/estrategia/tree/main/hub" target="_blank" rel="noopener noreferrer">Proyecto en GitHub ↗</a> &nbsp; · &nbsp; <span>2026</span></div></footer>
+<footer><div><strong>Westcon Iberia</strong> <span>· Digital Hub</span></div><div>España · Portugal</div></footer>
 </div>
 <script>
 (()=>{'use strict';
@@ -107,8 +104,8 @@ search.addEventListener('input',()=>{query=search.value;draw()});
 fetch('./apps.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{
  if(!Array.isArray(data.apps))throw Error('Formato incorrecto');
  apps=data.apps.filter(a=>a&&typeof a.id==='string'&&typeof a.title==='string'&&typeof a.description==='string'&&typeof a.category==='string');
- document.querySelector('#statTotal').textContent=String(apps.length).padStart(2,'0');
- document.querySelector('#statAreas').textContent=String(new Set(apps.map(a=>a.category)).size).padStart(2,'0');
+ document.querySelector('#statTotal').textContent=apps.length+' '+(apps.length===1?'aplicación':'aplicaciones');
+
  drawFilters();draw();
 }).catch(()=>{cards.innerHTML='<div class="empty">No se pudo cargar el catálogo. <button type="button" onclick="location.reload()" style="color:white;background:none;border:0;text-decoration:underline">Reintentar</button></div>'});
 })();
