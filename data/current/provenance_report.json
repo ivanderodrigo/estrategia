@@ -9,8 +9,8 @@
       "WESTCON_FIRST_PARTY_CURRENT": 223,
       "RESEARCH_SEED": 190,
       "LEGACY_UNRESOLVED": 173,
-      "PUBLIC_PRIMARY": 48398,
-      "PUBLIC_SECONDARY": 14436,
+      "PUBLIC_PRIMARY": 48872,
+      "PUBLIC_SECONDARY": 14424,
       "PUBLIC_ANALYST": 678
     },
     "legacy_unresolved_fields": 0,
@@ -41,8 +41,8 @@
     "manufacturer_fields_documented": 4,
     "manufacturer_rows_documented": 0,
     "manufacturer_capability_items_documented": 0,
-    "capability_items_with_public_and_document": 72,
-    "legacy_placeholders_removed": 106
+    "capability_items_with_public_and_document": 73,
+    "legacy_placeholders_removed": 104
   },
   "westcon_current_evidence": {
     "portfolio_spain_rows": 36,
@@ -58,30 +58,30 @@
     "model_revision": "r6-public-plus-current-westcon-first-party",
     "policy": "Hechos externos: fuente pública actual. Hechos propiedad de Westcon sobre portfolio/capacidades: documentación o regla Westcon vigente y atómica. Histórico: pista no acreditativa. Conclusiones internas/derivadas: inputs sustentados + regla trazable.",
     "support_rule": "CURRENT_PUBLIC_OR_CURRENT_WESTCON_OWNED_OR_TRACEABLE_DERIVATION",
-    "targets_total": 24755,
-    "targets_direct_supported": 17315,
+    "targets_total": 24941,
+    "targets_direct_supported": 17505,
     "targets_supported_westcon_only": 140,
-    "targets_supported_public_only": 16973,
+    "targets_supported_public_only": 17163,
     "targets_supported_westcon_and_public": 202,
     "claim_classes": {
-      "EXTERNAL_FACT": 21738,
+      "EXTERNAL_FACT": 21884,
       "DERIVED_FACT": 1536,
-      "INTERNAL_CLASSIFICATION": 1481
+      "INTERNAL_CLASSIFICATION": 1521
     },
-    "support_pending_occurrences": 7440,
-    "support_pending_unique_claims": 7125,
-    "duplicate_pending_occurrences": 315,
+    "support_pending_occurrences": 7436,
+    "support_pending_unique_claims": 7124,
+    "duplicate_pending_occurrences": 312,
     "external_search_required_occurrences": 5196,
     "external_search_required_unique": 5196,
-    "derived_support_required_occurrences": 2244,
-    "derived_support_required_unique": 1929,
+    "derived_support_required_occurrences": 2240,
+    "derived_support_required_unique": 1928,
     "historical_total": 258,
     "historical_supported_westcon": 37,
     "historical_supported_public": 39,
     "historical_supported_westcon_and_public": 99,
     "historical_search_required": 83,
-    "targets_supported": 17315,
-    "targets_search_required": 7440,
+    "targets_supported": 17505,
+    "targets_search_required": 7436,
     "unsupported_targets": [
       {
         "section": "manufacturers",
@@ -79717,6 +79717,22 @@
       },
       {
         "section": "clients_public",
+        "entity": "EJIE, S.A. - Sociedad Informática del Gobierno Vasco - EJIE-Sociedad Informática del Gobierno Vasco",
+        "field": "westcon_area",
+        "level": "item",
+        "value": "Networking",
+        "claim_class": "INTERNAL_CLASSIFICATION",
+        "research_mode": "derive-from-supported-inputs",
+        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+        "dependency_fields": [
+          "technology_signals"
+        ],
+        "support_basis": "SEARCH_REQUIRED",
+        "expected_gap_kind": "derivation-support",
+        "preserve_value": true
+      },
+      {
+        "section": "clients_public",
         "entity": "Empresa Municipal de Transportes de Madrid, S.A.",
         "field": "westcon_area",
         "level": "item",
@@ -79768,38 +79784,6 @@
         "entity": "Instituto de Emprego da Madeira, IP-RAM",
         "field": "westcon_area",
         "level": "item",
-        "value": "Identity & Access",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "EJIE, S.A. - Sociedad Informática del Gobierno Vasco - EJIE-Sociedad Informática del Gobierno Vasco",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Cybersecurity",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Navegação Aérea de Portugal - Nav Portugal, EPE",
-        "field": "westcon_area",
-        "level": "item",
         "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
@@ -79913,22 +79897,6 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Identity & Access",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Navarra de Servicios y tecnologías, S.A. (NASERTIC)",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -81029,26 +80997,10 @@
       },
       {
         "section": "clients_public",
-        "entity": "Consellería de Emprego, Comercio e Emigración",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Cybersecurity",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
         "entity": "Servicio de Salud de las Illes Balears",
         "field": "westcon_area",
         "level": "item",
-        "value": "Cybersecurity",
+        "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -81285,10 +81237,10 @@
       },
       {
         "section": "clients_public",
-        "entity": "Agencia Digital de Andalucía",
+        "entity": "Águas do Norte, SA",
         "field": "westcon_area",
         "level": "item",
-        "value": "Data Center",
+        "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -81353,22 +81305,6 @@
         "field": "westcon_area",
         "level": "item",
         "value": "Identity & Access",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Consellería de Empleo, Comercio y Emigración",
-        "field": "westcon_area",
-        "level": "item",
-        "value": "Cybersecurity",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
@@ -193944,22 +193880,6 @@
         "entity": "Instituto de Emprego da Madeira, IP-RAM",
         "field": "westcon_area",
         "level": "item",
-        "value": "Identity & Access",
-        "claim_class": "INTERNAL_CLASSIFICATION",
-        "research_mode": "derive-from-supported-inputs",
-        "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-        "dependency_fields": [
-          "technology_signals"
-        ],
-        "support_basis": "SEARCH_REQUIRED",
-        "expected_gap_kind": "derivation-support",
-        "preserve_value": true
-      },
-      {
-        "section": "clients_public",
-        "entity": "Navegação Aérea de Portugal - Nav Portugal, EPE",
-        "field": "westcon_area",
-        "level": "item",
         "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
@@ -194693,10 +194613,10 @@
       },
       {
         "section": "clients_public",
-        "entity": "Consellería de Empleo, Comercio y Emigración",
+        "entity": "Águas do Norte, SA",
         "field": "westcon_area",
         "level": "item",
-        "value": "Cybersecurity",
+        "value": "Networking",
         "claim_class": "INTERNAL_CLASSIFICATION",
         "research_mode": "derive-from-supported-inputs",
         "derivation_rule": "supported client technology signals → Westcon area taxonomy",
