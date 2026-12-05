@@ -37,6 +37,21 @@ class VerifiedPublicProjectionTest(unittest.TestCase):
                                                  "description": "Does not document the claim"}]},
                     }}
 
+    def test_generic_program_cannot_prove_an_integrator_capability(self):
+        entity = "acens / Telefónica Tech"
+        common = dict(entity=entity, method="web-evidence:partners", title="Our Trusted Partners",
+                      matched_terms=["MSP"], url="https://certesnetworks.com/partners/")
+        generic = proof("MSP", "capabilities", **common,
+                        description="Whether you are a technology alliance, MSP/MSSP or systems integrator")
+        named = dict(generic, description="acens acts as the MSP for the project.")
+        row = {"name": entity, "fields": {"capabilities": {"value": ["MSP"],
+               "items": [{"value": "MSP", "evidence": [generic, named]}]}}}
+        projected, _ = project_verified_public_rows([row], "integrators")
+        item = projected[0]["fields"]["capabilities"]["items"][0]
+        self.assertEqual(item["evidence"], [named])
+        row["fields"]["capabilities"]["items"][0]["evidence"] = [generic]
+        self.assertEqual(project_verified_public_rows([row], "integrators")[0], [])
+
     def test_strict_filter_keeps_canonical_corpus_and_excludes_all_unproven_values(self):
         original = deepcopy(self.raw)
         rows, stats = project_verified_public_rows([self.raw], "manufacturers")

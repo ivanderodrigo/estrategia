@@ -188,7 +188,7 @@ def apply_reviewed_section_facts(data):
         for field, claims in record["fields"].items():
             for value in claims:
                 source = {"source": record["source"], "url": record["url"],
-                          "title": f'{record["source"]} · {value}', "description": value,
+                          "title": f'{record["source"]} · {value}', "description": record.get("description", value),
                           "retrieved_at": record.get("reviewed_on", registry["reviewed_on"]), "official": True,
                           "provenance_origin": "PUBLIC_PRIMARY", "source_grade": "A",
                           "source_type": "reviewed-primary-document", "classification": "public",

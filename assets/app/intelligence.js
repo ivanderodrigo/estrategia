@@ -1279,7 +1279,7 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
     function field(label,content){return `<section class="topic-field"><h3>${label}</h3><div>${content||'<span class="no-proof">Sin dato documentado</span>'}</div></section>`;}
     const productList=roles.map(({vendor,product,role,url,country})=>{
       docs.set(url,vendor+' · '+product);
-      return `<li><strong>${esc(vendor)}</strong> <small>${esc(country)}</small><span>${esc(role)}</span><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(product)} ↗</a></li>`;
+      return `<li><strong>${esc(vendor)}</strong> <small>${esc(country)}</small><span>${esc(role)}</span><a class="topic-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(product)}</a></li>`;
     }).join('');
     const portfolio=new Set(activeManufacturers().map(v=>v.name));
     const extraVendors=records.map(row=>{
@@ -1290,8 +1290,8 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
     const layers=values(designs,['context','reference_context','principles','reference_principle','limits','layers','reviewed_layers']);
     const marketLinks=(window.WestconTopicReference?.market?.[trend?.id]||[]).map(([vendor,product,url])=>{
       docs.set(url,vendor+' · '+product);
-      return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(vendor)} · ${esc(product)}</a>`;
-    }).join(' · ');
+      return `<a class="topic-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(vendor)} · ${esc(product)}</a>`;
+    }).join(' ');
     const sections=[
       field('Qué está ocurriendo',values([trend],['observed','reference_observation','domain','iberia_context'])),
       field('Indicadores de mercado y adopción',values([trend],['trend_market_metrics','adjacent_market_metrics'])),
@@ -1302,7 +1302,7 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
       field('Fabricantes observados en el mercado',values([trend],['market_players'])+marketLinks),
     ];
     const basis=values(designs,['analyst_basis'])+values([trend],['sources']);
-    sections.push(field('Fuentes y base analítica',basis+'<ul class="topic-sources">'+[...docs].map(([url,label])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`).join('')+'</ul>'));
+    sections.push(field('Fuentes y base analítica',basis+'<ul class="topic-sources">'+[...docs].map(([url,label])=>`<li><a class="topic-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`).join('')+'</ul>'));
     const recordLinks=records.map(r=>traceable(identityWithHistoricalContext(r,designs.includes(r)?'architecture':'trend'),esc(r.name))).join(' · ');
     return `<details id="tema-${esc(trend?.id||designs[0]?.id||name)}" class="topic-group"${open?' open':''}><summary><strong>${esc(name)}</strong><small>${roles.length} encajes de producto</small></summary>${sections.join('')}<details class="topic-originals"><summary>Fichas de origen</summary>${recordLinks}</details></details>`;
   }

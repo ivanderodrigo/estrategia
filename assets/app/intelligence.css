@@ -509,3 +509,9 @@ table.data-table:is([data-view="integrators"],[data-view="distributors"]) .name-
 .trend-loop-layout .trend-loop-canvas{width:min(490px,100%);height:auto;aspect-ratio:490/270;transform:none;margin:0 auto}
 .trend-loop-layout .trend-loop-canvas svg{width:100%;height:100%}.trend-legend-item.active{outline:2px solid #177e81}
 @media(max-width:700px){.topic-field{grid-template-columns:1fr;gap:.4rem}.topic-sources{columns:1}.topic-group>summary small{display:block;margin-left:1rem}.trend-loop-layout{min-width:0}}
+
+.topic-field .topic-link{display:inline-flex;align-items:baseline;gap:.35em;max-width:100%;margin:.15rem .2rem .15rem 0;padding:.24rem .55rem;border:1px solid #b9d1da;border-radius:.45rem;background:#f2f7f9;color:#184d65;font-size:.86rem;font-weight:600;line-height:1.45;text-decoration:none;overflow-wrap:anywhere}
+.topic-field .topic-link::after{content:"↗";font-size:.8em}
+.topic-field .topic-link:hover,.topic-field .topic-link:focus-visible{background:#deeff2;text-decoration:underline}
+.topic-link:focus-visible{outline:2px solid #176681;outline-offset:2px}
+.topic-sources{list-style:none;padding:0;margin:0}

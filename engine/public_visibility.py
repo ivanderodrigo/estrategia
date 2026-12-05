@@ -11,6 +11,7 @@ from copy import deepcopy
 from typing import Any
 import unicodedata
 
+from .web_claim_context import web_claim_in_context
 from .knowledge_provenance import accrediting_evidence, provenance_kind
 
 
@@ -44,6 +45,8 @@ def _supports(ev: Any, *, section: str, entity: str, field: str, value: Any,
             and _norm(ev.get("source_binding")) in EXACT_BINDINGS
             and _norm(ev.get("field")) == _norm(field)
             and "item_value" in ev and _norm(ev["item_value"]) == _norm(value)):
+        if not web_claim_in_context(ev, entity, section):
+            return False
         if architecture:
             return (_norm(ev.get("architecture")) == _norm(architecture)
                     and _norm(ev.get("layer")) == _norm(layer))

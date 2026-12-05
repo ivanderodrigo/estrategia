@@ -26,6 +26,7 @@ from ..enrichment import merge_field
 from ..verified_research import _channel_attach
 from ..knowledge_provenance import typed_evidence_sufficient, accrediting_evidence
 from ..model import canonical
+from ..web_claim_context import web_claim_in_context
 from ..vendor_labels import plausible_vendor_name
 from ..provenance import evidence_for_item, evidence_for_relationship, infer_scope_from_text
 from ..settings import RESEARCH_POLICY, RESEARCH_PROFILES, VERSION
@@ -1470,6 +1471,7 @@ def _promotable_candidate_items(
     *,
     entity: str,
     field_id: str,
+    section: str = "",
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Separate extracted candidates from facts that may enter canonical data.
 
@@ -1515,6 +1517,11 @@ def _promotable_candidate_items(
                 "value": value,
                 "reason": "typed-evidence-insufficient",
             })
+            continue
+
+        sufficient = [ev for ev in sufficient if web_claim_in_context(ev, entity, section)]
+        if not sufficient:
+            rejected.append({"value": value, "reason": "source-excerpt-does-not-bind-subject-and-claim"})
             continue
 
         if relation_field:
@@ -2374,6 +2381,7 @@ def run(
                 stats["candidate_values_seen"] += len(raw_items)
                 items, rejected = _promotable_candidate_items(
                     raw_items,
+                    section=target["section"],
                     entity=target["entity"],
                     field_id=field_id,
                 )
