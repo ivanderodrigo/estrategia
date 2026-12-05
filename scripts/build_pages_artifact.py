@@ -58,6 +58,10 @@ def build(destination: Path, *, source: Path = ROOT) -> dict[str, int]:
     if any(path.is_symlink() for path in app.rglob("*")):
         raise ValueError("Symlink in public frontend assets")
     copytree(app, destination / "assets/app")
+    # The standalone hub is an explicit public, non-research directory.
+    # Only its curated static files are allowed into the Pages artifact.
+    for name in ("index.html", "apps.json", "favicon.svg", "README.md"):
+        copy(f"hub/{name}")
     copy("config/current/non_vendor_labels.json")
     if (source / "CNAME").is_file():
         copy("CNAME")
