@@ -8,7 +8,7 @@
 <title>Westcon Iberia · Observatorio Tecnológico</title>
 <link rel="icon" href="assets/favicon.svg?v=20261204" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/app/westcon-touch.png">
-<link rel="stylesheet" href="assets/app/intelligence.css?v=20261204-temas">
+<link rel="stylesheet" href="assets/app/intelligence.css?v=20261205-temas">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.13.0/dist/pptxgen.bundle.js"></script>
 <script defer src="assets/app/filter_engine.js?v=6.5.0"></script>
@@ -17,7 +17,8 @@
 <script defer src="assets/app/commercial.js?v=20261026"></script>
 <script defer src="assets/app/business-intelligence.js?v=20261203-news-r4"></script>
 <script defer src="assets/app/vendor-hygiene.js?v=20261204"></script>
-<script defer src="assets/app/intelligence.js?v=20261204-temas"></script>
+<script defer src="assets/app/topic-reference.js?v=20261205"></script>
+<script defer src="assets/app/intelligence.js?v=20261205-temas"></script>
 <link rel="stylesheet" href="assets/app/command-center.css?v=6.6.0">
 <link rel="stylesheet" href="assets/app/research-transparency.css?v=20261203-metodo5">
 <link rel="stylesheet" href="assets/app/methodology.css?v=6.6.0">
@@ -177,14 +178,14 @@
       <div class="view-count" id="trendCount"></div>
     </div>
     <div class="toolbar single"><input id="trendSearch" type="search" placeholder="Buscar tema, arquitectura, fabricante o fuente…"></div>
-    <div id="trendCoverageAudit" class="section-audit-strip" role="status"></div>
-    <div id="architectureCoverageAudit" class="section-audit-strip" role="status"></div>
-    <div id="trendGrid"></div>
     <section class="trend-analytics" aria-label="Análisis visual de tendencias">
       <div class="analytics-intro"><div><span>LECTURA VISUAL</span><b>Dos vistas complementarias</b></div><p><strong>Trend Loop</strong> responde «¿en qué fase está cada tendencia y con qué velocidad avanza?». <strong>Vendor Arena</strong> responde «¿qué fabricantes aparecen de forma más amplia y mejor documentada en esas tendencias?». Ninguno de los dos gráficos representa cuota de mercado ni replica metodologías propietarias de consultoras.</p></div>
       <div id="trendLifecycleChart" class="analytics-panel"></div>
-      <div id="vendorTrendMap" class="analytics-panel"></div>
+      <details><summary>Vendor Arena · comparar fabricantes y fuentes</summary><div id="vendorTrendMap" class="analytics-panel"></div></details>
     </section>
+    <h2>Fichas por tema</h2>
+    <div id="trendGrid"></div>
+    <details><summary>Cobertura documental</summary><div id="trendCoverageAudit"></div><div id="architectureCoverageAudit"></div></details>
     <div class="news-search-toolbar"><label for="trendNewsSearch"><span>Buscar novedades y publicaciones</span><input id="trendNewsSearch" type="search" placeholder="Filtrar tendencia, informe, estudio o tecnología…" autocomplete="off" aria-label="Buscar noticias de tendencias"></label></div>
     <section id="trendNews" class="manufacturer-news" aria-label="Noticias y publicaciones acreditadas de tendencias"></section>
   </section>

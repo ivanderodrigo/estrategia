@@ -126,10 +126,13 @@ for(const label of ['.categorical-tags .confidence-tag','.distributor-curation-c
     trends: [row('SASE / SSE / Zero Trust')], architectures: [row('SASE / SSE'), row('Zero Trust'), row('Nueva arquitectura')]};
   api.renderTrends();
   assert.equal((nodes['#trendGrid'].innerHTML.match(/class="topic-group"/g)||[]).length, 2);
-  assert.equal((nodes['#trendGrid'].innerHTML.match(/class="intel-card/g)||[]).length, 4);
+  assert.equal((nodes['#trendGrid'].innerHTML.match(/class="topic-field"/g)||[]).length, 16);
+  assert.ok(nodes['#trendGrid'].innerHTML.includes('Nueva arquitectura'));
   nodes['#trendSearch'].value = 'Zero Trust';
   api.renderTrends();
-  assert.equal((nodes['#trendGrid'].innerHTML.match(/class="intel-card/g)||[]).length, 3);
+  assert.equal((nodes['#trendGrid'].innerHTML.match(/class="topic-field"/g)||[]).length, 8);
+  assert.ok(nodes['#trendGrid'].innerHTML.includes('SASE / SSE'));
+  assert.ok(!nodes['#trendGrid'].innerHTML.includes('Nueva arquitectura'));
   assert.equal(api.privateClientHasContent(row('Solo identidad')), false);
   assert.equal(api.privateClientHasContent({fields:{project_amount:{value:0,evidence:[]}}}), false);
 }

@@ -372,7 +372,13 @@
       const focusToggle=e.target.closest('[data-evidence-first]'); if(focusToggle){toggleEvidenceFirst(focusToggle.dataset.evidenceFirst);return;}
       const more=e.target.closest('[data-more-tags]'); if(more){ const box=more.closest('.tag-list'); box?.classList.toggle('expanded'); more.textContent=box?.classList.contains('expanded')?'Mostrar menos':more.dataset.label; }
       const moreText=e.target.closest('[data-more-text]'); if(moreText){ const box=moreText.closest('.scalar-compact'); box?.classList.toggle('expanded'); moreText.textContent=box?.classList.contains('expanded')?'Ver menos':'Ver más'; e.stopPropagation(); }
-      const legend=e.target.closest('[data-trend-index]'); if(legend){ const id=legend.dataset.trendIndex; $$('.trend-loop-node').forEach(n=>n.classList.toggle('active',n.dataset.trendIndex===id)); }
+      const legend=e.target.closest('[data-trend-index]');
+      if(legend){
+        const id=legend.dataset.trendIndex;
+        $$('[data-trend-index]').forEach(n=>n.classList.toggle('active',n.dataset.trendIndex===id));
+        const sheet=document.getElementById('tema-'+legend.dataset.topic);
+        if(sheet){sheet.open=true;sheet.scrollIntoView({block:'start'});sheet.querySelector('summary')?.focus({preventScroll:true});}
+      }
       const actorLegend=e.target.closest('[data-actor-index]'); if(actorLegend){ const id=actorLegend.dataset.actorIndex; $$('.actor-point').forEach(n=>n.classList.toggle('active',n.dataset.actorIndex===id)); }
       const confidenceHelp=e.target.closest('[data-confidence-help]'); if(confidenceHelp){ openModal('confidenceModal'); e.preventDefault(); e.stopPropagation(); }
       const helpIcon=e.target.closest('.help-icon'); if(helpIcon){const wrap=helpIcon.closest('.help-wrap');if(wrap){showHelpPortal(wrap);e.preventDefault();e.stopPropagation();return;}}
@@ -1227,43 +1233,78 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
       _historical:direct.length?direct:contextual};
   }
 
-  function topicRows(row,cols,context){
-    const architecture=context==='architecture';
-    const rows=architecture?{
-      context:['reference_context'],analyst_basis:[],principles:['reference_principle','limits'],
-      layers:['reviewed_layers'],vendors:[]
-    }:{
-      observed:['reference_observation','domain','iberia_context'],
-      trend_market_metrics:['adjacent_market_metrics'],drivers:['buyer_priorities'],
-      market_players:['westcon_vendors'],evolution:['reference_detail','horizon'],sources:[]
-    };
-    const labels=new Map(cols.map(col=>[col.id,col.label]));
-    const sections=[];
-    for(const col of cols){
-      if(!Object.hasOwn(rows,col.id))continue;
-      let html=[col.id,...rows[col.id]].map(id=>{
-        const field=row.fields?.[id];
-        if(!hasValue(field?.value))return '';
-        const value=renderValue(field,null,context,id);
-        return id!==col.id&&labels.has(id)&&value?`<div><strong>${esc(labels.get(id))}</strong>${value}</div>`:value;
-      }).join('');
-      if(!html&&(col.id==='analyst_basis'||col.id==='sources')){
-        const reference=row.fields?.[architecture?'reference_context':'reference_observation'];
-        const sources=new Map((reference?.evidence||[]).filter(ev=>atomicCurrentProof([ev])&&/^https:\/\//.test(ev.url)).map(ev=>[ev.url,ev.source]));
-        html=[...sources].map(([url,label])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label||new URL(url).hostname)}</a>`).join(' · ');
-      }
-      sections.push(`<section class="card-field card-evidence-group${col.id==='layers'?' architecture-layers-field':''}" data-topic-field="${esc(col.id)}"><label>${esc(col.label)}</label><div>${html||'<span class="no-proof">Sin dato documentado</span>'}</div></section>`);
-    }
-    return `<article class="intel-card ${architecture?'':'trend-card'}"><div class="card-title">${traceable(identityWithHistoricalContext(row,context),`<h3>${esc(row.name)}</h3>`)}</div>${sections.join('')}</article>`;
+  function topicActors(row){
+    return (row?.fields?.market_players?.items||[]).flatMap(item=>{
+      const evidence=(item.evidence||[]).filter(ev=>atomicCurrentProof([ev])&&
+        (ev.topic_market_match===true||ev.source_type==='reviewed-primary-document'));
+      return evidence.length?[{...item,evidence}]:[];
+    });
   }
-  function cardGrid(rows, schema, forceAll=false, context='card'){
-    // Feed-only fields (notably Publications and novedades) belong to the
-    // dedicated sourced news feed, not to per-topic factual cards.
-    const chosen=forceAll?schema:activeColumns(schema,rows,'cards');
-    const cols=chosen.filter(c=>!c.feed_only&&c.id!=='recent_signals');
-    if(context==='architecture'||context==='trend')return rows.map(row=>topicRows(row,cols,context)).join('');
-    const cardClass=context==='trend'?'intel-card trend-card':'intel-card';
-    return rows.map(row=>`<article class="${cardClass}"><div class="eyebrow">INTELIGENCIA TRAZABLE</div><div class="card-title">${traceable(identityWithHistoricalContext(row,context),`<h3>${esc(row.name)}</h3>`)}</div>${cols.map(c=>{const rendered=cardField(c,fieldFor(row,c),context);return rendered?`<div class="card-evidence-group">${rendered}</div>`:'';}).join('')}</article>`).join('');
+  function functionalRoles(group){
+    const active=new Map(activeManufacturers().map(v=>[v.name,v]));
+    return (window.WestconTopicReference?.roles||[]).filter(([id,vendor])=>id===group.trend?.id&&active.has(vendor))
+      .map(([,vendor,product,role,url])=>({vendor,product,role,url,
+        country:[['westcon_spain','ES'],['westcon_portugal','PT']].filter(([key])=>active.get(vendor).fields[key]?.value===true).map(([,label])=>label).join(' · ')}))
+      .sort((a,b)=>a.vendor.localeCompare(b.vendor,'es'));
+  }
+  function topicSheet(name,group,roles,open){
+    const trend=group.trend, designs=group.architectures, docs=new Map();
+    const records=[trend,...designs].filter(Boolean);
+    function values(rows,keys){
+      const seen=new Set(),parts=[];
+      for(const row of rows.filter(Boolean))for(const id of keys){
+        let field=row.fields?.[id];
+        if(!hasValue(field?.value))continue;
+        if(id==='market_players'){
+          const items=topicActors(row);
+          field={...field,items,evidence:items.flatMap(item=>item.evidence),value:items.map(item=>item.value)};
+        }
+        if(Array.isArray(field.value)){
+          const value=field.value.filter(v=>{
+            const key=norm(typeof v==='object'?JSON.stringify(v):v);
+            if(seen.has(key)||!atomicCurrentProof(itemFor(field,v).evidence)&&id!=='layers')return false;
+            seen.add(key);return true;
+          });
+          field={...field,value};
+        }
+        const html=renderValue(field,null,designs.includes(row)?'architecture':'trend',id);
+        if(!html)continue;
+        for(const ev of [...(field.evidence||[]),...(field.items||[]).flatMap(i=>i.evidence||[])]){
+          if(atomicCurrentProof([ev])&&/^https?:\/\//i.test(ev.url))docs.set(ev.url,ev.source||ev.title||ev.url);
+        }
+        parts.push(designs.length>1&&designs.includes(row)?`<div><b>${esc(row.name)}</b>${html}</div>`:html);
+      }
+      return parts.join('');
+    }
+    function field(label,content){return `<section class="topic-field"><h3>${label}</h3><div>${content||'<span class="no-proof">Sin dato documentado</span>'}</div></section>`;}
+    const productList=roles.map(({vendor,product,role,url,country})=>{
+      docs.set(url,vendor+' · '+product);
+      return `<li><strong>${esc(vendor)}</strong> <small>${esc(country)}</small><span>${esc(role)}</span><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(product)} ↗</a></li>`;
+    }).join('');
+    const portfolio=new Set(activeManufacturers().map(v=>v.name));
+    const extraVendors=records.map(row=>{
+      const f=combineSourcedFields([row.fields?.vendors,row.fields?.westcon_vendors]);
+      const items=f.items.filter(i=>portfolio.has(i.value)&&!roles.some(r=>r.vendor===i.value));
+      return renderValue({...f,items,value:items.map(i=>i.value)},null,'card','vendors');
+    }).join('');
+    const layers=values(designs,['context','reference_context','principles','reference_principle','limits','layers','reviewed_layers']);
+    const marketLinks=(window.WestconTopicReference?.market?.[trend?.id]||[]).map(([vendor,product,url])=>{
+      docs.set(url,vendor+' · '+product);
+      return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(vendor)} · ${esc(product)}</a>`;
+    }).join(' · ');
+    const sections=[
+      field('Qué está ocurriendo',values([trend],['observed','reference_observation','domain','iberia_context'])),
+      field('Indicadores de mercado y adopción',values([trend],['trend_market_metrics','adjacent_market_metrics'])),
+      field('Motores de crecimiento y demanda',values([trend],['drivers','buyer_priorities'])),
+      field('Evolución y horizonte',values([trend],['evolution','reference_detail','horizon'])),
+      field('Capas y encaje técnico',layers||roles.map(r=>esc(r.role)).join(' · ')),
+      field('Portfolio Westcon',`<ul class="topic-products">${productList}</ul>`+extraVendors),
+      field('Fabricantes observados en el mercado',values([trend],['market_players'])+marketLinks),
+    ];
+    const basis=values(designs,['analyst_basis'])+values([trend],['sources']);
+    sections.push(field('Fuentes y base analítica',basis+'<ul class="topic-sources">'+[...docs].map(([url,label])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`).join('')+'</ul>'));
+    const recordLinks=records.map(r=>traceable(identityWithHistoricalContext(r,designs.includes(r)?'architecture':'trend'),esc(r.name))).join(' · ');
+    return `<details id="tema-${esc(trend?.id||designs[0]?.id||name)}" class="topic-group"${open?' open':''}><summary><strong>${esc(name)}</strong><small>${roles.length} encajes de producto</small></summary>${sections.join('')}<details class="topic-originals"><summary>Fichas de origen</summary>${recordLinks}</details></details>`;
   }
   function renderSectionCoverage(section,selector){
     const el=$(selector);if(!el)return;
@@ -1296,23 +1337,32 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
       groups.get(name).architectures.push(row);
     }
     const query=norm($('#trendSearch')?.value).trim();
+    for(const group of groups.values())group.roles=functionalRoles(group);
     const visible=[...groups].filter(([name,g])=>!query||norm(name).includes(query)||
+      g.roles.some(r=>norm([r.vendor,r.product,r.role].join(' ')).includes(query))||
       [g.trend,...g.architectures].some(row=>row&&rowBlob(row).includes(query)));
-    $('#trendGrid').innerHTML=visible.map(([name,g])=>{
-      const market=g.trend?cardGrid([g.trend],state.data.schemas.trends,true,'trend'):'';
-      const design=cardGrid(g.architectures,state.data.schemas.architectures,true,'architecture');
-      return `<section class="topic-group"><h2>${esc(name)}</h2><div class="topic-panes">${market?`<div><h3>Mercado y evolución</h3>${market}</div>`:''}${design?`<div><h3>Arquitectura y fabricantes</h3>${design}</div>`:''}</div></section>`;
-    }).join('')||'<p class="empty-state">No hay temas con ese filtro.</p>';
+    $('#trendGrid').innerHTML=visible.map(([name,g])=>topicSheet(name,g,g.roles,visible.length===1)).join('')||
+      '<p class="empty-state">No hay temas con ese filtro.</p>';
     setCount('#trendCount',visible.length,groups.size,'temas');
     renderSectionCoverage('trends','#trendCoverageAudit');
     renderSectionCoverage('architectures','#architectureCoverageAudit');
-    renderTrendAnalytics(visible.flatMap(([,group])=>group.trend?[group.trend]:[]));
+    renderTrendAnalytics(visible.flatMap(([,group])=>group.trend?[{...group.trend,analytics:window.WestconTopicReference?.scores?.[group.trend.id]}]:[]));
     renderEntityNews('trends',trends);
   }
-  function trendActorData(limit=32){
-    const actors=new Map(), portfolio=new Set(activeManufacturers().map(x=>norm(x.name)));
-    (state.data.trends||[]).forEach(t=>{['market_players','westcon_vendors'].forEach(fid=>{const f=t.fields?.[fid];(f?.items||[]).forEach(it=>{const n=String(it.value||'').split(' · ')[0],k=norm(n);if(!k||n.startsWith('Panorama'))return;const a=actors.get(k)||{name:n,trends:new Set(),evidence:0,portfolio:portfolio.has(k)};a.trends.add(t.name);a.evidence+=Math.max(1,(it.evidence||[]).length);a.portfolio=portfolio.has(k);actors.set(k,a);});});});
-    return [...actors.values()].sort((a,b)=>(b.trends.size*10+b.evidence)-(a.trends.size*10+a.evidence)).slice(0,limit);
+  function trendActorData(limit=Infinity,rows=state.data.trends||[]){
+    const actors=new Map(), portfolio=new Set(activeManufacturers().map(v=>v.name));
+    function record(name,topic,urls){
+      const actor=actors.get(name)||{name,trends:new Set(),urls:new Set(),portfolio:portfolio.has(name)};
+      actor.trends.add(topic);
+      urls.filter(Boolean).forEach(url=>actor.urls.add(url));
+      actors.set(name,actor);
+    }
+    for(const row of rows){
+      for(const item of topicActors(row))record(item.value,row.name,item.evidence.map(ev=>ev.url));
+      for(const [vendor,,url] of window.WestconTopicReference?.market?.[row.id]||[])record(vendor,row.name,[url]);
+      for(const role of functionalRoles({trend:row}))record(role.vendor,row.name,[role.url]);
+    }
+    return [...actors.values()].map(a=>({...a,evidence:a.urls.size})).sort((a,b)=>b.trends.size-a.trends.size||b.evidence-a.evidence||a.name.localeCompare(b.name,'es')).slice(0,limit);
   }
 
   function stageKey(maturity){
@@ -1329,17 +1379,29 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
   function renderTrendAnalytics(rows){
     const life=$('#trendLifecycleChart'),map=$('#vendorTrendMap');if(!life||!map)return;
     const usable=rows.filter(r=>r.analytics&&Number.isFinite(Number(r.analytics.maturity)));
-    if(!usable.length)life.innerHTML='';
-    const nodes=usable.map((r,i)=>{const a=r.analytics||{},p=trendLoopPoint(a),sz=26+Math.round((+a.buyer_urgency||50)/12),stage=stageKey(a.maturity);return `<button class="trend-loop-node stage-${stage}" data-trend-index="${i+1}" style="left:${p.x}px;top:${p.y}px;width:${sz}px;height:${sz}px" title="${esc(r.name)} · fase ${esc(stageLabel(a.maturity))} · madurez ${a.maturity}% · momentum ${a.momentum}% · urgencia ${a.buyer_urgency}%"><b>${i+1}</b></button>`}).join('');
-    const legend=usable.map((r,i)=>{const a=r.analytics||{},stage=stageKey(a.maturity);return `<button class="trend-legend-item" data-trend-index="${i+1}"><span class="trend-index">${i+1}</span><span class="trend-legend-name">${esc(r.name)}</span><span class="trend-stage stage-${stage}">${esc(stageLabel(a.maturity))}</span><span class="trend-legend-metrics"><span title="Momentum: velocidad de avance observada"><b>M</b> ${Math.round(+a.momentum||0)}</span><span title="Urgencia: presión de compra/adopción observada"><b>U</b> ${Math.round(+a.buyer_urgency||0)}</span></span></button>`}).join('');
-    const howTo=`<div class="chart-howto"><div><b>Posición</b><span>Indica la fase de madurez. Se avanza por el recorrido desde Emergente hasta Consolidación.</span></div><div><b>Momentum (M)</b><span>Velocidad con la que crecen señales, oferta, inversión y conversación de mercado.</span></div><div><b>Tamaño / Urgencia (U)</b><span>Cuanto mayor es el nodo, mayor presión de compra o adopción observada.</span></div></div>`;
+    if(!usable.length)life.innerHTML='<p>Sin valoración histórica para esta selección.</p>';
+    const placed=[];
+    const nodes=usable.map((r,i)=>{
+      const a=r.analytics,p=trendLoopPoint(a),anchor={...p},sz=20+a.buyer_urgency*.09,stage=stageKey(a.maturity);
+      for(let step=0;step<90&&placed.some(q=>Math.hypot(p.x-q.x,p.y-q.y)<32);step++){
+        const distance=7*Math.sqrt(step+1),angle=step*2.4;
+        p.x=Math.max(18,Math.min(472,anchor.x+distance*Math.cos(angle)));
+        p.y=Math.max(18,Math.min(252,anchor.y+distance*Math.sin(angle)));
+      }
+      placed.push(p);return `<button class="trend-loop-node stage-${stage}" data-trend-index="${i+1}" data-topic="${esc(r.id)}" style="left:${p.x/490*100}%;top:${p.y/270*100}%;width:${sz}px;height:${sz}px" title="${esc(r.name)} · fase ${esc(stageLabel(a.maturity))} · madurez ${a.maturity}% · momentum ${a.momentum}% · urgencia ${a.buyer_urgency}%"><b>${i+1}</b></button>`}).join('');
+    const legend=usable.map((r,i)=>{const a=r.analytics||{},stage=stageKey(a.maturity);return `<button class="trend-legend-item" data-trend-index="${i+1}" data-topic="${esc(r.id)}"><span class="trend-index">${i+1}</span><span class="trend-legend-name">${esc(r.name)}</span><span class="trend-stage stage-${stage}">${esc(stageLabel(a.maturity))}</span><span class="trend-legend-metrics"><span title="Momentum: velocidad de avance observada"><b>M</b> ${Math.round(+a.momentum||0)}</span><span title="Urgencia: presión de compra/adopción observada"><b>U</b> ${Math.round(+a.buyer_urgency||0)}</span></span></button>`}).join('');
+    const howTo=`<div class="chart-howto"><div><b>Posición</b><span>Indica la fase de madurez. Se avanza por el recorrido desde Emergente hasta Consolidación.</span></div><div><b>Momentum (M)</b><span>Velocidad con la que crecen señales, oferta, inversión y conversación de mercado.</span></div><div><b>Tamaño / Urgencia (U)</b><span>El tamaño resume la urgencia editorial. Pulsa un punto o su leyenda para abrir la ficha.</span></div></div>`;
     const stages=`<div class="stage-guide"><div class="emerging"><b>Emergente</b><span>Señales tempranas; casos y oferta todavía fragmentados.</span></div><div class="accelerating"><b>Aceleración</b><span>Crece la demanda y se multiplican productos, proyectos y mensajes de mercado.</span></div><div class="scaling"><b>Escala</b><span>Adopción comercial activa; se consolidan categorías, arquitecturas y compras.</span></div><div class="consolidating"><b>Consolidación</b><span>Mercado más maduro; el valor se desplaza a integración, eficiencia y renovación.</span></div></div>`;
-    if(usable.length)life.innerHTML=`<div class="chart-title"><div><span>WESTCON TREND LOOP</span><h3>¿En qué fase está cada tendencia y con qué velocidad avanza?</h3><p>Vista de ciclo de vida propia de Westcon. Sirve para comparar madurez, velocidad y urgencia sin convertirlas en una instrucción de actuación.</p></div></div>${howTo}${stages}<div class="trend-loop-layout"><div class="trend-loop-canvas"><svg viewBox="0 0 490 270" aria-hidden="true"><defs><linearGradient id="trendLoopGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#12c7c0"/><stop offset="46%" stop-color="#3195bb"/><stop offset="76%" stop-color="#f09e0d"/><stop offset="100%" stop-color="#e5007d"/></linearGradient></defs><path class="loop-track-shadow" d="M45 188 C28 95 98 25 210 33 C338 42 456 105 440 189 C426 257 319 253 253 213 C190 175 139 150 99 173 C62 194 80 231 134 235"/><path class="loop-track" d="M45 188 C28 95 98 25 210 33 C338 42 456 105 440 189 C426 257 319 253 253 213 C190 175 139 150 99 173 C62 194 80 231 134 235"/><text x="37" y="211">EMERGENTE</text><text x="125" y="48">ACELERACIÓN</text><text x="321" y="64">ESCALA</text><text x="354" y="232">CONSOLIDACIÓN</text></svg>${nodes}</div><div class="trend-loop-legend">${legend}</div></div>`;
-    const actors=trendActorData(26),maxT=Math.max(1,...actors.map(a=>a.trends.size)),maxE=Math.max(1,...actors.map(a=>a.evidence));
+    const curve=Array.from({length:101},(_,m)=>{
+      const p=trendLoopPoint({maturity:m,momentum:50});
+      return (m?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1);
+    }).join(' ');
+    if(usable.length)life.innerHTML=`<div class="chart-title"><div><span>WESTCON TREND LOOP</span><h3>¿En qué fase está cada tendencia y con qué velocidad avanza?</h3><p>Valoración editorial histórica del observatorio · <a href="https://github.com/ivanderodrigo/estrategia/blob/a04c739/config/current/knowledge_baseline.json" target="_blank" rel="noopener noreferrer">corte del 1 de septiembre de 2026</a>. Madurez, momentum y urgencia se expresan en una escala de 0 a 100.</p></div></div>${howTo}${stages}<div class="trend-loop-layout"><div class="trend-loop-canvas"><svg viewBox="0 0 490 270" aria-hidden="true"><defs><linearGradient id="trendLoopGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#12c7c0"/><stop offset="46%" stop-color="#3195bb"/><stop offset="76%" stop-color="#f09e0d"/><stop offset="100%" stop-color="#e5007d"/></linearGradient></defs><path class="loop-track-shadow" d="${curve}"/><path class="loop-track" d="${curve}"/><text x="37" y="211">EMERGENTE</text><text x="125" y="48">ACELERACIÓN</text><text x="321" y="64">ESCALA</text><text x="354" y="232">CONSOLIDACIÓN</text></svg>${nodes}</div><div class="trend-loop-legend">${legend}</div></div>`;
+    const actors=trendActorData(Infinity,rows),maxT=Math.max(1,...actors.map(a=>a.trends.size)),maxE=Math.max(1,...actors.map(a=>a.evidence));
     if(!actors.length){map.innerHTML='';return;}
     const points=actors.map((a,i)=>{const x=8+84*(a.trends.size/maxT),y=91-80*(a.evidence/maxE),cls=a.portfolio?'westcon':'external';return `<button class="actor-point ${cls}" data-actor-index="${i+1}" style="left:${x}%;top:${y}%" title="${esc(a.name)} · ${a.trends.size} tendencias · ${a.evidence} evidencias"><b>${i+1}</b></button>`}).join('');
     const actorLegend=actors.map((a,i)=>`<button class="actor-legend-item" data-actor-index="${i+1}"><span class="actor-index ${a.portfolio?'westcon':'external'}">${i+1}</span><span class="actor-name">${esc(a.name)}</span><span class="actor-meta">${a.trends.size} tendencias · ${a.evidence} evid.</span></button>`).join('');
-    const actorHowTo=`<div class="chart-howto"><div><b>Eje horizontal</b><span>Cuántas tendencias del radar contienen evidencia trazable de ese fabricante.</span></div><div><b>Eje vertical</b><span>Cuántas evidencias trazables sustentan su presencia en esas tendencias.</span></div><div><b>Color</b><span>Azul = portfolio Westcon. Blanco/rosa = otros fabricantes observados.</span></div></div>`;
+    const actorHowTo=`<div class="chart-howto"><div><b>Eje horizontal</b><span>Cuántas tendencias del radar contienen evidencia trazable de ese fabricante.</span></div><div><b>Eje vertical</b><span>Fuentes distintas, deduplicadas por URL, que documentan su presencia en los temas seleccionados.</span></div><div><b>Color</b><span>Azul = portfolio Westcon. Blanco/rosa = otros fabricantes observados.</span></div></div>`;
     map.innerHTML=`<div class="chart-title"><div><span>WESTCON VENDOR ARENA</span><h3>¿Qué fabricantes aparecen de forma más amplia y mejor documentada?</h3><p>Mapa de cobertura temática y evidencia trazable. No representa cuota de mercado, liderazgo comercial ni una clasificación propietaria de Gartner, IDC o Forrester.</p></div><div class="chart-legend"><i class="portfolio-dot"></i> Westcon · <i class="external-dot"></i> otros</div></div>${actorHowTo}<div class="vendor-arena-layout"><div><div class="actor-y">Más evidencia trazable ↑</div><div class="actor-plot actor-plot-clean"><span class="quadrant-label q1">Amplio + documentado</span><span class="quadrant-label q2">Nicho + documentado</span><span class="quadrant-label q3">Nicho + señal limitada</span><span class="quadrant-label q4">Amplio + señal limitada</span>${points}</div><div class="actor-x">Menor amplitud temática ← · → Mayor amplitud temática</div><div class="actor-axis-note"><div><b>Utilidad:</b> identifica actores recurrentes en varias tendencias y separa amplitud de mera cantidad de menciones.</div><div><b>Precaución:</b> una posición alta/derecha significa mayor presencia documentada en este dataset, no «mejor fabricante».</div></div></div><div class="actor-legend-list">${actorLegend}</div></div>`;
   }
 
@@ -1601,7 +1663,7 @@ return `<tr data-section="${esc(view)}" data-entity="${esc(row.name)}" data-row-
     const maxT=Math.max(1,...actors.map(a=>a.trends.size)),maxE=Math.max(1,...actors.map(a=>a.evidence));
     const trendDots=rows.map((r,i)=>{const p=trendLoopPoint(r.analytics||{}),a=r.analytics||{},sz=4.2+((+a.buyer_urgency||50)/100)*2.2;return `<div class="r-number-dot" style="left:${(p.x/490*100).toFixed(1)}%;top:${(p.y/270*100).toFixed(1)}%;width:${sz}mm;height:${sz}mm">${i+1}</div>`}).join('');
     const trendLegend=rows.map((r,i)=>{const a=r.analytics||{};return `<div class="r-number-row"><b>${i+1}</b><span>${esc(r.name)}</span><small>${esc(stageLabel(a.maturity))} · M ${Math.round(+a.momentum||0)} · U ${Math.round(+a.buyer_urgency||0)}</small></div>`}).join('');
-    const pulse=`<section class="report-page r-section-page r-analytics-page" style="--accent:#${exportTheme.blue}"><div class="r-page-head"><div>${reportBrand()}<div class="r-eyebrow">WESTCON TREND LOOP</div><h2>Estado, velocidad y urgencia de las tendencias</h2><p>Síntesis Westcon propia y trazable. Los números mantienen el gráfico limpio; la leyenda conserva todos los nombres completos.</p></div></div><div class="r-loop-layout"><div class="r-loop-plot"><svg viewBox="0 0 490 270" aria-hidden="true"><path d="M45 188 C28 95 98 25 210 33 C338 42 456 105 440 189 C426 257 319 253 253 213 C190 175 139 150 99 173 C62 194 80 231 134 235"/><text x="35" y="215">EMERGENTE</text><text x="125" y="45">ACELERACIÓN</text><text x="328" y="61">ESCALA</text><text x="350" y="235">CONSOLIDACIÓN</text></svg>${trendDots}</div><div class="r-number-legend">${trendLegend}</div></div><div class="r-analytics-foot">Posición = madurez · lectura auxiliar = momentum · tamaño = urgencia del comprador. No reproduce metodologías propietarias de Gartner o Forrester.</div>${reportFooter('Tendencias · Trend Loop')}</section>`;
+    const pulse=`<section class="report-page r-section-page r-analytics-page" style="--accent:#${exportTheme.blue}"><div class="r-page-head"><div>${reportBrand()}<div class="r-eyebrow">WESTCON TREND LOOP</div><h2>Estado, velocidad y urgencia de las tendencias</h2><p>Síntesis Westcon propia y trazable. Los números mantienen el gráfico limpio; la leyenda conserva todos los nombres completos.</p></div></div><div class="r-loop-layout"><div class="r-loop-plot"><svg viewBox="0 0 490 270" aria-hidden="true"><path d="${curve}"/><text x="35" y="215">EMERGENTE</text><text x="125" y="45">ACELERACIÓN</text><text x="328" y="61">ESCALA</text><text x="350" y="235">CONSOLIDACIÓN</text></svg>${trendDots}</div><div class="r-number-legend">${trendLegend}</div></div><div class="r-analytics-foot">Posición = madurez · lectura auxiliar = momentum · tamaño = urgencia del comprador. No reproduce metodologías propietarias de Gartner o Forrester.</div>${reportFooter('Tendencias · Trend Loop')}</section>`;
     const actorDots=actors.map((a,i)=>{const x=7+86*(a.trends.size/maxT),y=91-82*(a.evidence/maxE);return `<div class="r-number-dot actor ${a.portfolio?'westcon':'external'}" style="left:${x}%;top:${y}%">${i+1}</div>`}).join('');
     const actorLegend=actors.map((a,i)=>`<div class="r-number-row compact"><b>${i+1}</b><span>${esc(a.name)}</span><small>${a.trends.size} tendencias · ${a.evidence} evid.</small></div>`).join('');
     const actor=`<section class="report-page r-section-page r-analytics-page" style="--accent:#${exportTheme.blue}"><div class="r-page-head"><div>${reportBrand()}<div class="r-eyebrow">WESTCON VENDOR ARENA</div><h2>Actores por amplitud temática y evidencia trazable</h2><p>Presencia documentada, no liderazgo ni cuota. Azul = portfolio Westcon; blanco/rosa = otros actores.</p></div></div><div class="r-loop-layout"><div class="r-actor-plot clean">${actorDots}<div class="r-axis-y">MÁS EVIDENCIA ↑</div><div class="r-axis-x">MENOR AMPLITUD ← &nbsp;&nbsp;&nbsp; → MAYOR AMPLITUD</div></div><div class="r-number-legend dense">${actorLegend}</div></div><div class="r-analytics-foot">Cada punto se calcula únicamente desde tendencias y evidencias publicadas en el dataset.</div>${reportFooter('Tendencias · Vendor Arena')}</section>`;

@@ -497,3 +497,15 @@ table.data-table:is([data-view="integrators"],[data-view="distributors"]) .name-
 .confidence-tag.neutral,.no-proof{color:#485761;background:#f2f4f5}.topic-comparison-row,.card-evidence-group{min-width:0}
 
 .topic-group{margin:1.75rem 0}.topic-group>h2{border-bottom:2px solid var(--cyan);padding-bottom:.4rem}.topic-panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1rem}.topic-panes>div{min-width:0}.topic-panes h3{margin:.65rem 0}.topic-panes .intel-card{margin-bottom:1rem}
+#trendGrid .topic-group{margin:.65rem 0;border:1px solid #cbd9df;border-radius:12px;background:white;overflow:hidden;scroll-margin-top:6rem}
+.topic-group>summary{cursor:pointer;padding:1rem 1.15rem;color:#12364b;font-size:1.04rem}
+.topic-group>summary small{display:inline-block;margin-left:.85rem;color:#426471;font-weight:400}
+.topic-group[open]>summary{background:#edf6f6;border-bottom:1px solid #cbd9df}
+.topic-field{display:grid;grid-template-columns:minmax(150px,22%) minmax(0,1fr);gap:1rem;padding:.9rem 1.15rem;border-bottom:1px solid #e4ebed;align-items:start}
+.topic-field h3{margin:0;color:#25536a;font-size:.95rem}.topic-field .tag-list{margin-bottom:.2rem}
+.topic-products{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.topic-products li{padding:.5rem .7rem;border-left:3px solid #279088;background:#f4f9fa}.topic-products li span,.topic-products li a{display:block}.topic-products small{color:#486570}
+.topic-sources{columns:2;padding-left:1rem}.topic-sources li{break-inside:avoid}.topic-originals{padding:.65rem 1.15rem}.topic-originals summary,.trend-analytics summary{cursor:pointer}
+.trend-loop-layout .trend-loop-canvas{width:min(490px,100%);height:auto;aspect-ratio:490/270;transform:none;margin:0 auto}
+.trend-loop-layout .trend-loop-canvas svg{width:100%;height:100%}.trend-legend-item.active{outline:2px solid #177e81}
+@media(max-width:700px){.topic-field{grid-template-columns:1fr;gap:.4rem}.topic-sources{columns:1}.topic-group>summary small{display:block;margin-left:1rem}.trend-loop-layout{min-width:0}}
