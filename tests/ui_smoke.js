@@ -124,7 +124,13 @@ for(const label of ['.categorical-tags .confidence-tag','.distributor-curation-c
   const row = name => ({name, fields: {}});
   api.state.data = {schemas: {trends: [], architectures: [], clients_private: [{id:'project_amount'}]},
     trends: [row('SASE / SSE / Zero Trust')], architectures: [row('SASE / SSE'), row('Zero Trust'), row('Nueva arquitectura')]};
+  api.state.data.schemas.trends.push({id:'recent_signals',feed_only:true});
+  api.state.data.trends[0].fields.recent_signals = {
+    value:'Noticia exclusiva del feed', evidence:[]
+  };
   api.renderTrends();
+  assert.ok(!nodes['#trendGrid'].innerHTML.includes('Noticia exclusiva del feed'));
+  assert.ok(!nodes['#trendGrid'].innerHTML.includes('class="card-evidence-group"></div>'));
   assert.equal((nodes['#trendGrid'].innerHTML.match(/class="topic-group"/g)||[]).length, 2);
   assert.equal((nodes['#trendGrid'].innerHTML.match(/class="topic-field"/g)||[]).length, 16);
   assert.ok(nodes['#trendGrid'].innerHTML.includes('Nueva arquitectura'));
