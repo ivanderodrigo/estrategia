@@ -1,84 +1,108 @@
 {
-  "generated_at": "2026-12-06T12:31:50.532719+00:00",
-  "snapshot_generated_at": "2026-12-06T12:22:52.713983+00:00",
-  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/47649314839",
+  "generated_at": "2026-12-06T13:03:19.007606+00:00",
+  "snapshot_generated_at": "2026-12-06T12:55:41.887722+00:00",
+  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/47652448404",
   "status": "REVIEW_QUEUE_NOT_FACT_ACCREDITATION",
   "scope": "Independent claim/source binding audit and live source review",
   "live_unique_urls": null,
   "source_content_semantically_verified": false,
-  "total_live_review_candidates": 20003,
+  "total_live_review_candidates": 20239,
   "live_sample_reviewed": 200,
-  "live_sample_hosts": 165,
+  "live_sample_hosts": 147,
   "live_sampling_policy": "rotating-section-host-round-robin-v1",
-  "live_content_accessible": 172,
+  "live_content_accessible": 157,
   "live_collection_health": "PARTIAL_CONTENT",
   "live_review_statuses": {
-    "page_does_not_mention_value": 37,
-    "page_mentions_entity_and_value_needs_semantic_review": 102,
-    "fetch_error_ReadTimeout": 3,
+    "page_mentions_entity_and_value_needs_semantic_review": 74,
     "page_mentions_value_only": 33,
-    "redirect_requires_review": 4,
-    "http_202_insufficient_content": 1,
-    "fetch_error_SSLError": 3,
-    "document_format_requires_review": 6,
-    "http_403": 10,
-    "fetch_error_ConnectTimeout": 1
+    "document_format_requires_review": 12,
+    "page_does_not_mention_value": 50,
+    "http_200_insufficient_content": 3,
+    "fetch_error_ReadTimeout": 2,
+    "redirect_requires_review": 6,
+    "http_403": 16,
+    "fetch_error_SSLError": 4
   },
   "live_claim_review": {
     "by_section": {
-      "distributors": {
-        "reviewed": 37,
-        "content_readable": 35,
-        "value_absent": 5,
-        "value_only": 4,
-        "joint_mention_unverified": 26,
-        "unreadable_or_blocked": 2,
-        "broken_url_references": 0
-      },
       "integrators": {
-        "reviewed": 61,
-        "content_readable": 58,
+        "reviewed": 47,
+        "content_readable": 44,
         "value_absent": 10,
-        "value_only": 17,
-        "joint_mention_unverified": 31,
+        "value_only": 10,
+        "joint_mention_unverified": 24,
         "unreadable_or_blocked": 3,
         "broken_url_references": 0
       },
       "manufacturers": {
         "reviewed": 87,
-        "content_readable": 69,
-        "value_absent": 17,
-        "value_only": 7,
+        "content_readable": 68,
+        "value_absent": 15,
+        "value_only": 8,
         "joint_mention_unverified": 45,
-        "unreadable_or_blocked": 18,
+        "unreadable_or_blocked": 19,
         "broken_url_references": 0
       },
       "trends": {
-        "reviewed": 15,
-        "content_readable": 10,
-        "value_absent": 5,
-        "value_only": 5,
+        "reviewed": 34,
+        "content_readable": 21,
+        "value_absent": 9,
+        "value_only": 12,
         "joint_mention_unverified": 0,
-        "unreadable_or_blocked": 5,
+        "unreadable_or_blocked": 13,
+        "broken_url_references": 0
+      },
+      "architectures": {
+        "reviewed": 23,
+        "content_readable": 15,
+        "value_absent": 12,
+        "value_only": 3,
+        "joint_mention_unverified": 0,
+        "unreadable_or_blocked": 8,
+        "broken_url_references": 0
+      },
+      "clients_private": {
+        "reviewed": 9,
+        "content_readable": 9,
+        "value_absent": 4,
+        "value_only": 0,
+        "joint_mention_unverified": 5,
+        "unreadable_or_blocked": 0,
         "broken_url_references": 0
       }
     },
     "broken_unique_urls": 0,
     "review_examples": [
       {
-        "section": "distributors",
-        "entity": "OptiVisus",
-        "field": "capabilities",
-        "value": "Networking",
-        "url": "https://optivisus.com/",
+        "section": "architectures",
+        "entity": "Modern SOC / SecOps",
+        "field": "reference_context",
+        "value": "La revisión 3 de SP 800-61 integra la respuesta a incidentes en la gestión del riesgo.",
+        "url": "https://csrc.nist.gov/news/2025/nist-revises-sp-800-61",
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "distributors",
-        "entity": "Ingram Micro",
-        "field": "services",
-        "value": "Servicios gestionados",
-        "url": "https://services.ingrammicro.com/",
+        "section": "architectures",
+        "entity": "SASE / SSE",
+        "field": "reference_context",
+        "value": "Cloudflare documenta una arquitectura SASE para conectar y proteger usuarios, sedes y aplicaciones.",
+        "url": "https://developers.cloudflare.com/reference-architecture/architectures/sase/",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "clients_private",
+        "entity": "Amadeus IT Group",
+        "field": "evidenced_needs",
+        "value": "Migrar sistemas a la nube y desarrollar servicios para el sector de viajes.",
+        "url": "https://amadeus.com/en/newsroom/press-releases/amadeus-accelerates-strategic-partnership-microsoft",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "clients_private",
+        "entity": "Merlin Properties",
+        "field": "westcon_area",
+        "value": "Data Center",
+        "url": "https://ir.merlinproperties.com/",
         "review_status": "page_does_not_mention_value"
       },
       {
@@ -135,25 +159,25 @@
   },
   "by_section": {
     "manufacturers": {
-      "claims": 1009,
+      "claims": 1010,
       "references_bound_text_unconfirmed": 358,
       "bound_text_unconfirmed": 301,
-      "references_metadata_text_support": 708,
-      "metadata_text_support": 708
+      "references_metadata_text_support": 709,
+      "metadata_text_support": 709
     },
     "distributors": {
-      "claims": 1456,
-      "references_metadata_text_support": 1109,
-      "metadata_text_support": 1109,
+      "claims": 1467,
+      "references_metadata_text_support": 1123,
+      "metadata_text_support": 1123,
       "references_bound_text_unconfirmed": 453,
-      "bound_text_unconfirmed": 347
+      "bound_text_unconfirmed": 344
     },
     "integrators": {
-      "claims": 966,
-      "references_metadata_text_support": 797,
-      "metadata_text_support": 797,
-      "references_bound_text_unconfirmed": 232,
-      "bound_text_unconfirmed": 169
+      "claims": 971,
+      "references_metadata_text_support": 803,
+      "metadata_text_support": 803,
+      "references_bound_text_unconfirmed": 234,
+      "bound_text_unconfirmed": 168
     },
     "clients_public": {
       "claims": 9029,
@@ -168,7 +192,7 @@
       "claims": 167,
       "references_metadata_text_support": 148,
       "metadata_text_support": 148,
-      "references_bound_text_unconfirmed": 21,
+      "references_bound_text_unconfirmed": 22,
       "bound_text_unconfirmed": 19
     },
     "trends": {
@@ -212,12 +236,12 @@
       "runs_in_api_sample": 4
     },
     "Historical Source Diligence": {
-      "last_scheduled_at": "2026-12-05T12:32:41Z",
-      "last_status": "completed",
-      "last_conclusion": "success",
-      "last_run_id": 47520219427,
+      "last_scheduled_at": "2026-12-06T12:32:01Z",
+      "last_status": "in_progress",
+      "last_conclusion": "NOT_OBSERVED",
+      "last_run_id": 47649799336,
       "recent_failures_in_sample": 0,
-      "runs_in_api_sample": 18
+      "runs_in_api_sample": 19
     },
     "Westcon Source Verification": {
       "last_scheduled_at": "2026-12-06T01:38:41Z",
