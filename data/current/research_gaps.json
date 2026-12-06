@@ -1,6 +1,6 @@
 {
   "version": "4.3.0",
-  "generated_at": "2026-12-05T20:05:51.024604+00:00",
+  "generated_at": "2026-12-06T12:26:06.790824+00:00",
   "definition": "Todo campo declarado cuenta. Los hechos externos solo cierran con evidencia pública actual. PPT, portfolio e histórico se conservan como pistas internas y generan deuda de validación pública, no acreditación.",
   "total_gaps": 17566,
   "debt_breakdown": {
@@ -41,7 +41,7 @@
   },
   "public_status_summary": {
     "version": 1,
-    "defined_at": "2026-12-05T20:05:50.931652+00:00",
+    "defined_at": "2026-12-06T12:26:06.725575+00:00",
     "total": 17566,
     "by_status": {
       "derivation-pending": 4481,
@@ -108,11 +108,11 @@
     "model": "business-value-x-researchability-opportunity-v2",
     "tiers": {
       "P0": 8,
-      "P1": 388,
-      "P2": 6538,
+      "P1": 387,
+      "P2": 6539,
       "P3": 10632
     },
-    "actionable_high_value_gaps": 396,
+    "actionable_high_value_gaps": 395,
     "weighted_expected_debt": 34534.92,
     "weighted_open_debt": 18546.52,
     "business_weighted_coverage_pct": 46.3,
@@ -147,8 +147,8 @@
       },
       "clients_public": {
         "P3": 4397,
-        "P1": 208,
-        "P2": 3426,
+        "P1": 207,
+        "P2": 3427,
         "P0": 3
       },
       "clients_private": {
@@ -163,7 +163,7 @@
         "P3": 251
       }
     },
-    "clients_public_share_of_p0_p1_pct": 53.28,
+    "clients_public_share_of_p0_p1_pct": 53.16,
     "low_context_public_gaps": 0,
     "low_context_public_p0_p1": 0,
     "context_rich_public_gaps": 8034,
@@ -26814,72 +26814,6 @@
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
-      "id": "clients_public:clie_b172fadf37999aa1:technology_signals",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "technology_signals",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 1,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-06T06:00:47.032552+00:00",
-      "last_attempt_at": "2026-12-04T06:00:47.032546+00:00",
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 72.8,
-      "researchability_score": 57.6,
-      "priority_score": 60.6,
-      "priority_tier": "P1",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "procurement",
-      "source_strategy": {
-        "preferred_families": [
-          "procurement",
-          "official",
-          "news"
-        ],
-        "source_types": [
-          "TED",
-          "PLACSP",
-          "BASE.gov.pt",
-          "portal oficial del comprador"
-        ],
-        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" contratación tecnología adjudicación",
-          "\"Administrador de Infraestructuras Ferroviarias\" licitación informática redes ciberseguridad",
-          "\"Administrador de Infraestructuras Ferroviarias\" contratação tecnologia adjudicação",
-          "\"Administrador de Infraestructuras Ferroviarias\" concurso aquisição informática",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:contrataciondelestado.es",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:base.gov.pt",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:ted.europa.eu",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatario\" \"ciberseguridad\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatário\" \"rede\""
-        ]
-      },
-      "priority_reason": "valor=72.8/100; investigabilidad=57.6/100; contexto_oportunidad=x1.25; familia óptima=procurement; estado=Por investigar",
-      "public_status": "not-found",
-      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
-    },
-    {
       "id": "clients_public:clie_8a9a342ec466e6e9:technology_signals",
       "section": "clients_public",
       "entity": "Comissão de Coordenação e Desenvolvimento Regional do Norte, I. P.",
@@ -30095,6 +30029,73 @@
       "priority_reason": "valor=56.7/100; investigabilidad=62.2/100; contexto_oportunidad=x1.42; familia óptima=procurement; estado=Por investigar",
       "public_status": "not-researched",
       "public_status_reason": "Pendiente de una búsqueda documentada."
+    },
+    {
+      "id": "clients_public:clie_b172fadf37999aa1:technology_signals",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "technology_signals",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 1,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-06T06:00:47.032552+00:00",
+      "last_attempt_at": "2026-12-04T06:00:47.032546+00:00",
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 72.8,
+      "researchability_score": 57.6,
+      "priority_score": 57.7,
+      "priority_tier": "P2",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "procurement",
+      "source_strategy": {
+        "preferred_families": [
+          "procurement",
+          "official",
+          "news"
+        ],
+        "source_types": [
+          "TED",
+          "PLACSP",
+          "BASE.gov.pt",
+          "portal oficial del comprador"
+        ],
+        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" contratación tecnología adjudicación",
+          "\"Administrador de Infraestructuras Ferroviarias\" licitación informática redes ciberseguridad",
+          "\"Administrador de Infraestructuras Ferroviarias\" contratação tecnologia adjudicação",
+          "\"Administrador de Infraestructuras Ferroviarias\" concurso aquisição informática",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:contrataciondelestado.es",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:base.gov.pt",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:ted.europa.eu",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatario\" \"ciberseguridad\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatário\" \"rede\""
+        ]
+      },
+      "priority_reason": "valor=72.8/100; investigabilidad=57.6/100; contexto_oportunidad=x1.19; familia óptima=procurement; estado=Por investigar",
+      "public_status": "not-found",
+      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
       "id": "clients_public:clie_d9a2fdd3b73800be:technology_signals",
@@ -201479,72 +201480,6 @@
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
-      "id": "clients_public:clie_b172fadf37999aa1:identified_integrators",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "identified_integrators",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-06T06:00:47.032573+00:00",
-      "last_attempt_at": "2026-12-04T06:00:47.032570+00:00",
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 56.7,
-      "researchability_score": 57.6,
-      "priority_score": 47.2,
-      "priority_tier": "P2",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "procurement",
-      "source_strategy": {
-        "preferred_families": [
-          "procurement",
-          "official",
-          "news"
-        ],
-        "source_types": [
-          "TED",
-          "PLACSP",
-          "BASE.gov.pt",
-          "portal oficial del comprador"
-        ],
-        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" contratación tecnología adjudicación",
-          "\"Administrador de Infraestructuras Ferroviarias\" licitación informática redes ciberseguridad",
-          "\"Administrador de Infraestructuras Ferroviarias\" contratação tecnologia adjudicação",
-          "\"Administrador de Infraestructuras Ferroviarias\" concurso aquisição informática",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:contrataciondelestado.es",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:base.gov.pt",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:ted.europa.eu",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatario\" \"ciberseguridad\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatário\" \"rede\""
-        ]
-      },
-      "priority_reason": "valor=56.7/100; investigabilidad=57.6/100; contexto_oportunidad=x1.25; familia óptima=procurement; estado=Por investigar",
-      "public_status": "not-found",
-      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
-    },
-    {
       "id": "clients_public:clie_0ab5561c404b3f0c:identified_integrators",
       "section": "clients_public",
       "entity": "Agencia Digital de Andalucía",
@@ -245960,6 +245895,73 @@
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
+      "id": "clients_public:clie_b172fadf37999aa1:identified_integrators",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "identified_integrators",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-06T06:00:47.032573+00:00",
+      "last_attempt_at": "2026-12-04T06:00:47.032570+00:00",
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 56.7,
+      "researchability_score": 57.6,
+      "priority_score": 44.9,
+      "priority_tier": "P2",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "procurement",
+      "source_strategy": {
+        "preferred_families": [
+          "procurement",
+          "official",
+          "news"
+        ],
+        "source_types": [
+          "TED",
+          "PLACSP",
+          "BASE.gov.pt",
+          "portal oficial del comprador"
+        ],
+        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" contratación tecnología adjudicación",
+          "\"Administrador de Infraestructuras Ferroviarias\" licitación informática redes ciberseguridad",
+          "\"Administrador de Infraestructuras Ferroviarias\" contratação tecnologia adjudicação",
+          "\"Administrador de Infraestructuras Ferroviarias\" concurso aquisição informática",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:contrataciondelestado.es",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:base.gov.pt",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:ted.europa.eu",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatario\" \"ciberseguridad\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatário\" \"rede\""
+        ]
+      },
+      "priority_reason": "valor=56.7/100; investigabilidad=57.6/100; contexto_oportunidad=x1.19; familia óptima=procurement; estado=Por investigar",
+      "public_status": "not-found",
+      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
+    },
+    {
       "id": "clients_public:clie_d9a2fdd3b73800be:identified_integrators",
       "section": "clients_public",
       "entity": "Centre de Telecomunicacions i Tecnologies de la Informació de la Generalitat de Catalunya",
@@ -281693,72 +281695,6 @@
       "priority_reason": "valor=67.2/100; investigabilidad=55.4/100; contexto_oportunidad=x1.0; familia óptima=cases; estado=Por investigar",
       "public_status": "insufficient-support",
       "public_status_reason": "Se recogieron evidencias, pero todavía no acreditan el dato requerido."
-    },
-    {
-      "id": "clients_public:clie_b172fadf37999aa1:known_architectures",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "known_architectures",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-06T06:00:47.032585+00:00",
-      "last_attempt_at": "2026-12-04T06:00:47.032583+00:00",
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 51.7,
-      "researchability_score": 57.6,
-      "priority_score": 43.0,
-      "priority_tier": "P2",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "procurement",
-      "source_strategy": {
-        "preferred_families": [
-          "procurement",
-          "official",
-          "news"
-        ],
-        "source_types": [
-          "TED",
-          "PLACSP",
-          "BASE.gov.pt",
-          "portal oficial del comprador"
-        ],
-        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" contratación tecnología adjudicación",
-          "\"Administrador de Infraestructuras Ferroviarias\" licitación informática redes ciberseguridad",
-          "\"Administrador de Infraestructuras Ferroviarias\" contratação tecnologia adjudicação",
-          "\"Administrador de Infraestructuras Ferroviarias\" concurso aquisição informática",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:contrataciondelestado.es",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:base.gov.pt",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:ted.europa.eu",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatario\" \"ciberseguridad\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatário\" \"rede\""
-        ]
-      },
-      "priority_reason": "valor=51.7/100; investigabilidad=57.6/100; contexto_oportunidad=x1.25; familia óptima=procurement; estado=Por investigar",
-      "public_status": "not-found",
-      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
       "id": "clients_public:clie_0ab5561c404b3f0c:known_architectures",
@@ -349136,6 +349072,73 @@
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
+      "id": "clients_public:clie_b172fadf37999aa1:known_architectures",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "known_architectures",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-06T06:00:47.032585+00:00",
+      "last_attempt_at": "2026-12-04T06:00:47.032583+00:00",
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 51.7,
+      "researchability_score": 57.6,
+      "priority_score": 40.9,
+      "priority_tier": "P2",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "procurement",
+      "source_strategy": {
+        "preferred_families": [
+          "procurement",
+          "official",
+          "news"
+        ],
+        "source_types": [
+          "TED",
+          "PLACSP",
+          "BASE.gov.pt",
+          "portal oficial del comprador"
+        ],
+        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" contratación tecnología adjudicación",
+          "\"Administrador de Infraestructuras Ferroviarias\" licitación informática redes ciberseguridad",
+          "\"Administrador de Infraestructuras Ferroviarias\" contratação tecnologia adjudicação",
+          "\"Administrador de Infraestructuras Ferroviarias\" concurso aquisição informática",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:contrataciondelestado.es",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:base.gov.pt",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:ted.europa.eu",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatario\" \"ciberseguridad\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatário\" \"rede\""
+        ]
+      },
+      "priority_reason": "valor=51.7/100; investigabilidad=57.6/100; contexto_oportunidad=x1.19; familia óptima=procurement; estado=Por investigar",
+      "public_status": "not-found",
+      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
+    },
+    {
       "id": "clients_public:clie_d9a2fdd3b73800be:known_architectures",
       "section": "clients_public",
       "entity": "Centre de Telecomunicacions i Tecnologies de la Informació de la Generalitat de Catalunya",
@@ -362468,72 +362471,6 @@
       "priority_reason": "valor=91.5/100; investigabilidad=38.3/100; contexto_oportunidad=x1.0; familia óptima=services; estado=Por investigar",
       "public_status": "not-found",
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
-    },
-    {
-      "id": "clients_public:clie_b172fadf37999aa1:strategic_programs",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "strategic_programs",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 45.0,
-      "researchability_score": 62.2,
-      "priority_score": 40.5,
-      "priority_tier": "P2",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "technology",
-      "source_strategy": {
-        "preferred_families": [
-          "technology",
-          "services",
-          "cases",
-          "official"
-        ],
-        "source_types": [
-          "product / technology page",
-          "architecture page",
-          "case study"
-        ],
-        "rationale": "Tecnologías y plataformas se validan mejor en páginas técnicas y casos de uso explícitos.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" strategic programs",
-          "\"Administrador de Infraestructuras Ferroviarias\" technology platform architecture",
-          "\"Administrador de Infraestructuras Ferroviarias\" tecnología arquitectura plataforma",
-          "\"Administrador de Infraestructuras Ferroviarias\" tecnologia arquitetura plataforma",
-          "\"Administrador de Infraestructuras Ferroviarias\" filetype:pdf arquitectura infraestructura",
-          "\"Administrador de Infraestructuras Ferroviarias\" filetype:pdf \"caso de éxito\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" filetype:pdf \"caso de sucesso\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"reference architecture\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"customer story\""
-        ]
-      },
-      "priority_reason": "valor=45.0/100; investigabilidad=62.2/100; contexto_oportunidad=x1.25; familia óptima=technology; estado=Por investigar",
-      "public_status": "not-researched",
-      "public_status_reason": "Pendiente de una búsqueda documentada."
     },
     {
       "id": "clients_public:clie_2617725ae3df0a93:strategic_programs",
@@ -465446,6 +465383,73 @@
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
+      "id": "clients_public:clie_b172fadf37999aa1:strategic_programs",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "strategic_programs",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 45.0,
+      "researchability_score": 62.2,
+      "priority_score": 38.6,
+      "priority_tier": "P2",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "technology",
+      "source_strategy": {
+        "preferred_families": [
+          "technology",
+          "services",
+          "cases",
+          "official"
+        ],
+        "source_types": [
+          "product / technology page",
+          "architecture page",
+          "case study"
+        ],
+        "rationale": "Tecnologías y plataformas se validan mejor en páginas técnicas y casos de uso explícitos.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" strategic programs",
+          "\"Administrador de Infraestructuras Ferroviarias\" technology platform architecture",
+          "\"Administrador de Infraestructuras Ferroviarias\" tecnología arquitectura plataforma",
+          "\"Administrador de Infraestructuras Ferroviarias\" tecnologia arquitetura plataforma",
+          "\"Administrador de Infraestructuras Ferroviarias\" filetype:pdf arquitectura infraestructura",
+          "\"Administrador de Infraestructuras Ferroviarias\" filetype:pdf \"caso de éxito\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" filetype:pdf \"caso de sucesso\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"reference architecture\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"customer story\""
+        ]
+      },
+      "priority_reason": "valor=45.0/100; investigabilidad=62.2/100; contexto_oportunidad=x1.19; familia óptima=technology; estado=Por investigar",
+      "public_status": "not-researched",
+      "public_status_reason": "Pendiente de una búsqueda documentada."
+    },
+    {
       "id": "clients_public:clie_d9a2fdd3b73800be:strategic_programs",
       "section": "clients_public",
       "entity": "Centre de Telecomunicacions i Tecnologies de la Informació de la Generalitat de Catalunya",
@@ -500291,213 +500295,6 @@
       "priority_reason": "valor=45.0/100; investigabilidad=57.6/100; contexto_oportunidad=x1.24; familia óptima=technology; estado=Por investigar",
       "public_status": "source-unavailable",
       "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
-    },
-    {
-      "id": "clients_public:clie_b172fadf37999aa1:westcon_area:derivation-support:9f2306265298",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "westcon_area",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 1,
-      "reason": "conclusión interna preservada; requiere derivación trazable desde inputs sustentados",
-      "gap_kind": "derivation-support",
-      "claim_class": "INTERNAL_CLASSIFICATION",
-      "research_mode": "derive-from-supported-inputs",
-      "support_requirement": "TRACEABLE_DERIVATION_FROM_SUPPORTED_INPUTS",
-      "target_level": "item",
-      "target_values": [
-        "Networking"
-      ],
-      "preserve_value": true,
-      "historical_lineage_present": false,
-      "revalidation_seeds": [],
-      "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-      "dependency_fields": [
-        "technology_signals"
-      ],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Conservar el valor y cerrarlo solo cuando exista una derivación reproducible desde inputs con soporte final.",
-      "strategy_profile": "traceable-derived-support",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 39.3,
-      "researchability_score": 65.2,
-      "priority_score": 37.1,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" \"Networking\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" westcon area \"Networking\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" westcon area",
-          "\"Administrador de Infraestructuras Ferroviarias\" westcon area Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=39.3/100; investigabilidad=65.2/100; contexto_oportunidad=x1.25; familia óptima=official; estado=Por investigar",
-      "public_status": "derivation-pending",
-      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
-    },
-    {
-      "id": "clients_public:clie_b172fadf37999aa1:westcon_area:derivation-support:9624de75cf2a",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "westcon_area",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 1,
-      "reason": "conclusión interna preservada; requiere derivación trazable desde inputs sustentados",
-      "gap_kind": "derivation-support",
-      "claim_class": "INTERNAL_CLASSIFICATION",
-      "research_mode": "derive-from-supported-inputs",
-      "support_requirement": "TRACEABLE_DERIVATION_FROM_SUPPORTED_INPUTS",
-      "target_level": "item",
-      "target_values": [
-        "Cybersecurity"
-      ],
-      "preserve_value": true,
-      "historical_lineage_present": false,
-      "revalidation_seeds": [],
-      "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-      "dependency_fields": [
-        "technology_signals"
-      ],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Conservar el valor y cerrarlo solo cuando exista una derivación reproducible desde inputs con soporte final.",
-      "strategy_profile": "traceable-derived-support",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 39.3,
-      "researchability_score": 65.2,
-      "priority_score": 37.1,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" \"Cybersecurity\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" westcon area \"Cybersecurity\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" westcon area",
-          "\"Administrador de Infraestructuras Ferroviarias\" westcon area Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=39.3/100; investigabilidad=65.2/100; contexto_oportunidad=x1.25; familia óptima=official; estado=Por investigar",
-      "public_status": "derivation-pending",
-      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
-    },
-    {
-      "id": "clients_public:clie_b172fadf37999aa1:westcon_area:derivation-support:4553f1aa77c3",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "westcon_area",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 1,
-      "reason": "conclusión interna preservada; requiere derivación trazable desde inputs sustentados",
-      "gap_kind": "derivation-support",
-      "claim_class": "INTERNAL_CLASSIFICATION",
-      "research_mode": "derive-from-supported-inputs",
-      "support_requirement": "TRACEABLE_DERIVATION_FROM_SUPPORTED_INPUTS",
-      "target_level": "item",
-      "target_values": [
-        "Identity & Access"
-      ],
-      "preserve_value": true,
-      "historical_lineage_present": false,
-      "revalidation_seeds": [],
-      "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-      "dependency_fields": [
-        "technology_signals"
-      ],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Conservar el valor y cerrarlo solo cuando exista una derivación reproducible desde inputs con soporte final.",
-      "strategy_profile": "traceable-derived-support",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 39.3,
-      "researchability_score": 65.2,
-      "priority_score": 37.1,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" \"Identity & Access\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" westcon area \"Identity & Access\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" westcon area",
-          "\"Administrador de Infraestructuras Ferroviarias\" westcon area Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=39.3/100; investigabilidad=65.2/100; contexto_oportunidad=x1.25; familia óptima=official; estado=Por investigar",
-      "public_status": "derivation-pending",
-      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
     },
     {
       "id": "clients_public:clie_25c49840eb925f5b:westcon_fit",
@@ -559005,72 +558802,6 @@
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
-      "id": "clients_public:clie_b172fadf37999aa1:opportunity_area",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "opportunity_area",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 1,
-      "reason": "valor pendiente",
-      "gap_kind": "derivation-support",
-      "claim_class": "INTERNAL_CLASSIFICATION",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "derived from supported canonical inputs",
-      "dependency_fields": [],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 39.3,
-      "researchability_score": 62.2,
-      "priority_score": 35.4,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "procurement",
-      "source_strategy": {
-        "preferred_families": [
-          "procurement",
-          "official",
-          "news"
-        ],
-        "source_types": [
-          "TED",
-          "PLACSP",
-          "BASE.gov.pt",
-          "portal oficial del comprador"
-        ],
-        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" contratación tecnología adjudicación",
-          "\"Administrador de Infraestructuras Ferroviarias\" licitación informática redes ciberseguridad",
-          "\"Administrador de Infraestructuras Ferroviarias\" contratação tecnologia adjudicação",
-          "\"Administrador de Infraestructuras Ferroviarias\" concurso aquisição informática",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:contrataciondelestado.es",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:base.gov.pt",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:ted.europa.eu",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatario\" \"ciberseguridad\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatário\" \"rede\""
-        ]
-      },
-      "priority_reason": "valor=39.3/100; investigabilidad=62.2/100; contexto_oportunidad=x1.25; familia óptima=procurement; estado=Por investigar",
-      "public_status": "derivation-pending",
-      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
-    },
-    {
       "id": "clients_public:clie_0ab5561c404b3f0c:opportunity_area",
       "section": "clients_public",
       "entity": "Agencia Digital de Andalucía",
@@ -561725,6 +561456,216 @@
       "priority_reason": "valor=43.3/100; investigabilidad=53.4/100; contexto_oportunidad=x1.32; familia óptima=news; estado=Por investigar",
       "public_status": "source-unavailable",
       "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
+    },
+    {
+      "id": "clients_public:clie_b172fadf37999aa1:westcon_area:derivation-support:9f2306265298",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "westcon_area",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 1,
+      "reason": "conclusión interna preservada; requiere derivación trazable desde inputs sustentados",
+      "gap_kind": "derivation-support",
+      "claim_class": "INTERNAL_CLASSIFICATION",
+      "research_mode": "derive-from-supported-inputs",
+      "support_requirement": "TRACEABLE_DERIVATION_FROM_SUPPORTED_INPUTS",
+      "target_level": "item",
+      "target_values": [
+        "Networking"
+      ],
+      "preserve_value": true,
+      "historical_lineage_present": false,
+      "revalidation_seeds": [],
+      "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+      "dependency_fields": [
+        "technology_signals"
+      ],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Conservar el valor y cerrarlo solo cuando exista una derivación reproducible desde inputs con soporte final.",
+      "strategy_profile": "traceable-derived-support",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 39.3,
+      "researchability_score": 65.2,
+      "priority_score": 35.3,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" \"Networking\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" westcon area \"Networking\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" westcon area",
+          "\"Administrador de Infraestructuras Ferroviarias\" westcon area Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=39.3/100; investigabilidad=65.2/100; contexto_oportunidad=x1.19; familia óptima=official; estado=Por investigar",
+      "public_status": "derivation-pending",
+      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
+    },
+    {
+      "id": "clients_public:clie_b172fadf37999aa1:westcon_area:derivation-support:9624de75cf2a",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "westcon_area",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 1,
+      "reason": "conclusión interna preservada; requiere derivación trazable desde inputs sustentados",
+      "gap_kind": "derivation-support",
+      "claim_class": "INTERNAL_CLASSIFICATION",
+      "research_mode": "derive-from-supported-inputs",
+      "support_requirement": "TRACEABLE_DERIVATION_FROM_SUPPORTED_INPUTS",
+      "target_level": "item",
+      "target_values": [
+        "Cybersecurity"
+      ],
+      "preserve_value": true,
+      "historical_lineage_present": false,
+      "revalidation_seeds": [],
+      "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+      "dependency_fields": [
+        "technology_signals"
+      ],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Conservar el valor y cerrarlo solo cuando exista una derivación reproducible desde inputs con soporte final.",
+      "strategy_profile": "traceable-derived-support",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 39.3,
+      "researchability_score": 65.2,
+      "priority_score": 35.3,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" \"Cybersecurity\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" westcon area \"Cybersecurity\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" westcon area",
+          "\"Administrador de Infraestructuras Ferroviarias\" westcon area Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=39.3/100; investigabilidad=65.2/100; contexto_oportunidad=x1.19; familia óptima=official; estado=Por investigar",
+      "public_status": "derivation-pending",
+      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
+    },
+    {
+      "id": "clients_public:clie_b172fadf37999aa1:westcon_area:derivation-support:4553f1aa77c3",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "westcon_area",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 1,
+      "reason": "conclusión interna preservada; requiere derivación trazable desde inputs sustentados",
+      "gap_kind": "derivation-support",
+      "claim_class": "INTERNAL_CLASSIFICATION",
+      "research_mode": "derive-from-supported-inputs",
+      "support_requirement": "TRACEABLE_DERIVATION_FROM_SUPPORTED_INPUTS",
+      "target_level": "item",
+      "target_values": [
+        "Identity & Access"
+      ],
+      "preserve_value": true,
+      "historical_lineage_present": false,
+      "revalidation_seeds": [],
+      "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+      "dependency_fields": [
+        "technology_signals"
+      ],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Conservar el valor y cerrarlo solo cuando exista una derivación reproducible desde inputs con soporte final.",
+      "strategy_profile": "traceable-derived-support",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 39.3,
+      "researchability_score": 65.2,
+      "priority_score": 35.3,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" \"Identity & Access\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" westcon area \"Identity & Access\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" westcon area",
+          "\"Administrador de Infraestructuras Ferroviarias\" westcon area Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=39.3/100; investigabilidad=65.2/100; contexto_oportunidad=x1.19; familia óptima=official; estado=Por investigar",
+      "public_status": "derivation-pending",
+      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
     },
     {
       "id": "clients_public:clie_d9a2fdd3b73800be:westcon_area:derivation-support:9624de75cf2a",
@@ -580585,66 +580526,6 @@
       "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
     },
     {
-      "id": "clients_public:clie_b172fadf37999aa1:hiring_signals",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "hiring_signals",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 38.3,
-      "researchability_score": 62.2,
-      "priority_score": 34.5,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "careers",
-      "source_strategy": {
-        "preferred_families": [
-          "careers",
-          "technology",
-          "official"
-        ],
-        "source_types": [
-          "career portal",
-          "vacante oficial",
-          "perfil técnico público"
-        ],
-        "rationale": "Las ofertas de empleo son una señal directa de tecnologías, perfiles y áreas de inversión activas.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" careers hiring signals",
-          "\"Administrador de Infraestructuras Ferroviarias\" empleo tecnología certificación",
-          "\"Administrador de Infraestructuras Ferroviarias\" vagas emprego tecnologia",
-          "\"Administrador de Infraestructuras Ferroviarias\" jobs cloud security network"
-        ]
-      },
-      "priority_reason": "valor=38.3/100; investigabilidad=62.2/100; contexto_oportunidad=x1.25; familia óptima=careers; estado=Por investigar",
-      "public_status": "not-researched",
-      "public_status_reason": "Pendiente de una búsqueda documentada."
-    },
-    {
       "id": "clients_public:clie_2617725ae3df0a93:hiring_signals",
       "section": "clients_public",
       "entity": "Autoridade Tributária e Aduaneira",
@@ -593712,6 +593593,73 @@
       "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
     },
     {
+      "id": "clients_public:clie_b172fadf37999aa1:opportunity_area",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "opportunity_area",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 1,
+      "reason": "valor pendiente",
+      "gap_kind": "derivation-support",
+      "claim_class": "INTERNAL_CLASSIFICATION",
+      "research_mode": "derive-from-supported-inputs",
+      "derivation_rule": "derived from supported canonical inputs",
+      "dependency_fields": [],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 39.3,
+      "researchability_score": 62.2,
+      "priority_score": 33.7,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "procurement",
+      "source_strategy": {
+        "preferred_families": [
+          "procurement",
+          "official",
+          "news"
+        ],
+        "source_types": [
+          "TED",
+          "PLACSP",
+          "BASE.gov.pt",
+          "portal oficial del comprador"
+        ],
+        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" contratación tecnología adjudicación",
+          "\"Administrador de Infraestructuras Ferroviarias\" licitación informática redes ciberseguridad",
+          "\"Administrador de Infraestructuras Ferroviarias\" contratação tecnologia adjudicação",
+          "\"Administrador de Infraestructuras Ferroviarias\" concurso aquisição informática",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:contrataciondelestado.es",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:base.gov.pt",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:ted.europa.eu",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatario\" \"ciberseguridad\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatário\" \"rede\""
+        ]
+      },
+      "priority_reason": "valor=39.3/100; investigabilidad=62.2/100; contexto_oportunidad=x1.19; familia óptima=procurement; estado=Por investigar",
+      "public_status": "derivation-pending",
+      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
+    },
+    {
       "id": "clients_public:clie_d9a2fdd3b73800be:opportunity_area",
       "section": "clients_public",
       "entity": "Centre de Telecomunicacions i Tecnologies de la Informació de la Generalitat de Catalunya",
@@ -595233,65 +595181,6 @@
         ]
       },
       "priority_reason": "valor=74.9/100; investigabilidad=38.9/100; contexto_oportunidad=x1.0; familia óptima=services; estado=Por investigar",
-      "public_status": "not-found",
-      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
-    },
-    {
-      "id": "clients_public:clie_b172fadf37999aa1:investment_signals",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "investment_signals",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-06T06:00:47.032599+00:00",
-      "last_attempt_at": "2026-12-04T06:00:47.032596+00:00",
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 43.3,
-      "researchability_score": 53.4,
-      "priority_score": 33.5,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "news",
-      "source_strategy": {
-        "preferred_families": [
-          "news",
-          "official",
-          "cases"
-        ],
-        "source_types": [
-          "press release",
-          "official news",
-          "reliable trade press"
-        ],
-        "rationale": "Movimientos recientes necesitan fuentes fechadas y atribuibles.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" technology announcement 2026",
-          "\"Administrador de Infraestructuras Ferroviarias\" tecnología inversión alianza 2026",
-          "\"Administrador de Infraestructuras Ferroviarias\" tecnologia investimento parceria 2026"
-        ]
-      },
-      "priority_reason": "valor=43.3/100; investigabilidad=53.4/100; contexto_oportunidad=x1.25; familia óptima=news; estado=Por investigar",
       "public_status": "not-found",
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
@@ -610844,65 +610733,6 @@
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
-      "id": "clients_public:clie_b172fadf37999aa1:westcon_fit",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "westcon_fit",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 1,
-      "reason": "valor pendiente",
-      "gap_kind": "derivation-support",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "client signals/needs ∩ supported Westcon portfolio/capabilities",
-      "dependency_fields": [
-        "technology_signals"
-      ],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 39.3,
-      "researchability_score": 57.8,
-      "priority_score": 32.9,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" westcon fit",
-          "\"Administrador de Infraestructuras Ferroviarias\" westcon fit Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=39.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.25; familia óptima=official; estado=Por investigar",
-      "public_status": "derivation-pending",
-      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
-    },
-    {
       "id": "clients_public:clie_0ab5561c404b3f0c:westcon_fit",
       "section": "clients_public",
       "entity": "Agencia Digital de Andalucía",
@@ -616172,6 +616002,67 @@
       "priority_reason": "valor=53.1/100; investigabilidad=53.4/100; contexto_oportunidad=x1.0; familia óptima=official; estado=Por investigar",
       "public_status": "derivation-pending",
       "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
+    },
+    {
+      "id": "clients_public:clie_b172fadf37999aa1:hiring_signals",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "hiring_signals",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 38.3,
+      "researchability_score": 62.2,
+      "priority_score": 32.8,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "careers",
+      "source_strategy": {
+        "preferred_families": [
+          "careers",
+          "technology",
+          "official"
+        ],
+        "source_types": [
+          "career portal",
+          "vacante oficial",
+          "perfil técnico público"
+        ],
+        "rationale": "Las ofertas de empleo son una señal directa de tecnologías, perfiles y áreas de inversión activas.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" careers hiring signals",
+          "\"Administrador de Infraestructuras Ferroviarias\" empleo tecnología certificación",
+          "\"Administrador de Infraestructuras Ferroviarias\" vagas emprego tecnologia",
+          "\"Administrador de Infraestructuras Ferroviarias\" jobs cloud security network"
+        ]
+      },
+      "priority_reason": "valor=38.3/100; investigabilidad=62.2/100; contexto_oportunidad=x1.19; familia óptima=careers; estado=Por investigar",
+      "public_status": "not-researched",
+      "public_status_reason": "Pendiente de una búsqueda documentada."
     },
     {
       "id": "clients_public:clie_d9a2fdd3b73800be:hiring_signals",
@@ -646528,6 +646419,66 @@
         ]
       },
       "priority_reason": "valor=51.7/100; investigabilidad=53.4/100; contexto_oportunidad=x1.0; familia óptima=official; estado=Por investigar",
+      "public_status": "not-found",
+      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
+    },
+    {
+      "id": "clients_public:clie_b172fadf37999aa1:investment_signals",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "investment_signals",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-06T06:00:47.032599+00:00",
+      "last_attempt_at": "2026-12-04T06:00:47.032596+00:00",
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 43.3,
+      "researchability_score": 53.4,
+      "priority_score": 31.9,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "news",
+      "source_strategy": {
+        "preferred_families": [
+          "news",
+          "official",
+          "cases"
+        ],
+        "source_types": [
+          "press release",
+          "official news",
+          "reliable trade press"
+        ],
+        "rationale": "Movimientos recientes necesitan fuentes fechadas y atribuibles.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" technology announcement 2026",
+          "\"Administrador de Infraestructuras Ferroviarias\" tecnología inversión alianza 2026",
+          "\"Administrador de Infraestructuras Ferroviarias\" tecnologia investimento parceria 2026"
+        ]
+      },
+      "priority_reason": "valor=43.3/100; investigabilidad=53.4/100; contexto_oportunidad=x1.19; familia óptima=news; estado=Por investigar",
       "public_status": "not-found",
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
@@ -684806,6 +684757,66 @@
         ]
       },
       "priority_reason": "valor=41.7/100; investigabilidad=65.2/100; contexto_oportunidad=x1.0; familia óptima=official; estado=Por investigar",
+      "public_status": "derivation-pending",
+      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
+    },
+    {
+      "id": "clients_public:clie_b172fadf37999aa1:westcon_fit",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "westcon_fit",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 1,
+      "reason": "valor pendiente",
+      "gap_kind": "derivation-support",
+      "claim_class": "DERIVED_FACT",
+      "research_mode": "derive-from-supported-inputs",
+      "derivation_rule": "client signals/needs ∩ supported Westcon portfolio/capabilities",
+      "dependency_fields": [
+        "technology_signals"
+      ],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 39.3,
+      "researchability_score": 57.8,
+      "priority_score": 31.3,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" westcon fit",
+          "\"Administrador de Infraestructuras Ferroviarias\" westcon fit Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=39.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.19; familia óptima=official; estado=Por investigar",
       "public_status": "derivation-pending",
       "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
     },
@@ -809997,177 +810008,6 @@
       "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
     },
     {
-      "id": "clients_public:clie_b172fadf37999aa1:opportunity_notes",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "opportunity_notes",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "derivation-support",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "derived from supported canonical inputs",
-      "dependency_fields": [],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 33.3,
-      "researchability_score": 57.8,
-      "priority_score": 27.9,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" opportunity notes",
-          "\"Administrador de Infraestructuras Ferroviarias\" opportunity notes Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=33.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.25; familia óptima=official; estado=Por investigar",
-      "public_status": "derivation-pending",
-      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
-    },
-    {
-      "id": "clients_public:clie_b172fadf37999aa1:renewal_window",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "renewal_window",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "derivation-support",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "derived from supported canonical inputs",
-      "dependency_fields": [],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 33.3,
-      "researchability_score": 57.8,
-      "priority_score": 27.9,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" renewal window",
-          "\"Administrador de Infraestructuras Ferroviarias\" renewal window Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=33.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.25; familia óptima=official; estado=Por investigar",
-      "public_status": "derivation-pending",
-      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
-    },
-    {
-      "id": "clients_public:clie_b172fadf37999aa1:technology_partners",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "technology_partners",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 33.3,
-      "researchability_score": 57.8,
-      "priority_score": 27.9,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" technology partners",
-          "\"Administrador de Infraestructuras Ferroviarias\" technology partners Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=33.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.25; familia óptima=official; estado=Por investigar",
-      "public_status": "not-researched",
-      "public_status_reason": "Pendiente de una búsqueda documentada."
-    },
-    {
       "id": "clients_public:clie_0ab5561c404b3f0c:opportunity_notes",
       "section": "clients_public",
       "entity": "Agencia Digital de Andalucía",
@@ -817689,138 +817529,6 @@
       "priority_reason": "valor=45.0/100; investigabilidad=53.4/100; contexto_oportunidad=x1.0; familia óptima=official; estado=Por investigar",
       "public_status": "derivation-pending",
       "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
-    },
-    {
-      "id": "clients_public:clie_b172fadf37999aa1:evidenced_needs",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "evidenced_needs",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-06T06:00:47.032611+00:00",
-      "last_attempt_at": "2026-12-04T06:00:47.032609+00:00",
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 33.3,
-      "researchability_score": 57.6,
-      "priority_score": 27.8,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "procurement",
-      "source_strategy": {
-        "preferred_families": [
-          "procurement",
-          "official",
-          "news"
-        ],
-        "source_types": [
-          "TED",
-          "PLACSP",
-          "BASE.gov.pt",
-          "portal oficial del comprador"
-        ],
-        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" contratación tecnología adjudicación",
-          "\"Administrador de Infraestructuras Ferroviarias\" licitación informática redes ciberseguridad",
-          "\"Administrador de Infraestructuras Ferroviarias\" contratação tecnologia adjudicação",
-          "\"Administrador de Infraestructuras Ferroviarias\" concurso aquisição informática",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:contrataciondelestado.es",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:base.gov.pt",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:ted.europa.eu",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatario\" \"ciberseguridad\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatário\" \"rede\""
-        ]
-      },
-      "priority_reason": "valor=33.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.25; familia óptima=procurement; estado=Por investigar",
-      "public_status": "not-found",
-      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
-    },
-    {
-      "id": "clients_public:clie_b172fadf37999aa1:technology_domains",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "technology_domains",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-06T06:00:47.032621+00:00",
-      "last_attempt_at": "2026-12-04T06:00:47.032618+00:00",
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 33.3,
-      "researchability_score": 57.6,
-      "priority_score": 27.8,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "procurement",
-      "source_strategy": {
-        "preferred_families": [
-          "procurement",
-          "official",
-          "news"
-        ],
-        "source_types": [
-          "TED",
-          "PLACSP",
-          "BASE.gov.pt",
-          "portal oficial del comprador"
-        ],
-        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" contratación tecnología adjudicación",
-          "\"Administrador de Infraestructuras Ferroviarias\" licitación informática redes ciberseguridad",
-          "\"Administrador de Infraestructuras Ferroviarias\" contratação tecnologia adjudicação",
-          "\"Administrador de Infraestructuras Ferroviarias\" concurso aquisição informática",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:contrataciondelestado.es",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:base.gov.pt",
-          "\"Administrador de Infraestructuras Ferroviarias\" site:ted.europa.eu",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatario\" \"ciberseguridad\"",
-          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatário\" \"rede\""
-        ]
-      },
-      "priority_reason": "valor=33.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.25; familia óptima=procurement; estado=Por investigar",
-      "public_status": "not-found",
-      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
       "id": "clients_public:pub-v313-028:evidenced_needs",
@@ -861492,6 +861200,180 @@
       "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
     },
     {
+      "id": "clients_public:clie_b172fadf37999aa1:opportunity_notes",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "opportunity_notes",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "derivation-support",
+      "claim_class": "DERIVED_FACT",
+      "research_mode": "derive-from-supported-inputs",
+      "derivation_rule": "derived from supported canonical inputs",
+      "dependency_fields": [],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 33.3,
+      "researchability_score": 57.8,
+      "priority_score": 26.5,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" opportunity notes",
+          "\"Administrador de Infraestructuras Ferroviarias\" opportunity notes Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=33.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.19; familia óptima=official; estado=Por investigar",
+      "public_status": "derivation-pending",
+      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
+    },
+    {
+      "id": "clients_public:clie_b172fadf37999aa1:renewal_window",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "renewal_window",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "derivation-support",
+      "claim_class": "DERIVED_FACT",
+      "research_mode": "derive-from-supported-inputs",
+      "derivation_rule": "derived from supported canonical inputs",
+      "dependency_fields": [],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 33.3,
+      "researchability_score": 57.8,
+      "priority_score": 26.5,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" renewal window",
+          "\"Administrador de Infraestructuras Ferroviarias\" renewal window Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=33.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.19; familia óptima=official; estado=Por investigar",
+      "public_status": "derivation-pending",
+      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
+    },
+    {
+      "id": "clients_public:clie_b172fadf37999aa1:technology_partners",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "technology_partners",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 33.3,
+      "researchability_score": 57.8,
+      "priority_score": 26.5,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" technology partners",
+          "\"Administrador de Infraestructuras Ferroviarias\" technology partners Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=33.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.19; familia óptima=official; estado=Por investigar",
+      "public_status": "not-researched",
+      "public_status_reason": "Pendiente de una búsqueda documentada."
+    },
+    {
       "id": "clients_public:clie_d9a2fdd3b73800be:opportunity_notes",
       "section": "clients_public",
       "entity": "Centre de Telecomunicacions i Tecnologies de la Informació de la Generalitat de Catalunya",
@@ -864886,6 +864768,140 @@
         ]
       },
       "priority_reason": "valor=56.2/100; investigabilidad=40.7/100; contexto_oportunidad=x1.0; familia óptima=news; estado=Por investigar",
+      "public_status": "not-found",
+      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
+    },
+    {
+      "id": "clients_public:clie_b172fadf37999aa1:evidenced_needs",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "evidenced_needs",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-06T06:00:47.032611+00:00",
+      "last_attempt_at": "2026-12-04T06:00:47.032609+00:00",
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 33.3,
+      "researchability_score": 57.6,
+      "priority_score": 26.4,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "procurement",
+      "source_strategy": {
+        "preferred_families": [
+          "procurement",
+          "official",
+          "news"
+        ],
+        "source_types": [
+          "TED",
+          "PLACSP",
+          "BASE.gov.pt",
+          "portal oficial del comprador"
+        ],
+        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" contratación tecnología adjudicación",
+          "\"Administrador de Infraestructuras Ferroviarias\" licitación informática redes ciberseguridad",
+          "\"Administrador de Infraestructuras Ferroviarias\" contratação tecnologia adjudicação",
+          "\"Administrador de Infraestructuras Ferroviarias\" concurso aquisição informática",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:contrataciondelestado.es",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:base.gov.pt",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:ted.europa.eu",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatario\" \"ciberseguridad\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatário\" \"rede\""
+        ]
+      },
+      "priority_reason": "valor=33.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.19; familia óptima=procurement; estado=Por investigar",
+      "public_status": "not-found",
+      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
+    },
+    {
+      "id": "clients_public:clie_b172fadf37999aa1:technology_domains",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "technology_domains",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-06T06:00:47.032621+00:00",
+      "last_attempt_at": "2026-12-04T06:00:47.032618+00:00",
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 33.3,
+      "researchability_score": 57.6,
+      "priority_score": 26.4,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "procurement",
+      "source_strategy": {
+        "preferred_families": [
+          "procurement",
+          "official",
+          "news"
+        ],
+        "source_types": [
+          "TED",
+          "PLACSP",
+          "BASE.gov.pt",
+          "portal oficial del comprador"
+        ],
+        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" contratación tecnología adjudicación",
+          "\"Administrador de Infraestructuras Ferroviarias\" licitación informática redes ciberseguridad",
+          "\"Administrador de Infraestructuras Ferroviarias\" contratação tecnologia adjudicação",
+          "\"Administrador de Infraestructuras Ferroviarias\" concurso aquisição informática",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:contrataciondelestado.es",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:base.gov.pt",
+          "\"Administrador de Infraestructuras Ferroviarias\" site:ted.europa.eu",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatario\" \"ciberseguridad\"",
+          "\"Administrador de Infraestructuras Ferroviarias\" \"adjudicatário\" \"rede\""
+        ]
+      },
+      "priority_reason": "valor=33.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.19; familia óptima=procurement; estado=Por investigar",
       "public_status": "not-found",
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
@@ -993078,63 +993094,6 @@
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
-      "id": "clients_public:clie_b172fadf37999aa1:organization_size",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "organization_size",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 23.3,
-      "researchability_score": 57.8,
-      "priority_score": 19.5,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" organization size",
-          "\"Administrador de Infraestructuras Ferroviarias\" organization size Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=23.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.25; familia óptima=official; estado=Por investigar",
-      "public_status": "not-researched",
-      "public_status_reason": "Pendiente de una búsqueda documentada."
-    },
-    {
       "id": "clients_public:clie_0309831458dc365a:entity_type",
       "section": "clients_public",
       "entity": "Agencia Digital de Andalucía",
@@ -1001869,63 +1001828,6 @@
         ]
       },
       "priority_reason": "valor=60.8/100; investigabilidad=27.4/100; contexto_oportunidad=x1.0; familia óptima=news; estado=Por investigar",
-      "public_status": "not-found",
-      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
-    },
-    {
-      "id": "clients_public:clie_b172fadf37999aa1:entity_type",
-      "section": "clients_public",
-      "entity": "Administrador de Infraestructuras Ferroviarias",
-      "entity_id": "clie_b172fadf37999aa1",
-      "field": "entity_type",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-06T06:00:47.032632+00:00",
-      "last_attempt_at": "2026-12-04T06:00:47.032630+00:00",
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 25.0,
-      "researchability_score": 53.4,
-      "priority_score": 19.3,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.25,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "fabricante/integrador identificado",
-        "afinidad funcional Westcon ya derivada"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Administrador de Infraestructuras Ferroviarias\" entity type",
-          "\"Administrador de Infraestructuras Ferroviarias\" entity type Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=25.0/100; investigabilidad=53.4/100; contexto_oportunidad=x1.25; familia óptima=official; estado=Por investigar",
       "public_status": "not-found",
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
@@ -1029266,6 +1029168,64 @@
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
+      "id": "clients_public:clie_b172fadf37999aa1:organization_size",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "organization_size",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 23.3,
+      "researchability_score": 57.8,
+      "priority_score": 18.6,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" organization size",
+          "\"Administrador de Infraestructuras Ferroviarias\" organization size Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=23.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.19; familia óptima=official; estado=Por investigar",
+      "public_status": "not-researched",
+      "public_status_reason": "Pendiente de una búsqueda documentada."
+    },
+    {
       "id": "clients_public:clie_8cd7a6791dc88c61:organization_size",
       "section": "clients_public",
       "entity": "Agencia para la Modernización Tecnológica de Galicia",
@@ -1031677,6 +1031637,64 @@
         ]
       },
       "priority_reason": "valor=51.7/100; investigabilidad=31.0/100; contexto_oportunidad=x1.0; familia óptima=official; estado=Por investigar",
+      "public_status": "not-found",
+      "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
+    },
+    {
+      "id": "clients_public:clie_b172fadf37999aa1:entity_type",
+      "section": "clients_public",
+      "entity": "Administrador de Infraestructuras Ferroviarias",
+      "entity_id": "clie_b172fadf37999aa1",
+      "field": "entity_type",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-06T06:00:47.032632+00:00",
+      "last_attempt_at": "2026-12-04T06:00:47.032630+00:00",
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 25.0,
+      "researchability_score": 53.4,
+      "priority_score": 18.4,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.19,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "fabricante/integrador identificado",
+        "afinidad funcional Westcon ya derivada",
+        "hito histórico"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Administrador de Infraestructuras Ferroviarias\" entity type",
+          "\"Administrador de Infraestructuras Ferroviarias\" entity type Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=25.0/100; investigabilidad=53.4/100; contexto_oportunidad=x1.19; familia óptima=official; estado=Por investigar",
       "public_status": "not-found",
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
