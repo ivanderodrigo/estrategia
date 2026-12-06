@@ -16,6 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from engine.enrichment import excluded_catalog_label
 from engine.model import canonical
+from engine.web_claim_context import recruitment_mismatch
 from engine.knowledge_provenance import sitemap_index_url
 from engine.vendor_labels import non_vendor_reason
 from engine.vendor_claims import VENDOR_RELATION_FIELDS
@@ -57,6 +58,8 @@ def owner_site(entity,url):
 def classify(claim,url):
     if sitemap_index_url(url):
         return "DISCOVERY_INDEX_NOT_CLAIM_EVIDENCE"
+    if recruitment_mismatch(url, claim.get("field")):
+        return "RECRUITMENT_ONLY"
     section=str(claim.get("section") or "")
     field=str(claim.get("field") or "")
     value=str(claim.get("value") or "").strip()
@@ -332,7 +335,7 @@ def main():
         # establish a one-word service, even if an old run once accepted it.
         oldsrc=old.get("source") or {}
         oldurl=str(oldsrc.get("url") or "")
-        if excluded_catalog_label(old.get("section"),old.get("entity"),old.get("field"),old.get("value")) or sitemap_index_url(oldurl):
+        if excluded_catalog_label(old.get("section"),old.get("entity"),old.get("field"),old.get("value")) or sitemap_index_url(oldurl) or recruitment_mismatch(oldurl, old.get("field")):
             quarantined_legacy += 1
             continue
         oldval=canonical(old.get("value") or "")

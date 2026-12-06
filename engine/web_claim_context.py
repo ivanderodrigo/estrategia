@@ -27,15 +27,25 @@ def _subject_names(entity, section):
     return {name for name in names if len(name) >= 2}
 
 
+def recruitment_mismatch(url, field):
+    """Vacancies can support hiring signals, not a catalogue or a customer deployment."""
+    if field in {"hiring_signals", "job_profiles", "job_vendors", "recent_signals"}:
+        return False
+    parsed = urlsplit(url or "")
+    location = (parsed.hostname or "") + parsed.path
+    return bool(re.search(
+        r"(?:^|[./_-])(?:jobs?|careers?|empleos?|carreiras|vacantes|vagas|ofertas-de-trabajo)(?:[./_-]|$)",
+        location, re.I,
+    ))
+
+
 def web_claim_in_context(ev, entity, section=""):
+    if recruitment_mismatch(ev.get("url"), ev.get("field")):
+        return False
     if not str(ev.get("method") or "").startswith("web-evidence:"):
         return True
     url = urlsplit(ev.get("url") or "")
     host = (url.hostname or "").lower()
-    field = ev.get("field")
-    if field in {"services", "capabilities", "managed_services", "differential_capabilities", "msp_mssp", "vendor_relations"}:
-        if re.search(r"(?:^|[./-])(?:jobs|careers|empleo|carreiras)(?:[./-]|$)", host + url.path):
-            return False
     if host.startswith("news.google.") or host in {"www.google.com", "www.bing.com"}:
         return False
     names = _subject_names(entity, section)

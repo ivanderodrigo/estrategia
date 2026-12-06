@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from engine.model import canonical
+from engine.web_claim_context import recruitment_mismatch
 from engine.vendor_labels import non_vendor_reason
 from engine.vendor_claims import VENDOR_RELATION_FIELDS
 
@@ -62,6 +63,7 @@ def run():
             ev=list(field.get("evidence") or [])
         ev.extend(j.get("evidence",{}).get(i) for i in ids)
         proven=any(isinstance(e,dict)
+                   and not recruitment_mismatch(e.get("url"), c.get("field"))
                    and e.get("url")==c["source"]["url"]
                    and (
                        e.get("source_type") == "historical-verified-excerpt"

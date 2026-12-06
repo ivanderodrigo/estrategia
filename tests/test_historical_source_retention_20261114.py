@@ -41,6 +41,13 @@ class HistoricalProvenanceRetention(unittest.TestCase):
             "entity":"acens telefonica tech","value":"Cloud","source_context":"Cloud"},url),
             "DISCOVERY_INDEX_NOT_CLAIM_EVIDENCE")
 
+    def test_job_benefit_is_not_a_commercial_service(self):
+        url = "https://jobs.telefonica.com/job/Geprom/1429640833/"
+        claim = {"entity": "acens / Telefónica Tech", "section": "integrators",
+                 "field": "services", "value": "Formación", "source_context": "Ofrecemos formación"}
+        self.assertEqual(audit.classify(claim, url), "RECRUITMENT_ONLY")
+        self.assertFalse(audit.recruitment_mismatch(url, "hiring_signals"))
+
     def test_old_unsupported_claim_does_not_remain_accredited_forever(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
