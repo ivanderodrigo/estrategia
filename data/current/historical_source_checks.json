@@ -1,19 +1,14 @@
 {
-  "generated_at": "2026-12-07T14:28:44.131907+00:00",
+  "generated_at": "2026-12-07T17:14:23.456218+00:00",
   "status": "SOURCE_REACHABILITY_CHECK_NOT_ACCREDITATION",
-  "urls_in_inventory": 3385,
-  "urls_checked_this_run": 3385,
-  "claims_checked_this_run": 72579,
-  "urls_with_prior_checks": 3385,
+  "urls_in_inventory": 3390,
+  "urls_checked_this_run": 18,
+  "claims_checked_this_run": 212,
+  "urls_with_prior_checks": 3390,
   "claim_accuracy_note": "An HTTP success or phrase hit does not verify the specific fact; evidence promotion still needs content/relationship assessment.",
   "run_statuses": {
-    "REACHABLE_NO_EXACT_TEXT": 913,
-    "REACHABLE_TEXT_MATCH": 1580,
-    "FETCH_ERROR": 61,
-    "HTTP_UNAVAILABLE": 149,
-    "INSUFFICIENT_SOURCE_CONTENT": 657,
-    "PDF_TEXT_EXTRACTION_FAILED": 1,
-    "NON_TEXT_SOURCE": 24
+    "REACHABLE_NO_EXACT_TEXT": 10,
+    "REACHABLE_TEXT_MATCH": 8
   },
   "results": {
     "https://1password.com/": {
@@ -814068,10 +814063,10 @@
     },
     "https://www.v-valley.com/es/vendor/entrust/": {
       "url": "https://www.v-valley.com/es/vendor/entrust/",
-      "checked_at": "2026-12-07T14:16:07.761967+00:00",
+      "checked_at": "2026-12-07T17:14:01.070587+00:00",
       "status": "REACHABLE_TEXT_MATCH",
       "claim_hits": 11,
-      "claims_tested": 20,
+      "claims_tested": 22,
       "claim_checks": [
         {
           "match_method": "EXACT_VALUE",
@@ -814178,6 +814173,18 @@
           "entity": "Esprinet / V-Valley",
           "field": "vendor_relations",
           "value": "Ubiquiti",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.v-valley.com/es/vendor/entrust/",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "distributors",
+          "entity": "Esprinet / V-Valley",
+          "field": "specializations",
+          "value": "Distribución tecnológica multicanal",
           "status": "NO_SPECIFIC_VALUE_CONFIRMED",
           "source_context": "",
           "matched_vendor": null,
@@ -814316,6 +814323,18 @@
           "entity": "Esprinet / V-Valley",
           "field": "competitor_vendor_overlap",
           "value": "A10 Networks",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.v-valley.com/es/vendor/entrust/",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "distributors",
+          "entity": "V-Valley Advanced Solutions Portugal",
+          "field": "specializations",
+          "value": "Distribución tecnológica multicanal",
           "status": "NO_SPECIFIC_VALUE_CONFIRMED",
           "source_context": "",
           "matched_vendor": null,
@@ -890061,10 +890080,10 @@
     },
     "https://www.also.com/ec/cms5/2610/es_es/servicios_y_soluciones/servicios_gestionados_a-z/servicio_de_gestion_cloud/index.jsp": {
       "url": "https://www.also.com/ec/cms5/2610/es_es/servicios_y_soluciones/servicios_gestionados_a-z/servicio_de_gestion_cloud/index.jsp",
-      "checked_at": "2026-12-07T14:09:46.904742+00:00",
+      "checked_at": "2026-12-07T17:13:59.804562+00:00",
       "status": "REACHABLE_TEXT_MATCH",
-      "claim_hits": 18,
-      "claims_tested": 84,
+      "claim_hits": 20,
+      "claims_tested": 89,
       "claim_checks": [
         {
           "match_method": "EXACT_VALUE",
@@ -891090,6 +891109,68 @@
           "matched_vendor": null,
           "resolved_url": "https://www.also.com/ec/cms5/2610/es_es/servicios_y_soluciones/servicios_gestionados_a-z/servicio_de_gestion_cloud/index.jsp",
           "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "distributors",
+          "entity": "ALSO",
+          "field": "competitor_vendor_overlap",
+          "value": "Microsoft",
+          "status": "VALUE_PRESENT_REQUIRES_CONTEXT",
+          "source_context": "ware y software para gaming bundles de gaming e hibridos servicios y soluciones volver servicios y soluciones servicios gestionados a z servicios gestionados a z gestion de dispositivos de also servicio de gestion cloud microsoft azure deployment migration assessment concepto msp soporte premium servicios profesionales cloud servicios de consultoria servicios de marketing revision del ciclo de vida de la seguridad de also servicios de venta apoy",
+          "matched_vendor": null,
+          "resolved_url": "https://www.also.com/ec/cms5/2610/es_es/cloud_y_plataformas/internet_of_things__iot_/habilitacion_y_soporte/programa_partner_/index.jsp",
+          "accredited": false,
+          "discovered_from": "https://www.also.com/ec/cms5/2610/es_es/servicios_y_soluciones/servicios_gestionados_a-z/servicio_de_gestion_cloud/index.jsp"
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "distributors",
+          "entity": "ALSO",
+          "field": "competitor_vendor_overlap",
+          "value": "Productos",
+          "status": "VALUE_PRESENT_REQUIRES_CONTEXT",
+          "source_context": "rvicios de ciberseguridad servicios de ciberseguridad formacion sobre sensibilizacion en materia de seguridad security escape room revision del ciclo de vida de la seguridad internet of things iot internet of things iot productos plataforma de iot conectividad iot dispositivos y aplicaciones iot soluciones por industria soluciones por industria smart city smart agriculture smart building office automation digital signage monitorizacion ambiental",
+          "matched_vendor": null,
+          "resolved_url": "https://www.also.com/ec/cms5/2610/es_es/cloud_y_plataformas/internet_of_things__iot_/habilitacion_y_soporte/programa_partner_/index.jsp",
+          "accredited": false,
+          "discovered_from": "https://www.also.com/ec/cms5/2610/es_es/servicios_y_soluciones/servicios_gestionados_a-z/servicio_de_gestion_cloud/index.jsp"
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "distributors",
+          "entity": "ALSO",
+          "field": "competitor_vendor_overlap",
+          "value": "Sophos",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.also.com/ec/cms5/2610/es_es/servicios_y_soluciones/servicios_gestionados_a-z/servicio_de_gestion_cloud/index.jsp",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "distributors",
+          "entity": "ALSO",
+          "field": "competitor_vendor_overlap",
+          "value": "IBM",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.also.com/ec/cms5/2610/es_es/servicios_y_soluciones/servicios_gestionados_a-z/servicio_de_gestion_cloud/index.jsp",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "distributors",
+          "entity": "ALSO",
+          "field": "competitor_vendor_overlap",
+          "value": "Pentera",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.also.com/ec/cms5/2610/es_es/servicios_y_soluciones/servicios_gestionados_a-z/servicio_de_gestion_cloud/index.jsp",
+          "accredited": false
         }
       ],
       "accreditation": "NOT_ACCREDITED",
@@ -891099,7 +891180,7 @@
       "followup_budget": 10,
       "followup_candidates": 10,
       "deep_links_fetched": 10,
-      "deep_claim_hits": 28,
+      "deep_claim_hits": 38,
       "semantically_verified": 0,
       "examples": [
         {
@@ -904709,10 +904790,10 @@
     },
     "https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final": {
       "url": "https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final",
-      "checked_at": "2026-12-07T14:19:11.533740+00:00",
+      "checked_at": "2026-12-07T17:14:01.213942+00:00",
       "status": "REACHABLE_NO_EXACT_TEXT",
       "claim_hits": 0,
-      "claims_tested": 2,
+      "claims_tested": 7,
       "claim_checks": [
         {
           "match_method": "EXACT_VALUE",
@@ -904732,6 +904813,66 @@
           "entity": "Data Security / DSPM / Crypto Agility",
           "field": "reference_observation",
           "value": "NIST describe cómo sustituir algoritmos criptográficos manteniendo la seguridad y la continuidad operativa.",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "trends",
+          "entity": "Data Security / DSPM / Crypto Agility",
+          "field": "buyer_priorities",
+          "value": "Descubrimiento y clasificación",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "trends",
+          "entity": "Data Security / DSPM / Crypto Agility",
+          "field": "buyer_priorities",
+          "value": "DLP/data protection",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "trends",
+          "entity": "Data Security / DSPM / Crypto Agility",
+          "field": "buyer_priorities",
+          "value": "KMS/HSM",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "trends",
+          "entity": "Data Security / DSPM / Crypto Agility",
+          "field": "buyer_priorities",
+          "value": "Tokenización",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "trends",
+          "entity": "Data Security / DSPM / Crypto Agility",
+          "field": "buyer_priorities",
+          "value": "Confidential computing",
           "status": "NO_SPECIFIC_VALUE_CONFIRMED",
           "source_context": "",
           "matched_vendor": null,
@@ -972485,7 +972626,7 @@
     },
     "https://www.caixabank.com/es/sostenibilidad/impacto-social-inclusion-financiera/empleo-emprendimiento.html": {
       "url": "https://www.caixabank.com/es/sostenibilidad/impacto-social-inclusion-financiera/empleo-emprendimiento.html",
-      "checked_at": "2026-12-07T14:08:39.646575+00:00",
+      "checked_at": "2026-12-07T17:14:01.798607+00:00",
       "status": "REACHABLE_NO_EXACT_TEXT",
       "claim_hits": 0,
       "claims_tested": 3,
@@ -972540,7 +972681,7 @@
     },
     "https://www.computacenter.com/resources/blogs/securing-every-identity-why-identity-security-is-becoming-critical-in-the-ai-era": {
       "url": "https://www.computacenter.com/resources/blogs/securing-every-identity-why-identity-security-is-becoming-critical-in-the-ai-era",
-      "checked_at": "2026-12-07T14:08:39.646896+00:00",
+      "checked_at": "2026-12-07T17:14:04.242136+00:00",
       "status": "REACHABLE_TEXT_MATCH",
       "claim_hits": 3,
       "claims_tested": 5,
@@ -972662,7 +972803,7 @@
     },
     "https://www.crowdstrike.com/en-gb/cybersecurity-101/cloud-security/microservices-architecture/": {
       "url": "https://www.crowdstrike.com/en-gb/cybersecurity-101/cloud-security/microservices-architecture/",
-      "checked_at": "2026-12-07T14:08:39.647420+00:00",
+      "checked_at": "2026-12-07T17:14:06.564091+00:00",
       "status": "REACHABLE_TEXT_MATCH",
       "claim_hits": 8,
       "claims_tested": 9,
@@ -972712,7 +972853,7 @@
           "field": "capabilities",
           "value": "Endpoint Security",
           "status": "VALUE_PRESENT_REQUIRES_CONTEXT",
-          "source_context": "ed antivirus to protect your business from ransomware and breaches falcon pro comprehensive cybersecurity deploy rapidly with simplified policy enforcement comprehensive cybersecurity solutions falcon enterprise unified endpoint security unify security with ai powered endpoint protection and real time threat detection crowdstrike logo crowdstrike logo search icon 2 close dialog upcoming events sale nov 23 dec 7 black friday cyber monday 50 off falcon go",
+          "source_context": "ed antivirus to protect your business from ransomware and breaches falcon pro comprehensive cybersecurity deploy rapidly with simplified policy enforcement comprehensive cybersecurity solutions falcon enterprise unified endpoint security unify security with ai powered endpoint protection and real time threat detection crowdstrike logo crowdstrike logo search icon 1 close dialog upcoming events conference crowdtour find a city near you view all events lo",
           "matched_vendor": null,
           "resolved_url": "https://www.crowdstrike.com/en-gb/cybersecurity-101/cloud-security/microservices-security/",
           "accredited": false,
@@ -972827,7 +972968,7 @@
           "field": "capabilities",
           "value": "Endpoint Security",
           "status": "VALUE_PRESENT_REQUIRES_CONTEXT",
-          "source_context": "ed antivirus to protect your business from ransomware and breaches falcon pro comprehensive cybersecurity deploy rapidly with simplified policy enforcement comprehensive cybersecurity solutions falcon enterprise unified endpoint security unify security with ai powered endpoint protection and real time threat detection crowdstrike logo crowdstrike logo search icon 2 close dialog upcoming events sale nov 23 dec 7 black friday cyber monday 50 off falcon go",
+          "source_context": "ed antivirus to protect your business from ransomware and breaches falcon pro comprehensive cybersecurity deploy rapidly with simplified policy enforcement comprehensive cybersecurity solutions falcon enterprise unified endpoint security unify security with ai powered endpoint protection and real time threat detection crowdstrike logo crowdstrike logo search icon 1 close dialog upcoming events conference crowdtour find a city near you view all events lo",
           "matched_vendor": null,
           "resolved_url": "https://www.crowdstrike.com/en-gb/cybersecurity-101/cloud-security/microservices-security/",
           "accredited": false,
@@ -972863,7 +973004,7 @@
     },
     "https://www.crowdstrike.com/en-us/blog/adversary-focused-platform-approach-to-cloud-security/": {
       "url": "https://www.crowdstrike.com/en-us/blog/adversary-focused-platform-approach-to-cloud-security/",
-      "checked_at": "2026-12-07T14:08:39.647649+00:00",
+      "checked_at": "2026-12-07T17:14:06.587503+00:00",
       "status": "REACHABLE_TEXT_MATCH",
       "claim_hits": 8,
       "claims_tested": 9,
@@ -972913,7 +973054,7 @@
           "field": "capabilities",
           "value": "Endpoint Security",
           "status": "VALUE_PRESENT_REQUIRES_CONTEXT",
-          "source_context": "business from ransomware and breaches falcon pro falcon pro comprehensive cybersecurity deploy rapidly with simplified policy enforcement comprehensive cybersecurity solutions falcon enterprise falcon enterprise unified endpoint security unify security with ai powered endpoint protection and real time threat detection crowdstrike logo crowdstrike logo search icon 2 close dialog upcoming events sale nov 23 dec 7 black friday cyber monday 50 off falcon go",
+          "source_context": "business from ransomware and breaches falcon pro falcon pro comprehensive cybersecurity deploy rapidly with simplified policy enforcement comprehensive cybersecurity solutions falcon enterprise falcon enterprise unified endpoint security unify security with ai powered endpoint protection and real time threat detection crowdstrike logo crowdstrike logo search icon 1 close dialog upcoming events conference crowdtour find a city near you view all events lo",
           "matched_vendor": null,
           "resolved_url": "https://www.crowdstrike.com/en-us/cybersecurity-101/cloud-security/cloud-security-posture-management-cspm/",
           "accredited": false,
@@ -973028,7 +973169,7 @@
           "field": "capabilities",
           "value": "Endpoint Security",
           "status": "VALUE_PRESENT_REQUIRES_CONTEXT",
-          "source_context": "business from ransomware and breaches falcon pro falcon pro comprehensive cybersecurity deploy rapidly with simplified policy enforcement comprehensive cybersecurity solutions falcon enterprise falcon enterprise unified endpoint security unify security with ai powered endpoint protection and real time threat detection crowdstrike logo crowdstrike logo search icon 2 close dialog upcoming events sale nov 23 dec 7 black friday cyber monday 50 off falcon go",
+          "source_context": "business from ransomware and breaches falcon pro falcon pro comprehensive cybersecurity deploy rapidly with simplified policy enforcement comprehensive cybersecurity solutions falcon enterprise falcon enterprise unified endpoint security unify security with ai powered endpoint protection and real time threat detection crowdstrike logo crowdstrike logo search icon 1 close dialog upcoming events conference crowdtour find a city near you view all events lo",
           "matched_vendor": null,
           "resolved_url": "https://www.crowdstrike.com/en-us/cybersecurity-101/cloud-security/cloud-security-posture-management-cspm/",
           "accredited": false,
@@ -973474,7 +973615,7 @@
     },
     "https://www.depau.es/kingston": {
       "url": "https://www.depau.es/kingston",
-      "checked_at": "2026-12-07T14:08:39.648100+00:00",
+      "checked_at": "2026-12-07T17:14:06.802337+00:00",
       "status": "REACHABLE_TEXT_MATCH",
       "claim_hits": 12,
       "claims_tested": 20,
@@ -973811,7 +973952,7 @@
     },
     "https://www.endesa.com/": {
       "url": "https://www.endesa.com/",
-      "checked_at": "2026-12-07T14:08:39.648305+00:00",
+      "checked_at": "2026-12-07T17:14:07.839110+00:00",
       "status": "REACHABLE_NO_EXACT_TEXT",
       "claim_hits": 0,
       "claims_tested": 8,
@@ -973926,7 +974067,7 @@
     },
     "https://www.esistemas.pt/en/solutions/av-integration-services/": {
       "url": "https://www.esistemas.pt/en/solutions/av-integration-services/",
-      "checked_at": "2026-12-07T14:08:39.648443+00:00",
+      "checked_at": "2026-12-07T17:14:13.238659+00:00",
       "status": "REACHABLE_TEXT_MATCH",
       "claim_hits": 1,
       "claims_tested": 4,
@@ -974008,7 +974149,7 @@
     },
     "https://www.grifols.com/es/home": {
       "url": "https://www.grifols.com/es/home",
-      "checked_at": "2026-12-07T14:08:39.648588+00:00",
+      "checked_at": "2026-12-07T17:14:13.518884+00:00",
       "status": "REACHABLE_NO_EXACT_TEXT",
       "claim_hits": 0,
       "claims_tested": 2,
@@ -974051,7 +974192,7 @@
     },
     "https://www.naturgy.es/hogar": {
       "url": "https://www.naturgy.es/hogar",
-      "checked_at": "2026-12-07T14:08:39.648836+00:00",
+      "checked_at": "2026-12-07T17:14:16.038187+00:00",
       "status": "REACHABLE_NO_EXACT_TEXT",
       "claim_hits": 0,
       "claims_tested": 10,
@@ -975082,11 +975223,107 @@
     },
     "https://www.satec.es/en/services/cloud": {
       "url": "https://www.satec.es/en/services/cloud",
-      "checked_at": "2026-12-07T14:08:44.159665+00:00",
+      "checked_at": "2026-12-07T17:13:56.486228+00:00",
       "status": "REACHABLE_TEXT_MATCH",
       "claim_hits": 2,
-      "claims_tested": 3,
+      "claims_tested": 11,
       "claim_checks": [
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "manufacturers",
+          "entity": "Cisco",
+          "field": "integrators",
+          "value": "All4Sec",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.satec.es/en/services/cloud",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "manufacturers",
+          "entity": "Cisco",
+          "field": "integrators",
+          "value": "Datacom",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.satec.es/en/services/cloud",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "manufacturers",
+          "entity": "Cisco",
+          "field": "integrators",
+          "value": "Indra Group",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.satec.es/en/services/cloud",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "manufacturers",
+          "entity": "Cisco",
+          "field": "integrators",
+          "value": "NTT",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.satec.es/en/services/cloud",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "manufacturers",
+          "entity": "Cisco",
+          "field": "integrators",
+          "value": "Telefónica",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.satec.es/en/services/cloud",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "manufacturers",
+          "entity": "Cisco",
+          "field": "integrators",
+          "value": "Bechtle Spain",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.satec.es/en/services/cloud",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "manufacturers",
+          "entity": "F5",
+          "field": "integrators",
+          "value": "Hopla! Software",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.satec.es/en/services/cloud",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "manufacturers",
+          "entity": "F5",
+          "field": "integrators",
+          "value": "Logicalis",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.satec.es/en/services/cloud",
+          "accredited": false
+        },
         {
           "match_method": "EXACT_VALUE",
           "section": "integrators",
@@ -975163,6 +975400,257 @@
           "discovered_from": "https://www.satec.es/en/services/cloud"
         }
       ]
+    },
+    "https://blog.acens.com/eventos/acens-telefonica-summit-madrid-portfolio-cloud/": {
+      "url": "https://blog.acens.com/eventos/acens-telefonica-summit-madrid-portfolio-cloud/",
+      "checked_at": "2026-12-07T17:13:56.484830+00:00",
+      "status": "REACHABLE_NO_EXACT_TEXT",
+      "claim_hits": 0,
+      "claims_tested": 2,
+      "claim_checks": [
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "integrators",
+          "entity": "acens / Telefónica Tech",
+          "field": "capabilities",
+          "value": "Observability",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://blog.acens.com/eventos/acens-telefonica-summit-madrid-portfolio-cloud/",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "integrators",
+          "entity": "acens / Telefónica Tech",
+          "field": "capabilities",
+          "value": "SOC",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://blog.acens.com/eventos/acens-telefonica-summit-madrid-portfolio-cloud/",
+          "accredited": false
+        }
+      ],
+      "accreditation": "NOT_ACCREDITED",
+      "http_status": 200,
+      "resolved_url": "https://blog.acens.com/eventos/acens-telefonica-summit-madrid-portfolio-cloud/",
+      "source_format": "html",
+      "followup_budget": 4,
+      "followup_candidates": 4,
+      "deep_links_fetched": 4,
+      "deep_claim_hits": 0,
+      "semantically_verified": 0,
+      "examples": []
+    },
+    "https://news-blogs.cisco.com/americas/es/2022/11/15/cisco-networking-academy-continua-su-impacto-en-america-latina-y-anuncia-una-ambiciosa-meta-al-celebrar-25-anos/": {
+      "url": "https://news-blogs.cisco.com/americas/es/2022/11/15/cisco-networking-academy-continua-su-impacto-en-america-latina-y-anuncia-una-ambiciosa-meta-al-celebrar-25-anos/",
+      "checked_at": "2026-12-07T17:13:56.485168+00:00",
+      "status": "REACHABLE_NO_EXACT_TEXT",
+      "claim_hits": 0,
+      "claims_tested": 1,
+      "claim_checks": [
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "manufacturers",
+          "entity": "Cisco",
+          "field": "capabilities",
+          "value": "Collaboration",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://news-blogs.cisco.com/americas/es/2022/11/15/cisco-networking-academy-continua-su-impacto-en-america-latina-y-anuncia-una-ambiciosa-meta-al-celebrar-25-anos/",
+          "accredited": false
+        }
+      ],
+      "accreditation": "NOT_ACCREDITED",
+      "http_status": 200,
+      "resolved_url": "https://news-blogs.cisco.com/americas/es/2022/11/15/cisco-networking-academy-continua-su-impacto-en-america-latina-y-anuncia-una-ambiciosa-meta-al-celebrar-25-anos/",
+      "source_format": "html",
+      "followup_budget": 4,
+      "followup_candidates": 4,
+      "deep_links_fetched": 4,
+      "deep_claim_hits": 0,
+      "semantically_verified": 0,
+      "examples": []
+    },
+    "https://www.bechtle.com/es/shop/dell-pro-16-u7-16-512-gb--6017163-12--p": {
+      "url": "https://www.bechtle.com/es/shop/dell-pro-16-u7-16-512-gb--6017163-12--p",
+      "checked_at": "2026-12-07T17:13:56.485679+00:00",
+      "status": "REACHABLE_NO_EXACT_TEXT",
+      "claim_hits": 0,
+      "claims_tested": 3,
+      "claim_checks": [
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "integrators",
+          "entity": "Bechtle Spain",
+          "field": "vendor_relations",
+          "value": "Palo Alto Networks",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.bechtle.com/es/shop/dell-pro-16-u7-16-512-gb--6017163-12--p",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "integrators",
+          "entity": "Bechtle Spain",
+          "field": "vendor_relations",
+          "value": "AWS",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.bechtle.com/es/shop/dell-pro-16-u7-16-512-gb--6017163-12--p",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "integrators",
+          "entity": "Bechtle Spain",
+          "field": "vendor_relations",
+          "value": "Microsoft Azure",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.bechtle.com/es/shop/dell-pro-16-u7-16-512-gb--6017163-12--p",
+          "accredited": false
+        }
+      ],
+      "accreditation": "NOT_ACCREDITED",
+      "http_status": 200,
+      "resolved_url": "https://www.bechtle.com/es/shop/dell-pro-16-u7-16-512-gb--6017163-12--p",
+      "source_format": "html",
+      "followup_budget": 4,
+      "followup_candidates": 3,
+      "deep_links_fetched": 3,
+      "deep_claim_hits": 0,
+      "semantically_verified": 0,
+      "examples": []
+    },
+    "https://www.bechtle.com/es/shop/lenovo-thinkpad-e16-g4-c7-24-512-gb--6042746-12--p": {
+      "url": "https://www.bechtle.com/es/shop/lenovo-thinkpad-e16-g4-c7-24-512-gb--6042746-12--p",
+      "checked_at": "2026-12-07T17:13:56.485839+00:00",
+      "status": "REACHABLE_NO_EXACT_TEXT",
+      "claim_hits": 0,
+      "claims_tested": 3,
+      "claim_checks": [
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "integrators",
+          "entity": "Bechtle Spain",
+          "field": "vendor_relations",
+          "value": "Palo Alto Networks",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.bechtle.com/es/shop/lenovo-thinkpad-e16-g4-c7-24-512-gb--6042746-12--p",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "integrators",
+          "entity": "Bechtle Spain",
+          "field": "vendor_relations",
+          "value": "AWS",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.bechtle.com/es/shop/lenovo-thinkpad-e16-g4-c7-24-512-gb--6042746-12--p",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "integrators",
+          "entity": "Bechtle Spain",
+          "field": "vendor_relations",
+          "value": "Microsoft Azure",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.bechtle.com/es/shop/lenovo-thinkpad-e16-g4-c7-24-512-gb--6042746-12--p",
+          "accredited": false
+        }
+      ],
+      "accreditation": "NOT_ACCREDITED",
+      "http_status": 200,
+      "resolved_url": "https://www.bechtle.com/es/shop/lenovo-thinkpad-e16-g4-c7-24-512-gb--6042746-12--p",
+      "source_format": "html",
+      "followup_budget": 4,
+      "followup_candidates": 3,
+      "deep_links_fetched": 3,
+      "deep_claim_hits": 0,
+      "semantically_verified": 0,
+      "examples": []
+    },
+    "https://www.bechtle.com/ueber-bechtle/newsroom/it-solutions/2026/jedes-ki-projekt-ist-auch-ein-security-projekt": {
+      "url": "https://www.bechtle.com/ueber-bechtle/newsroom/it-solutions/2026/jedes-ki-projekt-ist-auch-ein-security-projekt",
+      "checked_at": "2026-12-07T17:14:01.070693+00:00",
+      "status": "REACHABLE_NO_EXACT_TEXT",
+      "claim_hits": 0,
+      "claims_tested": 4,
+      "claim_checks": [
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "integrators",
+          "entity": "Bechtle Spain",
+          "field": "capabilities",
+          "value": "MSSP",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.bechtle.com/ueber-bechtle/newsroom/it-solutions/2026/jedes-ki-projekt-ist-auch-ein-security-projekt",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "integrators",
+          "entity": "Bechtle Spain",
+          "field": "capabilities",
+          "value": "Observability",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.bechtle.com/ueber-bechtle/newsroom/it-solutions/2026/jedes-ki-projekt-ist-auch-ein-security-projekt",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "integrators",
+          "entity": "Bechtle Spain",
+          "field": "technology_domains",
+          "value": "MSSP",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.bechtle.com/ueber-bechtle/newsroom/it-solutions/2026/jedes-ki-projekt-ist-auch-ein-security-projekt",
+          "accredited": false
+        },
+        {
+          "match_method": "EXACT_VALUE",
+          "section": "integrators",
+          "entity": "Bechtle Spain",
+          "field": "technology_domains",
+          "value": "Observability",
+          "status": "NO_SPECIFIC_VALUE_CONFIRMED",
+          "source_context": "",
+          "matched_vendor": null,
+          "resolved_url": "https://www.bechtle.com/ueber-bechtle/newsroom/it-solutions/2026/jedes-ki-projekt-ist-auch-ein-security-projekt",
+          "accredited": false
+        }
+      ],
+      "accreditation": "NOT_ACCREDITED",
+      "http_status": 200,
+      "resolved_url": "https://www.bechtle.com/ueber-bechtle/newsroom/it-solutions/2026/jedes-ki-projekt-ist-auch-ein-security-projekt",
+      "source_format": "html",
+      "followup_budget": 4,
+      "followup_candidates": 3,
+      "deep_links_fetched": 3,
+      "deep_claim_hits": 0,
+      "semantically_verified": 0,
+      "examples": []
     }
   }
 }

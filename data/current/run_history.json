@@ -1,6 +1,6 @@
 {
   "version": "4.3.0",
-  "updated_at": 1796616667.5738325,
+  "updated_at": 1796663591.390629,
   "runs": [
     {
       "version": "4.0.0",
@@ -4305,6 +4305,61 @@
       ],
       "elapsed_s": 1594.61,
       "finished_at": 1796616667.571375
+    },
+    {
+      "version": "4.3.0",
+      "profile": "daily",
+      "started_at": 1796662783.7814724,
+      "requested_max_runtime_s": 720,
+      "effective_max_runtime_s": 720,
+      "budget_model": "independent-research-and-build-deadlines",
+      "effective_research_and_build_budget_s": 1350,
+      "budgets": {
+        "research_s": 630,
+        "fallback_s": 0,
+        "build_reserve_s": 90,
+        "build_hard_timeout_s": 720
+      },
+      "stages": [
+        {
+          "research": "ok",
+          "fetch_attempts": 244,
+          "fetch_successes": 224,
+          "cache_hits": 356,
+          "documents_processed": 580,
+          "search_queries_attempted": 471,
+          "search_queries_succeeded": 468,
+          "search_urls_discovered": 4,
+          "candidate_values_seen": 59,
+          "candidate_values_promoted": 5,
+          "candidate_values_rejected": 54,
+          "candidate_fields_rejected": 31,
+          "structured_growth_paused_for_debt": false,
+          "pages_relevant": 398,
+          "candidate_evidences": 36,
+          "accepted_evidences": 5,
+          "fields_enriched": 5,
+          "values_added": 4,
+          "entities_added": 0,
+          "stop_reason": "deadline",
+          "error": ""
+        },
+        {
+          "build": "ok",
+          "build_timeout_s": 720,
+          "gaps": 17547,
+          "debt_breakdown": {},
+          "gaps_closed_vs_release_baseline": -16149,
+          "gaps_previous_run": 17548,
+          "gaps_delta_vs_previous_run": -1,
+          "gaps_closed_vs_previous_run": 1,
+          "distributor_gaps": 1582,
+          "integrator_gaps": 4609,
+          "quality_score": 100
+        }
+      ],
+      "elapsed_s": 807.61,
+      "finished_at": 1796663591.3888721
     }
   ]
 }
