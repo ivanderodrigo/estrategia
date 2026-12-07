@@ -1,93 +1,162 @@
 {
-  "generated_at": "2026-12-06T13:47:49.539605+00:00",
+  "generated_at": "2026-12-07T01:54:03.827072+00:00",
   "snapshot_generated_at": "2026-12-06T13:39:23.836379+00:00",
-  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/47656727627",
+  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/47731644518",
   "status": "REVIEW_QUEUE_NOT_FACT_ACCREDITATION",
   "scope": "Independent claim/source binding audit and live source review",
-  "live_unique_urls": null,
+  "live_unique_urls": 2725,
   "source_content_semantically_verified": false,
   "total_live_review_candidates": 20351,
-  "live_sample_reviewed": 200,
-  "live_sample_hosts": 147,
-  "live_sampling_policy": "rotating-section-host-round-robin-v1",
-  "live_content_accessible": 160,
+  "live_sample_reviewed": 20351,
+  "live_sample_hosts": 276,
+  "live_sampling_policy": "complete-current-reference-inventory",
+  "live_content_accessible": 10789,
   "live_collection_health": "PARTIAL_CONTENT",
   "live_review_statuses": {
-    "page_mentions_entity_and_value_needs_semantic_review": 74,
-    "page_mentions_value_only": 34,
-    "page_does_not_mention_value": 52,
-    "document_format_requires_review": 11,
-    "fetch_error_ReadTimeout": 2,
-    "redirect_requires_review": 6,
-    "http_403": 15,
-    "fetch_error_SSLError": 4,
-    "http_200_insufficient_content": 1,
-    "fetch_error_ConnectTimeout": 1
+    "http_403": 229,
+    "page_does_not_mention_value": 1841,
+    "page_mentions_entity_and_value_needs_semantic_review": 5845,
+    "page_mentions_value_only": 3103,
+    "fetch_error_SSLError": 15,
+    "document_format_requires_review": 264,
+    "redirect_requires_review": 52,
+    "http_202_insufficient_content": 8926,
+    "http_503": 1,
+    "fetch_error_ReadTimeout": 42,
+    "http_410": 1,
+    "http_200_insufficient_content": 10,
+    "http_404": 22
   },
   "live_claim_review": {
     "by_section": {
-      "integrators": {
-        "reviewed": 47,
-        "content_readable": 46,
-        "value_absent": 12,
-        "value_only": 11,
-        "joint_mention_unverified": 23,
-        "unreadable_or_blocked": 1,
-        "broken_url_references": 0
-      },
-      "manufacturers": {
-        "reviewed": 87,
-        "content_readable": 69,
-        "value_absent": 15,
-        "value_only": 7,
-        "joint_mention_unverified": 47,
-        "unreadable_or_blocked": 18,
-        "broken_url_references": 0
-      },
-      "trends": {
-        "reviewed": 34,
-        "content_readable": 22,
-        "value_absent": 9,
-        "value_only": 13,
-        "joint_mention_unverified": 0,
-        "unreadable_or_blocked": 12,
-        "broken_url_references": 0
-      },
       "architectures": {
-        "reviewed": 23,
-        "content_readable": 15,
-        "value_absent": 12,
-        "value_only": 3,
-        "joint_mention_unverified": 0,
-        "unreadable_or_blocked": 8,
+        "reviewed": 103,
+        "content_readable": 65,
+        "value_absent": 47,
+        "value_only": 10,
+        "joint_mention_unverified": 8,
+        "unreadable_or_blocked": 38,
         "broken_url_references": 0
       },
       "clients_private": {
-        "reviewed": 9,
-        "content_readable": 8,
-        "value_absent": 4,
+        "reviewed": 283,
+        "content_readable": 280,
+        "value_absent": 131,
         "value_only": 0,
-        "joint_mention_unverified": 4,
-        "unreadable_or_blocked": 1,
+        "joint_mention_unverified": 149,
+        "unreadable_or_blocked": 3,
+        "broken_url_references": 0
+      },
+      "clients_public": {
+        "reviewed": 9099,
+        "content_readable": 346,
+        "value_absent": 275,
+        "value_only": 47,
+        "joint_mention_unverified": 24,
+        "unreadable_or_blocked": 8753,
+        "broken_url_references": 0
+      },
+      "distributors": {
+        "reviewed": 4639,
+        "content_readable": 4589,
+        "value_absent": 523,
+        "value_only": 1391,
+        "joint_mention_unverified": 2675,
+        "unreadable_or_blocked": 50,
+        "broken_url_references": 15
+      },
+      "integrators": {
+        "reviewed": 3527,
+        "content_readable": 3246,
+        "value_absent": 523,
+        "value_only": 1387,
+        "joint_mention_unverified": 1336,
+        "unreadable_or_blocked": 281,
+        "broken_url_references": 1
+      },
+      "manufacturers": {
+        "reviewed": 2502,
+        "content_readable": 2156,
+        "value_absent": 283,
+        "value_only": 221,
+        "joint_mention_unverified": 1652,
+        "unreadable_or_blocked": 346,
+        "broken_url_references": 7
+      },
+      "trends": {
+        "reviewed": 198,
+        "content_readable": 107,
+        "value_absent": 59,
+        "value_only": 47,
+        "joint_mention_unverified": 1,
+        "unreadable_or_blocked": 91,
         "broken_url_references": 0
       }
     },
-    "broken_unique_urls": 0,
+    "broken_unique_urls": 6,
     "review_examples": [
       {
+        "section": "distributors",
+        "entity": "Infortisa",
+        "field": "services",
+        "value": "Soporte",
+        "url": "https://www.infortisa.com/producto/rivacase-va1090-powerbank-20000mah-turbo-pd-100w100326135504/",
+        "review_status": "http_410"
+      },
+      {
+        "section": "distributors",
+        "entity": "Wifidom",
+        "field": "capabilities",
+        "value": "Cloud",
+        "url": "https://www.wifidom.com/soluciones/ciberseguridad/secure-networking/",
+        "review_status": "http_404"
+      },
+      {
+        "section": "integrators",
+        "entity": "HIBERUS",
+        "field": "revenue",
+        "value": "Facturación bruta consolidada TIC de hiberus en 2024: 183.760.456,92 euros (grupo y filiales participadas al 100 %).",
+        "url": "https://www.hiberus.com/sites/default/files/2025-04/Memoria%20Sostenibilidad%202024.pdf#page=36",
+        "review_status": "http_404"
+      },
+      {
+        "section": "manufacturers",
+        "entity": "Ericsson Cradlepoint",
+        "field": "products_platforms",
+        "value": "R1900",
+        "url": "https://cradlepoint.com/product/cradlepoint-products/r1900-series/",
+        "review_status": "http_404"
+      },
+      {
+        "section": "manufacturers",
+        "entity": "Ping Identity",
+        "field": "competitors",
+        "value": "Microsoft Entra",
+        "url": "https://www.pingidentity.com/de/lp/ciam-landscape.html",
+        "review_status": "http_404"
+      },
+      {
         "section": "architectures",
-        "entity": "Modern SOC / SecOps",
-        "field": "reference_context",
-        "value": "La revisión 3 de SP 800-61 integra la respuesta a incidentes en la gestión del riesgo.",
-        "url": "https://csrc.nist.gov/news/2025/nist-revises-sp-800-61",
+        "entity": "Agentic Automation",
+        "field": "context",
+        "value": "Automatización de procesos y trabajo digital combinando RPA, agentes, orquestación, gobierno y plataformas de IA.",
+        "url": "https://www.uipath.com/platform/agentic-automation",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "architectures",
-        "entity": "SASE / SSE",
-        "field": "reference_context",
-        "value": "Cloudflare documenta una arquitectura SASE para conectar y proteger usuarios, sedes y aplicaciones.",
-        "url": "https://developers.cloudflare.com/reference-architecture/architectures/sase/",
+        "entity": "Agentic Automation",
+        "field": "principles",
+        "value": "Orquestación del proceso con agentes, robots y puntos de intervención humana en Maestro.",
+        "url": "https://docs.uipath.com/maestro/automation-cloud/latest/user-guide/value-proposition",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "clients_private",
+        "entity": "Altri",
+        "field": "identified_vendors",
+        "value": "Portugués",
+        "url": "https://altri.pt/es/noticias/afocelca-inaugura-un-nuevo-centro-de-coordinacion-operacional",
         "review_status": "page_does_not_mention_value"
       },
       {
@@ -99,59 +168,83 @@
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "clients_private",
-        "entity": "Merlin Properties",
+        "section": "clients_public",
+        "entity": "Aena. Consejo de Administración",
         "field": "westcon_area",
-        "value": "Data Center",
-        "url": "https://ir.merlinproperties.com/",
+        "value": "AI / Data",
+        "url": "https://www.aena.es/es/corporativa/innovacion/noticias.html",
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "integrators",
-        "entity": "Axians",
-        "field": "capabilities",
+        "section": "clients_public",
+        "entity": "Agencia Catalana de Turismo",
+        "field": "technology_domains",
+        "value": "Networking",
+        "url": "https://www.spain.info/es/",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "distributors",
+        "entity": "Ajoomal",
+        "field": "technology_domains",
+        "value": "AI / Data",
+        "url": "https://www.ajoomal.com/check-point/",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "distributors",
+        "entity": "Ajoomal",
+        "field": "technology_domains",
         "value": "Cloud",
-        "url": "https://www.axians.es/",
+        "url": "https://www.ajoomal.com/bluecat/",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "integrators",
-        "entity": "Capgemini Spain",
-        "field": "revenue",
-        "value": "720 M€ · ventas 2025 · España",
-        "url": "https://www.channelpartner.es/negocio/ranking-de-integradores-y-consultoras-ti-en-espana/",
+        "entity": "A3Sec",
+        "field": "scope",
+        "value": "ES",
+        "url": "https://www.firemon.com/es/partners/find-a-partner",
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "manufacturers",
-        "entity": "Cloudflare",
+        "section": "integrators",
+        "entity": "Atos Spain",
         "field": "capabilities",
-        "value": "Zero Trust Network Access (ZTNA)",
-        "url": "https://developers.cloudflare.com/reference-architecture/architectures/sase/",
+        "value": "AI / Data",
+        "url": "https://www.atos.ai/en/services",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "manufacturers",
-        "entity": "Anomali",
-        "field": "products_platforms",
-        "value": "Anomali ThreatStream",
-        "url": "https://docs.anomali.com/Content/Getting%20Started%20with%20ThreatStream/access_optic.htm",
+        "entity": "1Password",
+        "field": "capabilities",
+        "value": "Identity & Access",
+        "url": "https://1password.com/compare/just-in-time-privileged-access-vs-legacy-pam",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "manufacturers",
+        "entity": "1Password",
+        "field": "capabilities",
+        "value": "Identity & Access",
+        "url": "https://1password.com/platform",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "trends",
-        "entity": "Cloud Native Security / CNAPP",
-        "field": "sources",
-        "value": "NIST SP 800-207A: Zero Trust cloud-native multicloud",
-        "url": "https://csrc.nist.gov/pubs/sp/800/207/A/final",
-        "review_status": "page_does_not_mention_value"
-      },
-      {
-        "section": "trends",
-        "entity": "SASE / SSE / Zero Trust",
+        "entity": "Agentic Automation",
         "field": "reference_detail",
-        "value": "Aplicar las políticas de acceso mediante SWG y ZTNA.",
-        "url": "https://developers.cloudflare.com/reference-architecture/architectures/sase/",
+        "value": "Usar una capa de orquestación para coordinar participantes y tareas del proceso.",
+        "url": "https://docs.uipath.com/maestro/automation-cloud/latest/user-guide/overview",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "trends",
+        "entity": "AI-Native Networking / AIOps",
+        "field": "drivers",
+        "value": "La acumulación de alertas de red genera demanda de diagnóstico y automatización.",
+        "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-ai-research-agenticops-scaling-quickly-in-the-enterprise.html",
         "review_status": "page_does_not_mention_value"
       }
     ],
@@ -245,10 +338,10 @@
       "runs_in_api_sample": 19
     },
     "Westcon Source Verification": {
-      "last_scheduled_at": "2026-12-06T01:38:41Z",
-      "last_status": "completed",
-      "last_conclusion": "success",
-      "last_run_id": 47594128340,
+      "last_scheduled_at": "2026-12-07T01:50:47Z",
+      "last_status": "in_progress",
+      "last_conclusion": "NOT_OBSERVED",
+      "last_run_id": 47731644518,
       "recent_failures_in_sample": 0,
       "runs_in_api_sample": 20
     }
