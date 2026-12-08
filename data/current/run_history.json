@@ -1,6 +1,6 @@
 {
   "version": "4.3.0",
-  "updated_at": 1796663591.390629,
+  "updated_at": 1796717686.7564685,
   "runs": [
     {
       "version": "4.0.0",
@@ -4360,6 +4360,61 @@
       ],
       "elapsed_s": 807.61,
       "finished_at": 1796663591.3888721
+    },
+    {
+      "version": "4.3.0",
+      "profile": "deep",
+      "started_at": 1796716243.0832095,
+      "requested_max_runtime_s": 1800,
+      "effective_max_runtime_s": 1800,
+      "budget_model": "independent-research-and-build-deadlines",
+      "effective_research_and_build_budget_s": 2295,
+      "budgets": {
+        "research_s": 1335,
+        "fallback_s": 240,
+        "build_reserve_s": 225,
+        "build_hard_timeout_s": 720
+      },
+      "stages": [
+        {
+          "research": "ok",
+          "fetch_attempts": 715,
+          "fetch_successes": 614,
+          "cache_hits": 682,
+          "documents_processed": 1296,
+          "search_queries_attempted": 761,
+          "search_queries_succeeded": 755,
+          "search_urls_discovered": 42,
+          "candidate_values_seen": 3139,
+          "candidate_values_promoted": 1129,
+          "candidate_values_rejected": 2010,
+          "candidate_fields_rejected": 1340,
+          "structured_growth_paused_for_debt": false,
+          "pages_relevant": 792,
+          "candidate_evidences": 1648,
+          "accepted_evidences": 205,
+          "fields_enriched": 205,
+          "values_added": 97,
+          "entities_added": 0,
+          "stop_reason": "deadline",
+          "error": ""
+        },
+        {
+          "build": "ok",
+          "build_timeout_s": 720,
+          "gaps": 17528,
+          "debt_breakdown": {},
+          "gaps_closed_vs_release_baseline": -16130,
+          "gaps_previous_run": 17547,
+          "gaps_delta_vs_previous_run": -19,
+          "gaps_closed_vs_previous_run": 19,
+          "distributor_gaps": 1576,
+          "integrator_gaps": 4595,
+          "quality_score": 100
+        }
+      ],
+      "elapsed_s": 1443.67,
+      "finished_at": 1796717686.754824
     }
   ]
 }
