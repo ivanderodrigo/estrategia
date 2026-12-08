@@ -1,6 +1,6 @@
 {
   "version": "4.3.0",
-  "updated_at": 1796717686.7564685,
+  "updated_at": 1796749118.62103,
   "runs": [
     {
       "version": "4.0.0",
@@ -4415,6 +4415,61 @@
       ],
       "elapsed_s": 1443.67,
       "finished_at": 1796717686.754824
+    },
+    {
+      "version": "4.3.0",
+      "profile": "daily",
+      "started_at": 1796748223.6181335,
+      "requested_max_runtime_s": 720,
+      "effective_max_runtime_s": 720,
+      "budget_model": "independent-research-and-build-deadlines",
+      "effective_research_and_build_budget_s": 1350,
+      "budgets": {
+        "research_s": 630,
+        "fallback_s": 0,
+        "build_reserve_s": 90,
+        "build_hard_timeout_s": 720
+      },
+      "stages": [
+        {
+          "research": "ok",
+          "fetch_attempts": 256,
+          "fetch_successes": 237,
+          "cache_hits": 123,
+          "documents_processed": 360,
+          "search_queries_attempted": 444,
+          "search_queries_succeeded": 441,
+          "search_urls_discovered": 37,
+          "candidate_values_seen": 60,
+          "candidate_values_promoted": 1,
+          "candidate_values_rejected": 59,
+          "candidate_fields_rejected": 32,
+          "structured_growth_paused_for_debt": false,
+          "pages_relevant": 223,
+          "candidate_evidences": 33,
+          "accepted_evidences": 1,
+          "fields_enriched": 1,
+          "values_added": 0,
+          "entities_added": 0,
+          "stop_reason": "deadline",
+          "error": ""
+        },
+        {
+          "build": "ok",
+          "build_timeout_s": 720,
+          "gaps": 17401,
+          "debt_breakdown": {},
+          "gaps_closed_vs_release_baseline": -16003,
+          "gaps_previous_run": 17402,
+          "gaps_delta_vs_previous_run": -1,
+          "gaps_closed_vs_previous_run": 1,
+          "distributor_gaps": 1576,
+          "integrator_gaps": 4592,
+          "quality_score": 100
+        }
+      ],
+      "elapsed_s": 895.0,
+      "finished_at": 1796749118.6190252
     }
   ]
 }
