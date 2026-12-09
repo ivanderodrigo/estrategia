@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:34:41.654298+00:00",
+  "generated_at": "2026-12-09T20:35:35.048902+00:00",
   "status": "FAIL",
   "scope": "Última ejecución por tarea y vencimiento UTC del cron, con margen de 14 horas para retrasos de GitHub Actions.",
   "workflows": {
@@ -121,8 +121,8 @@
     "audit-live-integrity.yml": {
       "name": "Integridad de publicación",
       "max_age_hours": 24,
-      "status": "PASS",
-      "reason": "Última ejecución programada satisfactoria",
+      "status": "MISSED",
+      "reason": "No consta la ejecución del último horario programado",
       "scheduled_run": {
         "run_id": 48222136829,
         "event": "schedule",
@@ -132,14 +132,14 @@
         "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/48222136829"
       },
       "latest_run": {
-        "run_id": 48387313835,
-        "event": "workflow_run",
+        "run_id": 48399255429,
+        "event": "schedule",
         "status": "in_progress",
         "conclusion": null,
-        "created_at": "2026-12-09T19:33:32Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/48387313835"
+        "created_at": "2026-12-09T20:34:38Z",
+        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/48399255429"
       },
-      "expected_latest_due_at": "2026-12-09T00:07:00+00:00"
+      "expected_latest_due_at": "2026-12-09T06:07:00+00:00"
     },
     "news-publication-date-backfill.yml": {
       "name": "Fechas de noticias",
