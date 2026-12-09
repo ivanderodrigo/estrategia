@@ -1,6 +1,6 @@
 {
   "version": "4.3.0",
-  "updated_at": 1796749118.62103,
+  "updated_at": 1796843588.4571993,
   "runs": [
     {
       "version": "4.0.0",
@@ -4470,6 +4470,61 @@
       ],
       "elapsed_s": 895.0,
       "finished_at": 1796749118.6190252
+    },
+    {
+      "version": "4.3.0",
+      "profile": "daily",
+      "started_at": 1796842735.5395958,
+      "requested_max_runtime_s": 720,
+      "effective_max_runtime_s": 720,
+      "budget_model": "independent-research-and-build-deadlines",
+      "effective_research_and_build_budget_s": 1350,
+      "budgets": {
+        "research_s": 630,
+        "fallback_s": 0,
+        "build_reserve_s": 90,
+        "build_hard_timeout_s": 720
+      },
+      "stages": [
+        {
+          "research": "ok",
+          "fetch_attempts": 189,
+          "fetch_successes": 159,
+          "cache_hits": 74,
+          "documents_processed": 233,
+          "search_queries_attempted": 474,
+          "search_queries_succeeded": 471,
+          "search_urls_discovered": 17,
+          "candidate_values_seen": 76,
+          "candidate_values_promoted": 0,
+          "candidate_values_rejected": 76,
+          "candidate_fields_rejected": 39,
+          "structured_growth_paused_for_debt": false,
+          "pages_relevant": 157,
+          "candidate_evidences": 39,
+          "accepted_evidences": 0,
+          "fields_enriched": 0,
+          "values_added": 0,
+          "entities_added": 0,
+          "stop_reason": "complete",
+          "error": ""
+        },
+        {
+          "build": "ok",
+          "build_timeout_s": 720,
+          "gaps": 17397,
+          "debt_breakdown": {},
+          "gaps_closed_vs_release_baseline": -15999,
+          "gaps_previous_run": 17397,
+          "gaps_delta_vs_previous_run": 0,
+          "gaps_closed_vs_previous_run": 0,
+          "distributor_gaps": 1576,
+          "integrator_gaps": 4588,
+          "quality_score": 100
+        }
+      ],
+      "elapsed_s": 852.91,
+      "finished_at": 1796843588.4541254
     }
   ]
 }

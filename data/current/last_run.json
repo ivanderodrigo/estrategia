@@ -8,15 +8,15 @@
     "date_unknown": 9
   },
   "version": "4.3.0",
-  "generated_at": "2026-12-09T17:44:03.937343+00:00",
-  "finished_at": "2026-12-09T17:44:03.937343+00:00",
+  "generated_at": "2026-12-09T19:15:00.116536+00:00",
+  "finished_at": "2026-12-09T19:15:00.116536+00:00",
   "profile": "daily",
-  "research_finished_at": "2026-12-08T16:53:11.235223+00:00",
-  "research_started_at": "2026-12-08T16:43:49.885887+00:00",
-  "research_stop_reason": "deadline",
+  "research_finished_at": "2026-12-09T19:07:02.498900+00:00",
+  "research_started_at": "2026-12-09T18:58:59.337820+00:00",
+  "research_stop_reason": "complete",
   "research_metrics_from_ledger": true,
   "status": "published",
-  "sources": 4803,
+  "sources": 4805,
   "traceable_fields": 10690,
   "research_gaps": 17397,
   "critical_gaps": 6437,
@@ -27,21 +27,21 @@
   "trends": 15,
   "architectures": 12,
   "research_quality": {
-    "fetch_attempts": 256,
-    "fetch_successes": 237,
-    "cache_hits": 123,
-    "documents_processed": 360,
-    "pages_relevant": 223,
-    "candidate_values_seen": 60,
-    "candidate_values_promoted": 1,
-    "candidate_values_rejected": 59,
-    "candidate_fields_rejected": 32,
-    "candidate_value_promotion_rate": 0.0167,
-    "accepted_evidences": 1,
-    "fields_enriched": 1,
+    "fetch_attempts": 189,
+    "fetch_successes": 159,
+    "cache_hits": 74,
+    "documents_processed": 233,
+    "pages_relevant": 157,
+    "candidate_values_seen": 76,
+    "candidate_values_promoted": 0,
+    "candidate_values_rejected": 76,
+    "candidate_fields_rejected": 39,
+    "candidate_value_promotion_rate": 0.0,
+    "accepted_evidences": 0,
+    "fields_enriched": 0,
     "values_added": 0,
     "entities_added": 0,
-    "circuit_skips": 17
+    "circuit_skips": 25
   },
   "quality_score": 100,
   "provenance": {
@@ -53,7 +53,7 @@
       "WESTCON_FIRST_PARTY_CURRENT": 223,
       "RESEARCH_SEED": 190,
       "LEGACY_UNRESOLVED": 173,
-      "PUBLIC_PRIMARY": 54106,
+      "PUBLIC_PRIMARY": 54176,
       "PUBLIC_SECONDARY": 18278,
       "PUBLIC_ANALYST": 728
     },
@@ -124,7 +124,7 @@
         "architectures": 12
       },
       "values": 20306,
-      "evidences": 15150,
+      "evidences": 15153,
       "relations": 1717,
       "provisional_relations": 1459,
       "research_seed_claims": 12745,
@@ -212,7 +212,7 @@
       },
       "internal_seed_migration": {
         "document_rows_converted": 613,
-        "historical_rows_marked": 14915
+        "historical_rows_marked": 14909
       },
       "baseline_seed_migration": {
         "baseline_claims_seen": 1206,
@@ -249,11 +249,11 @@
     "model": "business-value-x-researchability-opportunity-v2",
     "tiers": {
       "P0": 2,
-      "P1": 284,
-      "P2": 6486,
-      "P3": 10625
+      "P1": 271,
+      "P2": 6467,
+      "P3": 10657
     },
-    "actionable_high_value_gaps": 286,
+    "actionable_high_value_gaps": 273,
     "weighted_expected_debt": 34534.92,
     "weighted_open_debt": 18335.12,
     "business_weighted_coverage_pct": 46.91,
@@ -282,14 +282,14 @@
       },
       "integrators": {
         "P3": 2666,
-        "P1": 125,
-        "P2": 1795,
+        "P1": 122,
+        "P2": 1798,
         "P0": 2
       },
       "clients_public": {
-        "P3": 4362,
-        "P1": 138,
-        "P2": 3411
+        "P3": 4394,
+        "P1": 128,
+        "P2": 3389
       },
       "clients_private": {
         "P3": 649,
@@ -303,7 +303,7 @@
         "P3": 251
       }
     },
-    "clients_public_share_of_p0_p1_pct": 48.25,
+    "clients_public_share_of_p0_p1_pct": 46.89,
     "low_context_public_gaps": 0,
     "low_context_public_p0_p1": 0,
     "context_rich_public_gaps": 7911,
@@ -311,15 +311,15 @@
   },
   "gap_status_summary": {
     "version": 1,
-    "defined_at": "2026-12-09T17:48:20.399803+00:00",
+    "defined_at": "2026-12-09T19:20:04.631247+00:00",
     "total": 17397,
     "by_status": {
       "derivation-pending": 4455,
       "historical-validation": 79,
       "insufficient-support": 1770,
-      "not-found": 8157,
-      "not-researched": 378,
-      "source-unavailable": 2558
+      "not-found": 8195,
+      "not-researched": 287,
+      "source-unavailable": 2611
     },
     "by_section": {
       "architectures": {
@@ -334,9 +334,9 @@
       },
       "clients_public": {
         "derivation-pending": 3500,
-        "not-found": 1475,
-        "not-researched": 378,
-        "source-unavailable": 2558
+        "not-found": 1513,
+        "not-researched": 287,
+        "source-unavailable": 2611
       },
       "distributors": {
         "insufficient-support": 371,
@@ -379,7 +379,7 @@
   },
   "intelligence_storage": {
     "format": "westcon-sharded-v1",
-    "logical_bytes": 167063911,
+    "logical_bytes": 167136049,
     "shards": 28,
     "largest_shard_bytes": 8387387
   },
@@ -402,7 +402,7 @@
     "unique_urls": 594,
     "status": "HISTORICAL_LEADS_NOT_ACCREDITED",
     "claim_review": {
-      "generated_at": "2026-12-09T17:44:03.937343+00:00",
+      "generated_at": "2026-12-09T19:15:00.116536+00:00",
       "review_policy": "Atomic claim/value matching against accredited current evidence; historical URLs alone never confer accreditation.",
       "reviewed": 4671,
       "accredited_existing": 62,
