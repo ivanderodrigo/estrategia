@@ -1,47 +1,39 @@
 {
-  "generated_at": "2026-12-10T19:22:41.271275+00:00",
-  "snapshot_generated_at": "2026-12-10T19:14:43.778815+00:00",
-  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/48626597008",
+  "generated_at": "2026-12-10T21:22:17.115900+00:00",
+  "snapshot_generated_at": "2026-12-10T21:10:13.635231+00:00",
+  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/48649695680",
   "status": "REVIEW_QUEUE_NOT_FACT_ACCREDITATION",
   "scope": "Independent claim/source binding audit and live source review",
   "live_unique_urls": null,
   "source_content_semantically_verified": false,
-  "total_live_review_candidates": 22359,
+  "total_live_review_candidates": 22371,
   "live_sample_reviewed": 200,
-  "live_sample_hosts": 153,
+  "live_sample_hosts": 163,
   "live_sampling_policy": "rotating-section-host-round-robin-v1",
-  "live_content_accessible": 161,
+  "live_content_accessible": 167,
   "live_collection_health": "PARTIAL_CONTENT",
   "live_review_statuses": {
-    "page_does_not_mention_value": 41,
-    "page_mentions_value_only": 40,
-    "page_mentions_entity_and_value_needs_semantic_review": 80,
-    "document_format_requires_review": 12,
-    "fetch_error_SSLError": 4,
-    "fetch_error_ReadTimeout": 2,
-    "redirect_requires_review": 5,
-    "http_403": 14,
+    "http_403": 10,
+    "page_mentions_entity_and_value_needs_semantic_review": 57,
+    "page_does_not_mention_value": 82,
+    "page_mentions_value_only": 28,
+    "redirect_requires_review": 6,
+    "document_format_requires_review": 11,
+    "fetch_error_SSLError": 2,
+    "http_200_insufficient_content": 1,
     "fetch_error_ConnectTimeout": 1,
-    "http_200_insufficient_content": 1
+    "http_202_insufficient_content": 1,
+    "fetch_error_ReadTimeout": 1
   },
   "live_claim_review": {
     "by_section": {
-      "integrators": {
-        "reviewed": 64,
-        "content_readable": 61,
-        "value_absent": 13,
-        "value_only": 16,
-        "joint_mention_unverified": 32,
-        "unreadable_or_blocked": 3,
-        "broken_url_references": 0
-      },
       "manufacturers": {
-        "reviewed": 87,
-        "content_readable": 68,
-        "value_absent": 13,
-        "value_only": 10,
-        "joint_mention_unverified": 45,
-        "unreadable_or_blocked": 19,
+        "reviewed": 38,
+        "content_readable": 32,
+        "value_absent": 5,
+        "value_only": 5,
+        "joint_mention_unverified": 22,
+        "unreadable_or_blocked": 6,
         "broken_url_references": 0
       },
       "trends": {
@@ -54,12 +46,39 @@
         "broken_url_references": 0
       },
       "architectures": {
-        "reviewed": 15,
-        "content_readable": 10,
-        "value_absent": 6,
-        "value_only": 2,
+        "reviewed": 23,
+        "content_readable": 15,
+        "value_absent": 9,
+        "value_only": 4,
         "joint_mention_unverified": 2,
-        "unreadable_or_blocked": 5,
+        "unreadable_or_blocked": 8,
+        "broken_url_references": 0
+      },
+      "clients_private": {
+        "reviewed": 40,
+        "content_readable": 37,
+        "value_absent": 18,
+        "value_only": 0,
+        "joint_mention_unverified": 19,
+        "unreadable_or_blocked": 3,
+        "broken_url_references": 0
+      },
+      "clients_public": {
+        "reviewed": 60,
+        "content_readable": 56,
+        "value_absent": 41,
+        "value_only": 7,
+        "joint_mention_unverified": 8,
+        "unreadable_or_blocked": 4,
+        "broken_url_references": 0
+      },
+      "distributors": {
+        "reviewed": 5,
+        "content_readable": 5,
+        "value_absent": 0,
+        "value_only": 0,
+        "joint_mention_unverified": 5,
+        "unreadable_or_blocked": 0,
         "broken_url_references": 0
       }
     },
@@ -82,35 +101,51 @@
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "integrators",
-        "entity": "NTT Data Spain",
-        "field": "verticals",
-        "value": "Servicios financieros",
-        "url": "https://es.nttdata.com/industries/education-and-research",
+        "section": "clients_private",
+        "entity": "Amadeus IT Group",
+        "field": "public_projects",
+        "value": "Renovación de la alianza tecnológica con Microsoft",
+        "url": "https://amadeus.com/en/newsroom/press-releases/amadeus-accelerates-strategic-partnership-microsoft",
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "integrators",
-        "entity": "Warpcom",
-        "field": "vendor_relations",
-        "value": "Check Point",
-        "url": "https://warpcom.com/es/casos-practicos/",
+        "section": "clients_private",
+        "entity": "Merlin Properties",
+        "field": "westcon_area",
+        "value": "Data Center",
+        "url": "https://ir.merlinproperties.com/",
         "review_status": "page_does_not_mention_value"
       },
       {
-        "section": "manufacturers",
-        "entity": "AWS",
-        "field": "capabilities",
-        "value": "AI",
-        "url": "https://aws.amazon.com/es/blogs/apn/announcing-the-regional-2024-aws-partners-of-the-year-for-europe-middle-east-and-africa/",
+        "section": "clients_public",
+        "entity": "Agencia para la Modernización Tecnológica de Galicia",
+        "field": "westcon_area",
+        "value": "AI / Data",
+        "url": "https://amtega.xunta.gal/es/noticias",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "clients_public",
+        "entity": "Fundação para a Ciência e a Tecnologia, IP",
+        "field": "westcon_area",
+        "value": "Networking",
+        "url": "https://ciencia.nasa.gov/datos-sobre-el-sol/",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "manufacturers",
         "entity": "Cloudflare",
-        "field": "subcategories",
-        "value": "SASE / Zero Trust",
-        "url": "https://developers.cloudflare.com/reference-architecture/architectures/sase/",
+        "field": "capabilities",
+        "value": "SASE/SSE",
+        "url": "https://www.cloudflare.com/application-services/",
+        "review_status": "page_does_not_mention_value"
+      },
+      {
+        "section": "manufacturers",
+        "entity": "Extreme Networks",
+        "field": "capabilities",
+        "value": "Cybersecurity",
+        "url": "https://www.exclusive-networks.com/pt/ecossistema/fornecedores/extreme-networks",
         "review_status": "page_does_not_mention_value"
       },
       {
@@ -149,18 +184,18 @@
       "bound_text_unconfirmed": 404
     },
     "integrators": {
-      "claims": 1140,
-      "references_metadata_text_support": 919,
-      "metadata_text_support": 919,
+      "claims": 1142,
+      "references_metadata_text_support": 921,
+      "metadata_text_support": 921,
       "references_bound_text_unconfirmed": 317,
       "bound_text_unconfirmed": 221
     },
     "clients_public": {
-      "claims": 9230,
+      "claims": 9231,
       "references_generic_not_atomic": 3852,
       "generic_not_atomic": 3838,
-      "references_metadata_text_support": 3332,
-      "metadata_text_support": 3332,
+      "references_metadata_text_support": 3333,
+      "metadata_text_support": 3333,
       "references_bound_text_unconfirmed": 2064,
       "bound_text_unconfirmed": 2060
     },
@@ -188,10 +223,10 @@
   },
   "scheduled_workflows": {
     "Westcon Intelligence Daily": {
-      "last_scheduled_at": "2026-12-09T18:56:23Z",
+      "last_scheduled_at": "2026-12-10T20:51:57Z",
       "last_status": "completed",
       "last_conclusion": "success",
-      "last_run_id": 48379866715,
+      "last_run_id": 48644808631,
       "recent_failures_in_sample": 6,
       "runs_in_api_sample": 20
     },
