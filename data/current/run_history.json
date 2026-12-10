@@ -1,6 +1,6 @@
 {
   "version": "4.3.0",
-  "updated_at": 1796900657.4321158,
+  "updated_at": 1796936885.5976872,
   "runs": [
     {
       "version": "4.0.0",
@@ -4580,6 +4580,61 @@
       ],
       "elapsed_s": 1524.17,
       "finished_at": 1796900657.4302068
+    },
+    {
+      "version": "4.3.0",
+      "profile": "daily",
+      "started_at": 1796936049.9423294,
+      "requested_max_runtime_s": 720,
+      "effective_max_runtime_s": 720,
+      "budget_model": "independent-research-and-build-deadlines",
+      "effective_research_and_build_budget_s": 1350,
+      "budgets": {
+        "research_s": 630,
+        "fallback_s": 0,
+        "build_reserve_s": 90,
+        "build_hard_timeout_s": 720
+      },
+      "stages": [
+        {
+          "research": "ok",
+          "fetch_attempts": 181,
+          "fetch_successes": 157,
+          "cache_hits": 113,
+          "documents_processed": 270,
+          "search_queries_attempted": 438,
+          "search_queries_succeeded": 435,
+          "search_urls_discovered": 70,
+          "candidate_values_seen": 84,
+          "candidate_values_promoted": 3,
+          "candidate_values_rejected": 81,
+          "candidate_fields_rejected": 41,
+          "structured_growth_paused_for_debt": false,
+          "pages_relevant": 192,
+          "candidate_evidences": 44,
+          "accepted_evidences": 3,
+          "fields_enriched": 3,
+          "values_added": 1,
+          "entities_added": 0,
+          "stop_reason": "complete",
+          "error": ""
+        },
+        {
+          "build": "ok",
+          "build_timeout_s": 720,
+          "gaps": 17356,
+          "debt_breakdown": {},
+          "gaps_closed_vs_release_baseline": -15958,
+          "gaps_previous_run": 17359,
+          "gaps_delta_vs_previous_run": -3,
+          "gaps_closed_vs_previous_run": 3,
+          "distributor_gaps": 1555,
+          "integrator_gaps": 4569,
+          "quality_score": 100
+        }
+      ],
+      "elapsed_s": 835.65,
+      "finished_at": 1796936885.5942152
     }
   ]
 }
