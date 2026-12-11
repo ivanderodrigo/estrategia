@@ -1,6 +1,6 @@
 {
   "version": "4.3.0",
-  "generated_at": "2026-12-10T21:14:51.687081+00:00",
+  "generated_at": "2026-12-11T20:34:35.593022+00:00",
   "definition": "Todo campo declarado cuenta. Los hechos externos solo cierran con evidencia pública actual. PPT, portfolio e histórico se conservan como pistas internas y generan deuda de validación pública, no acreditación.",
   "total_gaps": 17356,
   "debt_breakdown": {
@@ -41,7 +41,7 @@
   },
   "public_status_summary": {
     "version": 1,
-    "defined_at": "2026-12-10T21:14:51.595834+00:00",
+    "defined_at": "2026-12-11T20:34:35.518610+00:00",
     "total": 17356,
     "by_status": {
       "derivation-pending": 4455,
@@ -109,8 +109,8 @@
     "tiers": {
       "P0": 0,
       "P1": 270,
-      "P2": 6421,
-      "P3": 10665
+      "P2": 6420,
+      "P3": 10666
     },
     "actionable_high_value_gaps": 270,
     "weighted_expected_debt": 34534.92,
@@ -145,9 +145,9 @@
         "P2": 1786
       },
       "clients_public": {
-        "P3": 4422,
+        "P3": 4423,
         "P1": 127,
-        "P2": 3361
+        "P2": 3360
       },
       "clients_private": {
         "P3": 649,
@@ -31603,73 +31603,6 @@
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
     },
     {
-      "id": "clients_public:clie_8dccc157c62c8d20:identified_vendors",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "identified_vendors",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-02T20:35:26.507437+00:00",
-      "last_attempt_at": "2026-11-30T20:35:26.507424+00:00",
-      "last_error": "no-seed-source",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 58.3,
-      "researchability_score": 57.6,
-      "priority_score": 55.6,
-      "priority_tier": "P2",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "procurement",
-      "source_strategy": {
-        "preferred_families": [
-          "procurement",
-          "official",
-          "news"
-        ],
-        "source_types": [
-          "TED",
-          "PLACSP",
-          "BASE.gov.pt",
-          "portal oficial del comprador"
-        ],
-        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" contratación tecnología adjudicación",
-          "\"Servicio Gallego de Salud\" licitación informática redes ciberseguridad",
-          "\"Servicio Gallego de Salud\" contratação tecnologia adjudicação",
-          "\"Servicio Gallego de Salud\" concurso aquisição informática",
-          "\"Servicio Gallego de Salud\" site:contrataciondelestado.es",
-          "\"Servicio Gallego de Salud\" site:base.gov.pt",
-          "\"Servicio Gallego de Salud\" site:ted.europa.eu",
-          "\"Servicio Gallego de Salud\" \"adjudicatario\" \"ciberseguridad\"",
-          "\"Servicio Gallego de Salud\" \"adjudicatário\" \"rede\""
-        ]
-      },
-      "priority_reason": "valor=58.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.43; familia óptima=procurement; estado=Por investigar",
-      "public_status": "source-unavailable",
-      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
-    },
-    {
       "id": "clients_public:clie_dd4b55864a5b4ae1:identified_integrators",
       "section": "clients_public",
       "entity": "Dirección Gerente del Hospital Universitario Nuestra Señora de Candelaria",
@@ -62508,73 +62441,6 @@
         ]
       },
       "priority_reason": "valor=58.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.39; familia óptima=procurement; estado=Por investigar",
-      "public_status": "source-unavailable",
-      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
-    },
-    {
-      "id": "clients_public:clie_8dccc157c62c8d20:identified_integrators",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "identified_integrators",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-02T20:35:26.507449+00:00",
-      "last_attempt_at": "2026-11-30T20:35:26.507445+00:00",
-      "last_error": "no-seed-source",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 56.7,
-      "researchability_score": 57.6,
-      "priority_score": 54.0,
-      "priority_tier": "P2",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "procurement",
-      "source_strategy": {
-        "preferred_families": [
-          "procurement",
-          "official",
-          "news"
-        ],
-        "source_types": [
-          "TED",
-          "PLACSP",
-          "BASE.gov.pt",
-          "portal oficial del comprador"
-        ],
-        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" contratación tecnología adjudicación",
-          "\"Servicio Gallego de Salud\" licitación informática redes ciberseguridad",
-          "\"Servicio Gallego de Salud\" contratação tecnologia adjudicação",
-          "\"Servicio Gallego de Salud\" concurso aquisição informática",
-          "\"Servicio Gallego de Salud\" site:contrataciondelestado.es",
-          "\"Servicio Gallego de Salud\" site:base.gov.pt",
-          "\"Servicio Gallego de Salud\" site:ted.europa.eu",
-          "\"Servicio Gallego de Salud\" \"adjudicatario\" \"ciberseguridad\"",
-          "\"Servicio Gallego de Salud\" \"adjudicatário\" \"rede\""
-        ]
-      },
-      "priority_reason": "valor=56.7/100; investigabilidad=57.6/100; contexto_oportunidad=x1.43; familia óptima=procurement; estado=Por investigar",
       "public_status": "source-unavailable",
       "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
     },
@@ -107655,6 +107521,72 @@
       "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
     },
     {
+      "id": "clients_public:clie_8dccc157c62c8d20:identified_vendors",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "identified_vendors",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-02T20:35:26.507437+00:00",
+      "last_attempt_at": "2026-11-30T20:35:26.507424+00:00",
+      "last_error": "no-seed-source",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 58.3,
+      "researchability_score": 57.6,
+      "priority_score": 50.1,
+      "priority_tier": "P2",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "procurement",
+      "source_strategy": {
+        "preferred_families": [
+          "procurement",
+          "official",
+          "news"
+        ],
+        "source_types": [
+          "TED",
+          "PLACSP",
+          "BASE.gov.pt",
+          "portal oficial del comprador"
+        ],
+        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" contratación tecnología adjudicación",
+          "\"Servicio Gallego de Salud\" licitación informática redes ciberseguridad",
+          "\"Servicio Gallego de Salud\" contratação tecnologia adjudicação",
+          "\"Servicio Gallego de Salud\" concurso aquisição informática",
+          "\"Servicio Gallego de Salud\" site:contrataciondelestado.es",
+          "\"Servicio Gallego de Salud\" site:base.gov.pt",
+          "\"Servicio Gallego de Salud\" site:ted.europa.eu",
+          "\"Servicio Gallego de Salud\" \"adjudicatario\" \"ciberseguridad\"",
+          "\"Servicio Gallego de Salud\" \"adjudicatário\" \"rede\""
+        ]
+      },
+      "priority_reason": "valor=58.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.29; familia óptima=procurement; estado=Por investigar",
+      "public_status": "source-unavailable",
+      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
+    },
+    {
       "id": "clients_public:clie_8f58308d33df3147:identified_vendors",
       "section": "clients_public",
       "entity": "Universidade de Aveiro",
@@ -119715,73 +119647,6 @@
       "priority_reason": "valor=51.7/100; investigabilidad=57.6/100; contexto_oportunidad=x1.43; familia óptima=procurement; estado=Por investigar",
       "public_status": "not-found",
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
-    },
-    {
-      "id": "clients_public:clie_8dccc157c62c8d20:known_architectures",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "known_architectures",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-02T20:35:26.507456+00:00",
-      "last_attempt_at": "2026-11-30T20:35:26.507453+00:00",
-      "last_error": "no-seed-source",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 51.7,
-      "researchability_score": 57.6,
-      "priority_score": 49.2,
-      "priority_tier": "P2",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "procurement",
-      "source_strategy": {
-        "preferred_families": [
-          "procurement",
-          "official",
-          "news"
-        ],
-        "source_types": [
-          "TED",
-          "PLACSP",
-          "BASE.gov.pt",
-          "portal oficial del comprador"
-        ],
-        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" contratación tecnología adjudicación",
-          "\"Servicio Gallego de Salud\" licitación informática redes ciberseguridad",
-          "\"Servicio Gallego de Salud\" contratação tecnologia adjudicação",
-          "\"Servicio Gallego de Salud\" concurso aquisição informática",
-          "\"Servicio Gallego de Salud\" site:contrataciondelestado.es",
-          "\"Servicio Gallego de Salud\" site:base.gov.pt",
-          "\"Servicio Gallego de Salud\" site:ted.europa.eu",
-          "\"Servicio Gallego de Salud\" \"adjudicatario\" \"ciberseguridad\"",
-          "\"Servicio Gallego de Salud\" \"adjudicatário\" \"rede\""
-        ]
-      },
-      "priority_reason": "valor=51.7/100; investigabilidad=57.6/100; contexto_oportunidad=x1.43; familia óptima=procurement; estado=Por investigar",
-      "public_status": "source-unavailable",
-      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
     },
     {
       "id": "integrators:3hold technologies:capabilities:evidence-support:9f2306265298",
@@ -163021,6 +162886,72 @@
           "\"Servicio de Salud de las Illes Balears\" site:ted.europa.eu",
           "\"Servicio de Salud de las Illes Balears\" \"adjudicatario\" \"ciberseguridad\"",
           "\"Servicio de Salud de las Illes Balears\" \"adjudicatário\" \"rede\""
+        ]
+      },
+      "priority_reason": "valor=56.7/100; investigabilidad=57.6/100; contexto_oportunidad=x1.29; familia óptima=procurement; estado=Por investigar",
+      "public_status": "source-unavailable",
+      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
+    },
+    {
+      "id": "clients_public:clie_8dccc157c62c8d20:identified_integrators",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "identified_integrators",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-02T20:35:26.507449+00:00",
+      "last_attempt_at": "2026-11-30T20:35:26.507445+00:00",
+      "last_error": "no-seed-source",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 56.7,
+      "researchability_score": 57.6,
+      "priority_score": 48.7,
+      "priority_tier": "P2",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "procurement",
+      "source_strategy": {
+        "preferred_families": [
+          "procurement",
+          "official",
+          "news"
+        ],
+        "source_types": [
+          "TED",
+          "PLACSP",
+          "BASE.gov.pt",
+          "portal oficial del comprador"
+        ],
+        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" contratación tecnología adjudicación",
+          "\"Servicio Gallego de Salud\" licitación informática redes ciberseguridad",
+          "\"Servicio Gallego de Salud\" contratação tecnologia adjudicação",
+          "\"Servicio Gallego de Salud\" concurso aquisição informática",
+          "\"Servicio Gallego de Salud\" site:contrataciondelestado.es",
+          "\"Servicio Gallego de Salud\" site:base.gov.pt",
+          "\"Servicio Gallego de Salud\" site:ted.europa.eu",
+          "\"Servicio Gallego de Salud\" \"adjudicatario\" \"ciberseguridad\"",
+          "\"Servicio Gallego de Salud\" \"adjudicatário\" \"rede\""
         ]
       },
       "priority_reason": "valor=56.7/100; investigabilidad=57.6/100; contexto_oportunidad=x1.29; familia óptima=procurement; estado=Por investigar",
@@ -242608,6 +242539,72 @@
       "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
     },
     {
+      "id": "clients_public:clie_8dccc157c62c8d20:known_architectures",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "known_architectures",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-02T20:35:26.507456+00:00",
+      "last_attempt_at": "2026-11-30T20:35:26.507453+00:00",
+      "last_error": "no-seed-source",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 51.7,
+      "researchability_score": 57.6,
+      "priority_score": 44.4,
+      "priority_tier": "P2",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "procurement",
+      "source_strategy": {
+        "preferred_families": [
+          "procurement",
+          "official",
+          "news"
+        ],
+        "source_types": [
+          "TED",
+          "PLACSP",
+          "BASE.gov.pt",
+          "portal oficial del comprador"
+        ],
+        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" contratación tecnología adjudicación",
+          "\"Servicio Gallego de Salud\" licitación informática redes ciberseguridad",
+          "\"Servicio Gallego de Salud\" contratação tecnologia adjudicação",
+          "\"Servicio Gallego de Salud\" concurso aquisição informática",
+          "\"Servicio Gallego de Salud\" site:contrataciondelestado.es",
+          "\"Servicio Gallego de Salud\" site:base.gov.pt",
+          "\"Servicio Gallego de Salud\" site:ted.europa.eu",
+          "\"Servicio Gallego de Salud\" \"adjudicatario\" \"ciberseguridad\"",
+          "\"Servicio Gallego de Salud\" \"adjudicatário\" \"rede\""
+        ]
+      },
+      "priority_reason": "valor=51.7/100; investigabilidad=57.6/100; contexto_oportunidad=x1.29; familia óptima=procurement; estado=Por investigar",
+      "public_status": "source-unavailable",
+      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
+    },
+    {
       "id": "clients_public:clie_8f58308d33df3147:known_architectures",
       "section": "clients_public",
       "entity": "Universidade de Aveiro",
@@ -273853,73 +273850,6 @@
       "priority_reason": "valor=45.0/100; investigabilidad=57.6/100; contexto_oportunidad=x1.43; familia óptima=technology; estado=Por investigar",
       "public_status": "not-found",
       "public_status_reason": "No se ha encontrado soporte suficiente en los intentos registrados."
-    },
-    {
-      "id": "clients_public:clie_8dccc157c62c8d20:strategic_programs",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "strategic_programs",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-02T17:01:13.265504+00:00",
-      "last_attempt_at": "2026-11-30T17:01:13.265501+00:00",
-      "last_error": "no-seed-source",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 45.0,
-      "researchability_score": 57.6,
-      "priority_score": 42.9,
-      "priority_tier": "P2",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "technology",
-      "source_strategy": {
-        "preferred_families": [
-          "technology",
-          "services",
-          "cases",
-          "official"
-        ],
-        "source_types": [
-          "product / technology page",
-          "architecture page",
-          "case study"
-        ],
-        "rationale": "Tecnologías y plataformas se validan mejor en páginas técnicas y casos de uso explícitos.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" strategic programs",
-          "\"Servicio Gallego de Salud\" technology platform architecture",
-          "\"Servicio Gallego de Salud\" tecnología arquitectura plataforma",
-          "\"Servicio Gallego de Salud\" tecnologia arquitetura plataforma",
-          "\"Servicio Gallego de Salud\" filetype:pdf arquitectura infraestructura",
-          "\"Servicio Gallego de Salud\" filetype:pdf \"caso de éxito\"",
-          "\"Servicio Gallego de Salud\" filetype:pdf \"caso de sucesso\"",
-          "\"Servicio Gallego de Salud\" \"reference architecture\"",
-          "\"Servicio Gallego de Salud\" \"customer story\""
-        ]
-      },
-      "priority_reason": "valor=45.0/100; investigabilidad=57.6/100; contexto_oportunidad=x1.43; familia óptima=technology; estado=Por investigar",
-      "public_status": "source-unavailable",
-      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
     },
     {
       "id": "clients_public:clie_416eb5b44658adf6:estimated_amount",
@@ -337596,73 +337526,6 @@
           "\"Servicio Español para la Internacionalización de la Educación (SEPIE)\" site:ted.europa.eu",
           "\"Servicio Español para la Internacionalización de la Educación (SEPIE)\" \"adjudicatario\" \"ciberseguridad\"",
           "\"Servicio Español para la Internacionalización de la Educación (SEPIE)\" \"adjudicatário\" \"rede\""
-        ]
-      },
-      "priority_reason": "valor=39.3/100; investigabilidad=62.2/100; contexto_oportunidad=x1.43; familia óptima=procurement; estado=Por investigar",
-      "public_status": "derivation-pending",
-      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
-    },
-    {
-      "id": "clients_public:clie_8dccc157c62c8d20:opportunity_area",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "opportunity_area",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 1,
-      "reason": "valor pendiente",
-      "gap_kind": "derivation-support",
-      "claim_class": "INTERNAL_CLASSIFICATION",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "derived from supported canonical inputs",
-      "dependency_fields": [],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 39.3,
-      "researchability_score": 62.2,
-      "priority_score": 40.5,
-      "priority_tier": "P2",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "procurement",
-      "source_strategy": {
-        "preferred_families": [
-          "procurement",
-          "official",
-          "news"
-        ],
-        "source_types": [
-          "TED",
-          "PLACSP",
-          "BASE.gov.pt",
-          "portal oficial del comprador"
-        ],
-        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" contratación tecnología adjudicación",
-          "\"Servicio Gallego de Salud\" licitación informática redes ciberseguridad",
-          "\"Servicio Gallego de Salud\" contratação tecnologia adjudicação",
-          "\"Servicio Gallego de Salud\" concurso aquisição informática",
-          "\"Servicio Gallego de Salud\" site:contrataciondelestado.es",
-          "\"Servicio Gallego de Salud\" site:base.gov.pt",
-          "\"Servicio Gallego de Salud\" site:ted.europa.eu",
-          "\"Servicio Gallego de Salud\" \"adjudicatario\" \"ciberseguridad\"",
-          "\"Servicio Gallego de Salud\" \"adjudicatário\" \"rede\""
         ]
       },
       "priority_reason": "valor=39.3/100; investigabilidad=62.2/100; contexto_oportunidad=x1.43; familia óptima=procurement; estado=Por investigar",
@@ -450316,6 +450179,72 @@
       "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
     },
     {
+      "id": "clients_public:clie_8dccc157c62c8d20:strategic_programs",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "strategic_programs",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-02T17:01:13.265504+00:00",
+      "last_attempt_at": "2026-11-30T17:01:13.265501+00:00",
+      "last_error": "no-seed-source",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 45.0,
+      "researchability_score": 57.6,
+      "priority_score": 38.7,
+      "priority_tier": "P2",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "technology",
+      "source_strategy": {
+        "preferred_families": [
+          "technology",
+          "services",
+          "cases",
+          "official"
+        ],
+        "source_types": [
+          "product / technology page",
+          "architecture page",
+          "case study"
+        ],
+        "rationale": "Tecnologías y plataformas se validan mejor en páginas técnicas y casos de uso explícitos.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" strategic programs",
+          "\"Servicio Gallego de Salud\" technology platform architecture",
+          "\"Servicio Gallego de Salud\" tecnología arquitectura plataforma",
+          "\"Servicio Gallego de Salud\" tecnologia arquitetura plataforma",
+          "\"Servicio Gallego de Salud\" filetype:pdf arquitectura infraestructura",
+          "\"Servicio Gallego de Salud\" filetype:pdf \"caso de éxito\"",
+          "\"Servicio Gallego de Salud\" filetype:pdf \"caso de sucesso\"",
+          "\"Servicio Gallego de Salud\" \"reference architecture\"",
+          "\"Servicio Gallego de Salud\" \"customer story\""
+        ]
+      },
+      "priority_reason": "valor=45.0/100; investigabilidad=57.6/100; contexto_oportunidad=x1.29; familia óptima=technology; estado=Por investigar",
+      "public_status": "source-unavailable",
+      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
+    },
+    {
       "id": "clients_public:clie_8f58308d33df3147:strategic_programs",
       "section": "clients_public",
       "entity": "Universidade de Aveiro",
@@ -472393,126 +472322,6 @@
         "query_hints": [
           "\"Servicio Español para la Internacionalización de la Educación (SEPIE)\" westcon fit",
           "\"Servicio Español para la Internacionalización de la Educación (SEPIE)\" westcon fit Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=39.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.43; familia óptima=official; estado=Por investigar",
-      "public_status": "derivation-pending",
-      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
-    },
-    {
-      "id": "clients_public:clie_8dccc157c62c8d20:westcon_area",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "westcon_area",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 1,
-      "reason": "valor pendiente",
-      "gap_kind": "derivation-support",
-      "claim_class": "INTERNAL_CLASSIFICATION",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "supported client technology signals → Westcon area taxonomy",
-      "dependency_fields": [
-        "technology_signals"
-      ],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 39.3,
-      "researchability_score": 57.8,
-      "priority_score": 37.6,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" westcon area",
-          "\"Servicio Gallego de Salud\" westcon area Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=39.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.43; familia óptima=official; estado=Por investigar",
-      "public_status": "derivation-pending",
-      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
-    },
-    {
-      "id": "clients_public:clie_8dccc157c62c8d20:westcon_fit",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "westcon_fit",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 1,
-      "reason": "valor pendiente",
-      "gap_kind": "derivation-support",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "client signals/needs ∩ supported Westcon portfolio/capabilities",
-      "dependency_fields": [
-        "technology_signals"
-      ],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 39.3,
-      "researchability_score": 57.8,
-      "priority_score": 37.6,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" westcon fit",
-          "\"Servicio Gallego de Salud\" westcon fit Spain Portugal Iberia"
         ]
       },
       "priority_reason": "valor=39.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.43; familia óptima=official; estado=Por investigar",
@@ -506259,6 +506068,72 @@
       "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
     },
     {
+      "id": "clients_public:clie_8dccc157c62c8d20:opportunity_area",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "opportunity_area",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 1,
+      "reason": "valor pendiente",
+      "gap_kind": "derivation-support",
+      "claim_class": "INTERNAL_CLASSIFICATION",
+      "research_mode": "derive-from-supported-inputs",
+      "derivation_rule": "derived from supported canonical inputs",
+      "dependency_fields": [],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 39.3,
+      "researchability_score": 62.2,
+      "priority_score": 36.5,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "procurement",
+      "source_strategy": {
+        "preferred_families": [
+          "procurement",
+          "official",
+          "news"
+        ],
+        "source_types": [
+          "TED",
+          "PLACSP",
+          "BASE.gov.pt",
+          "portal oficial del comprador"
+        ],
+        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" contratación tecnología adjudicación",
+          "\"Servicio Gallego de Salud\" licitación informática redes ciberseguridad",
+          "\"Servicio Gallego de Salud\" contratação tecnologia adjudicação",
+          "\"Servicio Gallego de Salud\" concurso aquisição informática",
+          "\"Servicio Gallego de Salud\" site:contrataciondelestado.es",
+          "\"Servicio Gallego de Salud\" site:base.gov.pt",
+          "\"Servicio Gallego de Salud\" site:ted.europa.eu",
+          "\"Servicio Gallego de Salud\" \"adjudicatario\" \"ciberseguridad\"",
+          "\"Servicio Gallego de Salud\" \"adjudicatário\" \"rede\""
+        ]
+      },
+      "priority_reason": "valor=39.3/100; investigabilidad=62.2/100; contexto_oportunidad=x1.29; familia óptima=procurement; estado=Por investigar",
+      "public_status": "derivation-pending",
+      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
+    },
+    {
       "id": "clients_public:clie_8f58308d33df3147:opportunity_area",
       "section": "clients_public",
       "entity": "Universidade de Aveiro",
@@ -507120,67 +506995,6 @@
           "\"Rectorado de la Universitat de València\" empleo tecnología certificación",
           "\"Rectorado de la Universitat de València\" vagas emprego tecnologia",
           "\"Rectorado de la Universitat de València\" jobs cloud security network"
-        ]
-      },
-      "priority_reason": "valor=38.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.43; familia óptima=careers; estado=Por investigar",
-      "public_status": "source-unavailable",
-      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
-    },
-    {
-      "id": "clients_public:clie_8dccc157c62c8d20:hiring_signals",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "hiring_signals",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-02T17:01:13.265531+00:00",
-      "last_attempt_at": "2026-11-30T17:01:13.265529+00:00",
-      "last_error": "no-seed-source",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 38.3,
-      "researchability_score": 57.6,
-      "priority_score": 36.5,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "careers",
-      "source_strategy": {
-        "preferred_families": [
-          "careers",
-          "technology",
-          "official"
-        ],
-        "source_types": [
-          "career portal",
-          "vacante oficial",
-          "perfil técnico público"
-        ],
-        "rationale": "Las ofertas de empleo son una señal directa de tecnologías, perfiles y áreas de inversión activas.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" careers hiring signals",
-          "\"Servicio Gallego de Salud\" empleo tecnología certificación",
-          "\"Servicio Gallego de Salud\" vagas emprego tecnologia",
-          "\"Servicio Gallego de Salud\" jobs cloud security network"
         ]
       },
       "priority_reason": "valor=38.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.43; familia óptima=careers; estado=Por investigar",
@@ -567209,6 +567023,124 @@
       "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
     },
     {
+      "id": "clients_public:clie_8dccc157c62c8d20:westcon_area",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "westcon_area",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 1,
+      "reason": "valor pendiente",
+      "gap_kind": "derivation-support",
+      "claim_class": "INTERNAL_CLASSIFICATION",
+      "research_mode": "derive-from-supported-inputs",
+      "derivation_rule": "supported client technology signals → Westcon area taxonomy",
+      "dependency_fields": [
+        "technology_signals"
+      ],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 39.3,
+      "researchability_score": 57.8,
+      "priority_score": 33.9,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" westcon area",
+          "\"Servicio Gallego de Salud\" westcon area Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=39.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.29; familia óptima=official; estado=Por investigar",
+      "public_status": "derivation-pending",
+      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
+    },
+    {
+      "id": "clients_public:clie_8dccc157c62c8d20:westcon_fit",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "westcon_fit",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 1,
+      "reason": "valor pendiente",
+      "gap_kind": "derivation-support",
+      "claim_class": "DERIVED_FACT",
+      "research_mode": "derive-from-supported-inputs",
+      "derivation_rule": "client signals/needs ∩ supported Westcon portfolio/capabilities",
+      "dependency_fields": [
+        "technology_signals"
+      ],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 39.3,
+      "researchability_score": 57.8,
+      "priority_score": 33.9,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" westcon fit",
+          "\"Servicio Gallego de Salud\" westcon fit Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=39.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.29; familia óptima=official; estado=Por investigar",
+      "public_status": "derivation-pending",
+      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
+    },
+    {
       "id": "clients_public:clie_8f58308d33df3147:westcon_area",
       "section": "clients_public",
       "entity": "Universidade de Aveiro",
@@ -590597,6 +590529,66 @@
           "\"Servicio de Salud de las Illes Balears\" empleo tecnología certificación",
           "\"Servicio de Salud de las Illes Balears\" vagas emprego tecnologia",
           "\"Servicio de Salud de las Illes Balears\" jobs cloud security network"
+        ]
+      },
+      "priority_reason": "valor=38.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.29; familia óptima=careers; estado=Por investigar",
+      "public_status": "source-unavailable",
+      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
+    },
+    {
+      "id": "clients_public:clie_8dccc157c62c8d20:hiring_signals",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "hiring_signals",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-02T17:01:13.265531+00:00",
+      "last_attempt_at": "2026-11-30T17:01:13.265529+00:00",
+      "last_error": "no-seed-source",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 38.3,
+      "researchability_score": 57.6,
+      "priority_score": 32.9,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "careers",
+      "source_strategy": {
+        "preferred_families": [
+          "careers",
+          "technology",
+          "official"
+        ],
+        "source_types": [
+          "career portal",
+          "vacante oficial",
+          "perfil técnico público"
+        ],
+        "rationale": "Las ofertas de empleo son una señal directa de tecnologías, perfiles y áreas de inversión activas.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" careers hiring signals",
+          "\"Servicio Gallego de Salud\" empleo tecnología certificación",
+          "\"Servicio Gallego de Salud\" vagas emprego tecnologia",
+          "\"Servicio Gallego de Salud\" jobs cloud security network"
         ]
       },
       "priority_reason": "valor=38.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.29; familia óptima=careers; estado=Por investigar",
@@ -614494,122 +614486,6 @@
       "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
     },
     {
-      "id": "clients_public:clie_8dccc157c62c8d20:opportunity_notes",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "opportunity_notes",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "derivation-support",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "derived from supported canonical inputs",
-      "dependency_fields": [],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 33.3,
-      "researchability_score": 57.8,
-      "priority_score": 31.9,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" opportunity notes",
-          "\"Servicio Gallego de Salud\" opportunity notes Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=33.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.43; familia óptima=official; estado=Por investigar",
-      "public_status": "derivation-pending",
-      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
-    },
-    {
-      "id": "clients_public:clie_8dccc157c62c8d20:renewal_window",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "renewal_window",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "derivation-support",
-      "claim_class": "DERIVED_FACT",
-      "research_mode": "derive-from-supported-inputs",
-      "derivation_rule": "derived from supported canonical inputs",
-      "dependency_fields": [],
-      "attempts_completed": 0,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 0,
-      "next_pass": 1,
-      "next_due_at": null,
-      "last_attempt_at": null,
-      "last_error": "",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 33.3,
-      "researchability_score": 57.8,
-      "priority_score": 31.9,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" renewal window",
-          "\"Servicio Gallego de Salud\" renewal window Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=33.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.43; familia óptima=official; estado=Por investigar",
-      "public_status": "derivation-pending",
-      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
-    },
-    {
       "id": "clients_public:clie_d546f4cda8fb341c:hiring_signals",
       "section": "clients_public",
       "entity": "Serviços Partilhados do Ministério da Saúde, EPE",
@@ -615847,73 +615723,6 @@
           "\"Rectorado de la Universitat de València\" site:ted.europa.eu",
           "\"Rectorado de la Universitat de València\" \"adjudicatario\" \"ciberseguridad\"",
           "\"Rectorado de la Universitat de València\" \"adjudicatário\" \"rede\""
-        ]
-      },
-      "priority_reason": "valor=33.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.43; familia óptima=procurement; estado=Por investigar",
-      "public_status": "source-unavailable",
-      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
-    },
-    {
-      "id": "clients_public:clie_8dccc157c62c8d20:technology_domains",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "technology_domains",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-02T20:35:26.507464+00:00",
-      "last_attempt_at": "2026-11-30T20:35:26.507461+00:00",
-      "last_error": "no-seed-source",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 33.3,
-      "researchability_score": 57.6,
-      "priority_score": 31.7,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "procurement",
-      "source_strategy": {
-        "preferred_families": [
-          "procurement",
-          "official",
-          "news"
-        ],
-        "source_types": [
-          "TED",
-          "PLACSP",
-          "BASE.gov.pt",
-          "portal oficial del comprador"
-        ],
-        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" contratación tecnología adjudicación",
-          "\"Servicio Gallego de Salud\" licitación informática redes ciberseguridad",
-          "\"Servicio Gallego de Salud\" contratação tecnologia adjudicação",
-          "\"Servicio Gallego de Salud\" concurso aquisição informática",
-          "\"Servicio Gallego de Salud\" site:contrataciondelestado.es",
-          "\"Servicio Gallego de Salud\" site:base.gov.pt",
-          "\"Servicio Gallego de Salud\" site:ted.europa.eu",
-          "\"Servicio Gallego de Salud\" \"adjudicatario\" \"ciberseguridad\"",
-          "\"Servicio Gallego de Salud\" \"adjudicatário\" \"rede\""
         ]
       },
       "priority_reason": "valor=33.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.43; familia óptima=procurement; estado=Por investigar",
@@ -711599,64 +711408,6 @@
       "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
     },
     {
-      "id": "clients_public:clie_8dccc157c62c8d20:technology_partners",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "technology_partners",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-02T17:01:13.265574+00:00",
-      "last_attempt_at": "2026-11-30T17:01:13.265570+00:00",
-      "last_error": "no-seed-source",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 33.3,
-      "researchability_score": 53.4,
-      "priority_score": 29.5,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" technology partners",
-          "\"Servicio Gallego de Salud\" technology partners Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=33.3/100; investigabilidad=53.4/100; contexto_oportunidad=x1.43; familia óptima=official; estado=Por investigar",
-      "public_status": "source-unavailable",
-      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
-    },
-    {
       "id": "manufacturers:cloudflare:recent_signals",
       "section": "manufacturers",
       "entity": "Cloudflare",
@@ -760097,6 +759848,120 @@
       "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
     },
     {
+      "id": "clients_public:clie_8dccc157c62c8d20:opportunity_notes",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "opportunity_notes",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "derivation-support",
+      "claim_class": "DERIVED_FACT",
+      "research_mode": "derive-from-supported-inputs",
+      "derivation_rule": "derived from supported canonical inputs",
+      "dependency_fields": [],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 33.3,
+      "researchability_score": 57.8,
+      "priority_score": 28.7,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" opportunity notes",
+          "\"Servicio Gallego de Salud\" opportunity notes Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=33.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.29; familia óptima=official; estado=Por investigar",
+      "public_status": "derivation-pending",
+      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
+    },
+    {
+      "id": "clients_public:clie_8dccc157c62c8d20:renewal_window",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "renewal_window",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "derivation-support",
+      "claim_class": "DERIVED_FACT",
+      "research_mode": "derive-from-supported-inputs",
+      "derivation_rule": "derived from supported canonical inputs",
+      "dependency_fields": [],
+      "attempts_completed": 0,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 0,
+      "next_pass": 1,
+      "next_due_at": null,
+      "last_attempt_at": null,
+      "last_error": "",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 33.3,
+      "researchability_score": 57.8,
+      "priority_score": 28.7,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" renewal window",
+          "\"Servicio Gallego de Salud\" renewal window Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=33.3/100; investigabilidad=57.8/100; contexto_oportunidad=x1.29; familia óptima=official; estado=Por investigar",
+      "public_status": "derivation-pending",
+      "public_status_reason": "Requiere calcularse desde datos acreditados; no corresponde buscarlo directamente en la web."
+    },
+    {
       "id": "clients_public:clie_a11d3937ded364c6:technology_partners",
       "section": "clients_public",
       "entity": "Servicio Gallego de Salud",
@@ -764721,6 +764586,72 @@
           "\"Servicio de Salud de las Illes Balears\" site:ted.europa.eu",
           "\"Servicio de Salud de las Illes Balears\" \"adjudicatario\" \"ciberseguridad\"",
           "\"Servicio de Salud de las Illes Balears\" \"adjudicatário\" \"rede\""
+        ]
+      },
+      "priority_reason": "valor=33.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.29; familia óptima=procurement; estado=Por investigar",
+      "public_status": "source-unavailable",
+      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
+    },
+    {
+      "id": "clients_public:clie_8dccc157c62c8d20:technology_domains",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "technology_domains",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-02T20:35:26.507464+00:00",
+      "last_attempt_at": "2026-11-30T20:35:26.507461+00:00",
+      "last_error": "no-seed-source",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 33.3,
+      "researchability_score": 57.6,
+      "priority_score": 28.6,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "procurement",
+      "source_strategy": {
+        "preferred_families": [
+          "procurement",
+          "official",
+          "news"
+        ],
+        "source_types": [
+          "TED",
+          "PLACSP",
+          "BASE.gov.pt",
+          "portal oficial del comprador"
+        ],
+        "rationale": "Importes, adjudicatarios, fechas y necesidades deben priorizar contratación pública estructurada y portales oficiales.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" contratación tecnología adjudicación",
+          "\"Servicio Gallego de Salud\" licitación informática redes ciberseguridad",
+          "\"Servicio Gallego de Salud\" contratação tecnologia adjudicação",
+          "\"Servicio Gallego de Salud\" concurso aquisição informática",
+          "\"Servicio Gallego de Salud\" site:contrataciondelestado.es",
+          "\"Servicio Gallego de Salud\" site:base.gov.pt",
+          "\"Servicio Gallego de Salud\" site:ted.europa.eu",
+          "\"Servicio Gallego de Salud\" \"adjudicatario\" \"ciberseguridad\"",
+          "\"Servicio Gallego de Salud\" \"adjudicatário\" \"rede\""
         ]
       },
       "priority_reason": "valor=33.3/100; investigabilidad=57.6/100; contexto_oportunidad=x1.29; familia óptima=procurement; estado=Por investigar",
@@ -828828,6 +828759,63 @@
         "query_hints": [
           "\"Servicio de Salud de las Illes Balears\" technology partners",
           "\"Servicio de Salud de las Illes Balears\" technology partners Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=33.3/100; investigabilidad=53.4/100; contexto_oportunidad=x1.29; familia óptima=official; estado=Por investigar",
+      "public_status": "source-unavailable",
+      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
+    },
+    {
+      "id": "clients_public:clie_8dccc157c62c8d20:technology_partners",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "technology_partners",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-02T17:01:13.265574+00:00",
+      "last_attempt_at": "2026-11-30T17:01:13.265570+00:00",
+      "last_error": "no-seed-source",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 33.3,
+      "researchability_score": 53.4,
+      "priority_score": 26.6,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" technology partners",
+          "\"Servicio Gallego de Salud\" technology partners Spain Portugal Iberia"
         ]
       },
       "priority_reason": "valor=33.3/100; investigabilidad=53.4/100; contexto_oportunidad=x1.29; familia óptima=official; estado=Por investigar",
@@ -948830,64 +948818,6 @@
       "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
     },
     {
-      "id": "clients_public:clie_8dccc157c62c8d20:organization_size",
-      "section": "clients_public",
-      "entity": "Servicio Gallego de Salud",
-      "entity_id": "clie_8dccc157c62c8d20",
-      "field": "organization_size",
-      "country_context": "ES",
-      "research_state": "Por investigar",
-      "priority": 2,
-      "reason": "valor pendiente",
-      "gap_kind": "standard",
-      "claim_class": "EXTERNAL_FACT",
-      "research_mode": "public-source-verification",
-      "derivation_rule": "direct support required",
-      "dependency_fields": [],
-      "attempts_completed": 1,
-      "accepted_evidences": 0,
-      "consecutive_no_yield": 1,
-      "next_pass": 2,
-      "next_due_at": "2026-12-02T17:01:13.265600+00:00",
-      "last_attempt_at": "2026-11-30T17:01:13.265597+00:00",
-      "last_error": "no-seed-source",
-      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
-      "strategy_profile": "adaptive-source-cascade",
-      "retry_policy": "persistent-backoff-with-circuit-breaker",
-      "business_value_score": 23.3,
-      "researchability_score": 53.4,
-      "priority_score": 20.6,
-      "priority_tier": "P3",
-      "opportunity_context_multiplier": 1.43,
-      "opportunity_context": [
-        "expediente/portal oficial identificado",
-        "necesidad tecnológica descrita",
-        "señal tecnológica existente",
-        "importe >= 250 k€",
-        "hito <= 120 días"
-      ],
-      "source_family": "official",
-      "source_strategy": {
-        "preferred_families": [
-          "official",
-          "services",
-          "news"
-        ],
-        "source_types": [
-          "official website",
-          "official documentation"
-        ],
-        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
-        "query_hints": [
-          "\"Servicio Gallego de Salud\" organization size",
-          "\"Servicio Gallego de Salud\" organization size Spain Portugal Iberia"
-        ]
-      },
-      "priority_reason": "valor=23.3/100; investigabilidad=53.4/100; contexto_oportunidad=x1.43; familia óptima=official; estado=Por investigar",
-      "public_status": "source-unavailable",
-      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
-    },
-    {
       "id": "distributors:cpcdi:public_cases:evidence-support:b4d2d0f195a9",
       "section": "distributors",
       "entity": "CPCdi",
@@ -1008371,6 +1008301,63 @@
         "query_hints": [
           "\"Servicio de Salud de las Illes Balears\" organization size",
           "\"Servicio de Salud de las Illes Balears\" organization size Spain Portugal Iberia"
+        ]
+      },
+      "priority_reason": "valor=23.3/100; investigabilidad=53.4/100; contexto_oportunidad=x1.29; familia óptima=official; estado=Por investigar",
+      "public_status": "source-unavailable",
+      "public_status_reason": "La última búsqueda no consiguió una fuente válida; se conserva el trabajo anterior."
+    },
+    {
+      "id": "clients_public:clie_8dccc157c62c8d20:organization_size",
+      "section": "clients_public",
+      "entity": "Servicio Gallego de Salud",
+      "entity_id": "clie_8dccc157c62c8d20",
+      "field": "organization_size",
+      "country_context": "ES",
+      "research_state": "Por investigar",
+      "priority": 2,
+      "reason": "valor pendiente",
+      "gap_kind": "standard",
+      "claim_class": "EXTERNAL_FACT",
+      "research_mode": "public-source-verification",
+      "derivation_rule": "direct support required",
+      "dependency_fields": [],
+      "attempts_completed": 1,
+      "accepted_evidences": 0,
+      "consecutive_no_yield": 1,
+      "next_pass": 2,
+      "next_due_at": "2026-12-02T17:01:13.265600+00:00",
+      "last_attempt_at": "2026-11-30T17:01:13.265597+00:00",
+      "last_error": "no-seed-source",
+      "close_policy": "Solo cerrar con valor y evidencia pública suficiente. PPT/portfolio/histórico conservan la pista pero no acreditan el hecho; una señal no se convierte en hecho.",
+      "strategy_profile": "adaptive-source-cascade",
+      "retry_policy": "persistent-backoff-with-circuit-breaker",
+      "business_value_score": 23.3,
+      "researchability_score": 53.4,
+      "priority_score": 18.6,
+      "priority_tier": "P3",
+      "opportunity_context_multiplier": 1.29,
+      "opportunity_context": [
+        "expediente/portal oficial identificado",
+        "necesidad tecnológica descrita",
+        "señal tecnológica existente",
+        "importe >= 250 k€"
+      ],
+      "source_family": "official",
+      "source_strategy": {
+        "preferred_families": [
+          "official",
+          "services",
+          "news"
+        ],
+        "source_types": [
+          "official website",
+          "official documentation"
+        ],
+        "rationale": "Priorizar siempre una fuente primaria explícita antes de recurrir a fuentes secundarias.",
+        "query_hints": [
+          "\"Servicio Gallego de Salud\" organization size",
+          "\"Servicio Gallego de Salud\" organization size Spain Portugal Iberia"
         ]
       },
       "priority_reason": "valor=23.3/100; investigabilidad=53.4/100; contexto_oportunidad=x1.29; familia óptima=official; estado=Por investigar",
