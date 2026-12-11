@@ -1,49 +1,48 @@
 {
-  "generated_at": "2026-12-11T20:39:38.706116+00:00",
-  "snapshot_generated_at": "2026-12-11T20:30:27.536378+00:00",
-  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/48870442002",
+  "generated_at": "2026-12-11T22:23:59.194941+00:00",
+  "snapshot_generated_at": "2026-12-11T22:14:09.057627+00:00",
+  "run_url": "https://github.com/ivanderodrigo/estrategia/actions/runs/48887956358",
   "status": "REVIEW_QUEUE_NOT_FACT_ACCREDITATION",
   "scope": "Independent claim/source binding audit and live source review",
   "live_unique_urls": null,
   "source_content_semantically_verified": false,
-  "total_live_review_candidates": 22497,
+  "total_live_review_candidates": 22503,
   "live_sample_reviewed": 200,
   "live_sample_hosts": 163,
   "live_sampling_policy": "rotating-section-host-round-robin-v1",
-  "live_content_accessible": 165,
+  "live_content_accessible": 169,
   "live_collection_health": "PARTIAL_CONTENT",
   "live_review_statuses": {
     "http_403": 9,
-    "http_503": 1,
-    "page_mentions_entity_and_value_needs_semantic_review": 54,
+    "page_mentions_entity_and_value_needs_semantic_review": 56,
     "page_mentions_value_only": 32,
-    "page_does_not_mention_value": 79,
+    "page_does_not_mention_value": 81,
     "redirect_requires_review": 6,
-    "document_format_requires_review": 11,
-    "fetch_error_ReadTimeout": 3,
+    "document_format_requires_review": 10,
+    "http_429": 1,
     "fetch_error_SSLError": 2,
     "http_200_insufficient_content": 1,
-    "fetch_error_ConnectTimeout": 1,
+    "fetch_error_ReadTimeout": 1,
     "http_202_insufficient_content": 1
   },
   "live_claim_review": {
     "by_section": {
       "manufacturers": {
         "reviewed": 37,
-        "content_readable": 30,
-        "value_absent": 5,
+        "content_readable": 32,
+        "value_absent": 6,
         "value_only": 5,
-        "joint_mention_unverified": 20,
-        "unreadable_or_blocked": 7,
+        "joint_mention_unverified": 21,
+        "unreadable_or_blocked": 5,
         "broken_url_references": 0
       },
       "trends": {
         "reviewed": 34,
-        "content_readable": 21,
-        "value_absent": 6,
+        "content_readable": 22,
+        "value_absent": 7,
         "value_only": 15,
         "joint_mention_unverified": 0,
-        "unreadable_or_blocked": 13,
+        "unreadable_or_blocked": 12,
         "broken_url_references": 0
       },
       "architectures": {
@@ -58,19 +57,19 @@
       "clients_private": {
         "reviewed": 40,
         "content_readable": 37,
-        "value_absent": 18,
+        "value_absent": 17,
         "value_only": 0,
-        "joint_mention_unverified": 19,
+        "joint_mention_unverified": 20,
         "unreadable_or_blocked": 3,
         "broken_url_references": 0
       },
       "clients_public": {
         "reviewed": 60,
-        "content_readable": 56,
-        "value_absent": 42,
+        "content_readable": 57,
+        "value_absent": 43,
         "value_only": 6,
         "joint_mention_unverified": 8,
-        "unreadable_or_blocked": 4,
+        "unreadable_or_blocked": 3,
         "broken_url_references": 0
       },
       "distributors": {
@@ -159,18 +158,18 @@
       },
       {
         "section": "trends",
-        "entity": "AI-Native Networking / AIOps",
-        "field": "trend_market_metrics",
-        "value": "En el estudio de 2026, el 95 % de las empresas encuestadas considera insuficientes sus herramientas AIOps actuales.",
-        "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-ai-research-agenticops-scaling-quickly-in-the-enterprise.html",
+        "entity": "SASE / SSE / Zero Trust",
+        "field": "drivers",
+        "value": "Acceso a recursos mediante verificación de identidad y contexto, sin confiar en la ubicación de red",
+        "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
         "review_status": "page_does_not_mention_value"
       },
       {
         "section": "trends",
-        "entity": "Lifecycle, Support & Professional Services",
+        "entity": "AI-Native Networking / AIOps",
         "field": "trend_market_metrics",
-        "value": "Servicios TI gestionados por el canal mundial: previsión para 2025 de 595.000 millones USD y crecimiento aproximado del 13 %. Solo incluye la parte gestionada del mercado.",
-        "url": "https://omdia.tech.informa.com/blogs/2025/jan/msp-trends-and-predictions-2025---executive-summary",
+        "value": "En el estudio de 2026, el 95 % de las empresas encuestadas considera insuficientes sus herramientas AIOps actuales.",
+        "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m09/cisco-ai-research-agenticops-scaling-quickly-in-the-enterprise.html",
         "review_status": "page_does_not_mention_value"
       }
     ],
@@ -232,11 +231,11 @@
   },
   "scheduled_workflows": {
     "Westcon Intelligence Daily": {
-      "last_scheduled_at": "2026-12-10T20:51:57Z",
+      "last_scheduled_at": "2026-12-11T21:56:31Z",
       "last_status": "completed",
       "last_conclusion": "success",
-      "last_run_id": 48644808631,
-      "recent_failures_in_sample": 6,
+      "last_run_id": 48884094961,
+      "recent_failures_in_sample": 5,
       "runs_in_api_sample": 20
     },
     "Westcon Intelligence Weekly": {
