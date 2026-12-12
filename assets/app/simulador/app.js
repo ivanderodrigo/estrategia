@@ -1,13 +1,13 @@
-import {consoleButton,openLab,buildScenes} from './console.js?v=20261212story';
+import {consoleButton,openLab,buildScenes} from './console.js?v=20261212story2';
 import {threatKind,artLabel,emblem,art} from './cyber-art.js?v=20261203f';
 import {createExplorer,uiIcon} from './explorer.js?v=20261204g';
 import {createVendorExplorer} from './vendor-explorer.js?v=20261205studio2';
 import {normalizeWorkspace,pruneWorkspace} from './workspace-state.js?v=20261204m';
-import {button,timeline,offsets as phaseOffsets,at,tc,glyph} from './hud.js?v=20261212story';
+import {button,timeline,offsets as phaseOffsets,at,tc,glyph} from './hud.js?v=20261212story2';
 import {createSession} from './sessions.js';
 import {createCamera} from './camera.js';
 import {casesFor} from './bindings.js';
-import {describeIntervention} from './story-model.js?v=20261212story';
+import {describeIntervention} from './story-model.js?v=20261212story2';
 import {mapView} from './network.js?v=20261203c';
 import {nodes,edges,zones,scenarios,edgeKey,renderMap,drawPacket} from './topology.js?v=20261203c';
 const $=id=>document.getElementById(id);
