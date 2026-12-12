@@ -2,7 +2,7 @@ const paths={flow:'M2 12h4l3-7 5 14 3-7h5',threat:'M12 2v5m0 10v5M2 12h5m10 0h5M
 export function glyph(n){return paths[n]||paths.flow;}
 export function icon(n){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph(n)+'"/></svg>';}
 export function button(b,n,label){b.innerHTML=icon(n)+(label?'<span></span>':'');if(label)b.querySelector('span').textContent=label;b.setAttribute('aria-label',label||b.getAttribute('aria-label')||n);}
-export function offsets(phases){const a=[0];for(const p of phases)a.push(a.at(-1)+Math.max(5,p.path.length*.8+1));return a;}
+export function offsets(phases){const a=[0];for(const p of phases)a.push(a.at(-1)+Math.max(12,p.path.length*1.1+2,Math.ceil(String(p.detail||'').split(/\s+/).length/2.6)+6));return a;}
 export function at(a,t){let i=0;while(i<a.length-2&&t>=a[i+1])i++;return i;}
 export function tc(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 export function timeline(el,phases,index,select,done=false){

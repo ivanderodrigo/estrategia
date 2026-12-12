@@ -1,5 +1,6 @@
 import {art,artLabel,threatKind} from './cyber-art.js?v=20261203f';
 import {caseScripts} from './case-scripts.js';
+import {chapterPresentation} from './story-model.js?v=20261212story';
 import {transcript} from './lab-technical.js?v=20261204q';
 
 // The left panel is a dramatization, not an executable attack tutorial.
@@ -192,75 +193,57 @@ function protectLayout(route){
  return protectLayouts[route.anchors[0]]||['SERVICE CONTROL','Managed object','Policy / diagnosis','Result'];
 }
 export function openLab(route,labels,trigger,mode){
+ const scenes=buildScenes(route);if(!scenes[mode]&&!Object.keys(scenes).length)return;
  document.dispatchEvent(new Event('atlas:lab-open'));
- const scenes=buildScenes(route),dialog=document.createElement('dialog');
- dialog.className='sim-lab movie';dialog.setAttribute('aria-labelledby','lab-title');
- dialog.innerHTML='<header class="lab-header"><div><small>WESTCON SOLUTION LAB / SIMULATION</small><strong id="lab-title"></strong></div><button type="button" aria-label="Cerrar reproducción">✕ Cerrar</button></header><main><h3></h3><p>Recreación didáctica con datos ficticios · No es una captura de la consola real ni ejecuta comandos.</p><label>Escena <select></select></label><p class="movie-target"></p><div class="movie-timeline" aria-label="Fases de la recreación"></div><div class="screens"><section class="actor-panel"><div class="actor-top"><div class="actor-portrait"></div><div><small class="actor-channel">ACTOR / TERMINAL</small><h4 class="operator"></h4></div></div><div class="incident-emblem"><div class="incident-art"></div><div><small>SIMULATED SCENARIO</small><strong class="incident-type"></strong><p class="incident-target"></p></div></div><div class="terminal-chrome"><i></i><i></i><i></i><span>TRANSCRIPT / OFFLINE LAB</span></div><div class="terminal-action" aria-live="polite"></div><pre></pre><p class="actor-note"></p></section><section class="vendor-screen"><div class="protect-header"><div class="protect-brand"><img class="protect-logo" alt=""><div><small>PROTECT / LAB CONSOLE</small><h4></h4></div></div><span class="protect-live">● SIM</span></div><div class="protect-nav"><span class="protect-module"></span><span class="selected">Live events</span></div><div class="protect-metrics"><div><small>FASE</small><b class="protect-count">0/4</b></div><div><small>CONTROL</small><b class="protect-kind">—</b></div><div><small>OBJETO</small><b class="protect-target">—</b></div></div><span class="movie-status"></span><h3 class="status"></h3><p class="decision"></p><div class="movie-event"><small>REGISTRO ILUSTRATIVO DEL EJERCICIO</small><code></code></div><div class="protect-events"><table><thead><tr><th>CONTROL STAGE</th><th>EVENT / RESULT</th></tr></thead><tbody></tbody></table></div><p class="product-role"></p><p class="location"></p><a class="movie-source" target="_blank" rel="noopener noreferrer">Documentación del producto</a></section></div><footer><div class="movie-controls" role="group" aria-label="Controles de reproducción"><button type="button" class="play" aria-label="Reproducir">▶ Play</button><button type="button" class="pause" aria-label="Pausar">⏸ Pause</button><button type="button" class="stop" aria-label="Detener y volver al inicio">⏹ Stop</button></div><label>Tiempo <input type="range" min="0" max="48" step="0.1" value="0" aria-label="Posición de reproducción"></label><output></output><span class="movie-state" role="status"></span></footer></main>';
- const find=s=>dialog.querySelector(s),menu=find('select'),log=find('pre'),slider=find('input');
- // The player is a permanent grid row, outside the scrolling content.
- const player=find('footer');dialog.insertBefore(player,find('main'));player.classList.add('lab-player');
- player.querySelector('.play').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3 21 12 7 21Z"/></svg><span>Play</span>';player.querySelector('.pause').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6Zm8 0h4v16h-4Z"/></svg><span>Pause</span>';player.querySelector('.stop').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1" fill="currentColor"/></svg><span>Stop</span>';
- const layout=protectLayout(route);find('.protect-module').textContent=layout[0];
- find('#lab-title').textContent=route.product;find('main>h3').textContent=route.scenario.name;
- find('.vendor-screen h4').textContent=route.product;const logo=find('.protect-logo');if(route.brand?.logo){logo.src=route.brand.logo;logo.alt=route.brand.name||'';logo.onerror=()=>{logo.hidden=true;};}else logo.hidden=true;
- find('.location').textContent='Punto de intervención · '+labels;
- find('.product-role').textContent='Función documentada · '+route.role;
+ const dialog=document.createElement('dialog');dialog.className='sim-lab movie guided-lab';dialog.setAttribute('aria-labelledby','lab-title');
+ dialog.innerHTML='<header class="lab-header"><div class="lab-ident"><img class="lab-logo" alt="" hidden><div><small class="lab-mode"></small><strong id="lab-title"></strong><p class="lab-scenario"></p></div></div><button type="button" class="lab-close" aria-label="Cerrar reproducción">✕ Cerrar</button></header><div class="chapter-nav"><div class="movie-timeline" aria-label="Capítulos de la recreación"></div><label class="lab-choice" hidden>Escena <select></select></label></div><main class="chapter-main"><section class="chapter-stage"><div class="chapter-intro"><div class="chapter-art"></div><div><small class="chapter-kicker"></small><h2 class="chapter-title"></h2><p class="chapter-description"></p></div></div><div class="chapter-screen" aria-label="Evidencia principal"><div class="chapter-screen-head"><span class="screen-label"></span><span class="screen-status"></span></div><div class="chapter-terminal"><pre></pre><p class="chapter-note"></p></div><div class="chapter-verdict" hidden><small class="chapter-module"></small><strong class="chapter-decision"></strong><p class="chapter-event"></p><div class="chapter-evidence"></div><details class="chapter-extra"><summary>Ver registro técnico / comando asociado</summary><pre></pre><p></p></details></div></div><section class="chapter-role"><div><small>QUÉ APORTA '+ 'EL FABRICANTE</small><strong class="role-product"></strong></div><p class="role-description"></p><p class="role-location"></p><a class="movie-source" target="_blank" rel="noopener noreferrer">Documentación del producto</a></section></section><p class="lab-disclaimer">Recreación didáctica · Datos y salidas ilustrativos · No ejecuta comandos ni reproduce una consola propietaria real.</p></main><footer class="lab-player"><div class="movie-controls" role="group" aria-label="Controles de reproducción"><button type="button" class="prev" aria-label="Fase anterior">‹</button><button type="button" class="play" aria-label="Reproducir">▶ Play</button><button type="button" class="pause" aria-label="Pausar">Ⅱ Pause</button><button type="button" class="stop" aria-label="Detener">■ Stop</button><button type="button" class="next" aria-label="Fase siguiente">›</button></div><label>Progreso <input type="range" min="0" max="64" step=".1" value="0" aria-label="Posición de reproducción"></label><output></output><span class="movie-state" role="status"></span></footer>';
+ const find=s=>dialog.querySelector(s),menu=find('select'),slider=find('input'),layout=protectLayout(route);
+ const phases=['Acción','Detección / impacto','Respuesta','Resultado'];
+ for(const [key,label] of [['threat','Ataque'],['config','Fallo']])if(scenes[key]&&(!mode||mode===key))menu.add(new Option(label,key));
+ if(!menu.options.length)for(const [key,label] of [['threat','Ataque'],['config','Fallo']])if(scenes[key])menu.add(new Option(label,key));
+ if(mode&&scenes[mode])menu.value=mode;
+ find('.lab-choice').hidden=menu.options.length<2;
+ const logo=find('.lab-logo');if(route.brand?.logo){logo.hidden=false;logo.src=route.brand.logo;logo.onerror=()=>logo.hidden=true;}
+ find('#lab-title').textContent=route.product;find('.lab-scenario').textContent=route.scenario.name;find('.role-product').textContent=(route.brand?.name?route.brand.name+' · ':'')+route.product;
+ find('.role-description').textContent=route.role;find('.role-location').textContent='Punto de intervención · '+labels;
  const source=find('.movie-source');if(route.source)source.href=route.source;else source.hidden=true;
- if(scenes.threat&&(!mode||mode==='threat'))menu.add(new Option('Attack Simulation','threat'));
- if(scenes.config&&(!mode||mode==='config'))menu.add(new Option('Failure Simulation','config'));
- if(mode&&scenes[mode]){menu.value=mode;menu.closest('label').hidden=true;}
- const phases=['Acción','Señal / impacto','Respuesta','Verificación'];phases.forEach((label,i)=>{const el=document.createElement('button');el.type='button';el.className='movie-phase';el.textContent=String(i+1).padStart(2,'0')+' · '+label;el.onclick=()=>{cancel();state='paused';elapsed=i*12;last=performance.now();paint();};find('.movie-timeline').append(el);});
- const duration=48,play=find('.play'),pause=find('.pause'),stop=find('.stop'),stateLabel=find('.movie-state'),output=find('output');
- let elapsed=0,state='stopped',last=0,frame=null,previous='',lastEvent='';
+ const duration=64,chapterSeconds=16,play=find('.play'),pause=find('.pause'),stop=find('.stop'),prev=find('.prev'),next=find('.next'),stateLabel=find('.movie-state'),output=find('output');
+ let elapsed=0,state='stopped',last=0,frame=null,painted='',lastEvent='';
+ phases.forEach((label,j)=>{const b=document.createElement('button');b.type='button';b.className='movie-phase';b.textContent=String(j+1).padStart(2,'0')+' · '+label;b.onclick=()=>jump(j);find('.movie-timeline').append(b);});
+ function index(){return Math.min(3,Math.floor(elapsed/chapterSeconds));}
  function controls(){
-  const available=menu.options.length>0;
-  play.disabled=!available||state==='playing';pause.disabled=state!=='playing';
-  stop.disabled=!available||(state==='stopped'&&elapsed===0);slider.disabled=!available;
+  const i=index();play.disabled=state==='playing';pause.disabled=state!=='playing';stop.disabled=state==='stopped'&&elapsed===0;prev.disabled=i===0;next.disabled=i===3;
   slider.value=String(elapsed);slider.style.setProperty('--progress',elapsed/duration*100+'%');output.textContent=Math.floor(elapsed)+' / '+duration+' s';dialog.dataset.playState=state;
-  const label=!available?'Recreación no disponible':({stopped:'Listo · pulsa Play',playing:'En reproducción',paused:'En pausa',ended:'Finalizado · pulsa Play para repetir'})[state];
+  const label=({stopped:'Preparado · Play o avanza manualmente',playing:'Reproduciendo · capítulo '+(i+1)+'/4',paused:'Pausado · capítulo '+(i+1)+'/4',ended:'Finalizado · Play para repetir'})[state];
   if(stateLabel.textContent!==label)stateLabel.textContent=label;
+  Array.from(find('.movie-timeline').children).forEach((el,j)=>{el.classList.toggle('current',i===j);el.classList.toggle('complete',j<i||state==='ended');el.setAttribute('aria-current',i===j?'step':'false');});
+  find('.movie-timeline').style.setProperty('--progress',elapsed/duration*100+'%');
  }
  function paint(){
-  controls();const scene=scenes[menu.value];
-  if(!scene){log.textContent='No hay un guion verificado para este recorrido.';return;}
-  const kind=threatKind(route.scenario.id,menu.value);if(dialog.dataset.artKind!==kind){dialog.dataset.artKind=kind;find('.actor-portrait').innerHTML=art(menu.value==='threat'?'hacker':'operator','portrait');find('.incident-art').innerHTML=art(kind);find('.incident-type').textContent=artLabel(kind);find('.incident-target').textContent=scene.target;}
-  find('.movie-target').textContent='Objeto de prueba · '+scene.target;dialog.classList.toggle('attack-lab',menu.value==='threat');find('.actor-channel').textContent=menu.value==='threat'?'THREAT ACTOR / TERMINAL':'OPERATIONS / TERMINAL';find('.protect-target').textContent=scene.target;find('.protect-kind').textContent=responseType(route,menu.value==='threat');
-  const idle=state==='stopped'&&elapsed===0,i=Math.min(3,Math.floor(elapsed/12));
-  Array.from(find('.movie-timeline').children).forEach((el,j)=>{el.classList.toggle('current',!idle&&i===j);el.classList.toggle('complete',!idle&&(j<i||state==='ended'));});
-  find('.protect-count').textContent=idle?'0/4':(i+1)+'/4';const sig=[menu.value,i,state].join('/');if(sig!==lastEvent){lastEvent=sig;document.dispatchEvent(new CustomEvent('atlas:lab-phase',{detail:{caseId:route.scenario.id,routeId:route.offerId,mode:menu.value,phase:idle?-1:i,state,event:idle?'Laboratorio preparado':scene.frames[i].event}}));}find('.movie-timeline').style.setProperty('--progress',elapsed/duration*100+'%');
-  if(idle){
-   previous='';find('.operator').textContent='Escena preparada';log.textContent='Pulsa Play para ver la acción inicial y la intervención del producto.';
-   find('.actor-note').textContent='';find('.terminal-action').textContent='';find('.status').textContent='En espera';find('.movie-status').textContent='0 / 4';
-   find('.decision').textContent='El resultado se mostrará al reproducir la escena.';find('.movie-event code').textContent='Sin eventos todavía';find('.protect-events tbody').replaceChildren();delete dialog.dataset.phase;return;
-  }
-  const step=scene.frames[i],local=elapsed-i*12;
-  const prompt=step.channel+'@isolated-lab:~$ ';
-  const command=prompt+step.command;
-  const output='\n[registro / salida ilustrativa]\n'+step.output;
-    const count=Math.floor(Math.min(1,local/1.6)*command.length);
-  const outputCount=Math.floor(Math.min(1,Math.max(0,local-1.6)/1.8)*output.length);
-  const signature=[menu.value,i,count,outputCount].join('/');
-  if(previous===signature)return;previous=signature;
-  find('.operator').textContent=step.actor;
-  find('.terminal-action').textContent=step.action;
-  log.textContent=command.slice(0,count)+(count<command.length?'▍':'\n'+output.slice(0,outputCount)+(outputCount<output.length?'▍':''));
-  log.scrollTop=log.scrollHeight;
-  find('.actor-note').textContent=step.explanation+' · '+step.format+' · No se ejecutan comandos.';
-  find('.movie-status').textContent=(i+1)+' / 4 · '+step.status;dialog.dataset.phase=String(i);
-  find('.status').textContent=step.console;
-  find('.decision').textContent=step.event;
-  find('.movie-event code').textContent=step.evidence;
-  const tbody=find('.protect-events tbody');if(tbody.dataset.stage!==menu.value+'/'+i||!tbody.children.length){tbody.dataset.stage=menu.value+'/'+i;tbody.replaceChildren(...scene.frames.slice(0,i+1).map((f,j)=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=['Initial event',...layout.slice(1)][j];td.textContent=f.evidence;tr.append(th,td);return tr;}));}
+  controls();const scene=scenes[menu.value];if(!scene)return;const i=index(),{step,kind,label,heading,description}=chapterPresentation(scene,i);
+  const eventKey=[menu.value,i,state].join('/');if(eventKey!==lastEvent){lastEvent=eventKey;document.dispatchEvent(new CustomEvent('atlas:lab-phase',{detail:{caseId:route.scenario.id,routeId:route.offerId,mode:menu.value,phase:i,state,event:step.event}}));}
+  const key=menu.value+'/'+i;if(painted===key)return;painted=key;dialog.dataset.phase=String(i);dialog.dataset.chapter=kind;
+  dialog.classList.toggle('attack-lab',menu.value==='threat');find('.lab-mode').textContent=(menu.value==='threat'?'ATTACK':'FAILURE')+' / RECREACIÓN GUIADA';
+  const visual=i===0?(menu.value==='threat'?'hacker':'operator'):i===1?threatKind(route.scenario.id,menu.value):i===2?'flow':'flow';
+  find('.chapter-art').innerHTML=art(visual);find('.chapter-kicker').textContent=label;
+  find('.chapter-title').textContent=i===0?step.actor:i===2?'Respuesta · '+(route.brand?.name||route.product):heading;
+  find('.chapter-description').textContent=description;
+  const terminal=i===0||i===3,transcript=step.channel+'@isolated-lab:~$ '+step.command+'\n\n[registro / salida ilustrativa]\n'+step.output;
+  find('.screen-label').textContent=terminal?(i===0?'TERMINAL / ACCIÓN INICIAL':'VALIDACIÓN INDEPENDIENTE'):(i===1?'TELEMETRÍA / SEÑAL OBSERVADA':'PROTECT / RESPUESTA DEL PRODUCTO');
+  find('.screen-status').textContent=step.status;find('.chapter-terminal').hidden=!terminal;find('.chapter-verdict').hidden=terminal;
+  if(terminal){find('.chapter-terminal pre').textContent=transcript;find('.chapter-note').textContent=step.explanation;}
+  else{find('.chapter-module').textContent=layout[0];find('.chapter-decision').textContent=step.console;find('.chapter-event').textContent=step.event;find('.chapter-evidence').textContent=step.evidence;find('.chapter-extra').open=false;find('.chapter-extra pre').textContent=transcript;find('.chapter-extra p').textContent=step.explanation;}
+  find('.chapter-main').scrollTop=0;const stage=find('.chapter-stage');stage.classList.remove('chapter-arrival');void stage.offsetWidth;stage.classList.add('chapter-arrival');
  }
  function cancel(){if(frame!==null){cancelAnimationFrame(frame);frame=null;}}
  function tick(now){frame=null;if(state!=='playing')return;elapsed=Math.min(duration,elapsed+Math.max(0,now-last)/1000);last=now;if(elapsed>=duration)state='ended';paint();if(state==='playing')frame=requestAnimationFrame(tick);}
- function start(){if(!menu.options.length||state==='playing')return;cancel();if(elapsed>=duration){elapsed=0;previous='';}state='playing';last=performance.now();paint();find('.screens').scrollIntoView({block:'nearest',behavior:'instant'});frame=requestAnimationFrame(tick);}
+ function start(){if(state==='playing')return;cancel();if(elapsed>=duration){elapsed=0;painted='';}state='playing';last=performance.now();paint();frame=requestAnimationFrame(tick);}
  function halt(){if(state!=='playing')return;cancel();state='paused';paint();}
- function reset(){cancel();elapsed=0;previous='';state='stopped';paint();}
- menu.onchange=reset;play.onclick=start;pause.onclick=halt;stop.onclick=reset;
- slider.oninput=()=>{elapsed=Math.max(0,Math.min(duration,Number(slider.value)));last=performance.now();if(elapsed>=duration){cancel();state='ended';}else if(state!=='playing')state=elapsed===0?'stopped':'paused';paint();};
- find('header button').onclick=()=>dialog.close();
- dialog.addEventListener('keydown',e=>{if(e.code==='Space'&&!['BUTTON','INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();state==='playing'?halt():start();}});
- dialog.onclose=()=>{cancel();state='stopped';dialog.remove();document.dispatchEvent(new Event('atlas:lab-close'));if(trigger?.isConnected)trigger.focus({preventScroll:true});};
- document.body.append(dialog);dialog.showModal();reset();if(!play.disabled)play.focus({preventScroll:true});
+ function reset(){cancel();elapsed=0;painted='';state='stopped';paint();}
+ function jump(j){cancel();elapsed=Math.max(0,Math.min(3,j))*chapterSeconds;state='paused';paint();}
+ play.onclick=start;pause.onclick=halt;stop.onclick=reset;prev.onclick=()=>jump(index()-1);next.onclick=()=>jump(index()+1);menu.onchange=reset;
+ slider.oninput=()=>{cancel();elapsed=Math.max(0,Math.min(duration,Number(slider.value)));state=elapsed>=duration?'ended':'paused';paint();};
+ find('.lab-close').onclick=()=>dialog.close();dialog.addEventListener('keydown',e=>{if(['BUTTON','INPUT','SELECT','TEXTAREA','SUMMARY','A'].includes(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();state==='playing'?halt():start();}else if(e.key==='ArrowRight'){e.preventDefault();jump(index()+1);}else if(e.key==='ArrowLeft'){e.preventDefault();jump(index()-1);}});
+ dialog.onclose=()=>{cancel();dialog.remove();document.dispatchEvent(new Event('atlas:lab-close'));if(trigger?.isConnected)trigger.focus({preventScroll:true});};
+ document.body.append(dialog);dialog.showModal();reset();play.focus({preventScroll:true});
 }
