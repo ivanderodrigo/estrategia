@@ -1,0 +1,50 @@
+name: Bootstrap clean static publication
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bootstrap-static.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: initial-static-bootstrap
+  cancel-in-progress: false
+jobs:
+  bootstrap:
+    if: github.repository == 'ivanderodrigo/estrategia-publicacion' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build only the approved static snapshot from the existing public source
+        run: |
+          set -euo pipefail
+          if test -e .publication-target.json; then
+            echo "Static mirror already initialized; refusing to overwrite it."
+            exit 0
+          fi
+          upstream="$RUNNER_TEMP/upstream"
+          site="$RUNNER_TEMP/static-site"
+          git init "$upstream"
+          git -C "$upstream" remote add origin https://github.com/ivanderodrigo/estrategia.git
+          git -C "$upstream" fetch --no-tags --depth=1 origin 8b225aa2af532f6b4432606e855beb71315fa8c5
+          git -C "$upstream" checkout --detach FETCH_HEAD
+          test "$(git -C "$upstream" rev-parse HEAD)" = "8b225aa2af532f6b4432606e855beb71315fa8c5"
+          python "$upstream/scripts/build_pages_artifact.py" --destination "$site"
+          test -s "$site/hub/acceso.html"
+          rm -f "$site/hub/README.md"
+          test -s "$site/index.html"
+          for forbidden in .git .github .migration scripts data/current; do
+            test ! -e "$site/$forbidden"
+          done
+          touch "$site/.nojekyll"
+          printf '%s\n' '{"kind":"westcon-static-only","source":"ivanderodrigo/estrategia-interno"}' > "$site/.publication-target.json"
+          rsync -a "$site/" ./
+          git config user.name "westcon-publication-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Initialize approved static-only publication snapshot"
+          git push origin HEAD:main
