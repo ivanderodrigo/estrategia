@@ -1,0 +1,2 @@
+# Sesiones
+Perfiles por pestaña (sessionStorage) y enlaces de copia del tapiz. No son cuentas autenticadas. Para activar salas remotas: crear un Firebase dedicado, habilitar Auth anónimo y Firestore, aplicar atlas-rooms.rules y configurar room-config.js. Solo el propietario escribe; quien tenga el enlace puede leer tras autenticación anónima. No compartir datos confidenciales. El recorrido comparte selección y fase; Attack/Failure son locales. El backend no está desplegado.

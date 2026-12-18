@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<style id="wc-access-style">html:not(.wc-access-ok) body{visibility:hidden!important}</style>
+<script id="wc-access-gate">
+(()=>{'use strict';
+const key='westcon-hub-access-v1', ttl=12*60*60*1000;
+const login='/estrategia/hub/acceso.html?next='+encodeURIComponent(location.pathname+location.search+location.hash);
+function check(){let ok=false;try{const expiry=Number(localStorage.getItem(key));ok=expiry>Date.now()&&expiry<=Date.now()+ttl}catch{}document.documentElement.classList.toggle('wc-access-ok',ok);if(!ok)location.replace(login);return ok}
+if(check()){window.addEventListener('storage',e=>{if(e.key===key||e.key===null)check()});window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000)}
+})();
+</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082335">
+<meta name="description" content="Westcon Iberia · Business Intelligence · Fabricantes, mayoristas, integradores, clientes, tendencias y arquitecturas con trazabilidad por campo.">
+<title>Westcon Iberia · Observatorio Tecnológico</title>
+<link rel="icon" href="assets/favicon.svg?v=20261204" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/westcon-touch.png">
+<link rel="stylesheet" href="assets/app/intelligence.css?v=20261214-trends-layout6">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.13.0/dist/pptxgen.bundle.js"></script>
+<script defer src="assets/app/filter_engine.js?v=6.5.0"></script>
+<script defer src="assets/app/report_engine.js?v=6.5.0"></script>
+<script defer src="assets/app/observatory.js?v=4.4.0"></script>
+<script defer src="assets/app/commercial.js?v=20261026"></script>
+<script defer src="assets/app/business-intelligence.js?v=20261203-news-r4"></script>
+<script defer src="assets/app/vendor-hygiene.js?v=20261217-grouped-portfolio"></script>
+<script defer src="assets/app/topic-reference.js?v=20261205"></script>
+<script defer src="assets/app/accounts.js?v=20261215-catalogues1"></script>
+<script defer src="assets/app/integrator-research.js?v=20261217-7de86545"></script>
+<script defer src="assets/app/intelligence.js?v=20261217-grouped-portfolio"></script>
+<link rel="stylesheet" href="assets/app/command-center.css?v=6.6.0">
+<link rel="stylesheet" href="assets/app/research-transparency.css?v=20261203-metodo5">
+<link rel="stylesheet" href="assets/app/methodology.css?v=6.6.0">
+<script defer src="assets/app/audit-intelligence.js?v=20261114-audit-integrity-r2"></script>
+<script defer src="assets/app/command-center.js?v=20261201-clean-home-r3"></script>
+<script defer src="assets/app/research-transparency.js?v=20261203-metodo5"></script>
+<link rel="stylesheet" href="assets/app/accounts.css?v=20261214-canal3">
+
+</head>
+<body>
+<header class="appbar">
+  <div class="brand">
+    <img src="assets/favicon.svg?v=20261204" width="40" height="40" alt="">
+    <div><b>WESTCON IBERIA</b><small>Business Intelligence · v6.6.0</small></div>
+  </div>
+  <nav id="tabs" aria-label="Áreas de inteligencia">
+    <button class="active" id="homeNav" type="button">Visión general</button>
+    <button data-view="fabricantes" type="button">Fabricantes</button>
+    <button data-view="mayoristas" type="button">Mayoristas</button>
+    <button data-view="integradores" type="button">Integradores</button>
+    <button data-view="clientes" type="button">Clientes</button>
+    <button data-view="tendencias" type="button">Tendencias y arquitecturas</button>
+    <button data-view="metodologia" type="button">Metodología</button>
+  </nav>
+  <div class="utility-wrap">
+    <button id="utilityMenuToggle" class="utility-menu-toggle" type="button" aria-expanded="false" aria-controls="utilityMenu" aria-label="Abrir opciones">☰</button>
+    <div id="utilityMenu" class="utility-menu" aria-hidden="true">
+      <div class="utility-menu-head"><b>Opciones</b><span>Herramientas frecuentes</span></div>
+      <button id="dataStatusBtn" class="utility-item" type="button"><span class="data-status-dot"></span><span id="dataStatusLabel">Datos · cargando…</span></button>
+      <button id="confidenceHelpBtn" class="utility-item" type="button"><span class="confidence-mini high"></span><span class="confidence-mini medium"></span><span class="confidence-mini low"></span><span>Confianza</span></button>
+      <button id="btnSources" class="utility-item" type="button">Fuentes</button>
+      <button id="btnResearchCriteria" class="utility-item" type="button">Arquitectura y criterios de búsqueda</button>
+      <button id="btnExport" class="utility-item primary-menu" type="button">Generar informe / PPT</button>
+      <div class="utility-text-size" role="group" aria-label="Tamaño del texto">
+        <span>Tamaño de texto</span>
+        <div><button id="textSmaller" type="button">A−</button><button id="textReset" class="scale-value" type="button">100%</button><button id="textLarger" type="button">A+</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="commandCenter" class="command-center" aria-labelledby="commandTitle">
+  <div class="cc-hero">
+    <div class="cc-kicker">WESTCON IBERIA / INTELIGENCIA ESTRATÉGICA</div>
+    <h1 id="commandTitle">El ecosistema tecnológico, convertido en decisiones.</h1>
+    <p>Fabricantes, competidores, integradores, clientes y tecnologías. Relaciones, tendencias y señales contrastadas para orientar decisiones de negocio.</p>
+    <div class="cc-actions"><button type="button" data-cc-go="integradores">Analizar el canal</button><button type="button" data-cc-go="clientes" class="cc-secondary">Explorar clientes</button><button type="button" data-cc-go="metodologia" class="cc-secondary">Arquitectura y criterios de búsqueda</button></div>
+    <div id="ccFreshness" class="cc-freshness">Comprobando la fecha de los datos…</div>
+  </div>
+  <div class="cc-section-header"><h2>Universo de inteligencia</h2><span>España y Portugal · datos del observatorio</span></div>
+  <div id="ccMetrics" class="cc-metrics" aria-live="polite">Cargando datos...</div>
+  <div class="cc-main-grid cc-main-grid-single">
+    <section class="cc-panel"><div class="cc-panel-head"><div><span class="cc-eyebrow">EXPLORACIÓN</span><h2>Áreas del observatorio</h2></div></div>
+      <div class="cc-domains">
+        <button type="button" data-cc-go="fabricantes"><b>Fabricantes</b><span>Portfolio, capacidades, alianzas y alternativas</span><i>Explorar</i></button>
+        <button type="button" data-cc-go="mayoristas"><b>Mayoristas</b><span>Competencia, especialización y solapamientos</span><i>Explorar</i></button>
+        <button type="button" data-cc-go="integradores"><b>Integradores</b><span>Partners, servicios, fabricantes y presencia</span><i>Explorar</i></button>
+        <button type="button" data-cc-go="clientes"><b>Clientes</b><span>Contratación, cuentas y señales de demanda</span><i>Explorar</i></button>
+        <button type="button" data-cc-go="tendencias"><b>Tendencias y arquitecturas</b><span>Mercado, capas y encaje del portfolio por tema</span><i>Explorar</i></button>
+      </div>
+    </section>
+  </div>
+</section>
+<section id="fabricantes" class="view active">
+    <div class="page-head">
+      <div><div class="eyebrow">FABRICANTES</div><h1>Portfolio, competencia y ecosistema de canal.</h1><p>Visión comparativa de los fabricantes del portfolio Westcon Iberia: posicionamiento, competidores, mayoristas alternativos, integradores, señales de mercado y principales áreas tecnológicas. La tabla permite identificar rápidamente presión competitiva, fortaleza de ecosistema y oportunidades de profundización.</p></div>
+      <div class="view-count" id="manufacturerCount"></div>
+    </div>
+    <div class="toolbar single">
+      <input id="manufacturerSearch" type="search" placeholder="Buscar fabricante Westcon, competidor, tecnología, mayorista, partner o analista…">
+    </div>
+    <div id="manufacturerTable" class="intelligence-table"></div>
+    <div class="news-search-toolbar"><label for="manufacturerNewsSearch"><span>Buscar en las noticias</span><input id="manufacturerNewsSearch" type="search" placeholder="Filtrar por fabricante, titular, tecnología o fuente…" autocomplete="off" aria-label="Buscar noticias" /></label></div>
+    <section id="manufacturerNews" class="manufacturer-news" aria-label="Noticias acreditadas de fabricantes"></section>
+  </section>
+
+  <section id="mayoristas" class="view">
+    <div class="page-head">
+      <div><div class="eyebrow">MAYORISTAS DE LA COMPETENCIA</div><h1>Linecard, escala y capacidades diferenciales.</h1><p>Comparativa de mayoristas y distribuidores que compiten en España y Portugal. Reúne facturación o escala pública, linecard, fabricantes compartidos con Westcon, fabricantes competidores presentes en su portfolio y capacidades diferenciales como servicios, formación, financiación, soporte, logística o servicios profesionales.</p></div>
+      <div class="view-count" id="distributorCount"></div>
+    </div>
+    <div class="toolbar">
+      <input id="distributorSearch" type="search" placeholder="Buscar mayorista, fabricante, tecnología, servicio o perfil…">
+      <select id="distributorScope"><option value="all">España + Portugal / Iberia</option><option value="ES">España</option><option value="PT">Portugal</option><option value="IBERIA">Iberia</option></select>
+    </div>
+    <div class="distributor-curation-controls">
+      <p id="distributorFocusStatus" class="distributor-focus-status" role="status">Analizando las relaciones acreditadas con el ecosistema Westcon…</p>
+
+    </div>
+    <div id="distributorTable" class="intelligence-table"></div>
+    <div class="news-search-toolbar"><label for="distributorNewsSearch"><span>Buscar en las noticias</span><input id="distributorNewsSearch" type="search" placeholder="Filtrar por mayorista, fabricante, adquisición o anuncio…" autocomplete="off" aria-label="Buscar noticias de mayoristas"></label></div>
+    <section id="distributorNews" class="manufacturer-news" aria-label="Noticias acreditadas de mayoristas"></section>
+  </section>
+
+  <section id="integradores" class="view">
+    <div class="page-head">
+      <div><div class="eyebrow">INTEGRADORES</div><h1>Ecosistema de partners y capacidades.</h1><p>Mapa de integradores, instaladores, resellers/VAR, MSP, MSSP, service providers y consultoras relevantes en España y Portugal. Muestra fabricantes con los que trabajan, especializaciones, capacidades, servicios, certificaciones y señales de talento para entender cobertura, fortaleza tecnológica y potencial de activación.</p></div>
+      <div class="view-count" id="integratorCount"></div>
+    </div>
+    <div class="toolbar integrator-toolbar">
+      <input id="integratorSearch" type="search" placeholder="Buscar integrador, instalador, MSP, certificación, servicio o perfil…">
+      <select id="integratorVendor" aria-label="Filtrar por fabricante Westcon"><option value="all">Todos los fabricantes Westcon</option></select>
+      <select id="partnerGroup" aria-label="Grupo de partners">
+        <option value="all" data-title="Grupo · Todos">Grupo · Todos</option>
+        <option value="AB" data-title="A + B">A + B</option>
+        <option value="A" data-title="Grupo A">Grupo A</option>
+        <option value="B" data-title="Grupo B">Grupo B</option>
+      </select>
+      <select id="integratorScope"><option value="all">España + Portugal / Iberia</option><option value="ES">España</option><option value="PT">Portugal</option><option value="IBERIA">Iberia</option></select>
+    </div>
+    <span id="partnerStatus" role="status" hidden></span>
+    <div id="integratorTable" class="intelligence-table"></div>
+    <div class="news-search-toolbar"><label for="integratorNewsSearch"><span>Buscar en las noticias</span><input id="integratorNewsSearch" type="search" placeholder="Filtrar por integrador, proyecto, servicio o noticia…" autocomplete="off" aria-label="Buscar noticias" /></label></div>
+    <section id="integratorNews" class="manufacturer-news" aria-label="Actualidad acreditada de integradores"></section>
+  </section>
+
+  <section id="clientes" class="view">
+    <div class="page-head">
+      <div><div class="eyebrow">CLIENTES</div><h1>Demanda pública y grandes cuentas privadas.</h1><p>Panorama de clientes y oportunidades en España y Portugal. Combina licitaciones y anuncios de la Administración pública con señales tecnológicas de grandes empresas para localizar necesidades, áreas de inversión, tecnologías presentes y posibles encajes con el portfolio Westcon.</p></div>
+      <div class="view-count" id="clientCount"></div>
+    </div>
+    <div class="client-blocks">
+      <section class="client-block">
+        <div class="subsection-head">
+          <div>
+            <div class="eyebrow">ADMINISTRACIÓN PÚBLICA</div>
+            <h2>Entidades públicas ES/PT</h2>
+            <p>Licitaciones y anuncios de España y Portugal filtrados por encaje explícito con el portfolio Westcon: networking, ciberseguridad, cloud, data center, identidad, observabilidad y automatización. Cada oportunidad visible exige evidencia pública trazable.</p>
+          </div>
+          <div class="view-count mini" id="publicClientCount"></div>
+        </div>
+        <div class="toolbar clients-toolbar">
+          <input id="publicClientSearch" type="search" placeholder="Buscar entidad, necesidad, área, tecnología o estado…">
+          <select id="publicClientScope"><option value="all">España + Portugal / Iberia</option><option value="ES">España</option><option value="PT">Portugal</option></select>
+          <select id="publicClientPeriod" aria-label="Estado de los expedientes"><option value="all">Todos los expedientes</option><option value="current">Vigentes o sin fecha de cierre</option><option value="closed">Histórico de expedientes cerrados o vencidos</option></select>
+          <button id="procurementDownloadCsv" class="ghost dark" type="button">Descargar pliegos · Excel/CSV</button>
+          <button id="procurementDownloadJson" class="ghost dark" type="button">Descargar datos · JSON</button>
+        </div>
+        <p id="procurementFilterStatus" class="procurement-filter-status" role="status"></p>
+        <div id="publicClientTable" class="intelligence-table"></div>
+      </section>
+      <section class="client-block">
+        <div class="subsection-head">
+          <div>
+            <div class="eyebrow">CLIENTES PRIVADOS</div>
+            <h2>Grandes cuentas objetivo ES/PT</h2>
+            <p>Grandes cuentas privadas de España y Portugal, incluyendo el universo IBEX 35 y PSI, enriquecidas con señales de tecnología, empleo, proyectos y fabricantes compatibles para facilitar la identificación de áreas de oportunidad.</p>
+          </div>
+          <div class="view-count mini" id="privateClientCount"></div>
+        </div>
+        <div class="toolbar clients-toolbar">
+          <input id="privateClientSearch" type="search" placeholder="Buscar cuenta, sector, skill, tecnología o fabricante compatible…">
+          <select id="privateClientScope"><option value="all">España + Portugal / Iberia</option><option value="ES">España</option><option value="PT">Portugal</option></select>
+        </div>
+        <div id="privateClientTable" class="intelligence-table"></div>
+      </section>
+    </div>
+    <div class="news-search-toolbar"><label for="clientNewsSearch"><span>Buscar en las noticias</span><input id="clientNewsSearch" type="search" placeholder="Filtrar por cliente, noticia, proyecto o inversión…" autocomplete="off" aria-label="Buscar noticias" /></label></div>
+    <section id="clientNews" class="manufacturer-news" aria-label="Actualidad acreditada de clientes públicos y privados"></section>
+  </section>
+
+  <section id="tendencias" class="view">
+    <div class="page-head">
+      <div><h1>Tendencias y arquitecturas</h1><p>Explora cada tema desde el mercado hasta las capas técnicas y los fabricantes que las cubren.</p></div>
+      <div class="view-count" id="trendCount"></div>
+    </div>
+    <div class="toolbar single"><input id="trendSearch" type="search" placeholder="Buscar tema, arquitectura, fabricante o fuente…"></div>
+    <section class="trend-analytics" aria-label="Análisis visual de tendencias">
+      <div class="analytics-intro"><div><span>LECTURA VISUAL</span><b>Dos vistas complementarias</b></div><p><strong>Trend Loop</strong> responde «¿en qué fase está cada tendencia y con qué velocidad avanza?». <strong>Vendor Arena</strong> responde «¿qué fabricantes aparecen de forma más amplia y mejor documentada en esas tendencias?». Ninguno de los dos gráficos representa cuota de mercado ni replica metodologías propietarias de consultoras.</p></div>
+      <div id="trendLifecycleChart" class="analytics-panel"></div>
+      <section class="vendor-arena-visible" aria-label="Vendor Arena: fabricantes y fuentes"><div id="vendorTrendMap" class="analytics-panel"></div></section>
+    </section>
+    <h2>Fichas por tema</h2>
+    <div id="trendGrid"></div>
+    <details><summary>Cobertura documental</summary><div id="trendCoverageAudit"></div><div id="architectureCoverageAudit"></div></details>
+    <div class="news-search-toolbar"><label for="trendNewsSearch"><span>Buscar novedades y publicaciones</span><input id="trendNewsSearch" type="search" placeholder="Filtrar tendencia, informe, estudio o tecnología…" autocomplete="off" aria-label="Buscar noticias de tendencias"></label></div>
+    <section id="trendNews" class="manufacturer-news" aria-label="Noticias y publicaciones acreditadas de tendencias"></section>
+  </section>
+
+  <section id="metodologia" class="view methodology-view" aria-labelledby="methodologyTitle">
+    <div class="page-head">
+      <div><div class="eyebrow">METODOLOGÍA</div>
+        <h1 id="methodologyTitle">Cómo se investiga y de dónde sale cada dato.</h1>
+        <p>Arquitectura de extremo a extremo, criterios de búsqueda, dominios configurados y consultas realmente ejecutadas. El registro operativo se actualiza con la investigación publicada.</p></div>
+    </div>
+    <div class="methodology-summary">
+      <span><strong>01</strong> Localizar fuentes</span><span><strong>02</strong> Comprobar afirmaciones</span><span><strong>03</strong> Publicar datos acreditados</span>
+    </div>
+    <section class="methodology-block" aria-labelledby="methodFlowTitle">
+      <div class="methodology-block-head"><div class="eyebrow">01 / DISEÑO DEL SISTEMA</div><h2 id="methodFlowTitle">Del origen al dato público</h2><p>Seis componentes conectados. Una búsqueda encuentra páginas candidatas; solo la validación convierte una afirmación concreta en información publicada.</p></div>
+      <ol class="methodology-flow">
+        <li><span class="methodology-step">01 · ORIGEN</span><h3>Fuentes</h3><p>Documentación oficial de Westcon, fabricantes, directorios de partners, webs de empresas y contratación pública ES/PT.</p></li>
+        <li><span class="methodology-step">02 · PLANIFICACIÓN</span><h3>Priorizar</h3><p>El modelo identifica entidad, campo pendiente, relevancia y fuente preferida; organiza trabajo P0–P3 y memoria de visitas.</p></li>
+        <li><span class="methodology-step">03 · DESCUBRIMIENTO</span><h3>Buscar</h3><p>Primero URLs oficiales conocidas y sitemaps; después consultas dirigidas por empresa, tecnología, atributo e idioma.</p></li>
+        <li><span class="methodology-step">04 · VALIDACIÓN</span><h3>Contrastar</h3><p>Se comprueba que la fuente respalda el valor exacto para la entidad y el campo. Se consideran procedencia, fecha y corroboración.</p></li>
+        <li><span class="methodology-step">05 · MODELO</span><h3>Relacionar</h3><p>Las entidades, relaciones y evidencias se normalizan en el modelo canónico. Los indicios no acreditados permanecen en investigación interna.</p></li>
+        <li><span class="methodology-step">06 · PUBLICACIÓN</span><h3>Consultar</h3><p>La proyección pública contiene campos con soporte verificable. La interfaz permite filtrar, seguir las fuentes y generar informes.</p></li>
+      </ol>
+      <p class="methodology-cadence-note"><strong>Fuente corporativa aportada:</strong> <a href="https://ivanderodrigo.github.io/presentaciones/" target="_blank" rel="noopener noreferrer">consultar la presentación Westcon FY2027</a>. Acredita únicamente afirmaciones propias de Westcon expresas en la diapositiva citada; no verifica por sí sola cuotas de mercado, relaciones de terceros ni casos de cliente.</p>
+    </section>
+    <section class="methodology-block"><h2>Cómo leer los colores de una celda</h2><p>El color se aplica al dato que pulsas. Un fabricante o cliente puede tener distinta confianza en cada columna.</p><div class="methodology-layers"><article><span class="tag confidence-tag high">Verde</span><p>Confianza alta con evidencia vinculada al dato (80 % o superior).</p></article><article><span class="tag confidence-tag medium">Amarillo</span><p>Confianza media con evidencia vinculada (60 % a menos de 80 %).</p></article><article><span class="tag confidence-tag low">Rojo</span><p>Confianza baja, inferior al 60 %. Abre la fuente para conocer su alcance.</p></article></div><p>Gris identifica una etiqueta sin calificación. Una celda vacía indica que falta evidencia publicable. El violeta identifica referencias pendientes de acreditar en los paneles históricos.</p></section>
+    <section class="methodology-block" aria-labelledby="methodDataTitle">
+      <div class="methodology-block-head"><div class="eyebrow">02 / CAPAS Y OPERACIÓN</div><h2 id="methodDataTitle">Qué se almacena, qué se muestra y cuándo cambia</h2></div>
+      <div class="methodology-layers">
+        <article><span>INVESTIGACIÓN INTERNA</span><h3>Base de trabajo</h3><p>Fuentes candidatas, intentos, tareas pendientes, histórico y evidencias para contrastar.</p><code>data/current/ · engine/research/</code></article>
+        <article><span>PUBLICACIÓN CONTROLADA</span><h3>Datos verificables</h3><p>Secciones públicas, trazabilidad por campo e indicadores reales del ciclo de investigación.</p><code>data/public/ · engine/public_visibility.py</code></article>
+        <article><span>CONSUMO</span><h3>Aplicación y briefing</h3><p>Vistas de fabricantes, canal, clientes, tendencias y arquitecturas; filtros e informes.</p><code>assets/app/ · GitHub Pages</code></article>
+      </div>
+      <div class="methodology-cadence" aria-label="Frecuencia programada de investigación">
+        <div><b>Diaria</b><strong>05:17 UTC · L–V</strong><span>Señales y cambios recientes</span></div>
+        <div><b>Profunda</b><strong>22:29 UTC · D, L, X, V</strong><span>Relaciones y contraste de fuentes</span></div>
+        <div><b>Exhaustiva</b><strong>Día 1 · 03:41 UTC</strong><span>Cobertura e histórico</span></div>
+      </div>
+      <p class="methodology-cadence-note">Horarios de ejecución programada en GitHub Actions (UTC), sujetos a disponibilidad del servicio. <a href="https://github.com/ivanderodrigo/estrategia/actions" target="_blank" rel="noopener noreferrer">Consultar ejecuciones</a>.</p>
+    </section>
+    <section id="researchObservatory" class="cc-panel research-observatory" aria-labelledby="researchObservatoryTitle">
+      <h2 id="researchObservatoryTitle">Fuentes, términos y búsquedas reales</h2>
+      <p>Cargando la actividad del motor de investigación…</p>
+    </section>
+    <details class="methodology-audit cc-panel cc-integrity">
+      <summary>Auditoría técnica de cobertura y datos pendientes</summary>
+      <p>Desglose operativo para revisar las tareas de investigación y validación. No representa oportunidades de negocio ni conclusiones sobre el mercado.</p>
+      <div id="ccDebt" class="cc-debt">Cargando diagnóstico…</div>
+      <div id="ccAudit" role="status" aria-live="polite"><p>Preparando auditoría por área…</p></div>
+    </details>
+  </section>
+</main>
+
+<footer class="footer"><span id="footerStatus">Cargando inteligencia…</span><span>Datos públicos + documentación Westcon aportada · trazabilidad campo a campo</span></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="sourceModal" class="modal" aria-hidden="true">
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="sourceTitle">
+    <div class="modal-head"><div><span>FUENTES ACTUALES</span><h2 id="sourceTitle">Qué acredita la información visible</h2><p>Consulta documentación oficial Westcon aportada, fuentes públicas primarias y fuentes públicas secundarias o de analistas. El histórico se conserva internamente como memoria de investigación, pero no se presenta como evidencia final.</p></div><button class="modal-close" data-close="sourceModal" type="button" aria-label="Cerrar">×</button></div>
+    <p class="methodology-cadence-note">Documento corporativo de primera parte: <a href="https://ivanderodrigo.github.io/presentaciones/" target="_blank" rel="noopener noreferrer">Presentación Westcon FY2027</a>. Las capacidades se vinculan a la diapositiva concreta únicamente cuando esta las menciona.</p>
+    <div class="source-summary" id="sourceSummary"></div>
+    <input id="sourceSearch" class="modal-search" type="search" placeholder="Buscar Gartner, empleo, partner locator, contratación, clientes, arquitectura…">
+    <div id="sourceCatalog" class="source-catalog"></div>
+  </div>
+</div>
+
+<div id="criteriaModal" class="modal" aria-hidden="true">
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="criteriaTitle">
+    <div class="modal-head"><div><span>METODOLOGÍA DE INVESTIGACIÓN</span><h2 id="criteriaTitle">Criterio de búsqueda por columna</h2><p>Muestra el enrutado que utiliza el motor para cada campo de la página actual: familias de fuente, fuentes preferidas, ejemplos de consulta y regla de aceptación. La ejecución concreta depende de los huecos abiertos, la prioridad y el presupuesto del ciclo.</p></div><button class="modal-close" data-close="criteriaModal" type="button" aria-label="Cerrar">×</button></div>
+    <div class="source-summary" id="criteriaSummary"></div>
+    <input id="criteriaSearch" class="modal-search" type="search" placeholder="Buscar columna, familia, fuente o criterio…">
+    <div id="criteriaCatalog" class="source-catalog"></div>
+  </div>
+</div>
+<div id="filteredReportModal" class="modal" aria-hidden="true">
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="filteredReportTitle">
+    <div class="modal-head"><div><span>INFORME FILTRADO</span><h2 id="filteredReportTitle">Generar informe con el subconjunto actual</h2><p>El informe utilizará exactamente las filas que cumplen el filtro dinámico de la tabla seleccionada.</p></div><button class="modal-close" data-close="filteredReportModal" type="button" aria-label="Cerrar">×</button></div>
+    <label class="report-title">Título<input id="filteredReportName" value="Westcon Iberia · Informe filtrado"></label>
+    <div class="filtered-report-options">
+      <label><input id="filteredReportSummary" type="checkbox" checked> Resumen ejecutivo derivado de los datos</label>
+      <label><input id="filteredReportDetail" type="checkbox" checked> Tabla de detalle</label>
+      <label><input id="filteredReportSources" type="checkbox" checked> Fuentes trazables</label>
+      <label><input id="filteredReportConfidence" type="checkbox" checked> Confianza</label>
+      <label><input id="filteredReportVerified" type="checkbox" checked> Fecha de verificación</label>
+    </div>
+    <div class="report-column-head"><b>Campos y orden</b><span>Usa las flechas para ordenar.</span></div>
+    <div id="filteredReportColumns" class="report-column-list"></div>
+    <div class="export-actions"><button id="filteredReportCsv" class="ghost dark" type="button">CSV para Excel</button><button id="filteredReportPptx" class="ghost dark" type="button">PowerPoint</button><button id="filteredReportPrint" class="primary" type="button">Vista imprimible / PDF</button></div>
+  </div>
+</div>
+
+<div id="updateModal" class="modal" aria-hidden="true">
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+    <div class="modal-head"><div><span>ACTUALIZACIÓN AUTOMÁTICA</span><h2 id="updateTitle">Estado de los datos</h2><p>La aplicación publica una fotografía trazable y la vuelve a investigar de forma incremental, profunda y exhaustiva. Aquí puedes comprobar cuándo se actualizó, qué ciclo la generó y qué cobertura publicó.</p></div><button class="modal-close" data-close="updateModal" type="button" aria-label="Cerrar">×</button></div>
+    <div id="updateStatusBody" class="update-status-body"><div class="empty-state">Cargando estado…</div></div>
+  </div>
+</div>
+
+<div id="confidenceModal" class="modal" aria-hidden="true">
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="confidenceTitle">
+    <div class="modal-head"><div><span>AYUDA DE TRAZABILIDAD</span><h2 id="confidenceTitle">Hecho, interpretación y riesgo</h2><p>Cada detalle separa la confianza en la evidencia del hecho, la confianza en la lectura comercial y el riesgo de actuar sin validación adicional.</p></div><button class="modal-close" data-close="confidenceModal" type="button" aria-label="Cerrar">×</button></div>
+    <div class="confidence-guide">
+      <div class="confidence-level high"><div><span class="confidence-swatch high"></span><b>VERDE · evidencia fuerte</b></div><p>Hecho respaldado por una fuente oficial o primaria vigente, o corroborado por varias fuentes independientes. Las señales derivadas nunca reciben verde.</p></div>
+      <div class="confidence-level medium"><div><span class="confidence-swatch medium"></span><b>AMARILLO · evidencia parcial</b></div><p>Varias fuentes coherentes sin confirmación oficial directa, o una interpretación comercial separada del hecho. Debe validarse antes de actuar.</p></div>
+      <div class="confidence-level low"><div><span class="confidence-swatch low"></span><b>ROJO · señal o indicio</b></div><p>Empleo, prensa secundaria, agregadores, señales derivadas, una fuente incompleta o evidencia antigua. Orienta la investigación, pero no confirma despliegues, contratos ni relaciones.</p></div>
+      <div class="confidence-level hidden"><div><span class="confidence-swatch hidden"></span><b>Inferior al 35% · no se publica</b></div><p>Las señales por debajo del umbral permanecen en las tripas y alimentan nuevas búsquedas, pero no se presentan como inteligencia visible.</p></div>
+    </div>
+    <div id="confidenceDistribution" class="confidence-distribution"></div>
+    <div class="confidence-method">
+      <div><b>Confianza en el hecho</b><span>Solidez, actualidad, procedencia y corroboración de lo que la fuente afirma.</span></div>
+      <div><b>Confianza en la interpretación</b><span>Grado de apoyo para la lectura comercial, siempre separada del dato observado.</span></div>
+      <div><b>Riesgo de acción</b><span>Precaución recomendada antes de convertir la señal en una decisión o contacto comercial.</span></div>
+    </div>
+    <div class="confidence-method">
+      <div><b>Qué hace subir la confianza</b><span>Fuentes oficiales, partner locators, páginas propias, documentos primarios, varias fuentes independientes que coinciden y evidencia reciente.</span></div>
+      <div><b>Qué hace bajar la confianza</b><span>Una única fuente, señales indirectas, empleo como único indicio, agregadores, falta de corroboración, ambigüedad geográfica o evidencia envejecida.</span></div>
+      <div><b>Qué verás al pasar el ratón</b><span>Porcentaje exacto, razones concretas del nivel, fuente que sostiene ese dato, descripción, fecha, tipo/método, vigencia, revalidación y enlace.</span></div>
+      <div><b>Cómo evoluciona</b><span>El motor revalida las pruebas publicadas y continúa investigando, fuera de la aplicación, los datos todavía no acreditados.</span></div>
+    </div>
+    <div class="confidence-note"><b>Regla de lectura:</b> solo se muestran valores con evidencia específica. Verde = soporte sólido; amarillo = soporte parcial; rojo = soporte débil que requiere cautela. Los valores sin prueba no aparecen, independientemente de su puntuación histórica.</div>
+  </div>
+</div>
+
+
+<div id="tracePortal" class="trace-portal" aria-hidden="true"></div>
+<div id="helpPortal" class="help-portal" aria-hidden="true"></div>
+<div id="exportModal" class="modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal-head"><div><span>EXPORTACIÓN</span><h2 id="exportTitle">Informe de inteligencia</h2><p>PDF y PowerPoint comparten una lectura ejecutiva: síntesis, oportunidades, cuentas, ecosistema, tendencias, arquitecturas y metodología. El PowerPoint puede añadir además un anexo detallado.</p></div><button class="modal-close" data-close="exportModal" type="button" aria-label="Cerrar">×</button></div>
+    <label class="report-title">Título<input id="reportTitle" value="Westcon Iberia · Business Intelligence"></label>
+    <div class="export-modules">
+      <label><input type="checkbox" value="manufacturers" checked> Fabricantes</label>
+      <label><input type="checkbox" value="distributors" checked> Mayoristas competidores</label>
+      <label><input type="checkbox" value="integrators" checked> Integradores</label>
+      <label><input type="checkbox" value="clients" checked> Clientes</label>
+      <label><input type="checkbox" value="trends" checked> Tendencias</label>
+      <label><input type="checkbox" value="architectures" checked> Arquitecturas</label>
+    </div>
+    <label class="export-appendix"><input id="exportDetailedAppendix" type="checkbox"> Incluir anexo detallado de entidades y fuentes en el PowerPoint</label>
+    <div class="export-actions"><button id="exportPdf" class="ghost dark" type="button">Crear PDF</button><button id="exportPptx" class="primary" type="button">Crear PowerPoint</button></div>
+  </div>
+</div>
+
+<section id="reportSheet" class="report-sheet" aria-hidden="true"></section>
+<section id="filteredReportSheet" class="filtered-report-sheet" aria-hidden="true"></section>
+</body>
+</html>

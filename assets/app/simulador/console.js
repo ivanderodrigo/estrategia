@@ -1,0 +1,250 @@
+import {art,artLabel,threatKind} from './cyber-art.js?v=20261203f';
+import {caseScripts} from './case-scripts.js';
+import {chapterPresentation} from './story-model.js?v=20261212story2';
+import {transcript} from './lab-technical.js?v=20261204q';
+
+// The left panel is a dramatization, not an executable attack tutorial.
+// The right panel uses the product's documented role, not a purported native UI.
+const configOverrides={
+ 'wifi/ap':['Perfil WLAN corporativo','El empleado asigna al SSID corporativo un perfil de autenticación equivocado.','El portátil no completa la autenticación inalámbrica.','Revisar el perfil WLAN y restaurar el método de autenticación aprobado.','Asociación y autenticación correctas; cliente conectado.'],
+ 'wifi/wan':['Servicio IP/MPLS de la sede','El empleado asigna el tráfico corporativo a una instancia de servicio incorrecta.','El acceso local funciona, pero el ERP remoto no responde.','Revisar el servicio y restaurar la ruta corporativa.','El tráfico entre sedes vuelve al servicio aprobado.'],
+ 'wifi/firewall':['Regla sede → ERP','El empleado modifica el destino de la regla de acceso al ERP.','La sesión HTTPS legítima coincide con una denegación.','Revisar los logs de sesión y restaurar la regla aprobada.','La petición autorizada llega al ERP; la sesión de control permanece denegada.'],
+ 'wifi/dns':['Registro DNS del ERP','El empleado cambia el registro del ERP a una dirección antigua.','El portátil se conecta al Wi-Fi pero resuelve un destino obsoleto.','Restaurar el registro DNS aprobado y comprobar la resolución.','El nombre devuelve la dirección vigente del ERP.'],
+ 'guest/branchap':['Perfil WLAN de invitados','El empleado asocia el SSID de invitados al perfil corporativo.','La sesión recibe un segmento que no corresponde a visitantes.','Restaurar el perfil y segmento de invitados y verificar su aislamiento.','Internet disponible; la red corporativa no forma parte del alcance de invitados.'],
+ 'guest/portal':['Portal cautivo de invitados','El empleado asocia el portal al perfil de registro equivocado.','El visitante no completa el registro previsto.','Restaurar el flujo de registro y revisar el resultado de la sesión.','Visitante registrado con el perfil previsto; el aislamiento de red depende del control de acceso.'],
+ 'dhcp/switch':['Relay DHCP de la VLAN corporativa','El empleado cambia la referencia del servidor DHCP del segmento.','El Discover no recibe una oferta del servidor previsto.','Restaurar el relay y verificar la secuencia DHCP.','El cliente recibe Offer y Ack del servicio aprobado.'],
+ 'dhcp/dns':['Ámbito DHCP de la sede','El empleado asigna opciones de puerta de enlace de otra sede.','El servidor entrega una concesión con parámetros erróneos.','Corregir el ámbito y renovar la concesión del cliente de prueba.','Dirección, puerta de enlace y DNS coinciden con la sede.'],
+ 'voicecall/switch':['Perfil de voz del puerto','El empleado asigna el teléfono al perfil de datos en lugar del de voz.','El terminal no alcanza el servicio de telefonía previsto.','Restaurar el perfil de voz y validar conectividad.','El teléfono registra y establece una llamada.'],
+ 'voicecall/wan':['Cola de transporte de voz','El operador cambia la clasificación del servicio de voz.','La llamada sufre retardo en el tramo WAN de prueba.','Restaurar la política de servicio y revisar métricas.','La calidad de voz vuelve al objetivo del laboratorio.'],
+ 'otflow/firewall':['Regla gateway OT → CPD','El operador cambia el destino autorizado de la regla industrial.','La conexión de telemetría legítima queda denegada.','Restaurar la regla de mínimo alcance y comprobar sesiones.','Lectura autorizada entregada; destinos ajenos siguen fuera del permiso.'],
+ 'otflow/wan':['Servicio WAN industrial','El operador cambia la instancia de transporte de planta.','El gateway pierde conectividad con el CPD.','Restaurar el servicio IP/MPLS previsto.','Lectura de prueba entregada por el tramo autorizado.'],
+ 'otflow/sdwan':['Política de camino para OT','El empleado cambia el camino preferido de la telemetría a un enlace no apto.','La lectura llega tarde o no completa el intercambio.','Restaurar el camino aprobado y revisar la experiencia.','Telemetría entregada conforme al objetivo de prueba.'],
+ 'backupflow/firewall':['Regla de salida del agente de backup','El empleado elimina por error el destino de copia autorizado.','La sesión de backup es denegada en el perímetro.','Restaurar únicamente el permiso previsto para el servicio de copia.','El agente vuelve a alcanzar el destino aprobado.'],
+ 'backupflow/backup':['Trabajo de copia híbrida','El empleado cambia la asignación del volumen protegido.','El plan no crea el punto esperado para ese volumen.','Restaurar la asignación del recurso y comprobar la ejecución del plan.','El punto de recuperación aparece para el volumen correcto.'],
+ 'hybrid/sdwan':['Camino SD-WAN a la VPC','El operador asigna el ERP privado a una salida no prevista.','La sesión de la delegación no alcanza la carga privada.','Restaurar la política de selección de camino y validar el túnel.','Petición y respuesta completan el camino aprobado.'],
+ 'hybrid/vpc':['Ruta de red virtual','El operador cambia la asociación de la subred del ERP.','El tráfico llega a la red virtual pero no completa el retorno.','Restaurar la asociación y ruta de retorno aprobadas.','La carga privada responde al cliente de prueba.'],
+ 'inbound/sbc':['Troncal SIP entrante','El operador asigna el número de prueba a una ruta SIP incorrecta.','La llamada no llega a la centralita prevista.','Restaurar la regla de clasificación y destino del SBC.','El SBC entrega la llamada a la centralita correcta.'],
+ 'inbound/pbx':['Cola de atención','El operador asigna la llamada a una cola sin agentes disponibles.','El cliente permanece en espera.','Restaurar la asignación de IVR y cola.','La llamada llega al grupo de agentes previsto.'],
+ 'encrypted/dci':['Servicio DCI entre centros','El operador cambia la asociación del servicio de transporte.','La replicación deja de recibir tramas en el destino.','Restaurar la conectividad DCI; comprobar el cifrado en los extremos que lo proporcionan.','Transporte recuperado; el estado de cifrado se verifica por separado.'],
+ 'denied/mdm':['Perfil de cumplimiento MDM','El administrador aplica un requisito incompatible al grupo corporativo.','El móvil gestionado informa de incumplimiento.','Restaurar el perfil correcto y sincronizar el dispositivo.','El estado de cumplimiento se actualiza; el acceso lo decide ZTNA.'],
+ 'nac/ap':['Perfil 802.1X del AP','El empleado asocia el SSID al perfil de autenticación equivocado.','El intercambio EAP no obtiene el resultado esperado.','Restaurar la configuración de autenticación y revisar la respuesta RADIUS.','El AP aplica la decisión de acceso recibida.'],
+ 'saas/idp':['Asignación de aplicación federada','El administrador retira por error al grupo legítimo de la aplicación.','El proveedor de identidad no emite la sesión esperada.','Restaurar la asignación y validar la autenticación.','La identidad autorizada inicia sesión; la no asignada no.'],
+ 'saas/sse':['Regla de acceso a SaaS','El administrador selecciona un grupo equivocado en la política de salida.','El proxy deniega una petición web legítima.','Restaurar el grupo y revisar la decisión de política.','Petición del grupo autorizado permitida.']
+};
+const threatOverrides={
+ 'saas/idp':['Una cuenta de prueba sin asignación solicita una sesión federada de la aplicación SaaS.','El proveedor de identidad recibe la petición; la cuenta carece de asignación.','Denegar la emisión de la sesión federada según la política.','La aplicación no recibe una sesión autorizada.'],
+ 'saas/sse':['Una identidad de prueba no autorizada intenta abrir una aplicación SaaS.','El servicio de acceso recibe la petición HTTP y su contexto de identidad.','Aplicar la política de acceso web al usuario y destino.','Petición denegada por la política de salida configurada.'],
+ 'denied/mdm':['Un móvil de prueba que no cumple los requisitos solicita acceso al ERP.','El inventario MDM informa de que el dispositivo no cumple la política.','Entregar el estado de cumplimiento al control de acceso integrado.','ZTNA deniega si está configurado para exigir cumplimiento; MDM aporta el estado.'],
+ 'nac/ap':['Un portátil no autorizado intenta asociarse al SSID corporativo de prueba.','El autenticador recibe una decisión de rechazo del servicio de identidad.','Aplicar el resultado 802.1X/RADIUS y no conceder acceso corporativo.','El cliente no obtiene acceso al segmento corporativo.'],
+ 'nac/radius':['Un equipo sin autorización presenta una identidad de prueba en 802.1X.','La identidad no coincide con los requisitos de la política NAC.','Devolver una decisión RADIUS de rechazo conforme a la política.','El autenticador aplica el rechazo; no se concede el acceso corporativo.'],
+ 'wifi/firewall':['Un equipo de prueba de una zona no autorizada solicita acceso HTTPS al ERP.','Zona de origen y destino no coinciden con una regla de permiso.','Denegar la sesión de acuerdo con la política interzona.','El ERP no recibe la sesión denegada; la conexión legítima sigue permitida.'],
+ 'otflow/firewall':['Un origen de oficina no autorizado intenta acceder a un servicio industrial de prueba.','La sesión no coincide con el flujo industrial permitido.','Denegar el cruce entre zonas conforme a la política configurada.','La sesión no autorizada no llega al destino; la telemetría aprobada continúa.'],
+ 'backupflow/firewall':['Un origen no autorizado intenta contactar con el destino de copia de prueba.','La conexión queda fuera del permiso asignado al agente de backup.','Denegar la sesión según la regla de salida.','Solo el agente autorizado conserva el acceso previsto.']
+};
+// Classify security response rather than attributing blocking to visibility products.
+function responseType(route,threat){
+ if(!threat)return 'CORRECCIÓN / VALIDACIÓN';
+ const p=route.product,a=route.anchors[0],id=route.scenario.id;
+ if(id==='portfolio-29')return 'EJERCICIO DE RESPUESTA';
+ if(a==='mdm'||a==='asset'||p.includes('Claroty'))return 'CONTEXTO PARA CONTROL INTEGRADO';
+ if(a==='sensor'||a==='soc'||a==='intel'||a==='mdr'||a==='apianalysis'||a==='paths')return 'DETECCIÓN / INVESTIGACIÓN';
+ if(id==='endpoint')return 'CONTENCIÓN DEL ENDPOINT';
+ if(a==='browser')return 'AISLAMIENTO DEL CONTENIDO';
+ if(a==='dci'||a==='enc1'||a==='enc2')return 'PROTECCIÓN CRIPTOGRÁFICA';
+ if(id==='portfolio-8')return 'REVOCACIÓN DE SESIÓN';
+ if(id==='portfolio-41')return 'DECISIÓN ADAPTATIVA';
+ if(id==='ddos')return 'MITIGACIÓN';
+ return 'APLICACIÓN DE POLÍTICA';
+}
+// Concrete, fictional evidence cards. Values are examples, not native vendor fields.
+const securityEvidence={
+ 'dlp':['Archivo: nominas-demo.csv · clasificación: restringido','Destino: drive.lab.test · transferencia de muestra','Regla DLP: datos restringidos → destino externo','BLOCK · transferencia no completada'],
+ 'maildlp':['Adjunto: clientes-demo.csv · destinatario: externo@lab.test','Clasificación: restringido · canal: SMTP','Política saliente: retener mensaje restringido','HELD · entrega externa no realizada'],
+ 'mailfilter':['Mensaje: factura-demo.eml · adjunto: muestra inerte','Veredicto de prueba: adjunto sospechoso','Política de correo: retener para revisión','HELD · buzón de destino sin entrega'],
+ 'portfolio-18':['Nombre visible: Dirección · dominio: externo.lab.test','Señal: identidad visible y origen externo','Regla de suplantación: retener muestra','HELD · mensaje retenido en el ejercicio'],
+ 'endpoint':['Equipo: LAPTOP-LAB-07 · proceso: muestra inerte','Detección: comportamiento sospechoso simulado','Respuesta autorizada: contención del equipo','CONTAINED · canal de gestión disponible'],
+ 'portfolio-26':['Equipo: LAPTOP-LAB-07 · USB: DEMO-USB-02','Operación: escritura de archivo ficticio','Device Control: almacenamiento no autorizado','DENIED · escritura no completada'],
+ 'public':['Origen: CLIENTE-LAB · URL: app.lab.test','Regla de prueba: solicitud HTTP anómala','Política WAF: prevención activada','BLOCK · petición de muestra ausente en origen'],
+ 'api':['Recurso: api.lab.test/pedidos · solicitud de muestra','Coincidencia: regla HTTP de prueba','Política WAF: prevención activada','BLOCK · microservicio sin la petición de muestra'],
+ 'private':['Identidad: invitado-lab · aplicación: ERP','Grupo asignado: no autorizado','Política de aplicación: acceso denegado','DENIED · sesión privada no emitida'],
+ 'saas':['Identidad: usuario-lab-no-asignado · aplicación: SaaS','Contexto: identidad fuera del alcance autorizado','Política de acceso: denegar','DENIED · acceso no concedido'],
+ 'directory':['Identidad: usuario-lab-no-asignado · aplicación: ERP','Resultado de evaluación: no asignado','Política federada: denegar sesión','DENIED · sesión federada no emitida'],
+ 'denied':['Dispositivo: MOBILE-LAB-03 · solicitud: ERP','Postura: no conforme','Evaluar requisito de cumplimiento','DENIED por ZTNA integrado, si exige cumplimiento'],
+ 'nac':['Dispositivo: CLIENT-LAB-09 · SSID: CORP-LAB','802.1X: autenticación no autorizada','Decisión RADIUS: rechazo','ACCESS-REJECT · sin acceso corporativo'],
+ 'portfolio-0':['Puesto: PC-LAB-07 · dominio: restricted.lab.test','Regla DNS: destino de muestra restringido','Acción DNS: bloqueo configurado','BLOCK · no hay dirección utilizable'],
+ 'portfolio-4':['Usuario: REMOTE-LAB-01 · dominio: restricted.lab.test','Gateway DNS: coincidencia con regla de prueba','Acción DNS: bloqueo configurado','BLOCK · resolución restringida'],
+ 'portfolio-21':['Cuenta: invitado-lab · recurso: ERP','Gateway: usuario fuera del grupo autorizado','Regla de acceso: denegar','DENIED · sin sesión al recurso'],
+ 'portfolio-41':['Cuenta: usuario-lab · contexto: riesgo elevado simulado','Evaluación de sesión: riesgo alto','Política: verificación adicional requerida','CHALLENGE · acceso no concedido sin verificación'],
+ 'portfolio-8':['Cuenta: baja-lab · sesión: SESSION-042','Estado de identidad: desactivada','Acción: revocación de sesión de identidad','REVOKED · comprobar sesiones locales por separado'],
+ 'rbi':['Sitio: unsafe.lab.test · contenido: muestra inerte','Política: navegación aislada','Ejecución: navegador remoto','ISOLATED · código del sitio fuera del navegador local'],
+ 'portfolio-45':['Enlace: unsafe.lab.test · origen: correo de prueba','Política: enlace sujeto a aislamiento','Ejecución: sesión de navegador remoto','ISOLATED · contenido web procesado fuera del navegador local'],
+ 'ndr':['Entidad: APP-LAB-01 · comunicación interna de prueba','Señal: comportamiento fuera de línea base','Respuesta: detección y envío al SOC','ALERT · contención pendiente de control integrado'],
+ 'portfolio-15':['Entidad: APP-LAB-01 · detecciones relacionadas','Contexto: comportamiento anómalo simulado','Acción: priorizar investigación de entidad','INVESTIGATE · caso asignado al SOC'],
+ 'ddos':['Servicio: WEB-LAB-01 · tráfico de saturación ficticio','Volumen: superior al umbral de prueba','Mitigación: filtrar tráfico dirigido al servicio','MITIGATED · sonda legítima responde'],
+ 'apiobserve':['Endpoint: /pedidos · transacción de muestra','Observación: actividad anómala asociada a API','Acción: registrar hallazgo y contexto','OBSERVED · no implica bloqueo'],
+ 'portfolio-44':['API: clientes · campo: dato_sensible_demo','Hallazgo: campo ficticio expuesto','Acción: escalar al propietario de API','EXPOSURE FOUND · requiere corrección o control externo'],
+ 'keys':['Identidad: workload-lab-guest · clave: ERP-DEMO','Permiso de clave: no autorizado','Decisión: denegar operación criptográfica','DENIED · operación no concedida'],
+ 'secrets':['Trabajo: pipeline-lab-guest · objeto: DEPLOY-DEMO','Permiso de bóveda: no autorizado','Decisión: denegar acceso a credencial','DENIED · secreto no entregado'],
+ 'wifi/firewall':['Origen: GUEST-LAB · destino: ERP-LAB','Regla: origen fuera de zona autorizada','Acción del firewall: denegar sesión','DENIED · ERP sin sesión no autorizada'],
+ 'otflow/firewall':['Origen: OFFICE-LAB · destino: OT-LAB','Regla: flujo fuera del permiso industrial','Acción del firewall: denegar cruce de zonas','DENIED · telemetría legítima conservada'],
+ 'backupflow/firewall':['Origen: CLIENT-LAB · destino: BACKUP-LAB','Regla: origen no es agente autorizado','Acción del firewall: denegar salida','DENIED · agente legítimo conserva permiso']
+};
+const configEvidence={
+ 'wifi/ap':['SSID: CORP-LAB · perfil: incorrecto','Cliente: autenticación no completada','Perfil WLAN: restaurar aprobado','Cliente: asociado y autenticado'],
+ 'wifi/firewall':['Regla: ERP-LAB · destino: incorrecto','Sesión legítima: denegada','Regla: restaurar destino aprobado','Sesión legítima: permitida'],
+ 'wifi/dns':['erp.lab.test → dirección obsoleta','Respuesta DNS: destino anterior','Registro: restaurar dirección vigente','Resolución: destino vigente'],
+ 'guest/branchap':['SSID: GUEST-LAB · perfil: corporativo (error)','Segmento asignado: incorrecto','Perfil: invitados','Alcance de invitados verificado'],
+ 'dhcp/dns':['Ámbito: SEDE-LAB · puerta de enlace: incorrecta','Concesión: parámetros incoherentes','Opciones DHCP: restaurar ámbito aprobado','Concesión: parámetros correctos'],
+ 'dhcp/switch':['VLAN: CORP-LAB · relay: destino incorrecto','DHCP: Offer ausente','Relay: servidor aprobado','DHCP: Offer / Ack'],
+ 'portfolio-5':['Excepción TLS: alcance excesivo','Inspección: fuera de alcance previsto','Excepción: destino aprobado únicamente','Sesiones restantes: política normal'],
+ 'portfolio-6':['Elemento: VM-ERP-LAB · eliminación accidental','Estado: eliminación temporal','Operación: recuperar dentro de retención','Elemento recuperado; punto disponible'],
+ 'portfolio-39':['Pull request: LAB-042 · revisión de código','Quality gate: FAILED','Corrección: nueva evaluación del cambio','Quality gate: PASSED; protección del repositorio requerida'],
+ 'portfolio-33':['Flujo: VOICE-LAB · clase: ordinaria (error)','Métrica: retardo superior al objetivo','Política de colas: clasificación de voz','Retardo dentro del objetivo de prueba'],
+ 'backupflow/backup':['Volumen: ERP-LAB · plan: asignación incorrecta','Punto de recuperación: ausente','Asignación: volumen aprobado','Punto de recuperación: disponible'],
+ 'balance':['Pool: WEB-LAB · monitor: puerto incorrecto','Miembro: marcado no disponible','Monitor: puerto aprobado','Miembro: disponible'],
+ 'portfolio-12':['Virtual server: APP-LAB · certificado: nombre incorrecto','TLS: nombre de servidor no coincide','Perfil: certificado aprobado','TLS: comprobación correcta'],
+ 'denied/mdm':['Dispositivo: MOBILE-LAB-03 · perfil incorrecto','Cumplimiento: no conforme','Perfil: restaurar y sincronizar','Cumplimiento: conforme'],
+ 'nac/ap':['SSID: CORP-LAB · perfil 802.1X incorrecto','EAP: autenticación no completada','Perfil: método aprobado','Decisión RADIUS aplicada']
+};
+export function buildScenes(route){
+ const id=route.scenario.id,row=caseScripts[id],key=id+'/'+route.anchors[0];
+ if(!row)return {};
+ const config=configOverrides[key]||row.slice(0,5);
+ let attack=threatOverrides[key]||(row.length===9?row.slice(5):null);
+ // Generic DCI transport is not necessarily the device providing encryption.
+ if(id==='encrypted'&&route.anchors[0]==='dci')attack=null;
+ const [target,mistake,symptom,repair,verified]=config;
+ const frames=(threat)=>{
+  const [action,signal,response,result]=threat?attack:[mistake,symptom,repair,verified];
+  const evidence=(threat?securityEvidence:configEvidence);const values=evidence[key]||evidence[id]||[target,signal,response,result];
+  return transcript(route,threat,[
+   {actor:threat?'Atacante / origen de riesgo':'Empleado / administrador',action,console:'Estado inicial',event:'La política o servicio se encuentra en el punto de intervención indicado.',status:'PREPARADO'},
+   {actor:threat?'Origen de la actividad / usuario afectado':'Usuario / servicio afectado',action:signal,console:threat?'Señal recibida':'Incidencia observada',event:signal,status:threat?'EVENTO OBSERVADO':'INCIDENCIA'},
+   {actor:threat?'Control de seguridad / analista':'Operaciones / responsable',action:response,console:responseType(route,threat),event:response,status:responseType(route,threat)},
+   {actor:'Verificación independiente',action:result,console:'Resultado del ejercicio',event:result,status:threat?'RESULTADO SIMULADO':'SERVICIO VERIFICADO'}
+  ].map((item,i)=>({...item,evidence:values[i]})));
+ };
+ const scenes={config:{target,title:'Error de configuración · '+target,frames:frames(false)}};
+ if(attack)scenes.threat={target,title:'Incidente de seguridad · '+target,frames:frames(true)};
+ return scenes;
+}
+// Kept as public helper for any callers that only need scene availability.
+export function labProfiles(route){return buildScenes(route);}
+export function consoleButton(route,labels){const group=document.createElement('div');group.className='lab-links';const scenes=buildScenes(route);for(const [mode,label] of [['threat','Attack Simulation'],['config','Failure Simulation']])if(scenes[mode]){const button=document.createElement('button');button.type='button';button.textContent='▶ '+label;button.className='launch-lab';button.onclick=()=>openLab(route,labels,button,mode);group.append(button);}return group;}
+// Console modules reflect the intervention point; labels are conceptual, not vendor UI claims.
+const protectLayouts={
+ sse:['ACCESS SECURITY','Identity & posture','Policy evaluation','Session decision'],
+ ztna:['PRIVATE ACCESS','App entitlement','Device posture','Access decision'],
+ idp:['IDENTITY CONTROL','User assignment','Authentication','Session decision'],
+ firewall:['NETWORK SECURITY','Source / destination','Security rule','Traffic decision'],
+ waf:['APPLICATION SECURITY','HTTP request','WAF policy','Origin delivery'],
+ adc:['APPLICATION DELIVERY','Virtual service','Pool / TLS profile','Service health'],
+ apianalysis:['API SECURITY','API inventory','Observed exposure','Investigation'],
+ laptop:['ENDPOINT SECURITY','Host / device','Detection or device policy','Response'],
+ mdm:['DEVICE MANAGEMENT','Device inventory','Compliance profile','Compliance state'],
+ browser:['BROWSER ISOLATION','Web session','Isolation policy','Remote rendering'],
+ mail:['EMAIL SECURITY','Message / attachment','Mail policy','Delivery decision'],
+ dns:['DNS / DDI','DNS or DHCP object','Resolution / address policy','Client result'],
+ radius:['NETWORK ACCESS','Client identity','RADIUS policy','Access profile'],
+ ap:['WIRELESS ASSURANCE','SSID / client','WLAN profile','Association state'],
+ branchap:['WIRELESS ASSURANCE','Guest SSID','Access profile','Segmentation state'],
+ switch:['CAMPUS FABRIC','Port / VLAN','Switch profile','Connectivity'],
+ core:['CAMPUS FABRIC','Segment / route','Forwarding profile','Connectivity'],
+ access:['CAMPUS ACCESS','Endpoint / port','Access profile','Connectivity'],
+ dc:['DATA CENTER FABRIC','Application segment','Forwarding policy','Reachability'],
+ sdwan:['SD-WAN ASSURANCE','Application / site','Path selection','Service experience'],
+ cell:['CELLULAR EDGE','WAN link','Failover profile','Link availability'],
+ wan:['IP TRANSPORT','Service / class','Route / queue policy','Transport health'],
+ dci:['DCI TRANSPORT','Optical or logical link','Service profile','Link state'],
+ enc1:['CRYPTO SEGMENTATION','Protected flow','Cryptographic domain','Protection state'],
+ enc2:['CRYPTO SEGMENTATION','Protected flow','Cryptographic domain','Protection state'],
+ kms:['KEY SECURITY','Workload / key','Key permission','Crypto operation'],
+ vault:['SECRETS MANAGEMENT','Service identity','Vault permission','Secret access'],
+ sensor:['NETWORK DETECTION','Observed entity','Behavioral evidence','Investigation'],
+ asset:['ASSET SECURITY','Industrial asset','Inventory context','Risk review'],
+ intel:['THREAT INTELLIGENCE','Indicator','Intel context','Analyst decision'],
+ mdr:['MANAGED RESPONSE','Incident','Investigation','Escalation'],
+ soc:['SECURITY OPERATIONS','Event source','Correlation','SOC review'],
+ probe:['SERVICE ASSURANCE','Synthetic test','Observed metric','Service validation'],
+ scrub:['DDoS MITIGATION','Protected service','Traffic profile','Mitigation'],
+ monitor:['TRAFFIC MONITOR','Service / prefix','Volume signal','Mitigation state'],
+ policy:['POLICY MANAGEMENT','Policy object','Review / approval','Change validation'],
+ pipeline:['CODE QUALITY','Code change','Quality gate','Review status'],
+ backup:['DATA PROTECTION','Protected resource','Recovery policy','Restore status'],
+ workload:['CLOUD WORKLOAD','Deployment','Desired state','Workload status'],
+ vpc:['CLOUD NETWORK','Network / subnet','Route association','Reachability'],
+ ft:['FAULT TOLERANCE','Hardware module','Redundancy state','Service continuity'],
+ standby:['FAULT TOLERANCE','Hardware module','Redundancy state','Service continuity'],
+ paths:['EXPOSURE MANAGEMENT','Critical asset','Modeled exposure','Remediation priority'],
+ bas:['CONTROL VALIDATION','Security control','Expected result','Evaluation evidence'],
+ portal:['GUEST ACCESS','Portal / visitor','Registration profile','Session state'],
+ sbc:['SESSION BORDER CONTROL','SIP session','Routing rule','Call destination'],
+ pbx:['CONTACT CENTER','Incoming call','Queue / IVR','Agent assignment'],
+ queue:['CONTACT CENTER','Contact request','Queue policy','Service outcome'],
+ ivr:['CONTACT CENTER','Contact request','Queue policy','Service outcome'],
+ agent:['CONTACT CENTER','Contact request','Queue policy','Service outcome'],
+ orchestrator:['AUTOMATION CONTROL','Job / queue item','Execution policy','Job result'],
+ robot:['AUTOMATION CONTROL','Job / queue item','Execution policy','Job result']
+};
+function protectLayout(route){
+ if(route.scenario.id==='dlp'||route.scenario.id==='maildlp')return ['DATA LOSS PREVENTION','Document & destination','Classification / DLP rule','Transfer decision'];
+ if(route.scenario.id==='portfolio-26')return ['DEVICE CONTROL','Endpoint / USB','Peripheral policy','Write decision'];
+ if(route.scenario.id==='endpoint')return ['ENDPOINT RESPONSE','Endpoint detection','Containment action','Connection state'];
+ return protectLayouts[route.anchors[0]]||['SERVICE CONTROL','Managed object','Policy / diagnosis','Result'];
+}
+export function openLab(route,labels,trigger,mode){
+ const scenes=buildScenes(route);if(!scenes[mode]&&!Object.keys(scenes).length)return;
+ document.dispatchEvent(new Event('atlas:lab-open'));
+ const dialog=document.createElement('dialog');dialog.className='sim-lab movie guided-lab';dialog.setAttribute('aria-labelledby','lab-title');
+ dialog.innerHTML='<header class="lab-header"><div class="lab-ident"><img class="lab-logo" alt="" hidden><div><small class="lab-mode"></small><strong id="lab-title"></strong><p class="lab-scenario"></p></div></div><button type="button" class="lab-close" aria-label="Cerrar reproducción">✕ Cerrar</button></header><div class="chapter-nav"><div class="movie-timeline" aria-label="Capítulos de la recreación"></div><label class="lab-choice" hidden>Escena <select></select></label></div><main class="chapter-main"><section class="chapter-stage"><div class="chapter-intro"><div class="chapter-art"></div><div><small class="chapter-kicker"></small><h2 class="chapter-title"></h2><p class="chapter-description"></p></div></div><div class="chapter-screen" aria-label="Evidencia principal"><div class="chapter-screen-head"><span class="screen-label"></span><span class="screen-status"></span></div><div class="chapter-terminal"><pre></pre><p class="chapter-note"></p></div><div class="chapter-verdict" hidden><small class="chapter-module"></small><strong class="chapter-decision"></strong><p class="chapter-event"></p><div class="chapter-evidence"></div><details class="chapter-extra"><summary>Ver registro técnico / comando asociado</summary><pre></pre><p></p></details></div></div><section class="chapter-role"><div><small>QUÉ APORTA EL FABRICANTE</small><strong class="role-product"></strong></div><p class="role-description"></p><p class="role-location"></p><a class="movie-source" target="_blank" rel="noopener noreferrer">Documentación del producto</a></section></section><p class="lab-disclaimer">Recreación didáctica · Datos y salidas ilustrativos · No ejecuta comandos ni reproduce una consola propietaria real.</p></main><footer class="lab-player"><div class="movie-controls" role="group" aria-label="Controles de reproducción"><button type="button" class="prev" aria-label="Fase anterior">‹ <span>Anterior</span></button><button type="button" class="play" aria-label="Reproducir">▶ Play</button><button type="button" class="pause" aria-label="Pausar">Ⅱ Pause</button><button type="button" class="stop" aria-label="Detener">■ Stop</button><button type="button" class="next" aria-label="Fase siguiente"><span>Siguiente</span> ›</button></div><label>Progreso <input type="range" min="0" max="64" step=".1" value="0" aria-label="Posición de reproducción"></label><output></output><span class="movie-state" role="status"></span></footer>';
+ const find=s=>dialog.querySelector(s),menu=find('select'),slider=find('input'),layout=protectLayout(route);
+ const phases=['Acción','Detección / impacto','Respuesta','Resultado'];
+ for(const [key,label] of [['threat','Ataque'],['config','Fallo']])if(scenes[key]&&(!mode||mode===key))menu.add(new Option(label,key));
+ if(!menu.options.length)for(const [key,label] of [['threat','Ataque'],['config','Fallo']])if(scenes[key])menu.add(new Option(label,key));
+ if(mode&&scenes[mode])menu.value=mode;
+ find('.lab-choice').hidden=menu.options.length<2;
+ const logo=find('.lab-logo');if(route.brand?.logo){logo.hidden=false;logo.src=route.brand.logo;logo.onerror=()=>logo.hidden=true;}
+ find('#lab-title').textContent=route.product;find('.lab-scenario').textContent=route.scenario.name;find('.role-product').textContent=(route.brand?.name?route.brand.name+' · ':'')+route.product;
+ find('.role-description').textContent=route.role;find('.role-location').textContent='Punto de intervención · '+labels;
+ const source=find('.movie-source');if(route.source)source.href=route.source;else source.hidden=true;
+ const duration=64,chapterSeconds=16,play=find('.play'),pause=find('.pause'),stop=find('.stop'),prev=find('.prev'),next=find('.next'),stateLabel=find('.movie-state'),output=find('output');
+ let elapsed=0,state='stopped',last=0,frame=null,painted='',lastEvent='';
+ phases.forEach((label,j)=>{const b=document.createElement('button');b.type='button';b.className='movie-phase';b.textContent=String(j+1).padStart(2,'0')+' · '+label;b.onclick=()=>jump(j);find('.movie-timeline').append(b);});
+ function index(){return Math.min(3,Math.floor(elapsed/chapterSeconds));}
+ function controls(){
+  const i=index();play.disabled=state==='playing';pause.disabled=state!=='playing';stop.disabled=state==='stopped'&&elapsed===0;prev.disabled=i===0;next.disabled=i===3;
+  slider.value=String(elapsed);slider.style.setProperty('--progress',elapsed/duration*100+'%');output.textContent=Math.floor(elapsed)+' / '+duration+' s';dialog.dataset.playState=state;
+  const label=({stopped:'Preparado · Play o avanza manualmente',playing:'Reproduciendo · capítulo '+(i+1)+'/4',paused:'Pausado · capítulo '+(i+1)+'/4',ended:'Finalizado · Play para repetir'})[state];
+  if(stateLabel.textContent!==label)stateLabel.textContent=label;
+  Array.from(find('.movie-timeline').children).forEach((el,j)=>{el.classList.toggle('current',i===j);el.classList.toggle('complete',j<i||state==='ended');el.setAttribute('aria-current',i===j?'step':'false');});
+  find('.movie-timeline').style.setProperty('--progress',elapsed/duration*100+'%');
+ }
+ function paint(){
+  controls();const scene=scenes[menu.value];if(!scene)return;const i=index(),{step,kind,label,heading,description}=chapterPresentation(scene,i);
+  const eventKey=[menu.value,i,state].join('/');if(eventKey!==lastEvent){lastEvent=eventKey;document.dispatchEvent(new CustomEvent('atlas:lab-phase',{detail:{caseId:route.scenario.id,routeId:route.offerId,mode:menu.value,phase:i,state,event:step.event}}));}
+  const key=menu.value+'/'+i;if(painted===key)return;painted=key;dialog.dataset.phase=String(i);dialog.dataset.chapter=kind;
+  dialog.classList.toggle('attack-lab',menu.value==='threat');find('.lab-mode').textContent=(menu.value==='threat'?'ATTACK':'FAILURE')+' / RECREACIÓN GUIADA';
+  const visual=i===0?(menu.value==='threat'?'hacker':'operator'):i===1?threatKind(route.scenario.id,menu.value):i===2?'flow':'flow';
+  find('.chapter-art').innerHTML=art(visual);find('.chapter-kicker').textContent=label;
+  find('.chapter-title').textContent=i===0?step.actor:i===2?'Respuesta · '+(route.brand?.name||route.product):heading;
+  find('.chapter-description').textContent=description;
+  const terminal=i===0||i===3,transcript=step.channel+'@isolated-lab:~$ '+step.command+'\n\n[registro / salida ilustrativa]\n'+step.output;
+  find('.screen-label').textContent=terminal?(i===0?'TERMINAL / ACCIÓN INICIAL':'VALIDACIÓN INDEPENDIENTE'):(i===1?'TELEMETRÍA / SEÑAL OBSERVADA':'PROTECT / RESPUESTA DEL PRODUCTO');
+  find('.screen-status').textContent=step.status;find('.chapter-terminal').hidden=!terminal;find('.chapter-verdict').hidden=terminal;
+  if(terminal){find('.chapter-terminal pre').textContent=transcript;find('.chapter-note').textContent=step.explanation;}
+  else{find('.chapter-module').textContent=layout[0];find('.chapter-decision').textContent=step.console;find('.chapter-event').textContent=step.event;find('.chapter-event').hidden=step.event===description;find('.chapter-evidence').textContent=step.evidence;find('.chapter-extra').open=false;find('.chapter-extra pre').textContent=transcript;find('.chapter-extra p').textContent=step.explanation;}
+  find('.chapter-main').scrollTop=0;const stage=find('.chapter-stage');stage.classList.remove('chapter-arrival');void stage.offsetWidth;stage.classList.add('chapter-arrival');
+ }
+ function cancel(){if(frame!==null){cancelAnimationFrame(frame);frame=null;}}
+ function tick(now){frame=null;if(state!=='playing')return;elapsed=Math.min(duration,elapsed+Math.max(0,now-last)/1000);last=now;if(elapsed>=duration)state='ended';paint();if(state==='playing')frame=requestAnimationFrame(tick);}
+ function start(){if(state==='playing')return;cancel();if(elapsed>=duration){elapsed=0;painted='';}state='playing';last=performance.now();paint();frame=requestAnimationFrame(tick);}
+ function halt(){if(state!=='playing')return;cancel();state='paused';paint();}
+ find('.chapter-extra').ontoggle=()=>{if(find('.chapter-extra').open)halt();};
+ function reset(){cancel();elapsed=0;painted='';state='stopped';paint();}
+ function jump(j){cancel();elapsed=Math.max(0,Math.min(3,j))*chapterSeconds;state='paused';paint();}
+ play.onclick=start;pause.onclick=halt;stop.onclick=reset;prev.onclick=()=>jump(index()-1);next.onclick=()=>jump(index()+1);menu.onchange=reset;
+ slider.oninput=()=>{cancel();elapsed=Math.max(0,Math.min(duration,Number(slider.value)));state=elapsed>=duration?'ended':'paused';paint();};
+ find('.lab-close').onclick=()=>dialog.close();dialog.addEventListener('keydown',e=>{if(['BUTTON','INPUT','SELECT','TEXTAREA','SUMMARY','A'].includes(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();state==='playing'?halt():start();}else if(e.key==='ArrowRight'){e.preventDefault();jump(index()+1);}else if(e.key==='ArrowLeft'){e.preventDefault();jump(index()-1);}});
+ dialog.onclose=()=>{cancel();dialog.remove();document.dispatchEvent(new Event('atlas:lab-close'));if(trigger?.isConnected)trigger.focus({preventScroll:true});};
+ document.body.append(dialog);dialog.showModal();reset();play.focus({preventScroll:true});
+}
