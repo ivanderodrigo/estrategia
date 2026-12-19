@@ -1,192 +1,150 @@
 {
-  "generated_at": "2026-12-18T12:29:06.325249+00:00",
+  "generated_at": "2026-12-19T13:48:43.111966+00:00",
   "status": "FAIL",
   "scope": "Última ejecución por tarea y vencimiento UTC del cron, con margen de 14 horas para retrasos de GitHub Actions.",
   "workflows": {
     "research-daily.yml": {
       "name": "Investigación diaria",
       "max_age_hours": 80,
-      "status": "FAIL",
-      "reason": "Falló la última ejecución programada; una ejecución posterior terminó correctamente",
-      "scheduled_run": {
-        "run_id": 50284035781,
-        "event": "schedule",
-        "status": "completed",
-        "conclusion": "failure",
-        "created_at": "2026-12-18T11:16:55Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/50284035781"
-      },
+      "status": "MISSED",
+      "reason": "No consta la ejecución programada esperada",
+      "scheduled_run": null,
       "latest_run": {
-        "run_id": 50288852096,
+        "run_id": 50492022771,
         "event": "workflow_dispatch",
         "status": "completed",
         "conclusion": "success",
-        "created_at": "2026-12-18T11:47:30Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/50288852096"
+        "created_at": "2026-12-19T13:16:58Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50492022771"
       },
-      "recovery_run": {
-        "run_id": 50288852096,
-        "event": "workflow_dispatch",
-        "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-18T11:47:30Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/50288852096"
-      },
-      "recovery_status": "RECOVERED",
-      "expected_latest_due_at": "2026-12-17T05:17:00+00:00"
+      "recovery_run": null,
+      "recovery_status": "NOT_NEEDED",
+      "expected_latest_due_at": "2026-12-18T05:17:00+00:00"
     },
     "research-weekly.yml": {
       "name": "Investigación profunda",
       "max_age_hours": 120,
-      "status": "PASS",
-      "reason": "Última ejecución programada satisfactoria",
+      "status": "SKIPPED",
+      "reason": "Ejecución programada omitida; revisar condiciones de activación",
       "scheduled_run": {
-        "run_id": 49961144905,
+        "run_id": 50425608295,
         "event": "schedule",
         "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-17T02:39:44Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/49961144905"
+        "conclusion": "skipped",
+        "created_at": "2026-12-19T01:30:08Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50425608295"
       },
       "latest_run": {
-        "run_id": 49961144905,
+        "run_id": 50425608295,
         "event": "schedule",
         "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-17T02:39:44Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/49961144905"
+        "conclusion": "skipped",
+        "created_at": "2026-12-19T01:30:08Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50425608295"
       },
       "recovery_run": null,
       "recovery_status": "NOT_NEEDED",
-      "expected_latest_due_at": "2026-12-16T22:29:00+00:00"
+      "expected_latest_due_at": "2026-12-18T22:29:00+00:00"
     },
     "research-monthly.yml": {
       "name": "Investigación mensual",
       "max_age_hours": 960,
-      "status": "FAIL",
-      "reason": "Falló la última ejecución programada; una ejecución posterior terminó correctamente",
-      "scheduled_run": {
-        "run_id": 46754324566,
-        "event": "schedule",
-        "status": "completed",
-        "conclusion": "failure",
-        "created_at": "2026-12-01T21:56:10Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46754324566"
-      },
-      "latest_run": {
-        "run_id": 46757509968,
-        "event": "workflow_dispatch",
-        "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-01T22:13:56Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46757509968"
-      },
-      "recovery_run": {
-        "run_id": 46757509968,
-        "event": "workflow_dispatch",
-        "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-01T22:13:56Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/46757509968"
-      },
-      "recovery_status": "RECOVERED",
+      "status": "MISSED",
+      "reason": "No consta la ejecución programada esperada",
+      "scheduled_run": null,
+      "latest_run": null,
+      "recovery_run": null,
+      "recovery_status": "NOT_NEEDED",
       "expected_latest_due_at": "2026-12-01T03:41:00+00:00"
     },
     "historical-source-diligence.yml": {
       "name": "Contraste de fuentes históricas",
       "max_age_hours": 72,
-      "status": "PASS",
-      "reason": "Última ejecución programada satisfactoria",
+      "status": "SKIPPED",
+      "reason": "Ejecución programada omitida; revisar condiciones de activación",
       "scheduled_run": {
-        "run_id": 50271436122,
+        "run_id": 50471547814,
         "event": "schedule",
         "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-18T09:59:11Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/50271436122"
+        "conclusion": "skipped",
+        "created_at": "2026-12-19T09:36:05Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50471547814"
       },
       "latest_run": {
-        "run_id": 50271436122,
+        "run_id": 50471547814,
         "event": "schedule",
         "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-18T09:59:11Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/50271436122"
+        "conclusion": "skipped",
+        "created_at": "2026-12-19T09:36:05Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50471547814"
       },
       "recovery_run": null,
       "recovery_status": "NOT_NEEDED",
-      "expected_latest_due_at": "2026-12-17T03:37:00+00:00"
+      "expected_latest_due_at": "2026-12-18T03:37:00+00:00"
     },
     "source-verification.yml": {
       "name": "Verificación de fuentes",
       "max_age_hours": 72,
-      "status": "PASS",
-      "reason": "Última ejecución programada satisfactoria",
+      "status": "SKIPPED",
+      "reason": "Ejecución programada omitida; revisar condiciones de activación",
       "scheduled_run": {
-        "run_id": 50184373817,
+        "run_id": 50411523154,
         "event": "schedule",
         "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-17T23:34:47Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/50184373817"
+        "conclusion": "skipped",
+        "created_at": "2026-12-18T23:35:53Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50411523154"
       },
       "latest_run": {
-        "run_id": 50288819461,
+        "run_id": 50494812135,
         "event": "workflow_run",
-        "status": "completed",
-        "conclusion": "skipped",
-        "created_at": "2026-12-18T11:47:17Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/50288819461"
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-19T13:46:07Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50494812135"
       },
       "recovery_run": null,
       "recovery_status": "NOT_NEEDED",
-      "expected_latest_due_at": "2026-12-17T20:11:00+00:00"
+      "expected_latest_due_at": "2026-12-18T20:11:00+00:00"
     },
     "audit-live-integrity.yml": {
       "name": "Integridad de publicación",
       "max_age_hours": 24,
-      "status": "PASS",
-      "reason": "Última ejecución programada satisfactoria",
+      "status": "SKIPPED",
+      "reason": "Ejecución programada omitida; revisar condiciones de activación",
       "scheduled_run": {
-        "run_id": 50228716536,
+        "run_id": 50484085878,
         "event": "schedule",
         "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-18T04:59:21Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/50228716536"
+        "conclusion": "skipped",
+        "created_at": "2026-12-19T11:53:33Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50484085878"
       },
       "latest_run": {
-        "run_id": 50295143070,
-        "event": "schedule",
+        "run_id": 50494812112,
+        "event": "workflow_run",
         "status": "in_progress",
         "conclusion": null,
-        "created_at": "2026-12-18T12:27:24Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/50295143070"
+        "created_at": "2026-12-19T13:46:07Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50494812112"
       },
       "recovery_run": null,
       "recovery_status": "NOT_NEEDED",
-      "expected_latest_due_at": "2026-12-17T18:07:00+00:00"
+      "expected_latest_due_at": "2026-12-18T18:07:00+00:00"
     },
     "news-publication-date-backfill.yml": {
       "name": "Fechas de noticias",
       "max_age_hours": 240,
-      "status": "PASS",
-      "reason": "Última ejecución programada satisfactoria",
-      "scheduled_run": {
-        "run_id": 49130599822,
-        "event": "schedule",
-        "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-13T15:54:15Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/49130599822"
-      },
+      "status": "MISSED",
+      "reason": "No consta la ejecución programada esperada",
+      "scheduled_run": null,
       "latest_run": {
-        "run_id": 49130599822,
-        "event": "schedule",
+        "run_id": 50300058993,
+        "event": "push",
         "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-13T15:54:15Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/49130599822"
+        "conclusion": "skipped",
+        "created_at": "2026-12-18T12:58:05Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50300058993"
       },
       "recovery_run": null,
       "recovery_status": "NOT_NEEDED",
@@ -195,23 +153,16 @@
     "ted-cpv-revalidate.yml": {
       "name": "CPV de TED",
       "max_age_hours": 240,
-      "status": "PASS",
-      "reason": "Última ejecución programada satisfactoria",
-      "scheduled_run": {
-        "run_id": 49654649119,
-        "event": "schedule",
-        "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-15T21:42:49Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/49654649119"
-      },
+      "status": "MISSED",
+      "reason": "No consta la ejecución programada esperada",
+      "scheduled_run": null,
       "latest_run": {
-        "run_id": 49654649119,
-        "event": "schedule",
+        "run_id": 50300058888,
+        "event": "push",
         "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-15T21:42:49Z",
-        "url": "https://github.com/ivanderodrigo/estrategia/actions/runs/49654649119"
+        "conclusion": "skipped",
+        "created_at": "2026-12-18T12:58:04Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50300058888"
       },
       "recovery_run": null,
       "recovery_status": "NOT_NEEDED",
