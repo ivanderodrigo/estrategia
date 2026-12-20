@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T04:49:07.687266+00:00",
+  "generated_at": "2026-12-20T07:59:14.855782+00:00",
   "status": "FAIL",
   "scope": "Última ejecución por tarea y vencimiento UTC del cron, con margen de 14 horas para retrasos de GitHub Actions.",
   "workflows": {
@@ -10,12 +10,12 @@
       "reason": "No consta la ejecución programada esperada",
       "scheduled_run": null,
       "latest_run": {
-        "run_id": 50492022771,
-        "event": "workflow_dispatch",
+        "run_id": 50596408436,
+        "event": "push",
         "status": "completed",
         "conclusion": "success",
-        "created_at": "2026-12-19T13:16:58Z",
-        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50492022771"
+        "created_at": "2026-12-20T07:26:43Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50596408436"
       },
       "recovery_run": null,
       "recovery_status": "NOT_NEEDED",
@@ -103,12 +103,12 @@
         "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50550743040"
       },
       "latest_run": {
-        "run_id": 50550743040,
-        "event": "schedule",
-        "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-19T22:57:12Z",
-        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50550743040"
+        "run_id": 50599023816,
+        "event": "workflow_run",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-20T07:56:48Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50599023816"
       },
       "recovery_run": null,
       "recovery_status": "NOT_NEEDED",
@@ -120,20 +120,20 @@
       "status": "PASS",
       "reason": "Última ejecución programada satisfactoria",
       "scheduled_run": {
-        "run_id": 50540192085,
+        "run_id": 50582505693,
         "event": "schedule",
         "status": "completed",
         "conclusion": "success",
-        "created_at": "2026-12-19T21:10:56Z",
-        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50540192085"
-      },
-      "latest_run": {
-        "run_id": 50582505693,
-        "event": "schedule",
-        "status": "in_progress",
-        "conclusion": null,
         "created_at": "2026-12-20T04:47:03Z",
         "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50582505693"
+      },
+      "latest_run": {
+        "run_id": 50599023791,
+        "event": "workflow_run",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-20T07:56:48Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50599023791"
       },
       "recovery_run": null,
       "recovery_status": "NOT_NEEDED",
@@ -142,16 +142,23 @@
     "news-publication-date-backfill.yml": {
       "name": "Fechas de noticias",
       "max_age_hours": 240,
-      "status": "MISSED",
-      "reason": "No consta la ejecución programada esperada",
-      "scheduled_run": null,
+      "status": "RUNNING",
+      "reason": "La última ejecución programada no ha terminado",
+      "scheduled_run": {
+        "run_id": 50599209139,
+        "event": "schedule",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-20T07:59:05Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50599209139"
+      },
       "latest_run": {
-        "run_id": 50300058993,
-        "event": "push",
-        "status": "completed",
-        "conclusion": "skipped",
-        "created_at": "2026-12-18T12:58:05Z",
-        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50300058993"
+        "run_id": 50599209139,
+        "event": "schedule",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-20T07:59:05Z",
+        "url": "https://github.com/ivanderodrigo/estrategia-interno/actions/runs/50599209139"
       },
       "recovery_run": null,
       "recovery_status": "NOT_NEEDED",
